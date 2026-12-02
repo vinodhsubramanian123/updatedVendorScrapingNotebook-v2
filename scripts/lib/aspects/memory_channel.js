@@ -65,19 +65,11 @@ function _processMemoryLine(it, desc, rawSku, isDdr4, isDdr5, isCto, ctx) {
   if (isMrdimm) ctx.hasMrdimm = true;
 
   const gbMatch = desc.match(/(\d+)\s*gb/i);
-  if (gbMatch) {
-    ctx.totalMemoryGb += (parseInt(gbMatch[1], 10) * qty);
-  }
-
+  if (gbMatch) ctx.totalMemoryGb += (parseInt(gbMatch[1], 10) * qty);
   const mtsMatch = desc.match(/(?:ddr[45][-\s]?|pc[45][-\s]?|@)(\d{4,5})/i);
-  if (mtsMatch) {
-    ctx.speedsMts.add(parseInt(mtsMatch[1], 10));
-  }
+  if (mtsMatch) ctx.speedsMts.add(parseInt(mtsMatch[1], 10));
   const rankMatch = desc.match(/\b([124]rx[48])\b/i);
-  if (rankMatch) {
-    ctx.ranks.add(rankMatch[1].toLowerCase());
-  }
-
+  if (rankMatch) ctx.ranks.add(rankMatch[1].toLowerCase());
   // Check BTO (-B21) vs FIO (-F21) within CTO base models
   if (isCto && rawSku.endsWith('-B21') && !desc.includes('fio') && !desc.includes('factory integrated')) {
     const fioSku = rawSku.replace(/-B21$/i, '-F21');
@@ -87,6 +79,32 @@ function _processMemoryLine(it, desc, rawSku, isDdr4, isDdr5, isCto, ctx) {
       description: it.description || 'HPE Smart Memory Kit',
       quantity: qty,
       reason: `CLIC Violation: Standalone BTO Memory SKU ${rawSku} is not allowed in a CTO Base Model. Must use Factory Integrated Option (FIO) SKU ${fioSku}.`
+    });
+  }
+  _collectStandaloneMemorySupplyErrors(it, rawSku, desc, isDdr5, isCto, ctx);
+}
+
+function _collectStandaloneMemorySupplyErrors(it, rawSku, desc, isDdr5, isCto, ctx) {
+  const qty = it.quantity || 1;
+  const isNonFioBto = rawSku.endsWith('-B21') && !desc.includes('fio') && !desc.includes('factory integrated');
+  if (!isCto && isDdr5 && isNonFioBto) {
+    ctx.standaloneMemorySupplyErrors.push({
+      sku: rawSku,
+      description: it.description || 'HPE Smart Memory Kit',
+      quantity: qty,
+      clicRule: '91001655',
+      severity: 'Error',
+      reason: `CLIC Rule 91001655: Standalone BTO DDR5 memory SKU ${rawSku} is unavailable as a Standalone SKU in Ad-Hoc/Spares due to global memory supply constraints (triggers Quote/Order Process Control). Rely on Tech Care/warranty replacement or order <=64GB -F21 memory inside a CTO server.`
+    });
+  }
+  if (isDdr5 && /\b(?:128|256)\s*gb\b/i.test(desc)) {
+    ctx.highCapacityMemorySupplyAdvisories.push({
+      sku: rawSku,
+      description: it.description || 'HPE Smart Memory Kit',
+      quantity: qty,
+      clicRule: '91001659',
+      severity: 'Error',
+      reason: `CLIC Rule 91001659: High-capacity DDR5 memory SKU ${rawSku} (128GB/256GB) is under an active supply-availability campaign triggering Quote/Order Process Control. Consider 2:1 64GB -F21 substitution (e.g., P69728-F21) where supported.`
     });
   }
 }
@@ -130,6 +148,14 @@ function _inspectMemoryOrCpuItem(it, skuIndex, isCto, hasExplicitCpuCount, ctx) 
   return 0;
 }
 
+function _extractSupplyMetrics(ctx) {
+  return {
+    standaloneMemorySupplyErrors: ctx.standaloneMemorySupplyErrors,
+    hasStandaloneDdr5MemoryBlock: ctx.standaloneMemorySupplyErrors.length > 0,
+    highCapacityMemorySupplyAdvisories: ctx.highCapacityMemorySupplyAdvisories
+  };
+}
+
 function _buildMemoryMetrics(ctx, cpuCount, chWidth) {
   const { memoryCount, totalMemoryGb, hasDdr4Memory, hasDdr5Memory, hasRdimm, hasLrdimm, hasMrdimm, btoMemoryViolations, memoryItems, speedsMts, ranks } = ctx;
 
@@ -159,7 +185,7 @@ function _buildMemoryMetrics(ctx, cpuCount, chWidth) {
     totalMemoryGb
   });
 
-  return {
+  return Object.assign({
     cpuCount,
     memoryCount,
     totalMemoryGb,
@@ -186,7 +212,7 @@ function _buildMemoryMetrics(ctx, cpuCount, chWidth) {
     is2DpcSpeedDerated,
     numaTopology,
     memoryItems
-  };
+  }, _extractSupplyMetrics(ctx));
 }
 
 function evalMemoryChannel(items, passedCpuCount = 0, catalogData = null, isCtoChassis = false, channelWidth = null) {
@@ -212,6 +238,8 @@ function evalMemoryChannel(items, passedCpuCount = 0, catalogData = null, isCtoC
     hasLrdimm: false,
     hasMrdimm: false,
     btoMemoryViolations: [],
+    standaloneMemorySupplyErrors: [],
+    highCapacityMemorySupplyAdvisories: [],
     memoryItems: [],
     speedsMts: new Set(),
     ranks: new Set()

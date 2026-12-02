@@ -2,7 +2,7 @@
 
 **Document Classification:** Canonical Universal Vendor Standards & Invariants<br>
 **Maintained By:** HPE ProLiant AI Studio Autonomous Knowledge Engine (Antigravity AI)<br>
-**Last Synchronized:** 2026-12-02T17:51:34.156Z<br>
+**Last Synchronized:** 2026-12-02T18:33:09.764Z<br>
 **Scope:** Universal Hardware & Platform Laws (INV-1 through INV-38)
 
 ---
@@ -20,7 +20,7 @@
 
 ## 2. Universal Rule Ledger & Verification Provenance
 
-Total verified universal rules indexed: **14**.
+Total verified universal rules indexed: **15**.
 
 | Scope | Category | Affected SKU | Dependency SKU | Rule Summary / Validation Directive | Verifications |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -38,8 +38,9 @@ Total verified universal rules indexed: **14**.
 | 🌐 UNIVERSAL | `WORKFLOW_FAST_SHIP_TOPOLOGY_AND_CLIC_CARRYFORWARD` | `null` | `—` | Fast-ship candidate synthesis must resolve coupled cabling and enablement paths and pass full multi-aspect physical reva | 1x |
 | 🌐 UNIVERSAL | `WORKFLOW_BLINDSPOT_SUPPORT_PARITY_AND_MULTIVENDOR_BOM` | `null` | `—` | Universal portfolio intelligence, support governance & multi-vendor attribute mapping rules (INV-242, INV-243): (1) Inde | 1x |
 | 🌐 UNIVERSAL | `WORKFLOW_OCA_UPLOAD_CONFIG_CONTAINER_CONTRACT` | `null` | `—` | 4-column HPE OCA BOM upload workbooks (Product #, Product Description, Qty, Config Name starting at A1 with zero trailin | 1x |
+| 🌐 UNIVERSAL | `WORKFLOW_ADHOC_SPARES_UPLOAD_AND_CLIC_91001655` | `null` | `—` | For standalone spares-only UCIDs: (1) Export one single-sheet 4-column workbook per UCID (Product #, Product Description | 1x |
 
 ---
 *End of Universal Vendor Architecture Charter. Product-specific rules are strictly encapsulated in their respective product notebooks.*
 
-Shared knowledge revision: a9e337494e305127d6a32ab61516a92e81bf3dce87b9a567df3af8e2f845533b
+Shared knowledge revision: 3e9799a0e7ab056252f76169a6d5ceea7c403060bd9878f8707fd540ecaa9a8b

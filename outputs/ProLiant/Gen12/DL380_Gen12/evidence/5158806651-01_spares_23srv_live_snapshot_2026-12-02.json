@@ -1,0 +1,71 @@
+{
+  "ucid": "5158806651-01",
+  "configName": "2_Spare-23SRV",
+  "configContainer": "AdHoc - Accessory Container",
+  "kbVersion": "2.0.0 8713",
+  "initialClicCheckUtc": "2026-12-02T18:10:24Z",
+  "finalSubmittedExportUtc": "2026-12-02T18:17:15Z",
+  "portalStatus": "CLIC_CLEAN_SUBMITTED",
+  "initialCheck": {
+    "skuCount": 16,
+    "totalListUsd": 601093,
+    "unbuildables": 0,
+    "errors": 2,
+    "warnings": 0,
+    "errorDetails": [
+      {
+        "sku": "P43331-B21",
+        "qty": 2,
+        "ruleNumber": "91001655",
+        "severity": "Error",
+        "summary": "Standalone P43331-B21 unavailable due to global memory supply constraints; triggers Quote (NGQ/DQM) and Convert-to-Order Process Control."
+      },
+      {
+        "sku": "P69727-B21",
+        "qty": 6,
+        "ruleNumber": "91001655",
+        "severity": "Error",
+        "summary": "Standalone P69727-B21 unavailable due to global memory supply constraints; triggers Quote (NGQ/DQM) and Convert-to-Order Process Control."
+      }
+    ]
+  },
+  "finalSubmittedBom": {
+    "skuCount": 14,
+    "totalListUsd": 460575,
+    "unbuildables": 0,
+    "errors": 0,
+    "warnings": 0,
+    "items": [
+      { "qty": 3, "sku": "P47777-B21", "description": "HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller", "leadTimeDays": 4, "unitPriceUsd": 7649, "extendedPriceUsd": 22947 },
+      { "qty": 5, "sku": "R7N87A", "description": "HPE SN1700Q 64Gb 2-port Fibre Channel Host Bus Adapter", "leadTimeDays": 30, "unitPriceUsd": 12800, "extendedPriceUsd": 64000 },
+      { "qty": 14, "sku": "S4T09A", "description": "HPE SN1720E 64Gb 2p FC SecureHBA", "leadTimeDays": 4, "unitPriceUsd": 9999, "extendedPriceUsd": 139986 },
+      { "qty": 8, "sku": "P26262-B21", "description": "Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 Adapter for HPE", "leadTimeDays": 4, "unitPriceUsd": 1184, "extendedPriceUsd": 9472 },
+      { "qty": 6, "sku": "P10115-B21", "description": "Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 OCP3 Adapter for HPE", "leadTimeDays": 4, "unitPriceUsd": 1231, "extendedPriceUsd": 7386 },
+      { "qty": 1, "sku": "S3U30C", "description": "NVIDIA H200 NVL 141GB PCIe Accelerator for HPE", "leadTimeDays": 322, "unitPriceUsd": 112579, "extendedPriceUsd": 112579 },
+      { "qty": 2, "sku": "P26264-B21", "description": "Broadcom BCM57504 Ethernet 10/25Gb 4-port SFP28 Adapter for HPE", "leadTimeDays": 4, "unitPriceUsd": 2598, "extendedPriceUsd": 5196 },
+      { "qty": 10, "sku": "455883-B21", "description": "HPE BladeSystem c-Class 10Gb SFP+ SR Transceiver", "leadTimeDays": 8, "unitPriceUsd": 842, "extendedPriceUsd": 8420 },
+      { "qty": 7, "sku": "P38997-B21", "description": "HPE 1600W Flex Slot Platinum Hot Plug Low Halogen Power Supply Kit", "leadTimeDays": 14, "unitPriceUsd": 890, "extendedPriceUsd": 6230 },
+      { "qty": 4, "sku": "P67252-B21", "description": "HPE 2400W M-CRPS Titanium Hot Plug Power Supply Kit", "leadTimeDays": 14, "unitPriceUsd": 2509, "extendedPriceUsd": 10036 },
+      { "qty": 1, "sku": "P79656-B21", "description": "HPE ProLiant Compute DL380a Gen12 Front Chassis Fan Module Kit", "leadTimeDays": 4, "unitPriceUsd": 712, "extendedPriceUsd": 712 },
+      { "qty": 3, "sku": "P01366-B21", "description": "HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit", "leadTimeDays": 4, "unitPriceUsd": 110, "extendedPriceUsd": 330 },
+      { "qty": 4, "sku": "P48918-B21", "description": "HPE ProLiant Storage Controller Enablement Cable Kit", "leadTimeDays": 8, "unitPriceUsd": 38, "extendedPriceUsd": 152 },
+      { "qty": 7, "sku": "P40511-B21", "description": "HPE 1.92TB SAS 12G Mixed Use SFF BC Value SAS Multi Vendor SSD", "leadTimeDays": 3, "unitPriceUsd": 10447, "extendedPriceUsd": 73129 }
+    ]
+  },
+  "reconciliationBridge": {
+    "sourceTotalUsd": 1144100,
+    "deltas": [
+      { "sku": "P69730-B21", "qty": 6, "deltaUsd": -361140, "reason": "CLIC Error 91001659 (128GB/256GB supply hold) + 91001655 (standalone DDR5)" },
+      { "sku": "P40508-B21", "qty": 7, "deltaUsd": -181867, "reason": "CLIC Error 91001695 (steered toward Surplus SSDs e.g. P49035-B21)" },
+      { "sku": "P43331-B21", "qty": 2, "deltaUsd": -57064, "reason": "CLIC Error 91001655 (standalone DDR5 supply constraint)" },
+      { "sku": "P69727-B21", "qty": 6, "deltaUsd": -83454, "reason": "CLIC Error 91001655 (standalone DDR5 supply constraint)" }
+    ],
+    "finalTotalUsd": 460575
+  },
+  "evidenceFiles": [
+    { "basename": "spares2.xlsx", "sha256": "33aae52f65065c1c8e823e0691a0fcb503e55b3fc689b74be32d82e9b5e345e4" },
+    { "basename": "2_Spare-23SRV_5158806651-01.xlsx", "sha256": "ac769cd9dc7d2706fb197ce5d2d6577a6383cbb5a08eb00b92ec1c21136ec98b" },
+    { "basename": "CLIC_Advice_5158806651-01.xlsx", "sha256": "c6819d39ef29360a32bf9fec75ca9b4875fc52eef86b2c0ec32463a457757712" }
+  ],
+  "pendingFollowUp": "Revisit alternative handling for dropped Ad-Hoc memory (Tech Care vs <=64GB -F21 CTO allocation) and P40508-B21 -> P49035-B21 if customer requests spare reinstatement."
+}

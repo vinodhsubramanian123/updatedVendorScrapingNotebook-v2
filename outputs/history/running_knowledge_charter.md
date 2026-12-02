@@ -2,8 +2,8 @@
 
 **Document Classification:** Canonical Ground-Truth Architecture & Validation Charter<br>
 **Maintained By:** HPE ProLiant AI Studio Autonomous Knowledge Engine (Antigravity AI)<br>
-**Last Synchronized:** 2026-12-02T17:51:34.154Z<br>
-**Total Deduplicated Learned Rules:** 206<br>
+**Last Synchronized:** 2026-12-02T18:33:09.761Z<br>
+**Total Deduplicated Learned Rules:** 208<br>
 **Universal Invariant Compliance:** INV-1 through INV-38 Certified<br>
 **Google Drive Destination:** `shared_folder_id: 1YR0lBh-gg00amKHRxuOqp5Aea3iL5O7-`
 
@@ -168,7 +168,7 @@ The Catalog Vendor Solution provides modular, AI-assisted catalog ingestion, nor
 
 ## 5. Deduplicated Learned Rule Ledger & Verification Provenance
 
-Total verified rules indexed in this build: **206**.
+Total verified rules indexed in this build: **208**.
 
 | Scope | Target Chassis | Category | Affected SKU | Dependency SKU | Rule Summary / Validation Directive | Verifications |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -189,6 +189,7 @@ Total verified rules indexed in this build: **206**.
 | 🌐 UNIVERSAL | `GLOBAL` | `WORKFLOW_FAST_SHIP_TOPOLOGY_AND_CLIC_CARRYFORWARD` | `null` | `—` | Fast-ship candidate synthesis must resolve coupled cabling and enablement paths and pass full multi-aspect physical reva | 1x |
 | 🌐 UNIVERSAL | `GLOBAL` | `WORKFLOW_BLINDSPOT_SUPPORT_PARITY_AND_MULTIVENDOR_BOM` | `null` | `—` | Universal portfolio intelligence, support governance & multi-vendor attribute mapping rules (INV-242, INV-243): (1) Inde | 1x |
 | 🌐 UNIVERSAL | `GLOBAL` | `WORKFLOW_OCA_UPLOAD_CONFIG_CONTAINER_CONTRACT` | `null` | `—` | 4-column HPE OCA BOM upload workbooks (Product #, Product Description, Qty, Config Name starting at A1 with zero trailin | 1x |
+| 🌐 UNIVERSAL | `GLOBAL` | `WORKFLOW_ADHOC_SPARES_UPLOAD_AND_CLIC_91001655` | `null` | `—` | For standalone spares-only UCIDs: (1) Export one single-sheet 4-column workbook per UCID (Product #, Product Description | 1x |
 | 🌐 UNIVERSAL | `GLOBAL` | `SUPPORT_POLICY` | `undefined` | `—` | Preserve explicit customer support term and tier in the closest rank; use 3-year Tech Care Basic only when unspecified o | 1x |
 | 🌐 UNIVERSAL | `GLOBAL` | `ICON_SUPPORT_ISOLATION` | `undefined` | `—` | Select Services from Components for the owning icon, edit its dropdowns, and leave both apply-to-all icons and apply-to- | 1x |
 | 🌐 UNIVERSAL | `GLOBAL` | `SESSION_RECOVERY_PROTOCOL` | `undefined` | `—` | When OCA says it encountered a problem, restart from Partner Portal refresh/login and open One Config Advanced through Q | 1x |
@@ -348,6 +349,7 @@ Total verified rules indexed in this build: **206**.
 | 📦 CHASSIS | `DL380_Gen12` | `LANE_TOPOLOGY_DIAGNOSTIC` | `P75741-B21` | `—` | Live OCA Rule 81393466 (DL380 Gen12): 3x P75741-B21 (48 min lanes) overflows 2x MR416i-p (32 lanes). Fix: 3x P75740-B21  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `SUPPLY_CONSTRAINT_ADVISORY` | `P69730-F21` | `P69728-F21` | Live CLIC Rule 91001659 on DL380 Gen12: P69730-F21 (128GB) is supply-constrained; 2:1 swap to P69728-F21 (64GB, 2DPC 600 | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `SOFTWARE_BUNDLE_OPTIMIZATION_ADVISORY` | `E5Y36A` | `E5Y43A` | Live CLIC Rules 81322217/81212010: Replace E5Y36A + BD505A with E5Y43A to clear duplicate iLO Adv and AKA contract warni | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `SUPPLY_CONSTRAINT_ADVISORY` | `P69727-B21` | `—` | Live CLIC Rule 91001655: Standalone -B21 DDR5 memory (P43331-B21, P69727-B21, P69730-B21) is blocked in Ad-Hoc #1; stand | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `EXCLUSION_UNBUILDABLE` | `R3P67A` | `Q2E58AAE` | On HPE Synergy 12000 Frames (P51174-B21) populated solely with SY480 Gen12 compute nodes (P68217-B21), selecting Virtual | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `STANDALONE_ORDERING_TAXONOMY` | `R3P67A` | `R3P67AAE` | R3P67A is a Factory Integrated Option (FIO LTU) ending in 'A', which strictly requires sub-iteming under a factory CTO c | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `MULTI_ORDER_PARTITIONING_PATTERN` | `P51174-B21` | `Q2E58AAE` | When a multi-frame Synergy deployment (e.g. 2 frames, 24 nodes) is partitioned into separate commercial orders (Option B | 1x |

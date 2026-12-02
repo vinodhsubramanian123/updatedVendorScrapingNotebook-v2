@@ -193,6 +193,32 @@ items = [
 result = evalMemoryChannel(items);
 assert(result.isInvalidChannelConfiguration === true, `5 DIMMs on 1 CPU flags isInvalidChannelConfiguration`);
 
+console.log(`\n🔹 Test Group 7: Standalone Ad-Hoc DDR5 Supply Block (CLIC 91001655 & 91001659)`);
+items = [
+  { sku: 'P43331-B21', description: 'HPE 64GB (1x64GB) Dual Rank x4 DDR5-4800 CAS-40-39-39 EC8 Registered Smart Memory Kit', quantity: 2 },
+  { sku: 'P69727-B21', description: 'HPE 32GB (1x32GB) Dual Rank x8 DDR5-6400 CAS-52-52-52 EC8 Registered Smart Memory Kit', quantity: 6 }
+];
+result = evalMemoryChannel(items);
+assert(result.hasStandaloneDdr5MemoryBlock === true, `Loose BTO DDR5 memory triggers standalone CLIC 91001655 block`);
+assert(result.standaloneMemorySupplyErrors.length === 2, `Both P43331-B21 and P69727-B21 recorded under standaloneMemorySupplyErrors`);
+assert(result.standaloneMemorySupplyErrors.every(e => e.clicRule === '91001655'), `Standalone DDR5 errors reference CLIC Rule 91001655`);
+
+items = [
+  { sku: 'P69730-B21', description: 'HPE 128GB (1x128GB) Dual Rank x4 DDR5-6400 CAS-52-52-52 EC8 Registered Smart Memory Kit', quantity: 4 }
+];
+result = evalMemoryChannel(items);
+assert(result.hasStandaloneDdr5MemoryBlock === true, `128GB loose BTO DDR5 triggers CLIC 91001655 standalone block`);
+assert(result.highCapacityMemorySupplyAdvisories.length === 1, `128GB DDR5 also logs CLIC 91001659 supply advisory`);
+assert(result.highCapacityMemorySupplyAdvisories[0].clicRule === '91001659', `128GB advisory cites CLIC Rule 91001659`);
+
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 SFF NC Configure-to-order Server', quantity: 1 },
+  { sku: 'P69727-F21', description: 'HPE 32GB (1x32GB) Dual Rank x8 DDR5-6400 CAS-52-52-52 EC8 Registered Smart FIO Memory Kit', quantity: 16 }
+];
+result = evalMemoryChannel(items);
+assert(result.hasStandaloneDdr5MemoryBlock === false, `FIO <=64GB DDR5 inside CTO server does not trigger standalone 91001655 block`);
+assert(result.highCapacityMemorySupplyAdvisories.length === 0, `32GB FIO memory does not trigger 91001659 advisory`);
+
 console.log(`\n================================================================`);
 console.log(`📊 FINAL TEST SUMMARY: ${totalPasses} PASSED | ${totalFails} FAILED`);
 console.log(`================================================================\n`);

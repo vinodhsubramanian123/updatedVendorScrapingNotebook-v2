@@ -132,3 +132,32 @@ test('CP9e — HETEROGENEOUS_TENDER_MODERNIZATION partitions domains and synthes
   assert.ok(result.result.deliverables.internalProductionManifest);
   assert.ok(result.result.deliverables.internalCarrierManifest);
 });
+
+test('CP9f — auditStandaloneSparesForOcaUpload strips HA113A1 & CLIC 91001655/91001659/91001695 while retaining clean Ad-Hoc #1 spares', () => {
+  const modernizer = new HeterogeneousTenderModernizer();
+  const audit = modernizer.auditStandaloneSparesForOcaUpload([
+    { sku: 'P69730-B21', quantity: 6, description: 'HPE 128GB (1x128GB) Dual Rank x4 DDR5-6400 CAS-52-52-52 EC8 Registered Smart Memory Kit' },
+    { sku: 'P43331-B21', quantity: 2, description: 'HPE 64GB (1x64GB) Dual Rank x4 DDR5-4800 CAS-40-39-39 EC8 Registered Smart Memory Kit' },
+    { sku: 'P69727-B21', quantity: 6, description: 'HPE 32GB (1x32GB) Dual Rank x8 DDR5-6400 CAS-52-52-52 EC8 Registered Smart Memory Kit' },
+    { sku: 'P40508-B21', quantity: 7, description: 'HPE 3.84TB SAS 12G Read Intensive SFF BC Value SAS Multi Vendor SSD' },
+    { sku: 'S3U30C', quantity: 1, description: 'NVIDIA H200 NVL 141GB PCIe Accelerator for HPE' },
+    { sku: 'P40511-B21', quantity: 7, description: 'HPE 1.92TB SAS 12G Mixed Use SFF BC Value SAS Multi Vendor SSD' },
+    { sku: 'P47777-B21', quantity: 3, description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller' },
+    { sku: 'R7N87A', quantity: 5, description: 'HPE SN1700Q 64Gb 2-port Fibre Channel Host Bus Adapter' },
+    { sku: 'S4T09A', quantity: 14, description: 'HPE SN1720E 64Gb 2p FC SecureHBA' },
+    { sku: 'P38997-B21', quantity: 7, description: 'HPE 1600W Flex Slot Platinum Hot Plug Low Halogen Power Supply Kit' },
+    { sku: 'P67252-B21', quantity: 4, description: 'HPE 2400W M-CRPS Titanium Hot Plug Power Supply Kit' },
+    { sku: 'HA113A1', quantity: 1, description: 'HPE Installation Service' },
+    { sku: 'HA113A1     5BW', quantity: 14, description: 'HPE Add On Options Install SVC' }
+  ]);
+
+  assert.equal(audit.removedInstallation.length, 2);
+  assert.deepEqual(audit.removedClicErrors.map(x => x.sku), ['P69730-B21', 'P43331-B21', 'P69727-B21', 'P40508-B21']);
+  assert.equal(audit.removedClicErrors[3].suggestedReplacement, 'P49035-B21');
+  assert.equal(audit.leadTimeSplitAdvisories.length, 1);
+  assert.equal(audit.leadTimeSplitAdvisories[0].sku, 'S3U30C');
+  assert.equal(audit.cleanAdHocItems.length, 7);
+  assert.ok(audit.cleanAdHocItems.every(x => x.configName === 'Ad-Hoc #1'));
+  assert.ok(audit.cleanAdHocItems.some(x => x.sku === 'S3U30C'));
+  assert.ok(audit.cleanAdHocItems.some(x => x.sku === 'P40511-B21'));
+});

@@ -420,6 +420,53 @@ function _allocatePciePools(pcie, base, slotsPerServer, carrierPools) {
   }
 }
 
+function _extractSpareFields(item = {}) {
+  const skuRaw = [item.sku, item.pn, item['Product #'], item['Product Number']].find(Boolean) || '';
+  const descRaw = [item.description, item.desc, item['Product Description'], item.Description].find(Boolean) || '';
+  const qtyRaw = [item.qty, item.quantity, item.Qty].find(v => v !== undefined && v !== null);
+  const sku = String(skuRaw).trim().toUpperCase();
+  if (!sku) throw new Error('Spare SKU must be nonempty.');
+  return { sku, desc: String(descRaw).trim(), qty: positiveInteger(qtyRaw, 'Spare quantity') };
+}
+
+function _classifyDdr5SpareRow(sku, desc, qty) {
+  const isDdr5Mem = /-B21$/i.test(sku) && /\bddr5\b/i.test(desc) && /\b(?:memory|rdimm|lrdimm|mrdimm|smart\s+(?:memory\s+)?kit)\b/i.test(desc);
+  if (!isDdr5Mem) return null;
+  const isHighCap = /\b(?:128|256)\s*gb\b/i.test(desc);
+  return {
+    bucket: 'removedClicErrors',
+    entry: {
+      sku, description: desc, qty,
+      clicRules: isHighCap ? ['91001655', '91001659'] : ['91001655'],
+      reason: isHighCap
+        ? 'CLIC Rules 91001655 & 91001659: Standalone BTO DDR5 128GB/256GB memory blocked in Ad-Hoc.'
+        : 'CLIC Rule 91001655: Standalone BTO DDR5 memory blocked in Ad-Hoc (triggers Quote/Order Process Control).'
+    }
+  };
+}
+
+function _classifyStandaloneSpareRow(item) {
+  const { sku, desc, qty } = _extractSpareFields(item);
+  if (/^HA113A1\b/i.test(sku) || /\binstallation\s+service\b|\binstall\s+svc\b/i.test(desc)) {
+    return { bucket: 'removedInstallation', entry: { sku, description: desc, qty, reason: 'Installation service removed from standalone hardware spares upload.' } };
+  }
+  const ddr5Hit = _classifyDdr5SpareRow(sku, desc, qty);
+  if (ddr5Hit) return ddr5Hit;
+  if (sku === 'P40508-B21') {
+    return {
+      bucket: 'removedClicErrors',
+      entry: {
+        sku, description: desc, qty, clicRules: ['91001695'], suggestedReplacement: 'P49035-B21',
+        reason: 'CLIC Rule 91001695: P40508-B21 steered to Surplus SSDs; use P49035-B21 (3.84TB SAS 24G RI SFF BC, 3d LT) if SAS spare is required.'
+      }
+    };
+  }
+  const leadTimeAdvisory = sku === 'S3U30C'
+    ? { sku, description: desc, qty, leadTimeDays: 322, reason: 'S3U30C passes Ad-Hoc #1 with 0 CLIC errors (UCID 5158806651-01) but carries 322d LT; split to separate UCID to avoid pacing fast spares.' }
+    : null;
+  return { bucket: 'cleanAdHocItems', entry: { sku, description: desc, qty, configName: 'Ad-Hoc #1' }, leadTimeAdvisory };
+}
+
 class HeterogeneousTenderModernizer {
   constructor(options = {}) {
     this.defaultServerPlatform = options.defaultServerPlatform || null;
@@ -630,6 +677,28 @@ class HeterogeneousTenderModernizer {
         carrierFleetTables: structuredClone(carrierFleet.carrierPools || []) },
       evidenceLedger: structuredClone(this.evidenceLedger)
     };
+  }
+
+  /**
+   * Audit loose standalone hardware spares for single-sheet 4-column OCA Ad-Hoc #1 upload.
+   * Strips installation services and confirmed CLIC errors (91001655, 91001659, 91001695)
+   * while retaining clean items (including long-lead GPUs with a split advisory).
+   * @param {Array<object>} items
+   * @returns {object}
+   */
+  auditStandaloneSparesForOcaUpload(items = []) {
+    const result = {
+      cleanAdHocItems: [],
+      removedInstallation: [],
+      removedClicErrors: [],
+      leadTimeSplitAdvisories: []
+    };
+    for (const item of items || []) {
+      const classified = _classifyStandaloneSpareRow(item);
+      result[classified.bucket].push(classified.entry);
+      if (classified.leadTimeAdvisory) result.leadTimeSplitAdvisories.push(classified.leadTimeAdvisory);
+    }
+    return result;
   }
 }
 

@@ -1423,5 +1423,26 @@
     "rawMessage": "Live CLIC Rules 81322217 & 81212010 on DL380 Gen12: E5Y36A (HPE OneView incl 3yr 24x7 Support Track 1-server LTU) already includes iLO Advanced (duplicating standalone BD505A) and mandates a signed 100-license HPE AKA contract. Consolidating E5Y36A + BD505A into E5Y43A (HPE OneView DL 3yr 24x7 FIO Bundle Physical incl iLO Adv) eliminates both warnings and saves $619/node.",
     "ruleUpdate": "Live CLIC Rules 81322217/81212010: Replace E5Y36A + BD505A with E5Y43A to clear duplicate iLO Adv and AKA contract warnings (-$619/node).",
     "timestamp": "2026-12-02T17:20:33.000Z"
+  },
+  {
+    "deltaId": "DELTA_CLIC_91001655_ADHOC_STANDALONE_DDR5_AND_SPARES_20261202",
+    "ruleType": "SUPPLY_CONSTRAINT_ADVISORY",
+    "affectedSku": "P69727-B21",
+    "requiredDependencySku": null,
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "ProLiant",
+    "generation": "Gen12",
+    "productId": "DL380_Gen12",
+    "chassis": "DL380_Gen12",
+    "solutionType": "AdHoc - Accessory Container Standalone Spares",
+    "scopeTaxonomy": "FAMILY_GEN",
+    "governanceStatus": "ACTIVE",
+    "evidenceType": "CLIC_WEBLOGIC_VALIDATION",
+    "hardwareCompatibilityCertified": true,
+    "source": "CLIC_Advice_5158806651-01.xlsx, UCID 5158806651-01 & UCID 5158806751-02 (2026-12-02)",
+    "rawMessage": "Live CLIC Rule 91001655 (KB 2.0.0 8713) on UCID 5158806651-01 (AdHoc - Accessory Container): Standalone BTO DDR5 memory SKUs P43331-B21 (64GB DDR5-4800) and P69727-B21 (32GB DDR5-6400) trigger Quote/Order Process Control errors due to global memory supply constraints (in addition to 128GB P69730-B21 under Rule 91001659). Dropping standalone DDR5 memory and P40508-B21 (91001695; SAS 24G drop-in P49035-B21) yielded 0 Unbuildables / 0 Errors / 0 Warnings across UCID 5158806651-01 (14 SKUs, ,575 incl. standalone S3U30C @ 322d LT and P40511-B21 @ 3d LT) and UCID 5158806751-02 (8 SKUs, ,934).",
+    "ruleUpdate": "Live CLIC Rule 91001655: Standalone -B21 DDR5 memory (P43331-B21, P69727-B21, P69730-B21) is blocked in Ad-Hoc #1; standalone S3U30C GPU, P40511-B21 SSD, mixed PSUs, HBAs, NICs, and controllers pass cleanly (UCID 5158806651-01 & 5158806751-02).",
+    "timestamp": "2026-12-02T18:22:29.000Z"
   }
 ]

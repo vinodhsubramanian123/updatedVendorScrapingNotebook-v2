@@ -1,0 +1,37 @@
+{
+  "ucid": "5158806751-02",
+  "configName": "4_Spare-24SRV",
+  "configContainer": "AdHoc - Accessory Container",
+  "finalSubmittedExportUtc": "2026-12-02T18:22:29Z",
+  "portalStatus": "CLIC_CLEAN_SUBMITTED",
+  "finalSubmittedBom": {
+    "skuCount": 8,
+    "totalListUsd": 87934,
+    "unbuildables": 0,
+    "errors": 0,
+    "warnings": 0,
+    "items": [
+      { "qty": 2, "sku": "P47777-B21", "description": "HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller", "leadTimeDays": 4, "unitPriceUsd": 7649, "extendedPriceUsd": 15298 },
+      { "qty": 4, "sku": "R7N87A", "description": "HPE SN1700Q 64Gb 2-port Fibre Channel Host Bus Adapter", "leadTimeDays": 30, "unitPriceUsd": 12800, "extendedPriceUsd": 51200 },
+      { "qty": 5, "sku": "P26262-B21", "description": "Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 Adapter for HPE", "leadTimeDays": 4, "unitPriceUsd": 1184, "extendedPriceUsd": 5920 },
+      { "qty": 4, "sku": "P10115-B21", "description": "Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 OCP3 Adapter for HPE", "leadTimeDays": 4, "unitPriceUsd": 1231, "extendedPriceUsd": 4924 },
+      { "qty": 8, "sku": "455883-B21", "description": "HPE BladeSystem c-Class 10Gb SFP+ SR Transceiver", "leadTimeDays": 8, "unitPriceUsd": 842, "extendedPriceUsd": 6736 },
+      { "qty": 4, "sku": "P38997-B21", "description": "HPE 1600W Flex Slot Platinum Hot Plug Low Halogen Power Supply Kit", "leadTimeDays": 14, "unitPriceUsd": 890, "extendedPriceUsd": 3560 },
+      { "qty": 2, "sku": "P01366-B21", "description": "HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit", "leadTimeDays": 4, "unitPriceUsd": 110, "extendedPriceUsd": 220 },
+      { "qty": 2, "sku": "P48918-B21", "description": "HPE ProLiant Storage Controller Enablement Cable Kit", "leadTimeDays": 8, "unitPriceUsd": 38, "extendedPriceUsd": 76 }
+    ]
+  },
+  "reconciliationBridge": {
+    "sourceTotalUsd": 331494,
+    "deltas": [
+      { "sku": "HA113A1", "qty": 1, "deltaUsd": 0, "reason": "Installation service removed from standalone hardware spares upload" },
+      { "sku": "HA113A1     5BW", "qty": 14, "deltaUsd": -2800, "reason": "Add-on options installation service removed from standalone hardware spares upload" },
+      { "sku": "P69730-B21", "qty": 4, "deltaUsd": -240760, "reason": "CLIC Error 91001659 (128GB/256GB supply hold) + 91001655 (standalone DDR5) + mismatch against 3_CUL-24SRV 64GB P69728-F21 DIMMs" }
+    ],
+    "finalTotalUsd": 87934
+  },
+  "evidenceFiles": [
+    { "basename": "spares2.xlsx", "sha256": "33aae52f65065c1c8e823e0691a0fcb503e55b3fc689b74be32d82e9b5e345e4" }
+  ],
+  "pendingFollowUp": "Revisit alternative handling for dropped Ad-Hoc memory (Tech Care vs <=64GB -F21 CTO allocation) once customer/HPE responds."
+}

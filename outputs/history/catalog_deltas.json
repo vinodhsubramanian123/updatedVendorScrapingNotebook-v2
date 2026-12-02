@@ -423,5 +423,29 @@
     "hardwareCompatibilityCertified": false,
     "ruleUpdate": "4-column HPE OCA BOM upload workbooks (Product #, Product Description, Qty, Config Name starting at A1 with zero trailing blank rows and preserved HPE modifier whitespace) must satisfy: (1) Use exact built-in keyword Ad-Hoc #1 in pre-upload Excel sheets for loose non-0D1 cables and transceivers — NEVER post-import display labels like AdHoc - SFP + Cables or AdHoc - Cables + Trans (verified in UCID 5158592304-01 vs UCID 5158590124-02: uploading AdHoc - SFP + Cables caused OCA to absorb K2Q47A x6, QK729A x6, and R6B12A x16 into 32Gb/20 4SFP+ FC #2 and scatter the remaining 7 loose cables across separate Ad-Hoc buckets, whereas Ad-Hoc #1 imports all 10 into one container that can be renamed in the UI afterward); (2) Parent-child integer divisibility (childQty % parentQty === 0) inside every non-AdHoc CTO Config Name, because OCA builds one template per Config Name scaled by parentQty and ejects non-divisible children (e.g. 1x 453154-B21 under 2x 876852-B21 = 0.5/unit) into extra Ad-Hoc containers; (3) Keep factory-integrated 0D1 transceivers inside parent modules only when divisible, and place indivisible loose parts in Ad-Hoc #1 without 0D1; (4) Number frame and FLM Config Names sequentially (#1, #2, #3), never role-named #1 duplicates or skipped indices, and anchor aggregated HU4B2A3* services to each owning product class #1 Config Name.",
     "rawMessage": "HPE OCA 4-column upload MUST use Ad-Hoc #1 (not post-import labels like AdHoc - SFP + Cables, which cause OCA to absorb K2Q47A/QK729A/R6B12A into 32Gb/20 4SFP+ FC #2 and scatter other loose cables per UCID 5158592304-01), enforce childQty % parentQty === 0 in non-AdHoc Config Names, keep sequential #1/#2/#3 naming, retain divisible 0D1 in parents, and anchor HU4B2A3* services to #1."
+  },
+  {
+    "deltaId": "LEARN_UNIVERSAL_ADHOC_SPARES_UPLOAD_AND_CLIC_91001655_20261202",
+    "timestamp": "2026-12-02T18:22:29.000Z",
+    "chassis": "GLOBAL",
+    "productId": "GLOBAL",
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "",
+    "generation": "",
+    "scopeTaxonomy": "UNIVERSAL_VENDOR",
+    "vendorWideVerified": true,
+    "scopeEvidence": "Verified live in HPE OCA / CLIC KB 2.0.0 8713 on UCID 5158806651-01 (2_Spare-23SRV, CLIC_Advice_5158806651-01.xlsx) and UCID 5158806751-02 (4_Spare-24SRV) on 2026-12-02.",
+    "errorType": "CLIC_STANDALONE_SPARES_SUPPLY_AND_UPLOAD_CONTRACT",
+    "ruleType": "WORKFLOW_ADHOC_SPARES_UPLOAD_AND_CLIC_91001655",
+    "affectedSku": null,
+    "requiredDependencySku": null,
+    "governanceStatus": "ACTIVE",
+    "status": "APPLIED_TO_PRECHECKS_AND_RAG",
+    "evidenceType": "CLIC_WEBLOGIC_VALIDATION",
+    "solutionType": "HPE OCA Single-Sheet Ad-Hoc #1 Spares Upload & CLIC 91001655 Standalone DDR5 Guard",
+    "hardwareCompatibilityCertified": false,
+    "ruleUpdate": "For standalone spares-only UCIDs: (1) Export one single-sheet 4-column workbook per UCID (Product #, Product Description, Qty, Config Name = Ad-Hoc #1) without HA113A1* installation services, totals, disclaimers, or 0D1/-F21 tags so OCA groups all parts into one AdHoc - Accessory Container; (2) Live CLIC Rule 91001655 blocks ALL standalone (-B21) DDR5 memory (including <=64GB P43331-B21 and P69727-B21, plus 128GB P69730-B21 under 91001659) due to global supply constraints — rely on Tech Care replacement or <=64GB -F21 inside CTO nodes; (3) S3U30C (H200 NVL, 322d LT), P40511-B21 SSD (3d LT), mixed PSUs (P38997-B21 + P67252-B21), FC HBAs (R7N87A/S4T09A), P47777-B21, NICs, transceivers, fans, batteries, and cables all pass Ad-Hoc #1 with 0 Unbuildables / 0 Errors / 0 Warnings; (4) P40508-B21 (91001695) direct SAS drop-in is P49035-B21 (3.84TB SAS 24G RI, ,774, 3d LT, -,207/drive); (5) Split 322d S3U30C into a separate UCID when fast spares should not be delivery-paced.",
+    "rawMessage": "Live CLIC 91001655 blocks all standalone (-B21) DDR5 memory in Ad-Hoc #1 (P43331-B21, P69727-B21, P69730-B21); S3U30C, P40511-B21, mixed PSUs, HBAs, NICs, controllers, and cables pass 0 Errors/0 Warnings/0 Unbuildables across UCID 5158806651-01 (,575) and UCID 5158806751-02 (,934)."
   }
 ]

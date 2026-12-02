@@ -106,6 +106,7 @@ Required when importing multi-frame composite configurations (such as HPE Synerg
   - Keep factory-integrated (`0D1`) transceivers inside parent modules when divisible (`882251-B21` up to `max 8` in `100Gb Virtual #i`).
   - Place aggregated `HU4B2A3*` 3Y Tech Care Basic lines after the last frame's hardware, anchored to each owning product class's `#1` container.
   - Consolidate 100% of loose (non-`0D1`) cables and transceivers into **`Ad-Hoc #1`** at the bottom for Excel upload so they import cleanly as one logistically separate bucket (never put post-import display names like `AdHoc - SFP + Cables` or `AdHoc - Cables + Trans` in the upload Excel sheet — OCA fails to recognize custom names as Ad-Hoc, causing compatible SKUs such as `K2Q47A`, `QK729A`, and `R6B12A` to attach inside `32Gb/20 4SFP+ FC #2` while scattering remaining cables; rename the Ad-Hoc folder in the OCA UI only after import).
+- **Standalone Spares (`Ad-Hoc #1`) Single-Sheet UCID Uploads**: For standalone spares-only UCIDs, run `auditStandaloneSparesForOcaUpload()` (`scripts/lib/boq/heterogeneous_tender_modernizer.js`) and emit one worksheet per UCID with `['Product #', 'Product Description', 'Qty', 'Config Name']` and `Config Name = 'Ad-Hoc #1'`, stripping `HA113A1*` installation lines, `0D1`/`-F21` tags, standalone DDR5 memory (`91001655`/`91001659`), and steered `P40508-B21` (`91001695`, optional SAS drop-in `P49035-B21`), while flagging long-lead `S3U30C` (`322d` LT) for optional UCID split (`UCID 5158806651-01` & `UCID 5158806751-02`).
 
 ---
 
