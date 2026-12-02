@@ -623,5 +623,42 @@
     "hardwareCompatibilityCertified": false,
     "timestamp": "2026-11-19T17:11:58.016Z",
     "chassis": "DL380a_Gen12"
+  },
+  {
+    "deltaId": "DELTA_CLIC_81016791_81018761_DL380A_4EDSFF_10DW_P74716_20261202",
+    "ruleType": "MANDATORY_DEPENDENCY",
+    "affectedSku": "P74712-B21",
+    "requiredDependencySku": "P74716-B21",
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "ProLiant",
+    "generation": "Gen12",
+    "productId": "DL380a_Gen12",
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "governanceStatus": "ACTIVE",
+    "evidenceType": "CLIC_WEBLOGIC_VALIDATION",
+    "hardwareCompatibilityCertified": true,
+    "source": "CLIC_Advice_5158779731-01.xlsx & CLIC_Advice_5158779731-01 (2).xlsx (UCID 5158779731-01)",
+    "rawMessage": "Live CLIC Rules 81016791 & 81018761 on DL380a Gen12 (P76706-B21): 1x 4EDSFF Drive Cage (P74712-B21) paired with 10DW FIO Config (P75005-B21) or 8DW NIC FIO Config (P75011-B21) disallows standard cable P74704-B21 and mandates 1x P74716-B21 (4EDSFF Direct Attach Cable for NVIDIA) for direct-attach NVMe, or 1x P80572-B21 only when MR932i-p (P75697-B21) is installed. Verified live on UCID 5158779731-01 (6x P74716-B21 cleared both Unbuildables).",
+    "ruleUpdate": "Live CLIC Rules 81016791 & 81018761 on DL380a Gen12 (P76706-B21): 1x 4EDSFF Drive Cage (P74712-B21) paired with 10DW FIO Config (P75005-B21) or 8DW NIC FIO Config (P75011-B21) mandates 1x P74716-B21 for direct-attach NVMe or 1x P80572-B21 with MR932i-p.",
+    "timestamp": "2026-12-02T15:46:35.220Z",
+    "chassis": "DL380a_Gen12"
+  },
+  {
+    "deltaId": "LEARN_DL380A_GEN12_WORKFLOW_MANDATORY_VS_REPLACEABLE_AND_UCID_SPLIT_20261202",
+    "ruleType": "WORKFLOW_PRESALES_GOVERNANCE",
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "ProLiant",
+    "generation": "Gen12",
+    "productId": "DL380a_Gen12",
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "governanceStatus": "ACTIVE",
+    "evidenceType": "WORKFLOW_REVIEW",
+    "hardwareCompatibilityCertified": false,
+    "source": "UCID 5158779731-01 & OCA_Config_2_5155327140-01_CF (3).xlsx presales review (2026-12-02)",
+    "rawMessage": "Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable), Replaceable supply-blocked parts (e.g., 91001677 unavailable 120d-LT CPU — present core vs frequency options for approval), and Tweakable/Customer-Ask items (Active, low-lead-time customer SKUs flagged only by vendor demand-steering rules like 91001695 P40508-B21 4d LT or non-blocking warnings like 81322217 — never blindly overwrite customer ask; present justified alternatives with disclaimers). Co-locate software inside owning CTO Set-normalized configs to prevent OCA upload misallocation (81180802). In mixed-platform tenders with disparate lead times (e.g., DL380a Gen12 GPU 120-322d LT vs DL380 Gen12/Gen11), proactively suggest splitting long-lead nodes into a separate UCID for staged delivery. For manager reconciliation notes, keep output crisp: (a) Reconciliation Changes Only (exact SKUs, quantities, dollar bridge, omitting verification mechanics) and (b) Commercial & Delivery Notes (disclaimers + UCID split).",
+    "timestamp": "2026-12-02T15:46:35.459Z",
+    "chassis": "DL380a_Gen12"
   }
 ]

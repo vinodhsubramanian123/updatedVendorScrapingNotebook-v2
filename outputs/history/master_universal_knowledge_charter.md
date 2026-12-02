@@ -1,8 +1,8 @@
 # HPE Knowledge Registry — Local Audit Index
 
-**Document Version**: `2.0.0` | **Generated**: `2026-12-02T12:43:03.133Z`
+**Document Version**: `2.0.0` | **Generated**: `2026-12-02T15:46:36.219Z`
 **Scope**: Local governance index. This file is not a NotebookLM source; product notebooks receive independently scoped projections.
-**Total Verified Knowledge Deltas**: `198` (`23` Universal + `0` Family/Gen + `175` Chassis Specific)
+**Total Verified Knowledge Deltas**: `203` (`23` Universal + `0` Family/Gen + `180` Chassis Specific)
 
 ---
 
@@ -466,523 +466,549 @@
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Long multi-milestone engineering plans run with disjoint worker file ownership on inherit workspaces, persist disk checkpoints and SI-00/SI-10 receipts cleanly without mutating protected benchmarks or notebooks config, and keep offline certification separate from unrun live portal acceptance (INV-251, INV-252).
 
-#### C69. [DELTA-1787939298644] DL380_Gen12 — RULE
+#### C69. [DELTA_CLIC_81016791_81018761_DL380A_4EDSFF_10DW_P74716_20261202] DL380a_Gen12 — MANDATORY_DEPENDENCY
+- **Scope**: `CHASSIS_SPECIFIC`
+- **Rule**: Live CLIC Rules 81016791 & 81018761 on DL380a Gen12 (P76706-B21): 1x 4EDSFF Drive Cage (P74712-B21) paired with 10DW FIO Config (P75005-B21) or 8DW NIC FIO Config (P75011-B21) mandates 1x P74716-B21 for direct-attach NVMe or 1x P80572-B21 with MR932i-p.
+- **Affected SKU**: `P74712-B21`
+- **Required Dependency**: `P74716-B21`
+
+#### C70. [LEARN_DL380A_GEN12_WORKFLOW_MANDATORY_VS_REPLACEABLE_AND_UCID_SPLIT_20261202] DL380a_Gen12 — WORKFLOW_PRESALES_GOVERNANCE
+- **Scope**: `CHASSIS_SPECIFIC`
+- **Rule**: Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable), Replaceable supply-blocked parts (e.g., 91001677 unavailable 120d-LT CPU — present core vs frequency options for approval), and Tweakable/Customer-Ask items (Active, low-lead-time customer SKUs flagged only by vendor demand-steering rules like 91001695 P40508-B21 4d LT or non-blocking warnings like 81322217 — never blindly overwrite customer ask; present justified alternatives with disclaimers). Co-locate software inside owning CTO Set-normalized configs to prevent OCA upload misallocation (81180802). In mixed-platform tenders with disparate lead times (e.g., DL380a Gen12 GPU 120-322d LT vs DL380 Gen12/Gen11), proactively suggest splitting long-lead nodes into a separate UCID for staged delivery. For manager reconciliation notes, keep output crisp: (a) Reconciliation Changes Only (exact SKUs, quantities, dollar bridge, omitting verification mechanics) and (b) Commercial & Delivery Notes (disclaimers + UCID split).
+
+#### C71. [DELTA-1787939298644] DL380_Gen12 — RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Portal validation flagged restriction on P76453-B21.
 - **Affected SKU**: `P76453-B21`
 
-#### C70. [DELTA-1787939245188] DL380_Gen12 — RULE
+#### C72. [DELTA-1787939245188] DL380_Gen12 — RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Portal validation flagged restriction on P76450-B21.
 - **Affected SKU**: `P76449-B21`
 - **Required Dependency**: `P76450-B21`
 
-#### C71. [PREPROC-DELTA-1786781599909] DL380_Gen12 — PREPROCESSING_SPLIT_CONFIRMED
+#### C73. [PREPROC-DELTA-1786781599909] DL380_Gen12 — PREPROCESSING_SPLIT_CONFIRMED
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Confirmed configuration variation reason 'WORKLOAD_NODE_PURPOSE' for config_1
 
-#### C72. [DELTA-1786880389958] DL380_Gen12 — RULE
+#### C74. [DELTA-1786880389958] DL380_Gen12 — RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Intel Xeon 6730P 250W CPU requires HPE ProLiant Compute DL380 Gen12 Performance Heat Sink Kit (P74792-B21) due to exceeding the 185W standard thermal envelope.
 - **Affected SKU**: `P74573-B21`
 - **Required Dependency**: `P74792-B21`
 - **Engineering Rationale**: *Agentic Guardrail Loop derived from RAG/DB fact-check*
 
-#### C73. [DELTA-1786880394092] DL380_Gen12 — RULE
+#### C75. [DELTA-1786880394092] DL380_Gen12 — RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Intel Xeon 6730P 250W CPU requires HPE ProLiant High Performance Fan Kit (P48820-B21) because it exceeds the 240W system limit for standard chassis fans.
 - **Affected SKU**: `P74573-B21`
 - **Required Dependency**: `P48820-B21`
 - **Engineering Rationale**: *Agentic Guardrail Loop derived from RAG/DB fact-check*
 
-#### C74. [DELTA_RAG_FIO_P69728-B21_P69728-F21_1788145618089] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
+#### C76. [DELTA_RAG_FIO_P69728-B21_P69728-F21_1788145618089] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P69728-B21`** | HPE 64GB (1x64GB) Dual Rank x4 DDR5-6400 Smart Memory Kit | Memory / RDIMM (BTO) | **❌ BLOCKED in CTO (CLIC Suffix Violation)** | Standalone retail Build-to-Order (BTO) SKU [9, 15, 16]. Factory Configure-to-Order sessions enforce the rule: *"BTO products are not allowed in CTO B
 - **Affected SKU**: `P69728-B21`
 - **Required Dependency**: `P69728-F21`
 
-#### C75. [DELTA_RAG_DEP_P75740-B21_873763-B21_1788145618089] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C77. [DELTA_RAG_DEP_P75740-B21_873763-B21_1788145618089] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P75740-B21`** | HPE DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit | Smart Chassis / Drive Cage | **✅ Valid Front Cage** | Installs an 8-bay SFF x1 U.3 Tri-Mode backplane into Box 1, 2, or 3 [19-23]. Installing this cage **clears the factory unbuildable drive-less chassis block** (which otherw
 - **Affected SKU**: `P75740-B21`
 - **Required Dependency**: `873763-B21`
 
-#### C76. [DELTA_RAG_DEP_P28586-B21_P75740-B21_1788145618089] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C78. [DELTA_RAG_DEP_P28586-B21_P75740-B21_1788145618089] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P28586-B21`** | HPE 1.2TB SAS 12G 10K SFF BC 3yr Wty HDD | Storage / SFF SAS HDD | **✅ Valid SAS HDD** | 12G SAS 10K RPM Basic Carrier (BC) drive [21, 28]. Supported inside the `P75740-B21` drive cage [21, 22]. Requires a dedicated hardware storage controller (`P47777-B21`) as the system board
 - **Affected SKU**: `P28586-B21`
 - **Required Dependency**: `P75740-B21`
 
-#### C77. [DELTA_RAG_DEP_P47777-B21_P01366-B21_1788145618091] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C79. [DELTA_RAG_DEP_P47777-B21_P01366-B21_1788145618091] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P47777-B21`** | HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Storage Controller | Storage Controller / Tri-Mode | **⚠️ Conditional Pass (Requires 3 Co-Dependencies)** | Stand-up PCIe card (-p) installed into a PCIe riser slot [30, 36, 39-41]. Requires **`P01366-B21`** (battery), **`P48918-B2
 - **Affected SKU**: `P47777-B21`
 - **Required Dependency**: `P01366-B21`
 
-#### C78. [DELTA_RAG_DEP_P76453-B21_P75740-B21_1788145618092] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C80. [DELTA_RAG_DEP_P76453-B21_P75740-B21_1788145618092] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: 4.  **High-Speed Backplane Data Cable (`P76453-B21`):** Routing SAS/SATA/NVMe data lanes from Box 1 or Box 2 backplanes of the `P75740-B21` drive cage to the stand-up MR416i-p requires the **HPE ProLiant Compute DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit (`P76453-B21`)** [76, 80–85, 113, 117–122, 145,
 - **Affected SKU**: `P76453-B21`
 - **Required Dependency**: `P75740-B21`
 
-#### C79. [DELTA_RAG_FIO_P64707-B21_P69728-F21_1788148383105] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
+#### C81. [DELTA_RAG_FIO_P64707-B21_P69728-F21_1788148383105] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P64707-B21`** | HPE 64GB 2Rx4 DDR5-5600 Registered Memory | Memory / RDIMM | **❌ Incompatible Gen11 Memory** | Gen12 strictly mandates **DDR5-6400 Smart Memory** [200, 208–209, 240, 270]. DDR5-5600 is blocked. Factory CTO builds also mandate the **`-F21`** suffix (**`P69728-F21`**) [8-12]. |
 - **Affected SKU**: `P64707-B21`
 - **Required Dependency**: `P69728-F21`
 
-#### C80. [DELTA_RAG_DEP_P48818-B21_P38995-B21_1788148383108] DL380_Gen12 — SKU_SUBSTITUTION
+#### C82. [DELTA_RAG_DEP_P48818-B21_P38995-B21_1788148383108] DL380_Gen12 — SKU_SUBSTITUTION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **`P48818-B21`** | HPE 800W Flex Slot Platinum Hot Plug Power Supply | Power Supplies | **❌ Invalid SKU & Lack of Redundancy** | The valid 800W Platinum SKU is **`P38995-B21`** [23, 24]. A single PSU provides no 1+1 redundancy [25]. (EU ErP Lot 9 requires 96% Titanium `P03178-B21`) [25, 26]. |
 - **Affected SKU**: `P48818-B21`
 - **Required Dependency**: `P38995-B21`
 
-#### C81. [DELTA_RAG_CARRYOVER_P47777-B21_1788459469422] DL380_Gen12 — CARRY_OVER_VALIDATED
+#### C83. [DELTA_RAG_CARRYOVER_P47777-B21_1788459469422] DL380_Gen12 — CARRY_OVER_VALIDATED
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **P47777-B21** | HPE MR416i-p Gen11 Storage Controller | **✅ VALID** | This PCIe plug-in controller is fully supported on Gen12 as a carry-forward option [16]. However, it **requires the P48918-B21 enablement cable kit** to bridge SPDM security and sideband power to the Gen12 motherboard [16]. | *
 - **Affected SKU**: `P47777-B21`
 
-#### C82. [DELTA_RAG_DEP_P01366-B21_P48918-B21_1788459469423] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C84. [DELTA_RAG_DEP_P01366-B21_P48918-B21_1788459469423] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **P01366-B21** | HPE 96W Smart Storage Battery | **✅ VALID** | Fully compatible battery to protect the MR416i-p's volatile write cache [16]. It **requires the P48918-B21 enablement cable** to physically connect to the controller's cache module [16]. | **P01366-B21** *(Keep)* |
 - **Affected SKU**: `P01366-B21`
 - **Required Dependency**: `P48918-B21`
 
-#### C83. [DELTA_RAG_DEP_P10180-B21_P72203-B21_1788459469424] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C85. [DELTA_RAG_DEP_P10180-B21_P72203-B21_1788459469424] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: | **P10180-B21** | Broadcom BCM5719 1Gb 4p BASE-T OCP3 NIC | **❌ OBSOLETE** | Legacy Gen11 part number [8]. It also **requires OCP enablement cable P72203-B21** to route high-speed PCIe lanes from CPU1 to rear OCP Slot B [25]. | **P51181-B21** (BCM5719 OCP3 NIC) and **P72203-B21** (OCP rear cable ki
 - **Affected SKU**: `P10180-B21`
 - **Required Dependency**: `P72203-B21`
 
-#### C84. [DELTA_RAG_DEP_P74573-B21_P48820-B21_1788461136463] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C86. [DELTA_RAG_DEP_P74573-B21_P48820-B21_1788461136463] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: • [DL380_Gen12 Catalog Rule] Category: Learned Feedback Rules > P74573-B21 | Constraint: learned (Intel Xeon 6730P 250W CPU requires HPE ProLiant High Performance Fan Kit (P48820-B21) because it exceeds the 240W system limit for standard chassis fans.)
 - **Affected SKU**: `P74573-B21`
 - **Required Dependency**: `P48820-B21`
 
-#### C85. [DELTA_RAG_DEP_P74573-B21_P74792-B21_1788461136464] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C87. [DELTA_RAG_DEP_P74573-B21_P74792-B21_1788461136464] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: • [DL380_Gen12 Catalog Rule] Category: Learned Feedback Rules > P74573-B21 | Constraint: learned (Intel Xeon 6730P 250W CPU requires HPE ProLiant Compute DL380 Gen12 Performance Heat Sink Kit (P74792-B21) due to exceeding the 185W standard thermal envelope.)
 - **Affected SKU**: `P74573-B21`
 - **Required Dependency**: `P74792-B21`
 
-#### C86. [DELTA-1788462981839] DL380_Gen12 — RULE
+#### C88. [DELTA-1788462981839] DL380_Gen12 — RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: P10180-B21 is obsolete Gen11 SKU for DL380 Gen12; replaced by P51181-B21 with mandatory OCP rear cable kit P72203-B21.
 - **Affected SKU**: `P10180-B21`
 - **Required Dependency**: `P51181-B21`
 - **Engineering Rationale**: *Agentic Guardrail Loop derived from RAG/DB fact-check*
 
-#### C87. [DELTA_RAG_DEP_P76453-B21_P48918-B21_1788463665182] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C89. [DELTA_RAG_DEP_P76453-B21_P48918-B21_1788463665182] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: 3.  **Storage Cable Integration:** The inclusion of `P76453-B21` is correct for routing PCIe lanes from SFF drive cages back to the PCIe slot [16]. However, the configurator will throw an error unless it sees the **Storage Controller Enablement Cable Kit (`P48918-B21`)** which is physically required
 - **Affected SKU**: `P76453-B21`
 - **Required Dependency**: `P48918-B21`
 
-#### C88. [DELTA_RAG_DEP_P81130-B21_P74787-B21_1790182000001] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
+#### C90. [DELTA_RAG_DEP_P81130-B21_P74787-B21_1790182000001] DL380_Gen12 — OPTION_TYPE_SUBSTITUTION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When HPE ProLiant Compute DL380 Gen12 Cooling Upgrade Enablement Kit (P81130-B21) is selected, the only supported heatsink is HPE ProLiant Compute DL3XX Gen12 High Performance Heat Sink Kit (P74787-B21).
 - **Affected SKU**: `P81130-B21`
 - **Required Dependency**: `P74787-B21`
 
-#### C89. [DELTA_RAG_DEP_P81130-B21_P79555-B21_1790182000002] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C91. [DELTA_RAG_DEP_P81130-B21_P79555-B21_1790182000002] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE ProLiant Compute DL380 Gen12 Cooling Upgrade Enablement Kit (P81130-B21) supports processors up to 270W at 30C or up to 350W at 27C (P79555-B21).
 - **Affected SKU**: `P81130-B21`
 - **Required Dependency**: `P79555-B21`
 
-#### C90. [DELTA_RAG_DEP_P10115-B21_P72203-B21_1790182000003] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C92. [DELTA_RAG_DEP_P10115-B21_P72203-B21_1790182000003] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Rear OCP Slot B on DL380 Gen12 NC chassis is unpowered and logically disconnected by default; configuring an OCP NIC requires P72203-B21 cable kit to route PCIe lanes from CPU 1.
 - **Affected SKU**: `P10115-B21`
 - **Required Dependency**: `P72203-B21`
 
-#### C91. [DELTA_RAG_DEP_P78279-B21_P74755-B21_1790182000004] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C93. [DELTA_RAG_DEP_P78279-B21_P74755-B21_1790182000004] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE NS204i-u v2 480GB NVMe Hot Plug Boot Storage Device (P78279-B21) requires HPE ProLiant Compute DL380 Gen12 NS204i-u Rear Boot Device Enablement Kit (P74755-B21).
 - **Affected SKU**: `P78279-B21`
 - **Required Dependency**: `P74755-B21`
 
-#### C92. [DELTA_CLIC_RULE_81392332_H200_16PIN_P93055-B21] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C94. [DELTA_CLIC_RULE_81392332_H200_16PIN_P93055-B21] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Rule 81392332: P56072-B21 requires to be ordered with supported 8-pin GPUs. H200 NVL mandates P93055-B21 HPE GPU 16-pin Power Cable Kit.
 - **Affected SKU**: `S3U30C`
 - **Required Dependency**: `P93055-B21`
 
-#### C93. [DELTA_CLIC_RULE_81394885_SECONDARY_RISER_25C_AMBIENT] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C95. [DELTA_CLIC_RULE_81394885_SECONDARY_RISER_25C_AMBIENT] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Rule 81394885: 1 qty 8SFF Cage + Processor above 270W + Air Cooled: H200 NVL (S3U30C) is not supported on Primary Riser (20C-30C) or Tertiary Riser (20C-30C). Supported on Secondary Riser only with <= 25C ambient temperature.
 - **Affected SKU**: `S3U30C`
 - **Required Dependency**: `P51083-B21`
 
-#### C94. [DELTA_CLIC_RULE_81393803_STORAGE_CABLE_P76453-B21] DL380_Gen12 — DEPENDENCY_CHAIN
+#### C96. [DELTA_CLIC_RULE_81393803_STORAGE_CABLE_P76453-B21] DL380_Gen12 — DEPENDENCY_CHAIN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Rule 81393803: P73282-B21 with 8SFF x1 Cage (P75740-B21) and 1 qty MR416i-p (P47777-B21) requires 1 qty of P76453-B21 (2SFF B1/ 8SFF x1 PCIe Cable).
 - **Affected SKU**: `P75740-B21`
 - **Required Dependency**: `P76453-B21`
 
-#### C95. [LEARN_DL380_GEN12_OEM_DEFAULT_20260930] DL380_Gen12 — WORKFLOW_OEM_SELECTION_ADVISORY
+#### C97. [LEARN_DL380_GEN12_OEM_DEFAULT_20260930] DL380_Gen12 — WORKFLOW_OEM_SELECTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: OCA observed P77819-B21 as OEM DL380 Gen12 CTO. Preserve it in scoped discovery; a generic commercial DL380 Gen12 request must not automatically choose OEM. P73282-B21 was observed as commercial CTO, not certified as a permanent substitute or live-price guarantee.
 - **Affected SKU**: `P77819-B21`
 
-#### C96. [LEARN_DL380_GEN12_RUNTIME_DISCOVERY_20260930] DL380_Gen12 — WORKFLOW_RUNTIME_DISCOVERY_ADVISORY
+#### C98. [LEARN_DL380_GEN12_RUNTIME_DISCOVERY_20260930] DL380_Gen12 — WORKFLOW_RUNTIME_DISCOVERY_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Catalog absence is not proof of unsupported hardware. Investigate missing and conditional BOQ SKUs on the exact base and owning configuration, with the requested quantities and environmental state. Hidden presence establishes observation only. Revalidate each changed manifest in CLIC; a runtime plan does not establish acceptance.
 
-#### C97. [LEARN_DL380_GEN12_COVERAGE_BOUNDARY_20260930] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
+#### C99. [LEARN_DL380_GEN12_COVERAGE_BOUNDARY_20260930] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Chassis discovery does not establish traversal. Current automated conditional capture covers hidden DOM and ambient probes; other selector combinations and all-base coverage remain unverified. Unknown recommendation, price and variant capability stay unknown. Do not retire prior NotebookLM sources before replacement verification.
 
-#### C98. [LEARN_DL380_GEN12_H200_OBSERVED_STATES_20261001] DL380_Gen12 — WORKFLOW_VENDOR_OBSERVATION_ADVISORY
+#### C100. [LEARN_DL380_GEN12_H200_OBSERVED_STATES_20261001] DL380_Gen12 — WORKFLOW_VENDOR_OBSERVATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Live OCA evidence on commercial DL380 Gen12 base P73282-B21: S3U30C NVIDIA H200 NVL 141GB was already present in the DOM at selected 30C tracking SKU P79552-B21, but hidden and marked unavailable. Vendor text says H200 NVL and 30C cannot be selected together. At selected 27C tracking SKU P79555-B21 the unavailable flag and restriction disappeared; the collapsed section still hid the row visually. Original 30C was restored. This is two observed selector states, not proof of every lower temperature or final CLIC build acceptance. Evidence: evidence/scraping_review/h200_at_30c_before.json and h200_at_27c.json. Do not compile the 30C prohibition as an allowed <=30C gate.
 - **Affected SKU**: `S3U30C`
 
-#### C99. [LEARN_CHASSIS_THREE_TIER_DOMAIN_CLASSIFICATION_20261012] DL380_Gen12 — WORKFLOW_CHASSIS_CLASSIFICATION_ADVISORY
+#### C101. [LEARN_CHASSIS_THREE_TIER_DOMAIN_CLASSIFICATION_20261012] DL380_Gen12 — WORKFLOW_CHASSIS_CLASSIFICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Use the registered product and its component role for catalog coverage. Server and compute-module catalogs require processor and memory options where specified by their profile. Shared-enclosure power belongs to the owning frame. Validate switch, fabric and tape catalogs against their own profile rather than server categories (INV-158).
 
-#### C100. [LEARN_UNIVERSAL_ACCESSORY_SCOPE_ISOLATION_20261012] DL380_Gen12 — WORKFLOW_SCOPE_ISOLATION_ADVISORY
+#### C102. [LEARN_UNIVERSAL_ACCESSORY_SCOPE_ISOLATION_20261012] DL380_Gen12 — WORKFLOW_SCOPE_ISOLATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Passive accessories such as DC lug terminal kits (P36877-B21), power cords, and rail kits are architecture-invariant and span multiple product generations. They must be registered in APPROVED_UNIVERSAL_POLICY_SKUS in product_scope.js to prevent false-positive cross-generation isolation quarantines by the drift engine (INV-159).
 - **Affected SKU**: `P36877-B21`
 
-#### C101. [LEARN_SMART_CTO_WAKEUP_PROTOCOL_20261121] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C103. [LEARN_SMART_CTO_WAKEUP_PROTOCOL_20261121] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When HPE OCA renders only a Smart CTO card with _CTOLITE options and no standard CTO card is returned, allowCtolite fallback mode ensures non-empty candidate extraction. If the Select Product dropdown is unselected, auto-selecting the first non-placeholder option triggers the jQuery change event and wakes WebLogic XHR, unlocking the disabled Customize button and preventing unhandled navigation timeouts (INV-258).
 
-#### C102. [DELTA_DL380_GEN12_CPU_PARITY_AND_SST_CP_LEARNING] DL380_Gen12 — PROCESSOR_ARCHITECTURAL_MATCH_STRATEGY
+#### C104. [DELTA_DL380_GEN12_CPU_PARITY_AND_SST_CP_LEARNING] DL380_Gen12 — PROCESSOR_ARCHITECTURAL_MATCH_STRATEGY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When modernizing Cascade Lake Xeon Gold 6258R (28c, 2.7GHz, 38.5MB L3, 205W), Xeon 6530P (32c, 2.3GHz, 144MB L3, 225W, $4,830 USD) provides superior per-core IPC (+22%) and total throughput, with Intel Speed Select (SST-CP) supporting 2.8GHz Compute Mode. If customer mandates strict base clock >=2.7GHz without BIOS profile dependencies, Xeon 6738P (32c, 2.9GHz, 144MB L3, 270W, $7,305 USD) provides strict numerical parity (+188.5k USD delta across 9 servers). Evaluator must present both tracks with transparent trade-offs for customer negotiation (INV-184).
 - **Affected SKU**: `P74571-B21`
 - **Required Dependency**: `P74577-B21`
 
-#### C103. [DELTA_DL380_GEN12_MEMORY_SYMMETRICAL_CHANNEL_LEARNING] DL380_Gen12 — MEMORY_CHANNEL_POPULATION_STRATEGY
+#### C105. [DELTA_DL380_GEN12_MEMORY_SYMMETRICAL_CHANNEL_LEARNING] DL380_Gen12 — MEMORY_CHANNEL_POPULATION_STRATEGY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: On Intel Xeon 6 (8 memory channels per CPU, 16 channels dual socket), legacy 6-channel memory capacities (such as 1,152 GB achieved via 12x 64GB + 12x 32GB on Gen10) cannot be satisfied with 12 DIMMs without leaving 2 channels unpopulated per CPU and suffering a 25% throughput penalty. Symmetrical population mandates 16 DIMMs (1DPC) or 32 DIMMs (2DPC). Present 1,536 GB (16x 96GB P69729-F21 @ 6400 MT/s) for full 1DPC capacity surplus, or 1,024 GB (16x 64GB P69728-F21 @ 6400 MT/s) for CapEx optimization with documented 128GB delta (INV-184).
 - **Affected SKU**: `P69728-F21`
 - **Required Dependency**: `P69729-F21`
 
-#### C104. [DELTA_DL380_GEN12_HEATSINK_TIER_RIGHT_SIZING_INV208] DL380_Gen12 — THERMAL_HEATSINK_RIGHT_SIZING_RULE
+#### C106. [DELTA_DL380_GEN12_HEATSINK_TIER_RIGHT_SIZING_INV208] DL380_Gen12 — THERMAL_HEATSINK_RIGHT_SIZING_RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: On HPE ProLiant DL380 Gen12 (P73282-B21), processors with 185W < TDP <= 270W (such as Intel Xeon 6530P 225W P74571-B21) are 100% thermally certified with P74792-B21 (HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit, 316.00 USD list per socket, max 2 per 2P server = 632.00 USD/server, 4-day lead time). Do not over-provision P74794-B21 (2U Max Performance Heat Sink Kit, 624.00 USD list per dual-socket server, max 1 per server, 45-day lead time), which is only required for >270W extreme TDP processors (275W-350W+) or dense GPU workloads. Substituting 1x P74794-B21/server (624.00 USD) with 2x P74792-B21/server (632.00 USD) has virtually identical cost (+8.00 USD/server or +72.00 USD across 9 servers) while slashing cooling lead time by 41 days from 45 days down to 4 days (INV-208).
 - **Affected SKU**: `P74794-B21`
 - **Required Dependency**: `P74792-B21`
 
-#### C105. [DELTA_DL380_GEN12_COM_R7A11AAE_VS_S1A05A_SEPARATION_INV207] DL380_Gen12 — MANAGEMENT_LICENSE_VS_FIO_TOKEN_SEPARATION
+#### C107. [DELTA_DL380_GEN12_COM_R7A11AAE_VS_S1A05A_SEPARATION_INV207] DL380_Gen12 — MANAGEMENT_LICENSE_VS_FIO_TOKEN_SEPARATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: On DL380 Gen12 CTO builds (P73282-B21), R7A11AAE (HPE Compute Ops Management Standard 3-year Upfront SaaS, $515.00 USD) satisfies CLIC Rule 81322276 for portal orderability, whereas S1A05A ($0.00 USD FIO cloud pre-claim token) is optional and safe to omit (INV-207).
 - **Affected SKU**: `S1A05A`
 - **Required Dependency**: `R7A11AAE`
 
-#### C106. [LEARN_DL380_GEN12_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C108. [LEARN_DL380_GEN12_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C107. [LEARN_DL380_GEN12_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C109. [LEARN_DL380_GEN12_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C108. [LEARN_DL380_GEN12_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C110. [LEARN_DL380_GEN12_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] DL380_Gen12 — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C109. [LEARN_DL380_GEN12_SUPPORT_PRICING_UPDATE_20261102] DL380_Gen12 — SUPPORT_PRICING_UPDATE
+#### C111. [LEARN_DL380_GEN12_SUPPORT_PRICING_UPDATE_20261102] DL380_Gen12 — SUPPORT_PRICING_UPDATE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE DL380 Gen12 Support (HU4B2A30C4V, under HU4B2A3 3Y Tech Care Basic) list price updated in November 2026 OCA catalog from $5,509.00 to $5,784.00 USD (+$275.00 / +4.99% per server node). 12-node cluster extended price increases from $66,108.00 to $69,408.00 USD (+$3,300.00).
 - **Affected SKU**: `HU4B2A30C4V`
 - **Required Dependency**: `P73282-B21`
 
-#### C110. [LEARN_DL380_GEN12_CLIC_STATUS_CLEARANCE_20261102] DL380_Gen12 — CLIC_STATUS_CLEARANCE
+#### C112. [LEARN_DL380_GEN12_CLIC_STATUS_CLEARANCE_20261102] DL380_Gen12 — CLIC_STATUS_CLEARANCE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Portal validation warnings on HPE ProLiant DL380 Gen12 SFF NC CTO Server (P73282-B21) and HPE Compute Ops Management Standard 3-year SaaS (R7A11AAE) have cleared to clean/pass in latest OCA engine release.
 - **Affected SKU**: `P73282-B21`
 
-#### C111. [LEARN_DL380_GEN12_LEAD_TIME_AND_LIFECYCLE_20261102] DL380_Gen12 — LEAD_TIME_AND_LIFECYCLE
+#### C113. [LEARN_DL380_GEN12_LEAD_TIME_AND_LIFECYCLE_20261102] DL380_Gen12 — LEAD_TIME_AND_LIFECYCLE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: DL380 Gen12 CTO base chassis (P73282-B21) availability lead time improved to 14 days (down from 30 days). Xeon 6787P CPU (P73837-B21) is 10 days; 8SFF drive cage (P75740-B21) is 14 days. 64GB DDR5-6400 Smart FIO memory (P69728-F21) discontinuation date extended to 2030-06-30 (+27 months).
 - **Affected SKU**: `P73282-B21`
 
-#### C112. [LEARN_DL380_GEN12_WORKFLOW_NORMATIVE_LANGUAGE_PRECISION_20261107] DL380_Gen12 — WORKFLOW_NORMATIVE_LANGUAGE_PRECISION
+#### C114. [LEARN_DL380_GEN12_WORKFLOW_NORMATIVE_LANGUAGE_PRECISION_20261107] DL380_Gen12 — WORKFLOW_NORMATIVE_LANGUAGE_PRECISION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: All agent skill directives, checklists, and execution handoffs must adhere to strict RFC-2119 normative vocabulary (MUST, MUST NOT, SHALL, SHOULD, MAY). Ambiguous hedge words (appropriate, as needed, etc., consider, typically, usually, generally, if possible, try to) are strictly prohibited in operational procedures to eliminate agent hesitation and non-deterministic loops.
 
-#### C113. [LEARN_DL380_GEN12_WORKFLOW_MODULAR_SKILL_TOKEN_OPTIMIZATION_20261107] DL380_Gen12 — WORKFLOW_MODULAR_SKILL_TOKEN_OPTIMIZATION
+#### C115. [LEARN_DL380_GEN12_WORKFLOW_MODULAR_SKILL_TOKEN_OPTIMIZATION_20261107] DL380_Gen12 — WORKFLOW_MODULAR_SKILL_TOKEN_OPTIMIZATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Monolithic skills exceeding 25KB must be modularized into a concise core execution SKILL.md (<=250 lines) plus dedicated references/ documentation files. This preserves agent prompt token budgets, accelerates model reasoning, and prevents guardrail context window exhaustion.
 
-#### C114. [LEARN_DL380_GEN12_WORKFLOW_UNIVERSAL_CC30_AND_QUALITY_CEILING_20261107] DL380_Gen12 — WORKFLOW_UNIVERSAL_CC30_AND_QUALITY_CEILING
+#### C116. [LEARN_DL380_GEN12_WORKFLOW_UNIVERSAL_CC30_AND_QUALITY_CEILING_20261107] DL380_Gen12 — WORKFLOW_UNIVERSAL_CC30_AND_QUALITY_CEILING
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Every function across all repository scripts and test fixtures must strictly comply with the universal cyclomatic complexity ceiling <= 30 (INV-229, INV-230). All modified code must pass oxlint with zero warnings, maintain a clean DAG with zero circular dependencies, and preserve non-empty test discovery.
 
-#### C115. [LEARN_DL380_GEN12_WORKFLOW_SPECIALIZED_ARCHITECTURAL_DISPATCH_20261107] DL380_Gen12 — WORKFLOW_SPECIALIZED_ARCHITECTURAL_DISPATCH
+#### C117. [LEARN_DL380_GEN12_WORKFLOW_SPECIALIZED_ARCHITECTURAL_DISPATCH_20261107] DL380_Gen12 — WORKFLOW_SPECIALIZED_ARCHITECTURAL_DISPATCH
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Incoming presales inquiries must be classified and dispatched by presales-query-router across 34 specialized skill tracks, including code-quality-gate, self-correction-counterfactual, presales-clearance-strategy, and turnkey-racking-cabling, with zero ad-hoc script generation.
 
-#### C116. [LEARN_REASONING_COUNTERFACTUAL_HYPOTHESIS_SEMANTICS_20261108] DL380_Gen12 — WORKFLOW_HYPOTHESIS_SEMANTICS_ADVISORY
+#### C118. [LEARN_REASONING_COUNTERFACTUAL_HYPOTHESIS_SEMANTICS_20261108] DL380_Gen12 — WORKFLOW_HYPOTHESIS_SEMANTICS_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Hardware repair proposals generated during counterfactual repair are unvalidated delta hypotheses (PROPOSED_UNVALIDATED), never certifications of 100% buildability prior to whole-candidate re-evaluation across physical, topological, customer-intent, and vendor portal acceptance gates (INV-231).
 
-#### C117. [LEARN_REASONING_ARITHMETIC_PREDICATE_INFEASIBILITY_20261108] DL380_Gen12 — WORKFLOW_PREDICATE_INFEASIBILITY_ADVISORY
+#### C119. [LEARN_REASONING_ARITHMETIC_PREDICATE_INFEASIBILITY_20261108] DL380_Gen12 — WORKFLOW_PREDICATE_INFEASIBILITY_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When physical demand exceeds available catalog capacity (e.g. required wattage exceeds maximum rated PSU candidate, or socket TDP exceeds available heatsink rating), the engine must emit REPAIR_INFEASIBLE with remaining deficits quantitatively disclosed, rather than fabricating out-of-catalog hardware quantities or assuming unevidenced vendor support (INV-231).
 
-#### C118. [LEARN_REASONING_EXACT_CATALOG_SCOPED_DISCOVERY_20261108] DL380_Gen12 — WORKFLOW_CATALOG_SCOPED_DISCOVERY_ADVISORY
+#### C120. [LEARN_REASONING_EXACT_CATALOG_SCOPED_DISCOVERY_20261108] DL380_Gen12 — WORKFLOW_CATALOG_SCOPED_DISCOVERY_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Repair discovery must select options exclusively from the verified target product catalog snapshot. Input electrical conditions (AC vs -48VDC) and customer SLA/duration requirements must be preserved, defaulting to product-qualified 3-year Basic support only when customer requirements leave support unspecified (INV-231).
 
-#### C119. [LEARN_REASONING_EVIDENCE_VS_HARDWARE_DECOUPLING_20261108] DL380_Gen12 — WORKFLOW_EVIDENCE_DECOUPLING_ADVISORY
+#### C121. [LEARN_REASONING_EVIDENCE_VS_HARDWARE_DECOUPLING_20261108] DL380_Gen12 — WORKFLOW_EVIDENCE_DECOUPLING_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Acceptance blockers regarding evidence deficits (missing document grounding, citations, or portal session receipts) must evaluate to ACTION_REQUIRED_EVIDENCE_PROBE with zero hardware deltas, and must never invent fake hardware SKUs or convert evidence failures into hardware additions (INV-231).
 
-#### C120. [LEARN_REASONING_CRYPTOGRAPHIC_TIER3_RECEIPT_VERIFICATION_20261108] DL380_Gen12 — WORKFLOW_TIER3_RECEIPT_VERIFICATION_ADVISORY
+#### C122. [LEARN_REASONING_CRYPTOGRAPHIC_TIER3_RECEIPT_VERIFICATION_20261108] DL380_Gen12 — WORKFLOW_TIER3_RECEIPT_VERIFICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Tier 3 Official Vendor Acceptance strictly requires an authentic cryptographic session receipt re-verified from disk matching the exact candidate manifest, scope, and fresh timestamp (<24h). Truthy boolean flags or bare IDs evaluate to Tier 0 or Tier 1 (INV-201, Gate B19, INV-231).
 
-#### C121. [LEARN_REASONING_APPEND_ONLY_KNOWLEDGE_RETRACTION_20261108] DL380_Gen12 — WORKFLOW_APPEND_ONLY_RETRACTION_ADVISORY
+#### C123. [LEARN_REASONING_APPEND_ONLY_KNOWLEDGE_RETRACTION_20261108] DL380_Gen12 — WORKFLOW_APPEND_ONLY_RETRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Falsified, erroneous, or superseded learned rules must be deactivated across all registry arrays (chassis deltas, wrapped rules, master registries) with an append-only decision audit trail (active: false, decision: RETRACTED or SUPERSEDED) without deleting historical evidence records (INV-231).
 
-#### C122. [LEARN_UNIVERSAL_NLM_READ_FAILOVER_AND_SYNC_PRESERVATION_20261114] DL380_Gen12 — WORKFLOW_NLM_SYNC_RESILIENCE_ADVISORY
+#### C124. [LEARN_UNIVERSAL_NLM_READ_FAILOVER_AND_SYNC_PRESERVATION_20261114] DL380_Gen12 — WORKFLOW_NLM_SYNC_RESILIENCE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Idempotent NotebookLM read RPCs (source list, source content, canary notebook query) MUST fail over from CDP to httpx via execNlmReadWithFallback() when CdpTransportError occurs. Transient CLI read/transport errors MUST NOT downgrade cloudSyncState from VERIFIED to FAILED when an active certifiedCatalogSourceIds publication already matches the current on-disk Catalog.json SHA-256.
 
-#### C123. [LEARN_UNIVERSAL_CAPTURE_RECEIPT_REBUILD_RECONCILIATION_20261114] DL380_Gen12 — WORKFLOW_CAPTURE_RECEIPT_ADVISORY
+#### C125. [LEARN_UNIVERSAL_CAPTURE_RECEIPT_REBUILD_RECONCILIATION_20261114] DL380_Gen12 — WORKFLOW_CAPTURE_RECEIPT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Local catalog rebuild scripts (build_catalog.js, generate_xlsx.js) MUST invoke reconcileRebuiltCaptureReceipt() to refresh capture_receipt.json artifact hashes and counts only when raw_data/oca_raw_data_full.json SHA-256 matches the verified receipt rawSha256. Rebuilt receipts MUST fail closed when rawSha256 differs.
 
-#### C124. [LEARN_UNIVERSAL_QUARANTINE_SEMANTIC_REVALIDATION_20261114] DL380_Gen12 — WORKFLOW_QUARANTINE_GOVERNANCE_ADVISORY
+#### C126. [LEARN_UNIVERSAL_QUARANTINE_SEMANTIC_REVALIDATION_20261114] DL380_Gen12 — WORKFLOW_QUARANTINE_GOVERNANCE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Quarantined knowledge deltas MUST pass _checkSemanticExtractionIntegrity() (rejecting inverted discontinued-SKU dependencies, slash/disjunctive pairs misparsed as dependencies, and corrupted 6-digit SKU-prefix quantities) before promotion eligibility. Legacy quarantined deltas failing INV-230 re-validation MUST be pruned with append-only AUTO_REJECTED_BY_INV230_REVALIDATION records in knowledge_decisions.json.
 
-#### C125. [LEARN_DL380_GEN12_WORKFLOW_SI_NO_SILENT_DEFAULT_CONVERSION_20261119] DL380_Gen12 — WORKFLOW_SI_NO_SILENT_DEFAULT_CONVERSION
+#### C127. [LEARN_DL380_GEN12_WORKFLOW_SI_NO_SILENT_DEFAULT_CONVERSION_20261119] DL380_Gen12 — WORKFLOW_SI_NO_SILENT_DEFAULT_CONVERSION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Evaluators, sizing calculators, and serializers MUST preserve null or UNKNOWN for missing node capacity, unpriced items, stale lead times, and unassessed metrics rather than substituting default server capacities, zero prices, or PASS fallbacks (INV-244, INV-248, INV-252).
 
-#### C126. [LEARN_DL380_GEN12_WORKFLOW_SI_STRICT_DOCUMENT_REVIEW_GATE_20261119] DL380_Gen12 — WORKFLOW_SI_STRICT_DOCUMENT_REVIEW_GATE
+#### C128. [LEARN_DL380_GEN12_WORKFLOW_SI_STRICT_DOCUMENT_REVIEW_GATE_20261119] DL380_Gen12 — WORKFLOW_SI_STRICT_DOCUMENT_REVIEW_GATE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Bare { success: true } on ephemeralSourceValidation MUST NOT be promoted to VERIFIED or DOUBLE_CHECK_PASSED. Customer presentation and DeliveryAuthorization require grounded, detached, double-checked, cited, non-mock review plus unsatisfied/unomitted hard requirement and claim gates B22-B24 (INV-245, INV-249).
 
-#### C127. [LEARN_DL380_GEN12_WORKFLOW_SI_INDEPENDENT_WAVE_VERIFICATION_20261119] DL380_Gen12 — WORKFLOW_SI_INDEPENDENT_WAVE_VERIFICATION
+#### C129. [LEARN_DL380_GEN12_WORKFLOW_SI_INDEPENDENT_WAVE_VERIFICATION_20261119] DL380_Gen12 — WORKFLOW_SI_INDEPENDENT_WAVE_VERIFICATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Parallel implementation waves with disjoint file ownership MUST pass independent counterexample verification before seam integration, confirming cross-package interoperability, cycle rejection, and zero regression leakage (INV-246, INV-247).
 
-#### C128. [LEARN_DL380_GEN12_WORKFLOW_SI_NON_PHYSICAL_SEGREGATION_20261119] DL380_Gen12 — WORKFLOW_SI_NON_PHYSICAL_SEGREGATION
+#### C130. [LEARN_DL380_GEN12_WORKFLOW_SI_NON_PHYSICAL_SEGREGATION_20261119] DL380_Gen12 — WORKFLOW_SI_NON_PHYSICAL_SEGREGATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Active knowledge routing MUST segregate operational incidents, user preferences, and agent self-explanations into segregatedEntries[] outside physical hardware rules, while preserving WORKFLOW_REVIEW advisories in advisories/workflowAdvisories for audit reachability (INV-250).
 
-#### C129. [LEARN_DL380_GEN12_WORKFLOW_SI_PORTAL_SEVEN_COLUMN_PRESERVATION_20261119] DL380_Gen12 — WORKFLOW_SI_PORTAL_SEVEN_COLUMN_PRESERVATION
+#### C131. [LEARN_DL380_GEN12_WORKFLOW_SI_PORTAL_SEVEN_COLUMN_PRESERVATION_20261119] DL380_Gen12 — WORKFLOW_SI_PORTAL_SEVEN_COLUMN_PRESERVATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Analytical SolutionIntelligenceEnvelope views (Decision & Evidence sheet, Markdown sections, dashboard banners, and MCP tools) MUST leave the 7-column Partner Portal upload sheet strictly unmodified (INV-249).
 
-#### C130. [LEARN_DL380_GEN12_WORKFLOW_SI_CHECKPOINT_AND_ISOLATION_20261119] DL380_Gen12 — WORKFLOW_SI_CHECKPOINT_AND_ISOLATION
+#### C132. [LEARN_DL380_GEN12_WORKFLOW_SI_CHECKPOINT_AND_ISOLATION_20261119] DL380_Gen12 — WORKFLOW_SI_CHECKPOINT_AND_ISOLATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Long multi-milestone engineering plans run with disjoint worker file ownership on inherit workspaces, persist disk checkpoints and SI-00/SI-10 receipts cleanly without mutating protected benchmarks or notebooks config, and keep offline certification separate from unrun live portal acceptance (INV-251, INV-252).
 
-#### C131. [LEARN_4SOCKET_ENTERPRISE_WORKSPACE_TIMEOUT_20261120] DL380_Gen12 — WORKFLOW_TIMING_ADVISORY
+#### C133. [LEARN_4SOCKET_ENTERPRISE_WORKSPACE_TIMEOUT_20261120] DL380_Gen12 — WORKFLOW_TIMING_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: 4-socket enterprise servers have significantly more configuration options than 2-socket servers (73+ category tables vs ~40). WebLogic takes 30-90 seconds to initialize the configuration workspace after clicking Customize, compared to 5-15 seconds for 2-socket servers. _pollForActiveOcaReadiness must allow at least 45 seconds (not 15s) with 10-second inner wait (not 3s), and _verifyConfigWorkspaceReady must allow 120 seconds (not 60s). These timeouts are universal and safe for all server classes (INV-255).
 
-#### C132. [LEARN_CS_SUPPLY_CONSTRAINT_BADGE_20261120] DL380_Gen12 — WORKFLOW_LIFECYCLE_BADGE_ADVISORY
+#### C134. [LEARN_CS_SUPPLY_CONSTRAINT_BADGE_20261120] DL380_Gen12 — WORKFLOW_LIFECYCLE_BADGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE OCA marks supply-constrained SKUs with [CS] badge (red background, class supply_restricted, tooltip "This SKU is currently unavailable based on supply constraints"). The CS badge must be recognized alongside OB (Obsolete), DS (Direct Ship), EOL, and 90 (90-Day Warning) in field_parsers.js, sku.js, and build_catalog.js. When a customer BOQ contains a CS-badged SKU, the presales advisory must recommend functionally equivalent alternatives with active availability (e.g. green lead-time items). CS maps to lifecycleCanonical "Constrained Supply", vendorSupplyStatus "CONSTRAINED_SUPPLY", and isClearanceOrRestricted true (INV-256).
 - **Affected SKU**: `P73835-B21`
 
-#### C133. [LEARN_WEBLOGIC_EXPAND_SECTIONS_COST_CAPTURE_20261012] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C135. [LEARN_WEBLOGIC_EXPAND_SECTIONS_COST_CAPTURE_20261012] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: WebLogic OCA table expansion in cdp.js must explicitly toggle show_cost alongside show_price and trigger change events on all discovered showmore inputs. Omitting show_cost prevents cost column rendering, leaving tabular price-breakdown structures incomplete (INV-161).
 
-#### C134. [LEARN_NORMAL_CTO_CARD_PRIORITY_ASYNC_XHR_20261121] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C136. [LEARN_NORMAL_CTO_CARD_PRIORITY_ASYNC_XHR_20261121] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Commercial CTO cards (data-type="cto" without "Smart CTO") must be sorted and prioritized first over Smart CTO cards. OCA change handler executes an async XHR before removing dqe-disabled from the Customize button; a flat timeout causes race conditions. Polling up to 15s with a jQuery change retry at attempt 20 ensures reliable button unlock. In addition, cosmetic .maui-loading-div elements inside .blockMsg or .blockUI overlays must be filtered out during search input wait to prevent artificial timeouts (INV-257).
 
-#### C135. [LEARN_BLOCKUI_OPACITY_ZERO_FALSE_POSITIVE_20261120] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C137. [LEARN_BLOCKUI_OPACITY_ZERO_FALSE_POSITIVE_20261120] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: WebLogic OCA injects 100+ .blockUI.blockOverlay DIVs with opacity:0 and display:block across all accordion containers, sub-tabs, and panels. These are transparent residual overlays with no visual or functional blocking effect. The globalBusy check in catalog_tab_capture.js MUST NOT match these; only .blockOverlay elements with opacity > 0.1 are truly blocking. Matching by class .blockUI alone causes permanent false-positive busy detection, blocking all tab switching (INV-254). The same applies to .maui-loading-div elements inside .blockMsg containers — they are cosmetic spinners for the blockUI modal, not content loading indicators, and must be excluded from workspace readiness predicates in CONFIG_WORKSPACE_READY_PREDICATE via .closest(".blockMsg, .blockUI") filter.
 
-#### C136. [LEARN_CS_ANTI_OVERWRITE_AND_OPTION_SUFFIX_20261121] DL380_Gen12 — WORKFLOW_LIFECYCLE_BADGE_ADVISORY
+#### C138. [LEARN_CS_ANTI_OVERWRITE_AND_OPTION_SUFFIX_20261121] DL380_Gen12 — WORKFLOW_LIFECYCLE_BADGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: build_catalog.js must preserve extracted [CS], [OB], [DS], [90], and [EOL] lifecycle badges against column-default Active overwrites, partition SOFTWARE_SUBSCRIPTION and SUPPORT_SERVICE rows out of hardware GPU/Transceiver tables, and preserve 6-character hardware localization suffixes such as R7R97A#AC3 ($0.00 No Localization) distinct from the base chassis SKU R7R97A ($19,746.00) while stripping factory FIO tags (#0D1/#OD1/#B19/#B21) (INV-265).
 
-#### C137. [LEARN_ALLETRA_MP_NINJA_CORE_OCA_ADAPTATION_20261121] DL380_Gen12 — WORKFLOW_STORAGE_SIZING_HANDOFF_ADVISORY
+#### C139. [LEARN_ALLETRA_MP_NINJA_CORE_OCA_ADAPTATION_20261121] DL380_Gen12 — WORKFLOW_STORAGE_SIZING_HANDOFF_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: For flagship HPE Alletra Storage MP B10000 and X10000, size core storage architecture (controller nodes, Switchless B10100 S0B84A [up to 24 internal drives, 0-3 JBOFs, max 24/72 drives, no backend switches] vs. Switched B10200 S1R06A [0 internal drives, 1-8 mandatory JBOFs, max 384 drives, mandatory backend NVMe-oF switches], NVMe drives, DRR capacity, performance, and power) in HPE Ninja Online (capture_ninja_online_sizing.js) and export OCA JSON. After importing the JSON back into HPE OCA, adapt optical transceivers (SFPs/QSFPs), cabling, and Pointnext/Tech Care support services (Services -> Edit) and run final CLIC validation in OCA. Never mix B101xx switchless and B102xx switched controller nodes (INV-266).
 
-#### C138. [LEARN_COLD_OCA_STEP1_DEFERRED_CLICK_20261121] DL380_Gen12 — WORKFLOW_TIMING_ADVISORY
+#### C140. [LEARN_COLD_OCA_STEP1_DEFERRED_CLICK_20261121] DL380_Gen12 — WORKFLOW_TIMING_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: In navigate_oca.js, _sortAndFilterEligibleCandidates ranks global commercial CTO and Wizard cards ahead of KSA/Disconnected/Add-on variants. To prevent first-time cold WebLogic Step 1 timeouts, _clientSelectDropdownControls checks alreadyReady before re-firing change, buildSelectAndClickExpression defers button.click() via setTimeout(..., 50) so page navigation cannot destroy the CDP evaluation context before returning, and searchAndConfigureChassis uses a 120000ms selection timeout (INV-266).
 
-#### C139. [LEARN_CANONICAL_SPECS_REPLAY_AND_NLM_FAILOVER_20261121] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
+#### C141. [LEARN_CANONICAL_SPECS_REPLAY_AND_NLM_FAILOVER_20261121] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: attribute_vectors.js loads multi-vendor matchers from scripts/config/vendors/*/policy.json and materializes compact canonicalSpecs on all active catalog rows for catalog_query_engine.js (Alletra 10k/B10000/X10000, DDR<N>, TDP/core bounds, hardware-only GPU filtering). portfolio_blindspots.js distinguishes PORTAL_COST_COLUMN_UNENTITLED and PRIVATE_UNPRICED/REGIONAL_NA_UNPRICED from zero-price anomalies, and nlm_transport.js fails over from cdp to httpx when headless CDP profile cookies expire after port 18801 disk-token healing (INV-267, INV-268).
 
-#### C140. [LEARN_NLM_UNIFIED_PROFILE_WMI_PORT_MAP_20261121] DL380_Gen12 — WORKFLOW_NLM_AUTH_PERSISTENCE_ADVISORY
+#### C142. [LEARN_NLM_UNIFIED_PROFILE_WMI_PORT_MAP_20261121] DL380_Gen12 — WORKFLOW_NLM_AUTH_PERSISTENCE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: To prevent daily NotebookLM AuthenticationError expiration of rotating Google cookies (__Secure-1PSIDRTS, SIDCC, SNlM0e), nlm_interactive_auth.js (port 18801) and notebooklm-mcp-cli / gemini-notebook-mcp (run_headless_auth) MUST share the unified profile directory ~/.notebooklm-mcp-cli/chrome-profiles/<profile> (with one-time Local State + Default/Network/Cookies migration from %LOCALAPPDATA%\NlmInteractiveChrome via syncLegacyInteractiveProfile). On Windows, spawnChromeDetached MUST launch Chrome via WMI Win32_Process.Create (without detached:true when windowsHide:true is set on the PowerShell launcher) to escape KILL_ON_JOB_CLOSE, and registerPortMapEntry MUST use netstat.exe -ano -p tcp to write {"18801":{"profile":"default","pid":<pid>}} to ~/.notebooklm-mcp-cli/chrome-port-map.json so find_existing_nlm_chrome and run_headless_auth reuse port 18801 directly without spawning conflicting port 9223 browsers (INV-269).
 
-#### C141. [LEARN_GEN12_CONSOLIDATED_WORKBOOK_VIEWS_20261121] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
+#### C143. [LEARN_GEN12_CONSOLIDATED_WORKBOOK_VIEWS_20261121] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: For refreshed DL380 Gen12 workbooks, compare active catalog and services SKU coverage and require populated core views. Duplicate or empty accessory and support tabs can disappear when their rows consolidate. Extra tabs cannot substitute for a missing or header-only required view. Verify evaluation preflight against the promoted workbook.
 
-#### C142. [LEARN_DL380A_GPU_MODE_AND_DRIVE_CAGE_SELECTOR_GATES_20261122] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
+#### C144. [LEARN_DL380A_GPU_MODE_AND_DRIVE_CAGE_SELECTOR_GATES_20261122] DL380_Gen12 — WORKFLOW_CAPTURE_COVERAGE_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Live OCA audit (2026-11-22) proved that skipped non-empty raw tables were benign UI chrome/summary tables (0 lost hardware SKUs), while missing GPUs on accelerator servers and missing SSD/HDD drives on rack servers were caused by OCA selector-gating. Selecting GPU Mode FIO + GPU Riser unlocks hidden GPU accelerator tables, and selecting a Drive Cage/Backplane option unlocks hidden SSD/HDD drive tables. Per-pillar floors in catalog_coverage_profiles.json enforce drive/GPU presence and surface missing categories as CATALOG_COVERAGE_GAP (INV-270).
 
-#### C143. [LEARN_CANONICAL_SPECS_AND_TEMPLATE_SKUS_PARITY_20261122] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C145. [LEARN_CANONICAL_SPECS_AND_TEMPLATE_SKUS_PARITY_20261122] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Real *_Catalog.json files store rows under entry.skus (not entry.options); generic_domain_templates.js:resolveCapabilityToSku must read entry.skus || entry.options || []. attribute_vectors.js must never default socketCount:2 on non-servers/accessories, must enrich GPU TDP/VRAM via gpu_specs_lookup.js, extract optical transceiver reach/fiberMode, classify LTO tape drives as Tape Drives (not Storage Controllers), route storage Back-End Switches to Networking, and exclude [OB] Frame Options from enclosure base-variant matrices (INV-270).
 
-#### C144. [LEARN_PROPOSED_BRANCH_AND_REASONING_OBSERVATION_HONESTY_20261122] DL380_Gen12 — WORKFLOW_EPISTEMIC_GUARDRAIL_ADVISORY
+#### C146. [LEARN_PROPOSED_BRANCH_AND_REASONING_OBSERVATION_HONESTY_20261122] DL380_Gen12 — WORKFLOW_EPISTEMIC_GUARDRAIL_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Unverified arbitration branches in resource_arbitrator.js must remain status PROPOSED and verifiedBuildable false until evaluateWorkloadBranch verifies every substitution via cleanBaseSKU and runs scoped physical evaluation. reasoning_post_analyzer.js must never infer acceptanceGate PASS from routing status PASSED, never upgrade Tier 0 to Tier 1 on NOT_APPLICABLE aspect arrays, and must compare cluster-scoped PCIe demand against cluster-scoped active slots while keeping memory distribution math distinct from validator flags (INV-273).
 
-#### C145. [LEARN_BOM_BASE_PRICE_AND_DIRECT_TOGGLE_DRIVE_CAGE_PROBE_20261122] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
+#### C147. [LEARN_BOM_BASE_PRICE_AND_DIRECT_TOGGLE_DRIVE_CAGE_PROBE_20261122] DL380_Gen12 — WORKFLOW_DOM_EXTRACTION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE OCA Product Search dropdowns omit CTO base list prices; bom_base_price.js must extract exact official Unit List Price, lead time, and 90/OB/CS/DS badges from #extended_overview_bom (table[id^="bom_grid"]) into chassisDiscovery.candidates, and build_catalog.js must exclude regional KSA/Saudi/Disconnected/Add-on wrappers from global CTO base variants. For drive-cage selector probing in drive_cage_selector_probe.js, use zero-reflow textContent (never innerText over 1,500+ rows), detect binary 0<->1 direct-toggle drive cages (NOT_EDITING without ul.popup-menu-body), expand only storage/drive showmore checkboxes, and allow 90000ms CDP timeout for WebLogic AJAX DOM recalculation (~46s observed live) before restoring qty=0 (INV-274).
 
-#### C146. [DELTA_SYNERGY_GEN12_FC_LICENSE_PROHIBITION] SY480_Gen12 — EXCLUSION_UNBUILDABLE
+#### C148. [DELTA_CLIC_91001677_DL380_G12_P73831_TO_P73829_20261202] DL380_Gen12 — SUPPLY_CONSTRAINT_SUBSTITUTION
+- **Scope**: `CHASSIS_SPECIFIC`
+- **Rule**: Live CLIC Rule 91001677 on DL380 Gen12 (P73282-B21): P73831-B21 (330W, 120d LT) is supply-constrained; replacing with 48c 270W P73829-B21 (4d LT) cleared all 3 Rule 91001677 Errors live while preserving 48 cores/socket.
+- **Affected SKU**: `P73831-B21`
+- **Required Dependency**: `P73829-B21`
+
+#### C149. [DELTA_CLIC_81394864_81394865_81395455_DL380_G12_H200_20261202] DL380_Gen12 — MANDATORY_DEPENDENCY
+- **Scope**: `CHASSIS_SPECIFIC`
+- **Rule**: Live CLIC Rules 81392349/81394864/81394865/81395455 on DL380 Gen12: S3U30C mandates P81130-B21 + P74787-B21 + 1:1 P93055-B21 and disallows 3x front 8SFF cages.
+- **Affected SKU**: `S3U30C`
+- **Required Dependency**: `P81130-B21`
+
+#### C150. [LEARN_DL380_GEN12_WORKFLOW_MANDATORY_VS_REPLACEABLE_AND_UCID_SPLIT_20261202] DL380_Gen12 — WORKFLOW_PRESALES_GOVERNANCE
+- **Scope**: `CHASSIS_SPECIFIC`
+- **Rule**: Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable), Replaceable supply-blocked parts (e.g., 91001677 unavailable 120d-LT CPU — present core vs frequency options for approval), and Tweakable/Customer-Ask items (Active, low-lead-time customer SKUs flagged only by vendor demand-steering rules like 91001695 P40508-B21 4d LT or non-blocking warnings like 81322217 — never blindly overwrite customer ask; present justified alternatives with disclaimers). Co-locate software inside owning CTO Set-normalized configs to prevent OCA upload misallocation (81180802). In mixed-platform tenders with disparate lead times (e.g., DL380a Gen12 GPU 120-322d LT vs DL380 Gen12/Gen11), proactively suggest splitting long-lead nodes into a separate UCID for staged delivery. For manager reconciliation notes, keep output crisp: (a) Reconciliation Changes Only (exact SKUs, quantities, dollar bridge, omitting verification mechanics) and (b) Commercial & Delivery Notes (disclaimers + UCID split).
+
+#### C151. [DELTA_SYNERGY_GEN12_FC_LICENSE_PROHIBITION] SY480_Gen12 — EXCLUSION_UNBUILDABLE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: On HPE Synergy 12000 Frames (P51174-B21) populated solely with SY480 Gen12 compute nodes (P68217-B21), selecting Virtual Connect Fibre Channel upgrade licenses (R3P67A FIO LTU or R3P67AAE BTO E-LTU) is strictly forbidden and triggers CLIC Rules 81410905 and 81314323 (UNBUILDABLE CONFIGURATION: OVERRIDE REQUIRES FACTORY APPROVAL). SY480 Gen12 compute nodes route dedicated SAN traffic via Mezzanine 1 (P68131-B21 64Gb FC HBA) directly to Brocade 64Gb FC Switch Modules (P77653-B21) in Bays 1 & 4. Fibre Channel port expansion must be licensed via Brocade 8-port upgrade E-LTU (Q2E58AAE). Virtual Connect SE 100Gb F32 modules (867796-B21) in Bays 3 & 6 are dedicated to 25G/50G/100G Ethernet (via P64724-B21 adapter in Mezzanine 3), with no FCoE path on Gen12.
 - **Affected SKU**: `R3P67A`
 - **Required Dependency**: `Q2E58AAE`
 
-#### C147. [DELTA_SYNERGY_FIO_VS_ELTU_STANDALONE_ORDERING] SY480_Gen12 — STANDALONE_ORDERING_TAXONOMY
+#### C152. [DELTA_SYNERGY_FIO_VS_ELTU_STANDALONE_ORDERING] SY480_Gen12 — STANDALONE_ORDERING_TAXONOMY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: R3P67A is a Factory Integrated Option (FIO LTU) ending in 'A', which strictly requires sub-iteming under a factory CTO chassis base (P51174-B21), triggering CLIC Rules 81013168 and 81125904 ('must be ordered as a sub-item to the Base') if quoted standalone. If a customer procurement contract mandates this 32Gb FC license, it CANNOT be fulfilled using R3P67A. It must be ordered as R3P67AAE (BTO Electronic License / E-LTU) placed in a completely separate standalone software quote (new UCID) where no P51174-B21 chassis or Gen12 compute nodes exist, bypassing both Rule 81125904 and Rule 81410905.
 - **Affected SKU**: `R3P67A`
 - **Required Dependency**: `R3P67AAE`
 
-#### C148. [DELTA_SYNERGY_MULTI_ORDER_ADHOC_CONTAINER_PARTITIONING] SY480_Gen12 — MULTI_ORDER_PARTITIONING_PATTERN
+#### C153. [DELTA_SYNERGY_MULTI_ORDER_ADHOC_CONTAINER_PARTITIONING] SY480_Gen12 — MULTI_ORDER_PARTITIONING_PATTERN
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When a multi-frame Synergy deployment (e.g. 2 frames, 24 nodes) is partitioned into separate commercial orders (Option B): (1) Order 2 (Frame 2) is structured as a clean hardware clone with zero loose cables, zero loose transceivers, and zero unpack services; (2) Order 1 (Frame 1) hosts a dedicated Adhoc container carrying 100% of all loose physical connectivity for both frames (DAC cables: 487655-B21 10G, 845406-B21 100G; AOC cables: 845410-B21 100G; fiber: QK734A OM4; transceivers: 455883-B21 10G SFP+ SR, 845398-B21 25G SFP28 SR, 841716-B21 40G QSFP+ BiDi) totaling $96,236.00 list; (3) Embedded switch licenses (Q2E58AAE Brocade 8-port upgrade E-LTU) must NEVER be lumped into Adhoc—they must be split evenly inside the physical switch modules (4 in Frame 1, 4 in Frame 2) to preserve 1:1 hardware module licensing integrity; (4) Tech Care Basic support (HU4B2A3) must be preserved 1:1 on both frames ($46,156 each) to satisfy CLIC Rules 99916598/99916599.
 - **Affected SKU**: `P51174-B21`
 - **Required Dependency**: `Q2E58AAE`
 
-#### C149. [DELTA_SYNERGY_MULTI_FRAME_SPLIT_STARTUP_SIZING] SY480_Gen12 — MULTI_FRAME_SPLIT_STARTUP_FORMULA
+#### C154. [DELTA_SYNERGY_MULTI_FRAME_SPLIT_STARTUP_SIZING] SY480_Gen12 — MULTI_FRAME_SPLIT_STARTUP_FORMULA
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: When a multi-frame Synergy deployment (e.g. 2 frames, 24 nodes) is partitioned into separate commercial quotes/orders: (1) Frame 1 carries 1x HA124A1#5ZM (First Frame Onsite Startup, $16,742 USD); (2) Frame 2 carries 1x HA124A1#5ZQ (Additional Frame Onsite Startup, $4,627 USD), saving $12,115 USD vs duplicating First Frame; (3) Order 2 remarks must cross-reference Order 1's UCID (e.g. 5157071497-02) to satisfy automated CLIC Rule 81039677 order acceptance; (4) If frames are deployed as independent standalone islands (separate sites or unlinked OneView domains), both frames require HA124A1#5ZM; (5) Remote Startup (HA124A1#V0F) and Onsite Startup (HA124A1#5ZM) are strictly mutually exclusive and must never be combined.
 - **Affected SKU**: `HA124A1`
 - **Required Dependency**: `HA124A1#5ZM`
 
-#### C150. [LEARN_SY480_GEN12_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C155. [LEARN_SY480_GEN12_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C151. [LEARN_SY480_GEN12_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C156. [LEARN_SY480_GEN12_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C152. [LEARN_SY480_GEN12_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C157. [LEARN_SY480_GEN12_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] SY480_Gen12 — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C153. [LEARN_SY480_GEN12_128GB_MEMORY_ERROR_CLEARED_20261102] SY480_Gen12 — CLIC_ERROR_RESOLUTION_CERTIFIED
+#### C158. [LEARN_SY480_GEN12_128GB_MEMORY_ERROR_CLEARED_20261102] SY480_Gen12 — CLIC_ERROR_RESOLUTION_CERTIFIED
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: CRITICAL BUILDABILITY BREAKTHROUGH: HPE 128GB (1x128GB) Dual Rank x4 DDR5-6400 CAS-52-52-52 Smart FIO Memory Kit (P69730-F21) previously triggered a blocking validation Error in CLIC on SY480 Gen12 compute modules. In November 2026 OCA release, this validation Error is fully resolved and cleared to clean/pass. High-density 128GB memory configurations (up to 384 kits per frame across 12 nodes, 49.15TB total RAM) are now 100% certified buildable. Discontinued date extended to 2030-06-30.
 - **Affected SKU**: `P69730-F21`
 - **Required Dependency**: `P51174-B21`
 
-#### C154. [LEARN_SYNERGY_SUPPORT_PRICING_UPDATE_20261102] SY480_Gen12 — SUPPORT_PRICING_UPDATE
+#### C159. [LEARN_SYNERGY_SUPPORT_PRICING_UPDATE_20261102] SY480_Gen12 — SUPPORT_PRICING_UPDATE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: SY480 Gen12 Compute Node 3Y Tech Care Basic Support (HU4B2A30BT7) updated to $3,497.00 (+$167.00/node).
 - **Affected SKU**: `HU4B2A30BT7`
 
-#### C155. [LEARN_SYNERGY_LEAD_TIME_AND_VALIDATION_20261102] SY480_Gen12 — LEAD_TIME_AND_VALIDATION
+#### C160. [LEARN_SYNERGY_LEAD_TIME_AND_VALIDATION_20261102] SY480_Gen12 — LEAD_TIME_AND_VALIDATION
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE 960GB NVMe M.2 2280 PE9010 SSD (P80321-B21) factory lead time extended from 11 days to 30 days (+19 days).
 - **Affected SKU**: `P80321-B21`
 
-#### C156. [LEARN_SY480_GEN12_MULTIFRAME_OCA_UPLOAD_AND_CLIC_20261124] SY480_Gen12 — MULTIFRAME_OCA_UPLOAD_ADVISORY
+#### C161. [LEARN_SY480_GEN12_MULTIFRAME_OCA_UPLOAD_AND_CLIC_20261124] SY480_Gen12 — MULTIFRAME_OCA_UPLOAD_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verified 2-frame (24-node, UCID 5158592304-01, ,861,784.00) & 3-frame (36-node, UCID 5158590124-02, ,239,327.00) SY480 Gen12 single-solution OCA upload layout: (1) Per-frame Synergy 480 Gen12 #i containers with 12x P68217-B21, P68340-B21 NS204i-d v2 + 24x P80318-B21 480GB M.2 SSD; (2) 0D1 882251-B21 transceivers inside 100Gb Virtual #i up to OCA max 8 per 867796-B21, while all loose non-0D1 cables/transceivers MUST upload under Config Name Ad-Hoc #1 (renameable after import; using AdHoc - SFP + Cables caused OCA in UCID 5158592304-01 to absorb K2Q47A x6, QK729A x6, and R6B12A x16 into 32Gb/20 4SFP+ FC #2 and scatter other loose cables) and HU4B2A3* 3Y Tech Care Basic services anchor to #1 containers; (3) P68131-B21 (64Gb FC HBA) negotiates backward cleanly with Q2E57A (Brocade 32Gb/20 FC switch) in OCA; (4) Live CLIC baseline shows Error on P80318-B21 and Warning on P51174-B21 / 867793-B21 when interconnect cables reside in Ad-Hoc.
 - **Affected SKU**: `P80318-B21`
 - **Required Dependency**: `P68340-B21`
 
-#### C157. [LEARN_SY100GB_F32_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C162. [LEARN_SY100GB_F32_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C158. [LEARN_SY100GB_F32_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C163. [LEARN_SY100GB_F32_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C159. [LEARN_SY100GB_F32_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C164. [LEARN_SY100GB_F32_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] SY100Gb_F32_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C160. [LEARN_SY100GB_F32_MODULE_SUPPORT_PRICING_UPDATE_20261102] SY100Gb_F32_Module — SUPPORT_PRICING_UPDATE
+#### C165. [LEARN_SY100GB_F32_MODULE_SUPPORT_PRICING_UPDATE_20261102] SY100Gb_F32_Module — SUPPORT_PRICING_UPDATE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE Virtual Connect SE 100Gb F32 Module for Synergy Support (HU4B2A3 Z1R, under HU4B2A3 3Y Tech Care Basic) list price updated in November 2026 OCA catalog from .00 to .00 USD (+.00 / +5.04% per module).
 - **Affected SKU**: `HU4B2A3 Z1R`
 
-#### C161. [LEARN_SY100GB_F32_ICL_STACKING_AND_CAGE_BUDGET_20261125] SY100Gb_F32_Module — FABRIC_INTERCONNECT_CABLING_RULE
+#### C166. [LEARN_SY100GB_F32_ICL_STACKING_AND_CAGE_BUDGET_20261125] SY100Gb_F32_Module — FABRIC_INTERCONNECT_CABLING_RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE VC SE 100Gb F32 Module (867796-B21) ships with 0 cables/optics and exposes 4x 300Gb CXP28 ICL ports (L1-L4) + 8x 100Gb QSFP28 ports (Q1-Q6 uplinks, Q7-Q8 stacking). Full 50Gb operation requires 2x 300Gb ICL cables per 50Gb satellite ILM (867793-B21, populated L1 then L2; 1x/ILM degrades to 25Gb); never mix LSZH (876680/876689/876692/876698-B21) and Plenum (P64635/P64638/P64641-B21) ICL jackets in one Logical Enclosure. Each redundant F32 master pair mandates 2x external 100Gb QSFP28 stacking links (Q7-Q7, Q8-Q8 via 845406-B21/845408-B21/845410-B21/845414-B21 or SR4+MPO) across 1-, 2-, and 3-frame builds; BiDi optics (845972-B21/P90358-B21/841716-B21) are prohibited in Q7/Q8. Total QSFP28 stacking + uplink endpoints must not exceed 8 cages per F32.
 - **Affected SKU**: `867796-B21`
 - **Required Dependency**: `845406-B21`
 
-#### C162. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C167. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C163. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C168. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C164. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C169. [LEARN_SYNERGY_12000_FRAME_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_12000_Frame — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C165. [LEARN_SYNERGY_12000_DUAL_SLOT_PSU_ADAPTER_12PSU_20261124] Synergy_12000_Frame — POWER_ENVELOPE_ARCHITECTURE
+#### C170. [LEARN_SYNERGY_12000_DUAL_SLOT_PSU_ADAPTER_12PSU_20261124] Synergy_12000_Frame — POWER_ENVELOPE_ARCHITECTURE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: 6x HPE Synergy Dual Slot Power Supply Adapters (P44074-B21) expand a Synergy 12000 Frame (P51174-B21) from 6 physical PSU bays to 12x HPE 1800W-2200W Flex Slot Titanium PSUs (P44712-B21) per frame (verified across 2-frame 24-PSU UCID 5158592304-01 and 3-frame 36-PSU UCID 5158590124-02 OCA builds). Multi-frame roles are encoded inside sequential frames Synergy 12000 Frame #1/#2/#3 via 859493-B21 (Master1 FIO + Composer2 872957-B21), 859494-B22 (Master2 FIO + Composer2), and Satellite frames (no Master FIO / no Composer2).
 - **Affected SKU**: `P44074-B21`
 - **Required Dependency**: `P44712-B21`
 
-#### C166. [LEARN_SYNERGY_6PLANE_CABLING_AND_PORT_BUDGET_20261125] Synergy_12000_Frame — COMPOSITE_CABLING_COMPLETENESS
+#### C171. [LEARN_SYNERGY_6PLANE_CABLING_AND_PORT_BUDGET_20261125] Synergy_12000_Frame — COMPOSITE_CABLING_COMPLETENESS
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE OCA does not validate Synergy inter-frame or northbound cabling. Enforce 6-plane completeness via synergy_cabling_auditor.js: (1) Internal midplane (blades & Composer2 = 0 cables); (2) Frame power jumpers (P44712-B21 ships with C13-C14 cords and requires AF590A C20-C13 jumpers for C20 PDUs); (3) FLM 876852-B21 HA ring needs 0/2/3 10GbE SFP+ LINK DACs or optics for 1/2/3 frames plus 2x MGMT uplinks (e.g. 453154-B21) per ring, and never raw CAT6A without 813874-B21; (4) Ethernet 300Gb ICL needs 2x CXP28 cables per 50Gb ILM (867793-B21) for full 50Gb (0/4/8 for 1/2/3 frames) with zero LSZH/Plenum mixing; (5) Master F32 Q7/Q8 horizontal stacking requires 2x 100Gb QSFP28 cables per pair (BiDi optics forbidden in Q7/Q8), and total stacking + uplink QSFP28 endpoints must fit within 8 cages per F32; (6) Brocade FC Q2E57A/P77653-B21 ship with 4x SW optics and 0 fiber cables, requiring OM4 LC/LC or MPO breakout cables.
 - **Affected SKU**: `867796-B21`
 - **Required Dependency**: `845406-B21`
 
-#### C167. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C172. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C168. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C173. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C169. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C174. [LEARN_SYNERGY_4PORT_FRAME_LINK_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_4Port_Frame_Link_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C170. [LEARN_SYNERGY_FLM_453154_DIVISIBILITY_ADHOC_20261124] Synergy_4Port_Frame_Link_Module — OCA_IMPORT_DIVISIBILITY_RULE
+#### C175. [LEARN_SYNERGY_FLM_453154_DIVISIBILITY_ADHOC_20261124] Synergy_4Port_Frame_Link_Module — OCA_IMPORT_DIVISIBILITY_RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: 453154-B21 (1G SFP RJ45 Transceiver, 0D1) placed inside 4-port Frame Link Module #i (876852-B21 Qty 2) requires qty(453154-B21) % qty(876852-B21) === 0 during OCA BOM import. In 3-frame UCID 5158590124-02, Frame #2 had 2x 453154-B21 under 2x 876852-B21 (ratio 1.0) and stayed factory-integrated; in 2-frame UCID 5158592304-01, 1x 453154-B21 under 2x 876852-B21 (ratio 0.5) per frame caused OCA to eject 453154-B21 into 2 extra Ad-Hoc containers (final export stripped both 453154-B21 0D1 rows and merged 1+1 -> 2 in Ad-Hoc). For 2 total 453154-B21 across 2 frames, consolidate 2x under one FLM container or place 2x 453154-B21 (without 0D1) directly in Ad-Hoc #1 for upload. Always number FLM Config Names sequentially (#1, #2, #3).
 - **Affected SKU**: `453154-B21`
 - **Required Dependency**: `876852-B21`
 
-#### C171. [LEARN_SYNERGY_4PORT_FLM_RING_AND_MGMT_CABLING_20261125] Synergy_4Port_Frame_Link_Module — MANAGEMENT_RING_CABLING_RULE
+#### C176. [LEARN_SYNERGY_4PORT_FLM_RING_AND_MGMT_CABLING_20261125] Synergy_4Port_Frame_Link_Module — MANAGEMENT_RING_CABLING_RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE Synergy 4-Port Frame Link Module (876852-B21) exposes 4 SFP+ cages (1x LINK, 1x MGMT, 2x reserved) and ships with 0 cables or transceivers. Inter-frame HA management ring requires 0 (1-frame, internal midplane), 2 (2-frame), or 3 (3-frame) 10GbE SFP+ LINK cables (e.g. 487655-B21 3m DAC / 537963-B21 5m DAC or 455883-B21 SR + OM4). Legacy CAT6A FLM cables (861412-B21 / 861413-B21) cannot terminate directly in 876852-B21 SFP+ cages without 2x 813874-B21 10GBase-T SFP+ adapters per cable. External MGMT LAN uplinks are always 2 per entire management ring regardless of frame count (e.g. 2x 453154-B21 1G SFP RJ45, valid on MGMT ports only).
 - **Affected SKU**: `876852-B21`
 - **Required Dependency**: `487655-B21`
 
-#### C172. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
+#### C177. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_DUAL_PUBLICATION_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_DUAL_PUBLICATION_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Publish and read back the human Drive workbook separately from the complete semantic Markdown source in NotebookLM. Google Sheets is not a supported NotebookLM Drive source. A recent upload timestamp does not refresh old vendor observations.
 
-#### C173. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
+#### C178. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_SOURCE_RETIREMENT_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_SOURCE_RETIREMENT_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Verify exact-product replacement content, indexing and source-restricted grounded canary, then commit trust metadata before removing only managed stale catalog snapshots. Preserve QuickSpecs, separate learnings, shared enclosure/fabric sources and unrelated documents. Inventory absence is not authority to remove another product source.
 
-#### C174. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
+#### C179. [LEARN_SYNERGY_BROCADE_64GB_FC_MODULE_WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY_20261029] Synergy_Brocade_64Gb_FC_Module — WORKFLOW_CLOUD_LEARNING_REVIEW_ADVISORY
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: Preserve retrieved cloud learning documents locally with their source IDs. Treat prose claims as candidates pending dated vendor evidence; resolve contradictions before promoting hardware dependencies. Conflicting quantity claims require dated evidence for this exact product and selector state.
 
-#### C175. [LEARN_SYNERGY_BROCADE_FC_NO_STACKING_AND_FIBER_PARITY_20261125] Synergy_Brocade_64Gb_FC_Module — SAN_OPTIC_FIBER_PARITY_RULE
+#### C180. [LEARN_SYNERGY_BROCADE_FC_NO_STACKING_AND_FIBER_PARITY_20261125] Synergy_Brocade_64Gb_FC_Module — SAN_OPTIC_FIBER_PARITY_RULE
 - **Scope**: `CHASSIS_SPECIFIC`
 - **Rule**: HPE Synergy Brocade FC switch modules never use inter-frame stacking cables across frames; every switch connects strictly northbound to SAN Fabric A/B via Access Gateway or Switch mode. Both P77653-B21 (64Gb, 12 internal + 12 external SFP56, 0 QSFP) and Q2E57A (32Gb/20, 12 internal + 8 external SFP28 + 2 QSFP) include 4x SW SFP transceivers in-box (R7M15A for 64Gb) and 0 fiber cables. Every active FC switch requires matching 1:1 OM4 LC/LC fiber cables (e.g. QK732A-QK737A) or MPO breakout cables (K2Q46A/K2Q47A on QSFP) covering both the 4 included-in-box optics and any added R7M15A/R7M16A or R6B12A/R6W26A expansion optics.
 - **Affected SKU**: `P77653-B21`
