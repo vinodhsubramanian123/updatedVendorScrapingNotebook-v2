@@ -345,6 +345,22 @@ function _checkSasExpanderAndRaidTranspilation(storage, serverCount, mandatorySk
   }
 }
 
+function _checkCageControllerLaneOverflow(ctx, isServer) {
+  const { storage, serverCount, errors, mathDeductions, missingDependencies } = ctx;
+  if (!isServer || !storage?.hasCageLaneOverflow) return;
+  const reason = storage.cageLaneOverflowReason;
+  errors.push(reason);
+  mathDeductions.push(reason);
+  missingDependencies.push({
+    key: 'DRIVE_CAGE_LANE_OVERFLOW',
+    rule: 'CLIC Rule 81393466: x4 Drive Cage vs Controller Lane Overflow',
+    sku: 'P75740-B21',
+    description: 'Swap x4 cages to x1 U.3 cages (P75740-B21 + P76453-B21) or reduce x4 cage count to match controller lane budget',
+    quantity: serverCount || 1,
+    reasoning: reason
+  });
+}
+
 function validateStorageRules(ctx) {
   const { items, storage, serverCount, mandatorySkus, errors, warnings, mathDeductions, missingDependencies, catalogData } = ctx;
   if (storage.hasLffDrivesInSffChassis) {
@@ -361,6 +377,7 @@ function validateStorageRules(ctx) {
     missingDependencies.push({ key: 'NO_DRIVE_FIO_KIT', rule: 'Drive-less Chassis Configuration Rule', sku: mandatorySkus.NO_DRIVE_FIO_KIT.sku, description: mandatorySkus.NO_DRIVE_FIO_KIT.name, quantity: serverCount, reasoning: reason });
   }
   _checkDriveCageAndCables(ctx, isServer, isGen12);
+  _checkCageControllerLaneOverflow(ctx, isServer);
   if (isServer && storage.needsStorageControllerForCage) {
     const { resolveComponentByRole } = require('../../taxonomy/sku_resolver.js');
     const ctrl = resolveComponentByRole(catalogData, { role: 'Storage Controller', keywords: ['mr416i', 'mr408i', 'sr932i', 'controller'], preferredSku: 'P47777-B21' });

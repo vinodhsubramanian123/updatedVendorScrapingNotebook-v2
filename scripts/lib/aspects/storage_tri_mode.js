@@ -60,11 +60,18 @@ function _isDirectConnectCageDesc(desc) {
 const CAGE_KEYWORDS = ['drive cage', 'sff cage', 'lff cage', 'cage kit', 'box 1', 'box 2', 'backplane'];
 const ROUTED_CAGE_KEYWORDS = ['tri-mode', 'tri mode', 'u.3', 'sas', 'sata', '8sff', '12lff'];
 
-function _recordCageRoutingType(tally, desc, isAnyCage) {
+function _recordCageRoutingType(tally, desc, isAnyCage, parsedCageBays = 8, qty = 1) {
   if (!isAnyCage || desc.includes('controller') || desc.includes('chassis') || desc.includes('power cable') || desc.includes('cable kit')) return;
   tally.hasExplicitFrontCageKit = true;
   if (_isDirectConnectCageDesc(desc)) tally.hasDirectConnectCage = true;
   else if (ROUTED_CAGE_KEYWORDS.some(k => desc.includes(k))) tally.hasControllerRoutedCage = true;
+  _recordCageLaneProfile(tally, desc, isAnyCage, parsedCageBays, qty);
+}
+
+function _recordCageLaneProfile(tally, desc, isAnyCage, parsedCageBays, qty) {
+  if (!isAnyCage || desc.includes('controller') || desc.includes('chassis')) return;
+  if (/\bx4\b/i.test(desc)) tally.x4CageBayCount = (tally.x4CageBayCount || 0) + (parsedCageBays * qty);
+  else if (/\bx1\b/i.test(desc)) tally.x1CageBayCount = (tally.x1CageBayCount || 0) + (parsedCageBays * qty);
 }
 
 function _tallyCageKits(tally, desc, sku, qty, mandatorySkus = {}, roleSets = getStorageRoleSets(mandatorySkus)) {
@@ -77,9 +84,9 @@ function _tallyCageKits(tally, desc, sku, qty, mandatorySkus = {}, roleSets = ge
   const isPremium = !isCableKitDesc && (desc.includes('u.3 prem') || desc.includes('premium kit') || desc.includes('premium cage') ||
       (mandatorySkus?.PREMIUM_CAGE?.sku && sku === cleanBaseSKU(mandatorySkus.PREMIUM_CAGE.sku)));
 
-  _recordCageRoutingType(tally, desc, isGenericCage || isPremium);
   const cageBayMatch = desc.match(/(\d+)\s*(?:sff|lff|edsff|e3\.?s|nvme|bay)/i);
   const parsedCageBays = cageBayMatch ? parseInt(cageBayMatch[1], 10) : 8;
+  _recordCageRoutingType(tally, desc, isGenericCage || isPremium, parsedCageBays, qty);
   if (isGenericCage && !desc.includes('premium') && !desc.includes('u.3 prem')) {
     tally.hasDriveCage = true;
     tally.cageCapacity = (tally.cageCapacity || 0) + (parsedCageBays * qty);
@@ -358,6 +365,8 @@ function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandat
     hasExplicitFrontCageKit: false,
     hasDirectConnectCage: false,
     hasControllerRoutedCage: false,
+    x4CageBayCount: 0,
+    x1CageBayCount: 0,
     hasSasOrSataDrive: false,
     hasNvmeDrive: false
   };
@@ -470,6 +479,24 @@ function _computeCablingRequirements(t, isServerChassis, perNodeDrives, controll
   return { ...signalGap, needsCableKit, needsCapacitorCable, needsSasExpander, hasIncompatibleYCable };
 }
 
+function _evaluateCageControllerLaneFit(t, isServerChassis, nodes) {
+  const minCageLanesRequired = ((t.x4CageBayCount || 0) * 2) + (t.x1CageBayCount || 0);
+  const hasCageLaneOverflow = Boolean(
+    isServerChassis && t.hasStorageController && !t.hasDirectConnectCage &&
+    !t.hasSasExpander && !t.hasTriModeSwitch && (t.x4CageBayCount || 0) > 0 &&
+    (t.controllerPortCapacity || 0) > 0 && minCageLanesRequired > t.controllerPortCapacity
+  );
+  if (!hasCageLaneOverflow) return { hasCageLaneOverflow: false, minCageLanesRequired, cageLaneOverflowReason: null };
+  const x4BaysPerNode = (t.x4CageBayCount || 0) / nodes;
+  const minLanesPerNode = minCageLanesRequired / nodes;
+  const ctrlLanesPerNode = (t.controllerPortCapacity || 0) / nodes;
+  return {
+    hasCageLaneOverflow: true,
+    minCageLanesRequired,
+    cageLaneOverflowReason: `CLIC Rule 81393466 Lane Overflow: x4 drive cages (${x4BaysPerNode} bays/node) require at least ${minLanesPerNode} PCIe lanes/node in x2 mode, exceeding ${ctrlLanesPerNode} total controller lanes/node. Valid fixes: (1) swap x4 cages to x1 U.3 cages (e.g. P75740-B21 + P76453-B21) to keep all 24 bays and controllers, (2) reduce x4 cages to fit controller lanes (e.g. 2x P75741-B21 + 2x P76456-B21 for 16 bays at x2), or (3) pivot to 24SFF x2 Direct Attach NVMe (P77961-B21, no HW RAID).`
+  };
+}
+
 function validateStorageCablingAndBackplane(t, serverCount = 1) {
   const nodes = Math.max(1, serverCount || 1);
   const perNodeDrives = t.driveCount / nodes;
@@ -481,11 +508,13 @@ function validateStorageCablingAndBackplane(t, serverCount = 1) {
   const perNodeBackplaneCapacity = backplaneCapacity / nodes;
   const cageReqs = _computeCageRequirements(t, isServerChassis);
   const cableReqs = _computeCablingRequirements(t, isServerChassis, perNodeDrives, controllerDirectCapacity);
+  const laneFit = _evaluateCageControllerLaneFit(t, isServerChassis, nodes);
 
   return {
     controllerDirectCapacity,
     ...cageReqs,
     ...cableReqs,
+    ...laneFit,
     isBackplaneCapacityExceeded: Boolean(isServerChassis && perNodeDrives > perNodeBackplaneCapacity),
     backplaneCapacity,
     isServerChassis
@@ -508,24 +537,7 @@ function checkChassisDriveCompatibility(t, perNodeDrives = 0) {
   };
 }
 
-function evalStorageTriMode(items, catalogData = null, mandatorySkus = {}, serverCount = 1) {
-  const { resolveComponentByRole } = require('../taxonomy/sku_resolver.js');
-  const resolvedBattery = resolveComponentByRole(catalogData, { role: 'Storage Battery', preferredSku: mandatorySkus.SMART_STORAGE_BATTERY?.sku });
-  const resolvedNoDrive = resolveComponentByRole(catalogData, { role: 'Drive Cage / Drive', keywords: ['no drive', 'diskless'], preferredSku: mandatorySkus.NO_DRIVE_FIO_KIT?.sku });
-  const batterySku = (resolvedBattery.isResolved && resolvedBattery.sku) ? cleanBaseSKU(resolvedBattery.sku) : cleanBaseSKU(mandatorySkus.SMART_STORAGE_BATTERY?.sku || '');
-  const noDriveSku = (resolvedNoDrive.isResolved && resolvedNoDrive.sku) ? cleanBaseSKU(resolvedNoDrive.sku) : cleanBaseSKU(mandatorySkus.NO_DRIVE_FIO_KIT?.sku || '');
-  const skuCategoryMap = buildSkuCategoryMap(catalogData);
-
-  const t = tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus);
-  const nodes = Math.max(1, serverCount || 1);
-  const perNodeDrives = t.driveCount / nodes;
-
-  // Alletra, StoreEver, cabling, and compatibility sub-aspect validations
-  const alletra = validateAlletraStorage(t);
-  const storeEver = validateStoreEverStorage(t);
-  const cabling = validateStorageCablingAndBackplane(t, serverCount);
-  const compat = checkChassisDriveCompatibility(t, perNodeDrives);
-
+function _buildStorageEvalResult(t, alletra, storeEver, cabling, compat) {
   return {
     driveCount: t.driveCount,
     hasStorageController: t.hasStorageController,
@@ -554,6 +566,11 @@ function evalStorageTriMode(items, catalogData = null, mandatorySkus = {}, serve
     hasBackplaneOcpSignalCable: t.hasBackplaneOcpSignalCable,
     hasBackplanePcieSignalCable: t.hasBackplanePcieSignalCable,
     hasStackingOrBackplaneKit: t.hasStackingOrBackplaneKit,
+    hasCageLaneOverflow: cabling.hasCageLaneOverflow,
+    x4CageBayCount: t.x4CageBayCount,
+    x1CageBayCount: t.x1CageBayCount,
+    minCageLanesRequired: cabling.minCageLanesRequired,
+    cageLaneOverflowReason: cabling.cageLaneOverflowReason,
     isBackplaneCapacityExceeded: cabling.isBackplaneCapacityExceeded,
     backplaneCapacity: cabling.backplaneCapacity,
     controllerDirectCapacity: cabling.controllerDirectCapacity,
@@ -598,6 +615,27 @@ function evalStorageTriMode(items, catalogData = null, mandatorySkus = {}, serve
     needsRaid1FioPruning: compat.needsRaid1FioPruning,
     needsCustomerDefinedRaidTranspilation: compat.needsCustomerDefinedRaidTranspilation
   };
+}
+
+function evalStorageTriMode(items, catalogData = null, mandatorySkus = {}, serverCount = 1) {
+  const { resolveComponentByRole } = require('../taxonomy/sku_resolver.js');
+  const resolvedBattery = resolveComponentByRole(catalogData, { role: 'Storage Battery', preferredSku: mandatorySkus.SMART_STORAGE_BATTERY?.sku });
+  const resolvedNoDrive = resolveComponentByRole(catalogData, { role: 'Drive Cage / Drive', keywords: ['no drive', 'diskless'], preferredSku: mandatorySkus.NO_DRIVE_FIO_KIT?.sku });
+  const batterySku = (resolvedBattery.isResolved && resolvedBattery.sku) ? cleanBaseSKU(resolvedBattery.sku) : cleanBaseSKU(mandatorySkus.SMART_STORAGE_BATTERY?.sku || '');
+  const noDriveSku = (resolvedNoDrive.isResolved && resolvedNoDrive.sku) ? cleanBaseSKU(resolvedNoDrive.sku) : cleanBaseSKU(mandatorySkus.NO_DRIVE_FIO_KIT?.sku || '');
+  const skuCategoryMap = buildSkuCategoryMap(catalogData);
+
+  const t = tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus);
+  const nodes = Math.max(1, serverCount || 1);
+  const perNodeDrives = t.driveCount / nodes;
+
+  // Alletra, StoreEver, cabling, and compatibility sub-aspect validations
+  const alletra = validateAlletraStorage(t);
+  const storeEver = validateStoreEverStorage(t);
+  const cabling = validateStorageCablingAndBackplane(t, serverCount);
+  const compat = checkChassisDriveCompatibility(t, perNodeDrives);
+
+  return _buildStorageEvalResult(t, alletra, storeEver, cabling, compat);
 }
 
 module.exports = {

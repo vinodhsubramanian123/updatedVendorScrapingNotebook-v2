@@ -130,6 +130,67 @@ result = evalStorageTriMode(items);
 assert(result.hasStorageController === false, 'Alletra controller node pair is not a server storage controller');
 assert(result.needsSmartStorageBattery === false, 'Alletra storage array does not need Smart Storage Battery');
 
+console.log(`\n🔹 Test Group 7: x4 vs x1 Drive Cage to Controller Lane Topology (CLIC Rule 81393466)`);
+// 1. 3x P75741-B21 (8SFF x4 U.3 = 24 bays) + 2x MR416i-p (32 lanes) on 1 node => overflow (48 > 32)
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 1 },
+  { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 3 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 2 },
+  { sku: 'P01366-B21', description: 'HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit', quantity: 1 },
+  { sku: 'P48918-B21', description: 'HPE ProLiant Storage Controller Enablement Cable Kit', quantity: 1 }
+];
+result = evalStorageTriMode(items, null, {}, 1);
+assert(result.hasCageLaneOverflow === true, '3x 8SFF x4 U.3 + 2x MR416i-p triggers x4 cage lane overflow (CLIC 81393466)');
+assert(result.x4CageBayCount === 24, 'Counted 24 x4 front bays on 1 node');
+assert(result.minCageLanesRequired === 48, '3x x4 cages require minimum 48 lanes in x2 mode');
+
+// 2. Scaled 24-node cluster: 72x P75741-B21 + 48x P47777-B21 (serverCount = 24)
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 24 },
+  { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 72 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 48 },
+  { sku: 'P01366-B21', description: 'HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit', quantity: 24 },
+  { sku: 'P48918-B21', description: 'HPE ProLiant Storage Controller Enablement Cable Kit', quantity: 24 }
+];
+result = evalStorageTriMode(items, null, {}, 24);
+assert(result.hasCageLaneOverflow === true, '72x 8SFF x4 U.3 + 48x MR416i-p across 24 nodes triggers lane overflow');
+
+// 3. Live OCA (1).xlsx topology: 48x P75741-B21 + 48x P47777-B21 + 48x P76456-B21 (16 bays/node at x2)
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 24 },
+  { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 48 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 48 },
+  { sku: 'P76456-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF x2 PCIe Box 2 Controller Cable Kit', quantity: 48 },
+  { sku: 'P01366-B21', description: 'HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit', quantity: 24 },
+  { sku: 'P48918-B21', description: 'HPE ProLiant Storage Controller Enablement Cable Kit', quantity: 24 }
+];
+result = evalStorageTriMode(items, null, {}, 24);
+assert(result.hasCageLaneOverflow === false, '48x 8SFF x4 U.3 + 48x MR416i-p (16 bays/node at x2) fits within 32 lanes/node');
+
+// 4. Live OCA (2).xlsx topology: 72x P75740-B21 (8SFF x1 U.3) + 48x P47777-B21 + 72x P76453-B21 (24 bays/node at x1)
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 24 },
+  { sku: 'P75740-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit', quantity: 72 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 48 },
+  { sku: 'P76453-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit', quantity: 72 },
+  { sku: 'P01366-B21', description: 'HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit', quantity: 24 },
+  { sku: 'P48918-B21', description: 'HPE ProLiant Storage Controller Enablement Cable Kit', quantity: 24 }
+];
+result = evalStorageTriMode(items, null, {}, 24);
+assert(result.hasCageLaneOverflow === false, '72x 8SFF x1 U.3 + 48x MR416i-p across 24 nodes fits cleanly without overflow');
+assert(result.x4CageBayCount === 0, 'x4CageBayCount is 0 when swapped to P75740-B21 x1 cages');
+assert(result.x1CageBayCount === 576, 'Counted all 576 x1 bays across 24 nodes');
+
+// 5. Direct Attach 3x P75741-B21 with no HW controller does not trigger HW controller lane overflow
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 1 },
+  { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 3 },
+  { sku: 'P77961-B21', description: 'HPE ProLiant Compute DL380 Gen12 24SFF x2 Direct Attach x16/x16/x16 OCP FIO Bundle Kit', quantity: 1 },
+  { sku: 'P77486-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF x2 Direct Attach Cable Kit', quantity: 3 }
+];
+result = evalStorageTriMode(items, null, {}, 1);
+assert(result.hasCageLaneOverflow === false, 'Direct Attach 3x P75741-B21 without HW RAID controller has no controller lane overflow');
+
 console.log(`\n================================================================`);
 console.log(`📊 FINAL TEST SUMMARY: ${totalPasses} PASSED | ${totalFails} FAILED`);
 console.log(`================================================================\n`);

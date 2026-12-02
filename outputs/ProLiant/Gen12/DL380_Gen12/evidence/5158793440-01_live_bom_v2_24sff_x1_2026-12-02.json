@@ -1,0 +1,95 @@
+{
+  "ucid": "5158793440-01",
+  "capturedAt": "2026-12-02T17:23:48.349Z",
+  "exportTimestampUtc": "2026-12-02T17:20:33Z",
+  "portalStatus": "PORTAL_VALIDATION_PENDING",
+  "clicCounts": {
+    "unbuildables": 0,
+    "errors": 0,
+    "warnings": 3,
+    "warningSkus": [
+      "P73282-B21",
+      "BD505A",
+      "E5Y36A"
+    ]
+  },
+  "inputs": {
+    "customerBoq": {
+      "path": "C:\\Users\\latha\\Downloads\\tab3_oca.xlsx",
+      "sha256": "e675ed01fdac2c9d32810c3209997c551726b4174843741073a8ea42cc597ecb",
+      "totalUsd": 25878648
+    },
+    "liveOcaBomV2": {
+      "path": "C:\\Users\\latha\\Downloads\\3_CUL-24SRV_5158793440-01 (2).xlsx",
+      "sha256": "1ed37faaa0e46438d13c6e7ebedfd50922b461386c4136710ecaee2398bbacdd",
+      "totalUsd": 24593136
+    }
+  },
+  "verifiedChanges": [
+    {
+      "fromSku": "P73831-B21",
+      "toSku": "P73829-B21",
+      "qty": 48,
+      "deltaUsd": -85200
+    },
+    {
+      "fromSku": "P69730-F21",
+      "toSku": "P69728-F21",
+      "fromQty": 384,
+      "toQty": 768,
+      "deltaUsd": -1200384
+    },
+    {
+      "fromSku": "P75741-B21",
+      "toSku": "P75740-B21",
+      "qty": 72,
+      "deltaUsd": -6840
+    },
+    {
+      "addedSku": "P76453-B21",
+      "qty": 72,
+      "unitUsd": 96,
+      "deltaUsd": 6912,
+      "note": "3x/server 8SFF/2SFF UMB PCIe Cable Kit wiring 3x P75740-B21 to 2x MR416i-p"
+    }
+  ],
+  "netDeltaUsd": -1285512,
+  "feedbackResult": {
+    "deltaId": "DELTA-1796232228249-4w3jn",
+    "traceId": null,
+    "timestamp": "2026-12-02T17:23:48.238Z",
+    "chassis": "DL380_Gen12",
+    "rawMessage": "Live OCA verification on UCID 5158793440-01 (3_CUL-24SRV_5158793440-01 (2).xlsx, 2026-12-02T17:20:33Z): Configuring 3x P75740-B21 (8SFF x1 U.3 Tri-Mode Drive Cage Kit, 24 front SFF bays across Box 1/2/3) + 3x P76453-B21 (8SFF/2SFF UMB PCIe Cable Kit) + 2x P47777-B21 (MR416i-p) passed CLIC with 0 Unbuildables and 0 Errors (clearing Rule 81393466), superseding the stale QuickSpecs Box 1/2 text restriction on P76453-B21.",
+    "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
+    "affectedSku": "P75740-B21",
+    "requiredDependencySku": null,
+    "ruleUpdate": "Live OCA verification on UCID 5158793440-01 (3_CUL-24SRV_5158793440-01 (2).xlsx, 2026-12-02T17:20:33Z): Configuring 3x P75740-B21 (8SFF x1 U.3 Tri-Mode Drive Cage Kit, 24 front SFF bays across Box 1/2/3) + 3x P76453-B21 (8SFF/2SFF UMB PCIe Cable Kit) + 2x P47777-B21 (MR416i-p) passed CLIC with 0 Unbuildables and 0 Errors (clearing Rule 81393466), superseding the stale QuickSpecs Box 1/2 text restriction on P76453-B21.",
+    "humanReasoning": null,
+    "sourceAgent": "PORTAL_OBSERVATION",
+    "source": "live_oca_bom_export",
+    "citations": [],
+    "guardrailTurn": null,
+    "preConfidenceScore": 0.7,
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "solutionType": "General Server",
+    "status": "IN_QUARANTINE",
+    "scope": "CHASSIS_SPECIFIC",
+    "confidenceScore": 0.7,
+    "knowledgeFingerprint": "86e1984dc7c59147557a0372bbaf86c3de62fb9bd6ceac832b0970d2c3102e99",
+    "validatedAt": "2026-12-02T17:23:48.316Z",
+    "governanceStatus": "QUARANTINED",
+    "quarantineId": "QUARANTINE_86e1984dc7c59147",
+    "firstSeenAt": "2026-12-02T17:23:48.322Z",
+    "lastSeenAt": "2026-12-02T17:23:48.322Z",
+    "observationCount": 1,
+    "evidenceObservationCount": 0,
+    "reinforcementEvidenceIds": [],
+    "autoPromotable": false,
+    "quarantinedAt": "2026-12-02T17:23:48.322Z",
+    "quarantineReasons": [
+      "Automated learning has no traceable source citation; held for evidence review",
+      "Automated source 'live_oca_bom_export' is not eligible for direct promotion",
+      "Confidence score 0.70 is below automatic promotion threshold (0.85)"
+    ]
+  }
+}

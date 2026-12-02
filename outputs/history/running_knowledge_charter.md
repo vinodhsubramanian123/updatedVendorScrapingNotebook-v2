@@ -2,8 +2,8 @@
 
 **Document Classification:** Canonical Ground-Truth Architecture & Validation Charter<br>
 **Maintained By:** HPE ProLiant AI Studio Autonomous Knowledge Engine (Antigravity AI)<br>
-**Last Synchronized:** 2026-12-02T12:24:10.735Z<br>
-**Total Deduplicated Learned Rules:** 198<br>
+**Last Synchronized:** 2026-12-02T17:51:34.154Z<br>
+**Total Deduplicated Learned Rules:** 206<br>
 **Universal Invariant Compliance:** INV-1 through INV-38 Certified<br>
 **Google Drive Destination:** `shared_folder_id: 1YR0lBh-gg00amKHRxuOqp5Aea3iL5O7-`
 
@@ -168,7 +168,7 @@ The Catalog Vendor Solution provides modular, AI-assisted catalog ingestion, nor
 
 ## 5. Deduplicated Learned Rule Ledger & Verification Provenance
 
-Total verified rules indexed in this build: **198**.
+Total verified rules indexed in this build: **206**.
 
 | Scope | Target Chassis | Category | Affected SKU | Dependency SKU | Rule Summary / Validation Directive | Verifications |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -263,6 +263,8 @@ Total verified rules indexed in this build: **198**.
 | 📦 CHASSIS | `DL380a_Gen12` | `WORKFLOW_SI_NON_PHYSICAL_SEGREGATION` | `undefined` | `—` | Active knowledge routing MUST segregate operational incidents, user preferences, and agent self-explanations into segreg | 1x |
 | 📦 CHASSIS | `DL380a_Gen12` | `WORKFLOW_SI_PORTAL_SEVEN_COLUMN_PRESERVATION` | `undefined` | `—` | Analytical SolutionIntelligenceEnvelope views (Decision & Evidence sheet, Markdown sections, dashboard banners, and MCP  | 1x |
 | 📦 CHASSIS | `DL380a_Gen12` | `WORKFLOW_SI_CHECKPOINT_AND_ISOLATION` | `undefined` | `—` | Long multi-milestone engineering plans run with disjoint worker file ownership on inherit workspaces, persist disk check | 1x |
+| 📦 CHASSIS | `DL380a_Gen12` | `MANDATORY_DEPENDENCY` | `P74712-B21` | `P74716-B21` | Live CLIC Rules 81016791 & 81018761 on DL380a Gen12 (P76706-B21): 1x 4EDSFF Drive Cage (P74712-B21) paired with 10DW FIO | 1x |
+| 📦 CHASSIS | `DL380a_Gen12` | `WORKFLOW_PRESALES_GOVERNANCE` | `undefined` | `—` | Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `undefined` | `P76453-B21` | `—` | Portal validation flagged restriction on P76453-B21. | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `undefined` | `P76449-B21` | `P76450-B21` | Portal validation flagged restriction on P76450-B21. | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `PREPROCESSING_SPLIT_CONFIRMED` | `undefined` | `—` | Confirmed configuration variation reason 'WORKLOAD_NODE_PURPOSE' for config_1 | 1x |
@@ -340,6 +342,12 @@ Total verified rules indexed in this build: **198**.
 | 📦 CHASSIS | `DL380_Gen12` | `WORKFLOW_DOM_EXTRACTION_ADVISORY` | `undefined` | `—` | Real *_Catalog.json files store rows under entry.skus (not entry.options); generic_domain_templates.js:resolveCapability | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `WORKFLOW_EPISTEMIC_GUARDRAIL_ADVISORY` | `undefined` | `—` | Unverified arbitration branches in resource_arbitrator.js must remain status PROPOSED and verifiedBuildable false until  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `WORKFLOW_DOM_EXTRACTION_ADVISORY` | `undefined` | `—` | HPE OCA Product Search dropdowns omit CTO base list prices; bom_base_price.js must extract exact official Unit List Pric | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `SUPPLY_CONSTRAINT_SUBSTITUTION` | `P73831-B21` | `P73829-B21` | Live CLIC Rule 91001677 on DL380 Gen12 (P73282-B21): P73831-B21 (330W, 120d LT) is supply-constrained; replacing with 48 | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `MANDATORY_DEPENDENCY` | `S3U30C` | `P81130-B21` | Live CLIC Rules 81392349/81394864/81394865/81395455 on DL380 Gen12: S3U30C mandates P81130-B21 + P74787-B21 + 1:1 P93055 | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `WORKFLOW_PRESALES_GOVERNANCE` | `undefined` | `—` | Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `LANE_TOPOLOGY_DIAGNOSTIC` | `P75741-B21` | `—` | Live OCA Rule 81393466 (DL380 Gen12): 3x P75741-B21 (48 min lanes) overflows 2x MR416i-p (32 lanes). Fix: 3x P75740-B21  | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `SUPPLY_CONSTRAINT_ADVISORY` | `P69730-F21` | `P69728-F21` | Live CLIC Rule 91001659 on DL380 Gen12: P69730-F21 (128GB) is supply-constrained; 2:1 swap to P69728-F21 (64GB, 2DPC 600 | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `SOFTWARE_BUNDLE_OPTIMIZATION_ADVISORY` | `E5Y36A` | `E5Y43A` | Live CLIC Rules 81322217/81212010: Replace E5Y36A + BD505A with E5Y43A to clear duplicate iLO Adv and AKA contract warni | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `EXCLUSION_UNBUILDABLE` | `R3P67A` | `Q2E58AAE` | On HPE Synergy 12000 Frames (P51174-B21) populated solely with SY480 Gen12 compute nodes (P68217-B21), selecting Virtual | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `STANDALONE_ORDERING_TAXONOMY` | `R3P67A` | `R3P67AAE` | R3P67A is a Factory Integrated Option (FIO LTU) ending in 'A', which strictly requires sub-iteming under a factory CTO c | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `MULTI_ORDER_PARTITIONING_PATTERN` | `P51174-B21` | `Q2E58AAE` | When a multi-frame Synergy deployment (e.g. 2 frames, 24 nodes) is partitioned into separate commercial orders (Option B | 1x |

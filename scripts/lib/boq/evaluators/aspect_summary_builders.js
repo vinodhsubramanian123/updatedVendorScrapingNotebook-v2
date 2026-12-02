@@ -74,6 +74,7 @@ function _buildAspect2Memory(ctx, _memoryPresent) {
 }
 
 function _resolveStorageAspectStatus(isServer, hasBaseChassis, storage, _storagePresent) {
+  if (isServer && storage.hasCageLaneOverflow) return 'FAIL';
   if (isServer && hasBaseChassis && storage.driveCount === 0 && !storage.hasNoDriveKit) return 'FAIL';
   if (!isServer) return storage.hasIncompatibleYCable ? 'FAIL' : 'PASS';
   if (!_storagePresent) return 'UNKNOWN';
@@ -81,14 +82,21 @@ function _resolveStorageAspectStatus(isServer, hasBaseChassis, storage, _storage
   return 'PASS';
 }
 
-function _resolveStorageAspectDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, _storagePresent, chassisInfo, mandatorySkus, serverCount) {
+function _resolveStorageBlockingDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, mandatorySkus) {
+  if (isServer && storage.hasCageLaneOverflow) return storage.cageLaneOverflowReason || 'CLIC Rule 81393466 Failed: x4 drive cages exceed storage controller lane capacity.';
   if (isServer && hasBaseChassis && storage.driveCount === 0 && !storage.hasNoDriveKit) return 'Storage Math Failed: 0 drives requires No Drive Configuration FIO Kit.';
-  if (!isServer) return `Domain profile verified (${chassisInfo?.family || 'Appliance'} ${chassisInfo?.model || ''}); storage/media evaluated.`;
-  if (!_storagePresent) return 'INV-105: Storage subsystem data absent — cannot evaluate controller/drive configuration.';
   if (storage.hasIncompatibleYCable) return `CLIC Rules 81354627 & 81354632 Failed: Tri-Mode Splitter Cable Kit is incompatible with OCP storage controllers / standard cages. Controller Enablement Cable (${mandatorySkus?.CONTROLLER_CABLE_KIT?.sku || 'P48918-B21'}) is the correct cable.`;
   if (storage.needsBackplaneSignalCable) return storage.missingSignalReason || 'Storage Math Failed: Missing backplane-to-controller storage signal/enablement cable kit.';
   if (storage.needsCapacitorCable) return `CLIC Rule 81354652 Failed: Storage controller enablement cable (${mandatorySkus?.CONTROLLER_CABLE_KIT?.sku || 'P48918-B21'}) required for battery/controller link.`;
   if (storage.driveCount === 0 && !storage.hasNoDriveKit && !hasDriveCageKit) return 'Storage Math Failed: 0 drives requires No Drive Configuration FIO Kit.';
+  return null;
+}
+
+function _resolveStorageAspectDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, _storagePresent, chassisInfo, mandatorySkus, serverCount) {
+  if (!isServer) return `Domain profile verified (${chassisInfo?.family || 'Appliance'} ${chassisInfo?.model || ''}); storage/media evaluated.`;
+  if (!_storagePresent) return 'INV-105: Storage subsystem data absent — cannot evaluate controller/drive configuration.';
+  const blocking = _resolveStorageBlockingDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, mandatorySkus);
+  if (blocking) return blocking;
   if (storage.hasStorageController && !storage.hasSmartBattery) return 'Storage Math Failed: Storage controller requires Smart Storage Battery / Capacitor Kit.';
   return `Verified ${storage.driveCount} drives (${storage.driveCount / serverCount}/node) and controller configuration.`;
 }

@@ -1,0 +1,95 @@
+{
+  "ucid": "5158793440-01",
+  "capturedAt": "2026-12-02T17:06:32.564Z",
+  "exportTimestampUtc": "2026-12-02T17:02:10Z",
+  "portalStatus": "PORTAL_VALIDATION_PENDING",
+  "clicCounts": {
+    "unbuildables": 0,
+    "errors": 0,
+    "warnings": 3,
+    "warningSkus": [
+      "P73282-B21",
+      "BD505A",
+      "E5Y36A"
+    ]
+  },
+  "inputs": {
+    "customerBoq": {
+      "path": "C:\\\\Users\\\\latha\\\\Downloads\\\\tab3_oca.xlsx",
+      "sha256": "e675ed01fdac2c9d32810c3209997c551726b4174843741073a8ea42cc597ecb",
+      "totalUsd": 25878648
+    },
+    "liveOcaBom": {
+      "path": "C:\\\\Users\\\\latha\\\\Downloads\\\\3_CUL-24SRV_5158793440-01 (1).xlsx",
+      "sha256": "9a358411995fff6d1a6887af0bc7d4f1e5a62e589b95258aa4296e9a2f573db6",
+      "totalUsd": 24594864
+    }
+  },
+  "verifiedChanges": [
+    {
+      "fromSku": "P73831-B21",
+      "toSku": "P73829-B21",
+      "qty": 48,
+      "deltaUsd": -85200
+    },
+    {
+      "fromSku": "P69730-F21",
+      "toSku": "P69728-F21",
+      "fromQty": 384,
+      "toQty": 768,
+      "deltaUsd": -1200384
+    },
+    {
+      "sku": "P75741-B21",
+      "fromQty": 72,
+      "toQty": 48,
+      "deltaUsd": -8520
+    },
+    {
+      "addedSku": "P76456-B21",
+      "qty": 48,
+      "unitUsd": 215,
+      "deltaUsd": 10320,
+      "note": "Auto-injected by OCA Smart Chassis"
+    }
+  ],
+  "netDeltaUsd": -1283784,
+  "feedbackResult": {
+    "deltaId": "DELTA-1796231192430-vkdd3",
+    "traceId": null,
+    "timestamp": "2026-12-02T17:06:32.427Z",
+    "chassis": "DL380_Gen12",
+    "rawMessage": "Live OCA verification on UCID 5158793440-01 (3_CUL-24SRV_5158793440-01 (1).xlsx, 2026-12-02T17:02:10Z): Reducing P75741-B21 (8SFF x4 U.3 cage) from 3 to 2 per node alongside 2x P47777-B21 (MR416i-p) caused Smart Chassis to auto-inject 2x P76456-B21 (8SFF x2 PCIe Box 2 Controller Cable Kit,  each) per server, clearing CLIC Rule 81393466 with 0 Unbuildables and 0 Errors.",
+    "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
+    "affectedSku": "P75741-B21",
+    "requiredDependencySku": null,
+    "ruleUpdate": "Live OCA verification on UCID 5158793440-01 (3_CUL-24SRV_5158793440-01 (1).xlsx, 2026-12-02T17:02:10Z): Reducing P75741-B21 (8SFF x4 U.3 cage) from 3 to 2 per node alongside 2x P47777-B21 (MR416i-p) caused Smart Chassis to auto-inject 2x P76456-B21 (8SFF x2 PCIe Box 2 Controller Cable Kit,  each) per server, clearing CLIC Rule 81393466 with 0 Unbuildables and 0 Errors.",
+    "humanReasoning": null,
+    "sourceAgent": "PORTAL_OBSERVATION",
+    "source": "live_oca_bom_export",
+    "citations": [],
+    "guardrailTurn": null,
+    "preConfidenceScore": 0.7,
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "solutionType": "General Server",
+    "status": "IN_QUARANTINE",
+    "scope": "CHASSIS_SPECIFIC",
+    "confidenceScore": 0.7,
+    "knowledgeFingerprint": "428f232a792c56dffbcf6f27f3ca55a0f6d38cd87a1e327413cdc24c41e85423",
+    "validatedAt": "2026-12-02T17:06:32.516Z",
+    "governanceStatus": "QUARANTINED",
+    "quarantineId": "QUARANTINE_428f232a792c56df",
+    "firstSeenAt": "2026-12-02T17:06:32.530Z",
+    "lastSeenAt": "2026-12-02T17:06:32.530Z",
+    "observationCount": 1,
+    "evidenceObservationCount": 0,
+    "reinforcementEvidenceIds": [],
+    "autoPromotable": false,
+    "quarantinedAt": "2026-12-02T17:06:32.530Z",
+    "quarantineReasons": [
+      "Automated learning has no traceable source citation; held for evidence review",
+      "Automated source 'live_oca_bom_export' is not eligible for direct promotion",
+      "Confidence score 0.70 is below automatic promotion threshold (0.85)"
+    ]
+  }
+}
