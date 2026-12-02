@@ -153,15 +153,13 @@ test('Evidence Log Health — Canonical Schema & Fixture Assertions (R-10)', asy
 
     for (const log of validLogs) {
       const phases = extractPhaseList(log.data);
-      if (phases.length > 0) {
-        for (const phase of phases) {
-          const status = (phase.status || phase.state || '').toUpperCase();
-          if (!status) continue;
-          assert.ok(
-            TERMINAL_STATUSES.has(status),
-            `Non-terminal status "${status}" in ${log.file} phase ${phase.phaseName || phase.phaseNumber}`
-          );
-        }
+      for (const phase of phases) {
+        const status = (phase.status || phase.state || '').toUpperCase();
+        if (!status) continue;
+        assert.ok(
+          TERMINAL_STATUSES.has(status),
+          `Non-terminal status "${status}" in ${log.file} phase ${phase.phaseName || phase.phaseNumber}`
+        );
       }
 
       const health = extractHealth(log.data);

@@ -152,26 +152,27 @@ function _resolveProcessControlOverride(source, output, context, processControl)
   };
 }
 
+function _extractClicRawCounts(source) {
+  return {
+    unbuildables: Number(source.unbuildablesCount ?? source.unbuildables ?? source.unbuildableCount ?? 0),
+    errors: Number(source.errorsCount ?? source.errors ?? source.errorCount ?? 0),
+    processControl: Number(source.processControlCount ?? source.processControl ?? 0),
+    warnings: Number(source.warningsCount ?? source.warnings ?? source.warningCount ?? 0),
+    ruleIds: Array.isArray(source.warningRuleIds) ? source.warningRuleIds : [],
+    ucid: source.ucid || null
+  };
+}
+
 function _normalizeClicEvidence(output, context) {
   const liveClic = output?.liveClicValidation || context?.liveClicValidation || output?.clicValidation || context?.clicValidation || null;
   const bomClic = output?.clicStatusSummary || context?.clicStatusSummary || null;
-  const source = liveClic || bomClic || {};
-  const unbuildables = Number(source.unbuildablesCount ?? source.unbuildables ?? source.unbuildableCount ?? 0);
-  const errors = Number(source.errorsCount ?? source.errors ?? source.errorCount ?? 0);
-  const processControl = Number(source.processControlCount ?? source.processControl ?? 0);
-  const warnings = Number(source.warningsCount ?? source.warnings ?? source.warningCount ?? 0);
-  const ruleIds = Array.isArray(source.warningRuleIds) ? source.warningRuleIds : [];
-  const ucid = source.ucid || null;
-  const {
-    smartFormExceptionId,
-    processControlOverrideApproved,
-    unresolvedProcessControl
-  } = _resolveProcessControlOverride(source, output, context, processControl);
-  const hasFailures = unbuildables > 0 || errors > 0 || unresolvedProcessControl > 0;
+  const { unbuildables, errors, processControl, warnings, ruleIds, ucid } = _extractClicRawCounts(liveClic || bomClic || {});
+  const override = _resolveProcessControlOverride(liveClic || bomClic || {}, output, context, processControl);
+  const hasFailures = unbuildables > 0 || errors > 0 || override.unresolvedProcessControl > 0;
   const hasEvidence = Boolean(liveClic || bomClic?.portalValidatedFromBom || (bomClic?.hasClicStatusColumn && (hasFailures || processControl > 0)));
   return {
     liveClic, bomClic, unbuildables, errors, processControl,
-    unresolvedProcessControl, processControlOverrideApproved, smartFormExceptionId,
+    ...override,
     warnings, ruleIds, ucid, hasFailures, hasEvidence
   };
 }

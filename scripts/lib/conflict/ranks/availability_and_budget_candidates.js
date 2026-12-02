@@ -118,6 +118,53 @@ function _countOcp3Adapters(parts) {
   return count;
 }
 
+function _swapPcieSignalCableToOcp(candidateParts, ocpSignalCable, getPrice, transitions) {
+  const idx = candidateParts.findIndex(_isPcieBackplaneSignalCablePart);
+  if (idx === -1) return;
+  const prev = candidateParts[idx];
+  const sigPrice = getPrice(ocpSignalCable.sku);
+  const qty = prev.quantity || 1;
+  const sigKnown = typeof sigPrice === 'number' && Number.isFinite(sigPrice);
+  candidateParts[idx] = {
+    ...prev,
+    ...REPLACEMENT_SUPPLY_UNKNOWN,
+    sku: ocpSignalCable.sku,
+    description: ocpSignalCable.description,
+    quantity: qty,
+    unitPriceUsd: sigKnown ? sigPrice : null,
+    extendedPriceUsd: sigKnown ? sigPrice * qty : null,
+    priceKnown: sigKnown,
+    isFastShipTopologyCable: true
+  };
+  transitions.push({ action: 'REPLACE_SIGNAL_CABLE', fromSku: cleanBaseSKU(prev.sku), toSku: ocpSignalCable.sku, quantity: qty });
+}
+
+function _appendSlotBCableIfNeeded(candidateParts, catalogIndex, mandatory, getPrice, transitions) {
+  const baseChassisQty = candidateParts.find(p => /configure-to-order|cto\s+server/i.test(p.description || ''))?.quantity || 1;
+  if (_countOcp3Adapters(candidateParts) / baseChassisQty < 2) return;
+  const slotBSku = cleanBaseSKU(mandatory?.CPU1_OCP_CABLE?.sku || 'P72203-B21');
+  const hasSlotBCable = candidateParts.some(p => {
+    const s = cleanBaseSKU(p.sku);
+    const d = (p.description || '').toLowerCase();
+    return s === slotBSku || (d.includes('cpu1') && d.includes('ocp') && d.includes('slotb'));
+  });
+  if (hasSlotBCable) return;
+  const slotBDesc = mandatory?.CPU1_OCP_CABLE?.name || catalogIndex.get(slotBSku)?.skuData?.Description || 'CPU1 to Rear OCP SlotB x8 Cable Kit';
+  const slotBPrice = getPrice(slotBSku);
+  const slotBKnown = typeof slotBPrice === 'number' && Number.isFinite(slotBPrice);
+  candidateParts.push({
+    sku: slotBSku,
+    description: slotBDesc,
+    quantity: baseChassisQty,
+    unitPriceUsd: slotBKnown ? slotBPrice : null,
+    extendedPriceUsd: slotBKnown ? slotBPrice * baseChassisQty : null,
+    priceKnown: slotBKnown,
+    isFastShipTopologyCable: true,
+    category: 'OCP Networking Enablement'
+  });
+  transitions.push({ action: 'ENABLE_OCP_SLOT_B', sku: slotBSku, quantity: baseChassisQty });
+}
+
 function _applyFastShipTopologyTransitions(candidateParts, substitutedItems, catalogIndex, chassisInfo, getPrice) {
   const hasPcieToOcpCtrl = substitutedItems.some(sub =>
     (/\b(mr|sr)\d{3}i-p\b/i.test(sub.originalDescription || '') || /\bp74775\b/i.test(sub.originalSku || '')) &&
@@ -129,46 +176,9 @@ function _applyFastShipTopologyTransitions(candidateParts, substitutedItems, cat
   const transitions = [];
   const ocpSignalCable = _findOcpSlotACableInCatalog(catalogIndex, mandatory);
   if (ocpSignalCable) {
-    const idx = candidateParts.findIndex(_isPcieBackplaneSignalCablePart);
-    if (idx !== -1) {
-      const prev = candidateParts[idx];
-      const sigPrice = getPrice(ocpSignalCable.sku);
-      const qty = prev.quantity || 1;
-      candidateParts[idx] = {
-        ...prev,
-        ...REPLACEMENT_SUPPLY_UNKNOWN,
-        sku: ocpSignalCable.sku,
-        description: ocpSignalCable.description,
-        unitPriceUsd: sigPrice,
-        extendedPriceUsd: sigPrice * qty,
-        isFastShipTopologyCable: true
-      };
-      transitions.push({ action: 'REPLACE_SIGNAL_CABLE', fromSku: cleanBaseSKU(prev.sku), toSku: ocpSignalCable.sku, quantity: qty });
-    }
+    _swapPcieSignalCableToOcp(candidateParts, ocpSignalCable, getPrice, transitions);
   }
-
-  const baseChassisQty = candidateParts.find(p => /configure-to-order|cto\s+server/i.test(p.description || ''))?.quantity || 1;
-  const ocpPerNode = _countOcp3Adapters(candidateParts) / baseChassisQty;
-  const hasSlotBCable = candidateParts.some(p => {
-    const s = cleanBaseSKU(p.sku);
-    const d = (p.description || '').toLowerCase();
-    return s === cleanBaseSKU(mandatory?.CPU1_OCP_CABLE?.sku || 'P72203-B21') || (d.includes('cpu1') && d.includes('ocp') && d.includes('slotb'));
-  });
-  if (ocpPerNode >= 2 && !hasSlotBCable) {
-    const slotBSku = cleanBaseSKU(mandatory?.CPU1_OCP_CABLE?.sku || 'P72203-B21');
-    const slotBDesc = mandatory?.CPU1_OCP_CABLE?.name || catalogIndex.get(slotBSku)?.skuData?.Description || 'CPU1 to Rear OCP SlotB x8 Cable Kit';
-    const slotBPrice = getPrice(slotBSku);
-    candidateParts.push({
-      sku: slotBSku,
-      description: slotBDesc,
-      quantity: baseChassisQty,
-      unitPriceUsd: slotBPrice,
-      extendedPriceUsd: slotBPrice * baseChassisQty,
-      isFastShipTopologyCable: true,
-      category: 'OCP Networking Enablement'
-    });
-    transitions.push({ action: 'ENABLE_OCP_SLOT_B', sku: slotBSku, quantity: baseChassisQty });
-  }
+  _appendSlotBCableIfNeeded(candidateParts, catalogIndex, mandatory, getPrice, transitions);
   return transitions;
 }
 

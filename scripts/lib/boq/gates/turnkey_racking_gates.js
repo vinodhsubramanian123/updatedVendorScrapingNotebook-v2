@@ -5,14 +5,25 @@
 
 const { cleanBaseSKU } = require('../../catalog/sku.js');
 const { auditOpticalLinkEndpoints } = require('../../aspects/networking_ocp.js');
+const { resolveManifestForKey } = require('../../rules/product_manifest_loader.js');
 const { makeCheck } = require('./gate_check_builder.js');
 
 const RAIL_KIT_SKUS = new Set(['P69770-B21', 'P52341-B21', 'P26485-B21', 'P26487-B21', 'P52343-B21']);
 const RAIL_1U_SKUS = new Set(['P52343-B21']);
 const RAIL_2U_SKUS = new Set(['P69770-B21', 'P52341-B21', 'P26485-B21']);
 
+function _uHeightFromFormFactor(formFactor) {
+  const m = String(formFactor || '').match(/\b(\d+)\s*u\b/i);
+  if (m) return parseInt(m[1], 10);
+  if (/blade|compute module/i.test(String(formFactor || ''))) return 0;
+  return null;
+}
+
 function _detectChassisUHeight(parts) {
   for (const p of parts) {
+    const manifest = resolveManifestForKey(p.sku) || resolveManifestForKey(p.desc);
+    const fromManifest = _uHeightFromFormFactor(manifest?.formFactor);
+    if (fromManifest !== null) return fromManifest;
     const d = String(p.desc || '').toLowerCase();
     if (d.includes('dl360') || d.includes('1u cto') || d.includes('1u server')) return 1;
     if (d.includes('dl380') || d.includes('dl385') || d.includes('2u cto') || d.includes('2u server')) return 2;

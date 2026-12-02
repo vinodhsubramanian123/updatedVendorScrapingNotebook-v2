@@ -1,20 +1,44 @@
 import React, { useState, useEffect } from 'react';
+import { requestJson } from '../services/api.js';
 import { Radio, Info, X } from 'lucide-react';
 
+const CDP_STATUS_LABELS = {
+  READY: 'CDP Active',
+  STANDBY: 'CDP Standby',
+  AUTHENTICATING: 'CDP Auth',
+  NAVIGATING: 'Portal tab needed',
+  DISCONNECTED: 'CDP Offline',
+  CHECKING: 'Checking CDP'
+};
+
+function resolveBadgeLabel(status) {
+  if (status.status === 'READY' && status.vendor) return `${status.vendor} Portal Active`;
+  if (status.status === 'NAVIGATING' && status.noOpenTabs) return '0 browser tabs';
+  return CDP_STATUS_LABELS[status.status] || 'Status unavailable';
+}
+
+function resolveTargetDisplay(status) {
+  if (status.url) return status.url;
+  if (status.activeTabUrl) return `Non-portal tab: ${status.activeTabUrl}`;
+  if (status.noOpenTabs) return '0 browser tabs open (Chrome running in background)';
+  return 'No active vendor portal tab';
+}
+
 export default function CdpHealthBadge() {
-  const [status, setStatus] = useState({ online: false, activeSession: false, target: null });
+  const [status, setStatus] = useState({ status: 'CHECKING' });
   const [showPopover, setShowPopover] = useState(false);
   const [sessionInfo, setSessionInfo] = useState(null);
   const [loadingObs, setLoadingObs] = useState(false);
+  const [launchingPortal, setLaunchingPortal] = useState(false);
+  const [launchNotice, setLaunchNotice] = useState('');
 
-  const fetchStatus = async (signal) => {
+  const fetchStatus = async (signal, refresh = false) => {
     try {
-      const res = await fetch('/api/cdp-status', { signal });
-      const data = await res.json();
+      const data = await requestJson(refresh ? '/api/cdp-status?refresh=1' : '/api/cdp-status', { signal });
       if (!signal?.aborted) setStatus(data);
     } catch (e) {
       if (e?.name === 'AbortError' || signal?.aborted) return;
-      setStatus({ status: 'DISCONNECTED' });
+      setStatus({ status: 'UNAVAILABLE', message: e.message });
     }
   };
 
@@ -31,6 +55,7 @@ export default function CdpHealthBadge() {
   const handleOpenObservability = async () => {
     setShowPopover(true);
     setLoadingObs(true);
+    setLaunchNotice('');
     try {
       const res = await fetch('/api/session-observability');
       const data = await res.json();
@@ -39,6 +64,24 @@ export default function CdpHealthBadge() {
 setSessionInfo({ error: 'Failed to connect to CDP observability endpoint' });
     }
     setLoadingObs(false);
+  };
+
+  const handleOpenPortalWindow = async () => {
+    setLaunchingPortal(true);
+    setLaunchNotice('Opening portal window...');
+    try {
+      const data = await requestJson('/api/launch-browser', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ensurePortalTab: true })
+      });
+      setLaunchNotice(data.message || 'Portal window opened');
+      await fetchStatus(undefined, true);
+    } catch (e) {
+      setLaunchNotice(e.message || 'Failed to open portal window');
+    } finally {
+      setLaunchingPortal(false);
+    }
   };
 
   return (
@@ -58,15 +101,7 @@ setSessionInfo({ error: 'Failed to connect to CDP observability endpoint' });
       >
         <Radio className={`w-3 h-3 shrink-0 ${status.status === 'READY' ? 'animate-pulse text-emerald-600' : 'text-slate-500'}`} />
         <span>
-          {status.status === 'READY'
-            ? 'CDP Active'
-            : status.status === 'STANDBY'
-            ? 'CDP Standby'
-            : status.status === 'AUTHENTICATING'
-            ? 'CDP Auth'
-            : status.status === 'NAVIGATING'
-            ? 'DOM Ready'
-            : 'CDP Offline'}
+          {resolveBadgeLabel(status)}
         </span>
       </button>
 
@@ -98,11 +133,31 @@ setSessionInfo({ error: 'Failed to connect to CDP observability endpoint' });
               return (
                 <div className="text-xs space-y-2.5 text-slate-600">
                   <div>
-                    <span className="font-semibold text-slate-800">CDP Target URL:</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-800">CDP Target URL:</span>
+                      {status.vendor && (
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                          {status.vendor}{status.portalName ? ` · ${status.portalName}` : ''}
+                        </span>
+                      )}
+                    </div>
                     <p className="mono text-[10px] break-all bg-slate-50 p-1.5 rounded border border-slate-100 mt-1">
-                      {status.target?.url || 'No active OCA page'}
+                      {resolveTargetDisplay(status)}
                     </p>
                   </div>
+                  {status.status !== 'READY' && (
+                    <div className="space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={handleOpenPortalWindow}
+                        disabled={launchingPortal}
+                        className="w-full btn-primary justify-center text-[11px] py-1.5"
+                      >
+                        {launchingPortal ? 'Opening Portal Window...' : 'Open Portal Window'}
+                      </button>
+                      {launchNotice && <p role="status" className="text-[10px] text-slate-600">{launchNotice}</p>}
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
                     <div className="bg-slate-50 p-2 rounded">
                       <span className="text-slate-400 block text-[9px] uppercase font-bold">Portfolio Intelligence</span>
@@ -118,7 +173,7 @@ setSessionInfo({ error: 'Failed to connect to CDP observability endpoint' });
                     </div>
                     <div className="bg-slate-50 p-2 rounded">
                       <span className="text-slate-400 block text-[9px] uppercase font-bold">CDP Debugger</span>
-                      <span className="font-bold text-blue-600">Port 9222</span>
+                      <span className="font-bold text-blue-600">{status.port ? `Port ${status.port}` : 'Unknown'}</span>
                     </div>
                   </div>
                   <div className="flex justify-between border-t border-slate-100 pt-2 text-[10px]">

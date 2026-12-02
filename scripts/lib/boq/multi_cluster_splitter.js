@@ -750,6 +750,49 @@ const QUALIFYING_COM_ONEVIEW_SKUS = new Set([
  *    for all compatible NPI CTO models on Gen11 and Gen12 ProLiant platforms.
  * 2. Dedicated per-cluster hardware support line items (Tech Care Basic) and proportional service credits.
  */
+function _matchesSupportSkuOrTechCare(item, manifestFamilySku) {
+  const clean = cleanBaseSKU(item?.sku);
+  return Boolean(
+    (manifestFamilySku && clean.startsWith(manifestFamilySku.slice(0, 7))) ||
+    /^HU4B2A3/i.test(clean) ||
+    item?.category === 'Support Services' ||
+    /tech care/i.test(item?.description || '')
+  );
+}
+
+function _injectClusterSupportServices(cluster, mult, rawItems, detectedChassis) {
+  const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
+  const manifest = resolveManifestForKey(detectedChassis?.id || detectedChassis?.model);
+  const manifestSupportSku = manifest?.defaultSupportPolicy?.hardwareSupportSku || null;
+  const manifestFamilySku = manifestSupportSku ? cleanBaseSKU(manifestSupportSku) : null;
+
+  const hasSupportService = (cluster.items || []).some(ci => _matchesSupportSkuOrTechCare(ci, manifestFamilySku));
+  const rawSupportItem = (rawItems || []).find(r => _matchesSupportSkuOrTechCare(r, manifestFamilySku));
+  if (!rawSupportItem || hasSupportService) return;
+
+  const resolvedBaseSupportSku = rawSupportItem.sku || manifestFamilySku || null;
+  if (resolvedBaseSupportSku) {
+    cluster.items.push({
+      sku: resolvedBaseSupportSku,
+      description: rawSupportItem.description || 'Hardware Support Service',
+      quantity: 1,
+      totalQuantity: 1,
+      category: 'Support Services',
+      policyMandated: true
+    });
+  }
+  if (manifestSupportSku) {
+    cluster.items.push({
+      sku: manifestSupportSku,
+      description: `HPE ${detectedChassis.model || 'ProLiant'} Support`,
+      quantity: 1,
+      totalQuantity: mult,
+      category: 'Support Services',
+      policyMandated: true
+    });
+  }
+}
+
 function applyClusterManagementAndSupportPolicy(cluster, mult, rawItems, detectedChassis) {
   const isGen11Or12 = detectedChassis && (
     detectedChassis.gen === 'Gen11' ||
@@ -781,32 +824,7 @@ function applyClusterManagementAndSupportPolicy(cluster, mult, rawItems, detecte
     cluster.policyAdvisories.push('CLIC Rule 81322276: Injected R7A11AAE (1 per server) to avoid Process Control override block upon standalone quote export.');
   }
 
-  // 2. Hardware Support Check (INV-179 Proportional Support)
-  const hasSupportService = (cluster.items || []).some(ci =>
-    /^HU4B2A3/i.test(cleanBaseSKU(ci.sku)) ||
-    ci.category === 'Support Services' ||
-    /tech care/i.test(ci.description || '')
-  );
-
-  const rawSupportItem = (rawItems || []).find(r => /^HU4B2A3/i.test(cleanBaseSKU(r.sku)) || /tech care/i.test(r.description || ''));
-  if (rawSupportItem && !hasSupportService) {
-    cluster.items.push({
-      sku: rawSupportItem.sku || 'HU4B2A3',
-      description: rawSupportItem.description || 'HPE 3Y Tech Care Basic Service',
-      quantity: 1,
-      totalQuantity: 1,
-      category: 'Support Services',
-      policyMandated: true
-    });
-    cluster.items.push({
-      sku: 'HU4B2A30C4V',
-      description: `HPE ${detectedChassis.model || 'ProLiant'} Support`,
-      quantity: 1,
-      totalQuantity: mult,
-      category: 'Support Services',
-      policyMandated: true
-    });
-  }
+  _injectClusterSupportServices(cluster, mult, rawItems, detectedChassis);
 }
 
 function resolveCatalogDataForItems(rawItems, options = {}) {
@@ -881,7 +899,7 @@ function _detectChassisAndHardwareEnvironment(rawItems, options) {
   );
 
   const detectedChassis = detectChassisVariant(rawItems);
-  const resolvedBaseSku = detectedChassis.baseSku || 'P52534-B21';
+  const resolvedBaseSku = detectedChassis.baseSku || null;
   const resolvedChassisDesc = detectedChassis.model
     ? `HPE ${detectedChassis.model} Configure-to-order Server`
     : 'HPE ProLiant Configure-to-order Server';

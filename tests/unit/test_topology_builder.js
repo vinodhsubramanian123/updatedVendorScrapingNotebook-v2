@@ -58,9 +58,9 @@ async function runTests() {
   assert.strictEqual(getSubsystemForSku({ description: 'Installation Service' }), 'SERVICES');
 
   // Edge cases and Fallback matches
-  assert.strictEqual(getSubsystemForSku({}), 'STORAGE');
-  assert.strictEqual(getSubsystemForSku({ category: 'Unknown', description: 'Random item' }), 'STORAGE');
-  assert.strictEqual(getSubsystemForSku({ category: null, description: undefined }), 'STORAGE');
+  assert.strictEqual(getSubsystemForSku({}), 'COMPUTE');
+  assert.strictEqual(getSubsystemForSku({ category: 'Unknown', description: 'Random item' }), 'COMPUTE');
+  assert.strictEqual(getSubsystemForSku({ category: null, description: undefined }), 'COMPUTE');
   assert.strictEqual(getSubsystemForSku({ description: 'xEoN' }), 'COMPUTE');
 
   console.log('  ✅ Subsystem branches mapped correctly.');
@@ -101,9 +101,7 @@ async function runTests() {
   const synergyResult = identifySubProducts([
     { sku: 'SKU1', description: 'Random Item', category: 'Accessory' }
   ], 'Synergy');
-  assert.strictEqual(synergyResult.length, 2, 'Should return 2 hardcoded sub-products for Synergy');
-  assert.strictEqual(synergyResult[0].sku, 'SY480-GEN11');
-  assert.strictEqual(synergyResult[1].sku, 'SY100Gb_F32_Module');
+  assert.strictEqual(synergyResult.length, 0, 'Must not fabricate synthetic sub-products for Synergy when BOM lacks them');
 
   console.log('  ✅ identifySubProducts edge cases verified.');
 

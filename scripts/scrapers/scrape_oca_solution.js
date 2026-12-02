@@ -362,36 +362,40 @@ function resolveExpectedProductIdentity(targetChassisQuery, notebookConfig, vend
   return expectedIdentity;
 }
 
-function resolveBaseSkuForProduct(meta, chassisDiscovery, profile) {
-  let baseSku = null;
+function _matchByFamMap(byFam, cleanNorm) {
+  for (const [k, grp] of Object.entries(byFam || {})) {
+    const normKey = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const normModel = (grp.modelFamily || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if ((normKey && cleanNorm.includes(normKey)) || (normModel && cleanNorm.includes(normModel))) {
+      const first = Object.keys(grp.skus || {})[0];
+      if (first) return first;
+    }
+  }
+  return null;
+}
+
+function _matchByDirectSkuMap(bySkus, meta, cleanNorm) {
+  for (const [skuId, info] of Object.entries(bySkus || {})) {
+    const normModel = (info.model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const famMatch = (info.family || '').toLowerCase() === (meta?.family || '').toLowerCase();
+    const genMatch = (info.gen || '').toLowerCase() === (meta?.gen || '').toLowerCase();
+    if (famMatch && genMatch && normModel && cleanNorm.includes(normModel)) return skuId;
+  }
+  return null;
+}
+
+function _lookupBaseSkuInChassisMap(meta) {
   try {
     const cmap = JSON.parse(fs.readFileSync(path.join(__dirname, '../config/chassis_map.json'), 'utf8'));
-    const byFam = cmap.chassis_base_skus_by_family_gen || {};
     const cleanNorm = (meta.cleanName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    for (const [k, grp] of Object.entries(byFam)) {
-      const normKey = k.toLowerCase().replace(/[^a-z0-9]/g, '');
-      const normModel = (grp.modelFamily || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      if ((normKey && cleanNorm.includes(normKey)) || (normModel && cleanNorm.includes(normModel))) {
-        const first = Object.keys(grp.skus || {})[0];
-        if (first) { baseSku = first; break; }
-      }
-    }
-    if (!baseSku && cmap.chassis_base_skus) {
-      for (const [skuId, info] of Object.entries(cmap.chassis_base_skus)) {
-        const normModel = (info.model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const famMatch = (info.family || '').toLowerCase() === (meta?.family || '').toLowerCase();
-        const genMatch = (info.gen || '').toLowerCase() === (meta?.gen || '').toLowerCase();
-        if (famMatch && genMatch && normModel && cleanNorm.includes(normModel)) {
-          baseSku = skuId;
-          break;
-        }
-      }
-    }
+    return _matchByFamMap(cmap.chassis_base_skus_by_family_gen, cleanNorm) ||
+      _matchByDirectSkuMap(cmap.chassis_base_skus, meta, cleanNorm);
   } catch (_) {}
+  return null;
+}
 
-  if (!baseSku) {
-    baseSku = profile?.baseSku || meta?.baseSku || chassisDiscovery?.selectedSku || null;
-  }
+function resolveBaseSkuForProduct(meta, chassisDiscovery, profile) {
+  const baseSku = _lookupBaseSkuInChassisMap(meta) || profile?.baseSku || meta?.baseSku || chassisDiscovery?.selectedSku || null;
   if (!baseSku) {
     throw new Error(`[Guardrail INV-24/INV-25] Unable to dynamically resolve base chassis SKU for "${meta.cleanName}". Zero-hardcoding guardrail forbids falling back to another product generation.`);
   }
@@ -906,31 +910,7 @@ async function _appendBackplaneSelectorSkus(ws, tables, conditionalSkus, sendCom
   return probe.observedSelectors || [];
 }
 
-async function extractPageDomPayload(ws, meta, profile) {
-  const scrollThreshold = profile.scraping_tuning?.scrollHeightThreshold || 15000;
-  const targetTabsRegex = profile.scraping_tuning?.targetTabsRegex || "pointnext|services|support services|tech care|^bom$";
-
-  console.log(`\n--- STEP 4: Expanding Page Sections (Threshold: ${scrollThreshold}px) ---`);
-  emitProgress(4, 10, 'Section Expansion & Multi-Tab Reveal', 'in_progress', `Threshold: ${scrollThreshold}px`, {
-    stage: 'PAGE_EXPAND', percent: 45, category: meta.cleanName
-  });
-
-  const { metrics, menuTables, menuText, supplementalText } = await expandAndVerifyDomSections(ws, scrollThreshold, targetTabsRegex);
-  console.log(`✅ Expansion verified: ${metrics.tablesCount} tables, ${metrics.totalRows} rows — Rule #19 passed.`);
-
-  const { verifyScrapingStep, AtomicStepAnomalyError } = require('../lib/scraper/scraping_verifiability.js');
-  const step4Result = verifyScrapingStep(4, { tablesCount: metrics.tablesCount, scrollHeight: metrics.scrollHeight, totalRows: metrics.totalRows });
-  if (!step4Result.valid) {
-    throw new AtomicStepAnomalyError(4, step4Result.stage, step4Result.failure.assertionId, step4Result.failure.message, step4Result.failure);
-  }
-
-  console.log('\n--- STEP 5: Extracting DOM & Metadata ---');
-  emitProgress(5, 10, 'DOM Extraction & Tabular Row Scraping', 'in_progress', `${metrics.tablesCount} tables detected`, {
-    stage: 'DOM_EXTRACTION', percent: 60, itemsScraped: metrics.tablesCount, category: meta.cleanName
-  });
-
-  console.log('Extracting page text...');
-  const extractedText = await extractChunkedText(ws, 50000);
+function _mergeExtractedBodyText(extractedText, menuText, supplementalText) {
   let totalLen = extractedText.totalLen;
   let fullText = extractedText.fullText;
   if (menuText && menuText.length > fullText.length) {
@@ -948,26 +928,21 @@ async function extractPageDomPayload(ws, meta, profile) {
       totalLen = fullText.length;
     }
   }
-  console.log(`Extracted text: ${totalLen.toLocaleString()} chars`);
+  return { fullText, totalLen };
+}
 
-  const { tables, columnCoverage } = await _extractAndMergePageTables(ws, sendCommand, menuTables);
+function _buildAmbientConditionalItems(hidden, discovered) {
+  return hidden.filter(item => !discovered.has(item.sku)).map(item => ({
+    ...item,
+    conditionType: 'PORTAL_CONDITIONAL_VIEW',
+    operator: 'requires_selection',
+    thresholdDegC: null,
+    visibleAtDefaultC: false,
+    portalVerificationRequired: true
+  }));
+}
 
-  const tableDerivedText = deriveTextFromTables(tables);
-  let textExtractionMode = 'FULL_BODY_TEXT';
-  let outsideTableNotesCaptured = true;
-  if (fullText.length < 2000 || fullText.length < tableDerivedText.length * 0.1) {
-    console.warn(`⚠️  Reactive body text collapsed (${fullText.length} chars); using ${tableDerivedText.length.toLocaleString()} chars reconstructed losslessly from extracted table rows.`);
-    fullText = tableDerivedText;
-    totalLen = fullText.length;
-    textExtractionMode = 'TABLE_RECONSTRUCTED_FALLBACK';
-    outsideTableNotesCaptured = false;
-  }
-
-  console.log('Extracting DOM section headers (landmarks)...');
-  const sections = await extractSectionHeaders(ws);
-  console.log(`Extracted ${sections.length} DOM section headers.`);
-
-  console.log('\nRunning conditional SKU visibility sweep (ambient temperature gates)...');
+async function _runConditionalVisibilityAndBomPriceSweep(ws, tables) {
   let conditionalSkus = [];
   let backplaneSelectors = [];
   try {
@@ -979,48 +954,58 @@ async function extractPageDomPayload(ws, meta, profile) {
         const key = JSON.stringify(table);
         if (!seenTables.has(key)) { tables.push(table); seenTables.add(key); }
       }
-    });
-    const discovered = new Set(conditionalSkus.map(item => item.sku));
-    conditionalSkus.push(...hidden.filter(item => !discovered.has(item.sku)).map(item => ({
-      ...item,
-      conditionType: 'PORTAL_CONDITIONAL_VIEW',
-      operator: 'requires_selection',
-      thresholdDegC: null,
-      visibleAtDefaultC: false,
-      portalVerificationRequired: true
-    })));
+    }, { restoreMenu: () => restoreAmbientCatalogMenu(ws) });
+    conditionalSkus.push(..._buildAmbientConditionalItems(hidden, new Set(conditionalSkus.map(i => i.sku))));
     backplaneSelectors = await _appendBackplaneSelectorSkus(ws, tables, conditionalSkus, sendCommand, expandSections);
-    if (conditionalSkus.length > 0) {
-      console.log(`  🔍 Discovered ${conditionalSkus.length} conditionally-gated SKU(s):`);
-      for (const cs of conditionalSkus) {
-        if (cs.conditionType === 'AMBIENT_GATE' && cs.thresholdDegC !== null) {
-          console.log(`     • ${cs.sku} — AMBIENT_GATE ${cs.operator} ${cs.thresholdDegC}°C`);
-        } else {
-          const detail = cs.ruleContext || cs.evidence || cs.operator || 'requires_selection';
-          console.log(`     • ${cs.sku} — ${cs.conditionType} [${detail}]`);
-        }
-      }
-    } else {
-      console.log('  ✅ No conditional or gated SKUs detected.');
-    }
   } catch (sweepErr) {
     throw new Error(`Conditional discovery failed; staging cannot be promoted: ${sweepErr.message}`);
   }
 
   const { unavailableRules = [], unavailableSkus = [] } = await sweepUnavailableDomRules(ws, sendCommand);
-
   let bomBasePrices = [];
   try {
-    const { extractBomBasePricesFromActiveTab } = require('../lib/scraper/bom_base_price.js');
-    bomBasePrices = await extractBomBasePricesFromActiveTab(ws, sendCommand);
-    if (bomBasePrices.length > 0) {
-      const top = bomBasePrices.find(r => r.isTopLevel && r.priceVerified);
-      if (top) console.log(`  💰 Verified live BOM price for ${top.sku}: $${top.unitPriceUsd} (${top.lifecycleStatus})`);
-    }
+    bomBasePrices = await require('../lib/scraper/bom_base_price.js').extractBomBasePricesFromActiveTab(ws, sendCommand);
   } catch (bomErr) {
     console.warn(`  ⚠️  BOM base price extraction skipped: ${bomErr.message}`);
   }
+  return { conditionalSkus, backplaneSelectors, unavailableRules, unavailableSkus, bomBasePrices };
+}
 
+async function extractPageDomPayload(ws, meta, profile) {
+  const scrollThreshold = profile.scraping_tuning?.scrollHeightThreshold || 15000;
+  const targetTabsRegex = profile.scraping_tuning?.targetTabsRegex || "pointnext|services|support services|tech care|^bom$";
+
+  emitProgress(4, 10, 'Section Expansion & Multi-Tab Reveal', 'in_progress', `Threshold: ${scrollThreshold}px`, {
+    stage: 'PAGE_EXPAND', percent: 45, category: meta.cleanName
+  });
+  const { metrics, menuTables, menuText, supplementalText } = await expandAndVerifyDomSections(ws, scrollThreshold, targetTabsRegex);
+
+  const { verifyScrapingStep, AtomicStepAnomalyError } = require('../lib/scraper/scraping_verifiability.js');
+  const step4Result = verifyScrapingStep(4, { tablesCount: metrics.tablesCount, scrollHeight: metrics.scrollHeight, totalRows: metrics.totalRows });
+  if (!step4Result.valid) {
+    throw new AtomicStepAnomalyError(4, step4Result.stage, step4Result.failure.assertionId, step4Result.failure.message, step4Result.failure);
+  }
+
+  emitProgress(5, 10, 'DOM Extraction & Tabular Row Scraping', 'in_progress', `${metrics.tablesCount} tables detected`, {
+    stage: 'DOM_EXTRACTION', percent: 60, itemsScraped: metrics.tablesCount, category: meta.cleanName
+  });
+
+  const extractedText = await extractChunkedText(ws, 50000);
+  let { fullText, totalLen } = _mergeExtractedBodyText(extractedText, menuText, supplementalText);
+  const { tables, columnCoverage } = await _extractAndMergePageTables(ws, sendCommand, menuTables);
+
+  const tableDerivedText = deriveTextFromTables(tables);
+  let textExtractionMode = 'FULL_BODY_TEXT';
+  let outsideTableNotesCaptured = true;
+  if (fullText.length < 2000 || fullText.length < tableDerivedText.length * 0.1) {
+    fullText = tableDerivedText;
+    totalLen = fullText.length;
+    textExtractionMode = 'TABLE_RECONSTRUCTED_FALLBACK';
+    outsideTableNotesCaptured = false;
+  }
+
+  const sections = await extractSectionHeaders(ws);
+  const sweep = await _runConditionalVisibilityAndBomPriceSweep(ws, tables);
   const step5Result = verifyScrapingStep(5, { textLength: totalLen, rowsCount: tables.length });
   if (!step5Result.valid) {
     throw new AtomicStepAnomalyError(5, step5Result.stage, step5Result.failure.assertionId, step5Result.failure.message, step5Result.failure);
@@ -1035,16 +1020,19 @@ async function extractPageDomPayload(ws, meta, profile) {
     fullText,
     tables,
     sections,
-    conditionalSkus,
-    backplaneSelectors,
-    bomBasePrices,
-    unavailableRules,
-    unavailableSkus,
+    ...sweep,
     textExtractionMode,
     outsideTableNotesCaptured,
     step4Result,
     step5Result
   };
+}
+
+async function restoreAmbientCatalogMenu(ws) {
+  const cdp = require('../lib/scraper/cdp.js');
+  const { selectCatalogTab } = require('../lib/scraper/catalog_tab_capture.js');
+  console.log('  [AMBIENT] Reopening the hardware Menu for ambient state readback.');
+  await selectCatalogTab(ws, '#extended_overview_menu', cdp);
 }
 
 async function _extractAndMergePageTables(ws, sendCommand, menuTables) {

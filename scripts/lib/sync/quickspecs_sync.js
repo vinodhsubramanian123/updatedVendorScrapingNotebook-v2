@@ -165,18 +165,20 @@ function computePdfFingerprint(filePath) {
  * @returns {string|null}
  */
 function findLocalQuickSpecsPdf(chassisName) {
-  const possiblePaths = [
-    path.join(OUTPUTS_ROOT, 'ProLiant', 'Gen11', 'DL380_Gen11', `HPE_${chassisName}_QuickSpecs.pdf`),
-    path.join(OUTPUTS_ROOT, 'ProLiant', 'Gen12', 'DL380_Gen12', `HPE_${chassisName}_QuickSpecs.pdf`),
-    path.join(OUTPUTS_ROOT, 'ProLiant', 'Gen11', chassisName, `HPE_${chassisName}_QuickSpecs.pdf`),
-    path.join(OUTPUTS_ROOT, 'ProLiant', 'Gen12', chassisName, `HPE_${chassisName}_QuickSpecs.pdf`)
+  let manifest = null;
+  try { manifest = require('../rules/product_manifest_loader.js').resolveManifestForKey(chassisName); } catch (_) {}
+  const famDir = manifest?.family ? manifest.family.replace(/\s+/g, '') : null;
+  const genDir = manifest?.generation || null;
+  const candidatePaths = [
+    ...(famDir && genDir ? [path.join(OUTPUTS_ROOT, famDir, genDir, chassisName, `HPE_${chassisName}_QuickSpecs.pdf`)] : []),
+    path.join(OUTPUTS_ROOT, chassisName, `HPE_${chassisName}_QuickSpecs.pdf`)
   ];
 
-  for (const p of possiblePaths) {
+  for (const p of candidatePaths) {
     if (fs.existsSync(p)) return p;
   }
 
-  // Scan outputs directory for any matching PDF
+  // Scan outputs directory dynamically for any matching QuickSpecs PDF
   function scan(dir) {
     if (!fs.existsSync(dir)) return null;
     const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -255,12 +257,17 @@ function _resolveNotebookTarget(chassisName, options) {
     (typeof notebookEntry === 'object' ? notebookEntry?.notebookId : notebookEntry) ||
     null;
 
+  let manifest = null;
+  try { manifest = require('../rules/product_manifest_loader.js').resolveManifestForKey(chassisName); } catch (_) {}
+  const docIdFromCfg = (typeof notebookEntry === 'object' && notebookEntry?.quickspecsDocId) || manifest?.quickspecsDocId || null;
   const productSpec = KNOWN_QUICKSPECS_DOC_MAP[chassisName] || {
-    docId: null,
-    docIdPattern: new RegExp(chassisName.replace(/_/g, '.*'), 'i'),
+    docId: docIdFromCfg,
+    docIdPattern: docIdFromCfg ? new RegExp(docIdFromCfg.replace(/enw$/i, ''), 'i') : new RegExp(chassisName.replace(/_/g, '.*'), 'i'),
     titlePattern: new RegExp(chassisName.replace(/_/g, '.*'), 'i'),
     blockedPattern: null,
-    productName: chassisName
+    productName: manifest?.productId ? `${manifest.vendor || 'HPE'} ${manifest.family || ''} ${chassisName.replace(/_/g, ' ')}`.trim() : chassisName,
+    expectedFamily: manifest?.family || null,
+    expectedGen: manifest?.generation || null
   };
 
   return { notebookId, productSpec };

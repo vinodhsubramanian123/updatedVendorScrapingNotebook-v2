@@ -10,6 +10,8 @@
  * - Lenovo (Lenovo Data Center Solution Configurator DCSC)
  */
 
+const fs = require('fs');
+const path = require('path');
 const { navigateToOCAChassis, discoverChassisCandidates: discoverHpeCandidates } = require('./navigate_oca.js');
 const { navigateToDellChassis, discoverDellChassisCandidates } = require('./navigate_dell.js');
 const logger = require('../system/pipeline_logger.js');
@@ -240,7 +242,10 @@ function inferVendor(productQuery = '', explicitVendor = '') {
 async function routeDiscoverCandidates(ws, query, options = {}) {
   const vendor = inferVendor(query, options.vendor);
   logger.info('VENDOR_ROUTER', `Routing chassis candidate discovery to [${vendor}] for query "${query}"`);
-
+  const custom = _findCustomPolicy(vendor);
+  if (custom && typeof custom.discoverCandidates === 'function') {
+    return custom.discoverCandidates(ws, query, options);
+  }
   switch (vendor) {
     case 'Dell':
       return discoverDellChassisCandidates(ws, query, options);
@@ -261,7 +266,10 @@ async function routeDiscoverCandidates(ws, query, options = {}) {
 async function routeNavigateChassis(ws, query, options = {}) {
   const vendor = inferVendor(query, options.vendor);
   logger.info('VENDOR_ROUTER', `Routing portal navigation to [${vendor}] for query "${query}"`);
-
+  const custom = _findCustomPolicy(vendor);
+  if (custom && typeof custom.navigateChassis === 'function') {
+    return custom.navigateChassis(ws, query, options);
+  }
   switch (vendor) {
     case 'Dell':
       return navigateToDellChassis(ws, query, options);
@@ -692,9 +700,30 @@ function getVendorPortalRegistry() {
   return registry;
 }
 
+function _readVendorPolicyHomeUrl(vendorKey) {
+  try {
+    const policyFile = path.resolve(__dirname, '..', '..', 'config', 'vendors', String(vendorKey || '').toLowerCase(), 'policy.json');
+    if (!fs.existsSync(policyFile)) return null;
+    const parsed = JSON.parse(fs.readFileSync(policyFile, 'utf8'));
+    return parsed?.portalConfig?.portalHomeUrl || null;
+  } catch {
+    return null;
+  }
+}
+
 function getVendorPortalPolicy(vendor = 'HPE') {
   const norm = inferVendor('', vendor);
-  return _findCustomPolicy(norm) || VENDOR_PORTAL_POLICIES[norm] || VENDOR_PORTAL_POLICIES.HPE;
+  return _findCustomPolicy(norm) || VENDOR_PORTAL_POLICIES[norm] || null;
+}
+
+function resolveVendorPortalLaunchUrl(vendor = '', product = '') {
+  const targetVendor = (vendor || product) ? inferVendor(product, vendor) : 'HPE';
+  const custom = _findCustomPolicy(targetVendor);
+  if (custom?.portalUrl || custom?.anchorTabUrl) return custom.portalUrl || custom.anchorTabUrl;
+  const manifestUrl = _readVendorPolicyHomeUrl(targetVendor);
+  if (manifestUrl) return manifestUrl;
+  const builtin = VENDOR_PORTAL_POLICIES[targetVendor];
+  return builtin?.anchorTabUrl || builtin?.portalUrl || null;
 }
 
 function _matchPolicyByPortalUrl(portalUrl = '') {
@@ -778,6 +807,7 @@ module.exports = {
   clearCustomVendorPolicies,
   getVendorPortalRegistry,
   resolvePortalSessionPolicy,
+  resolveVendorPortalLaunchUrl,
   getVendorPortalPolicy,
   inferVendor,
   getVendorCredentials,

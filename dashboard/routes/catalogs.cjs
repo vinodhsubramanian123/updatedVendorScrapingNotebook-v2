@@ -31,7 +31,7 @@ const { execFile } = require('child_process');
 
 const { assertSafePath, OUTPUTS_DIR } = require('../services/pathGuard.cjs');
 const { sendErrorResponse } = require('../services/errorHandler.cjs');
-const { classifyCdpPages } = require('../../scripts/lib/scraper/cdp.js');
+const { classifyCdpPages, getCdpPort } = require('../../scripts/lib/scraper/cdp.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -464,28 +464,26 @@ router.get('/sku-version-audit', (req, res) => {
   } catch (err) { res.status(err.message.startsWith('HTTP 403') ? 403 : 500).json({ error: err.message }); }
 });
 
-function _buildCdpPortConflictPayload(httpStatus, outputsDir) {
+function _buildCdpPortConflictPayload(httpStatus, outputsDir, port) {
   const hasOutputs = fs.existsSync(outputsDir) && fs.readdirSync(outputsDir).length > 0;
-  const warning = `Port 9222 has a non-CDP listener responder (HTTP ${httpStatus}). Close conflicting processes (e.g. background msedge.exe) bound to port 9222 so Chrome CDP can bind.`;
+  const warning = `Port ${port} returned HTTP ${httpStatus} instead of a Chrome CDP response.`;
   return {
     status: 'STANDBY',
-    message: hasOutputs
-      ? 'DOM Cache Ready (Offline Catalog Mode — Port 9222 non-CDP listener conflict)'
-      : warning,
+    message: warning,
     ...(hasOutputs ? { mode: 'OFFLINE_CACHE' } : {}),
     portConflict: true,
     httpStatus,
     warning,
     remediation: warning,
-    error: `HTTP ${httpStatus} non-CDP listener responder on port 9222`
+    error: warning
   };
 }
 
-async function _probeCdpStatusUncached() {
+async function _probeCdpStatusUncached(port) {
   try {
-    const response = await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(1500) });
+    const response = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(1500) });
     if (!response.ok) {
-      return _buildCdpPortConflictPayload(response.status, OUTPUTS_DIR);
+      return _buildCdpPortConflictPayload(response.status, OUTPUTS_DIR, port);
     }
     const targets = await response.json();
     return classifyCdpPages(targets.filter(t => t.type === 'page'));
@@ -501,11 +499,13 @@ router.get('/cdp-status', async (req, res) => {
   if (require('../../scripts/lib/system/policy_resolver.js').isTruthyFlag(process.env.OFFLINE_MODE)) {
     return res.json({ status: 'STANDBY', mode: 'OFFLINE_CACHE', portConflict: false, message: 'Offline catalog mode' });
   }
-  if (_cdpStatusCache.data && (Date.now() - _cdpStatusCache.ts) < 3000) {
+  const port = getCdpPort();
+  if (req.query?.refresh !== '1' && _cdpStatusCache.data?.port === port && (Date.now() - _cdpStatusCache.ts) < 3000) {
     return res.json(_cdpStatusCache.data);
   }
   if (!_cdpStatusCache.pending) {
-    _cdpStatusCache.pending = _probeCdpStatusUncached().then(data => {
+    _cdpStatusCache.pending = _probeCdpStatusUncached(port).then(result => {
+      const data = { ...result, port };
       _cdpStatusCache = { ts: Date.now(), data, pending: null };
       return data;
     });

@@ -33,6 +33,12 @@ const MAX_IMAGE_SIZE_BYTES = 25 * 1024 * 1024; // 25 MB max
  * @param {object} [options] Optional parameters
  * @returns {Promise<{ text: string, lineCount: number, detectedSkus: string[], isOcrProcessed: boolean, logs: string[] }>}
  */
+function _extractDetectedSkusFromOcr(extractedText, options) {
+  const { isValidVendorSku } = require('../adapters/adapter_registry.js');
+  const skuMatches = Array.from(extractedText.matchAll(/\b([A-Z0-9]{2,8}-[A-Z0-9]{2,6}|[A-Z0-9]{6,8}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b/gi)).map(m => m[1]);
+  return Array.from(new Set(skuMatches.filter(s => isValidVendorSku(s, options?.vendor || null))));
+}
+
 async function performGeminiOcr(filePath, options = {}) {
   const logger = require('../system/pipeline_logger.js');
   const logs = [];
@@ -143,10 +149,7 @@ CRITICAL EXTRACTION RULES:
     const extractedText = response.text ? response.text.trim() : '';
     const lines = extractedText.split('\n').filter(l => l.trim().length > 0);
 
-    // Extract all valid SKUs detected in extracted OCR text (GAP-31 FIX: broadened to match 6-char, AAE, and service SKUs)
-    const skuMatches = Array.from(extractedText.matchAll(/\b([A-Z0-9]{3,8}-[A-Z0-9]{2,4}|[A-Z0-9]{6}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b/gi)).map(m => m[1]);
-    const { isValidHpeSKU } = require('../catalog/sku.js');
-    const detectedSkus = Array.from(new Set(skuMatches.filter(isValidHpeSKU)));
+    const detectedSkus = _extractDetectedSkusFromOcr(extractedText, options);
 
     log(`✅ Successfully extracted ${lines.length} lines and ${detectedSkus.length} unique SKU(s) via Gemini OCR.`);
 

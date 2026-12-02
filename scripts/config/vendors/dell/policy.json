@@ -13,6 +13,14 @@
     "rulesEngine": "Dell Solutions Configurator"
   },
   "domains": ["server", "storage", "networking"],
+  "portalConfig": {
+    "portalHomeUrl": "https://www.dell.com/premier",
+    "configuratorUrlPatterns": ["premier.dell.com", "dell.com/premier", "dsa.dell.com"],
+    "loginUrlPatterns": ["dell.com/identity", "signin.dell.com"],
+    "staleSessionPatterns": ["/logout", "session_expired"],
+    "solutionRootPatterns": ["osc", "configurator"],
+    "automationSupport": "ASSISTED_DOM"
+  },
   "evidenceLimits": [
     "Dell technical guides provide specification evidence, not live partner portal receipt.",
     "Live portal scraping or automated ordering not claimed for Dell platforms."

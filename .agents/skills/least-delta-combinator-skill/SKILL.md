@@ -66,7 +66,7 @@ The engine operates through 4 sequential steps:
   - `THERMAL_POWER_CASCADE`: High-TDP CPU forcing liquid cooling or high-RPM fans.
 
 ### 2. Formulating the Clean Functional Alternative
-- Queries `catalog.json` for a direct replacement that natively satisfies the customer's requirement without external companion hardware:
+- Queries `*_Catalog.json` for a direct replacement that natively satisfies the customer's requirement without external companion hardware:
   - *Example*: Replaces 8-port controller (`MR408i-o` / `MR216i-p`) with **16-port Tri-Mode controller (`MR416i-o` `P47781-B21` or `MR416i-p` `P47777-B21`)**.
 
 ### 3. Cascading Dependency Pruning

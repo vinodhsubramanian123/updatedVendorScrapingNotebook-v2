@@ -402,6 +402,23 @@ function _extractOwnershipEntries(parts, activeColumnMap) {
   return Object.fromEntries(entries);
 }
 
+function _optionalColumnIndex(activeColumnMap, key) {
+  return activeColumnMap?.[key] !== undefined ? activeColumnMap[key] : -1;
+}
+
+function _optionalTrimmedCell(parts, activeColumnMap, key) {
+  const idx = activeColumnMap?.[key];
+  return idx !== undefined && idx !== -1 ? String(parts[idx] || '').trim() : null;
+}
+
+function _isFioModifierCompanionRow(rawSkuPart, rawDescPart, unitPriceUsd, isConfirmedZeroPrice) {
+  return Boolean(
+    (/\b(?:0D1|B19|0D2)\b/i.test(rawSkuPart) || rawDescPart.trim().toLowerCase() === 'factory integrated') &&
+    (!unitPriceUsd || unitPriceUsd === 0) &&
+    !isConfirmedZeroPrice
+  );
+}
+
 /**
  * Extracts SKU, quantity, description, and price from a structured delimited row.
  */
@@ -414,32 +431,23 @@ function extractStructuredSkuRow(parts, activeColumnMap) {
   const cleanSku = lookupSku(rawSkuPart);
   if (!cleanSku || !isValidCandidateSku(cleanSku, activeColumnMap)) return null;
 
-  const descIndex = activeColumnMap?.desc !== undefined ? activeColumnMap.desc : -1;
-  const qtyIndex = activeColumnMap?.qty !== undefined ? activeColumnMap.qty : -1;
-  const priceIndex = activeColumnMap?.price !== undefined ? activeColumnMap.price : -1;
+  const descIndex = _optionalColumnIndex(activeColumnMap, 'desc');
+  const qtyIndex = _optionalColumnIndex(activeColumnMap, 'qty');
+  const priceIndex = _optionalColumnIndex(activeColumnMap, 'price');
 
   const lineQty = _resolveQuantityColumn(parts, qtyIndex, skuIndex, descIndex, priceIndex);
   const rawDescPart = _resolveDescriptionColumn(parts, descIndex, skuIndex);
 
-  let isConfirmedZeroPrice = _resolveConfirmedZero(parts, activeColumnMap);
-  const priceResult = _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, isConfirmedZeroPrice);
-  const unitPriceUsd = priceResult.unitPriceUsd;
-  isConfirmedZeroPrice = priceResult.isConfirmedZeroPrice;
+  const priceResult = _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, _resolveConfirmedZero(parts, activeColumnMap));
+  const { unitPriceUsd, isConfirmedZeroPrice } = priceResult;
 
   const isFioLine = rawSkuPart.includes('0D1') || rawSkuPart.includes('B19') || rawDescPart.toLowerCase().includes('factory integrated');
   const optionId = _resolveOptionId(parts, activeColumnMap, cleanSku);
-
-  const rawLeadTime = activeColumnMap?.leadTime !== undefined && activeColumnMap.leadTime !== -1
-    ? String(parts[activeColumnMap.leadTime] || '').trim() : null;
-  const rawClicStatus = activeColumnMap?.clicStatus !== undefined && activeColumnMap.clicStatus !== -1
-    ? String(parts[activeColumnMap.clicStatus] || '').trim() : null;
+  const rawLeadTime = _optionalTrimmedCell(parts, activeColumnMap, 'leadTime');
+  const rawClicStatus = _optionalTrimmedCell(parts, activeColumnMap, 'clicStatus');
 
   const lifecycle = classifyLifecycleState(parts[activeColumnMap?.lifecycleStatus] || rawClicStatus, undefined, rawSkuPart, rawDescPart);
-  const isFioModifierCompanion = Boolean(
-    (/\b(?:0D1|B19|0D2)\b/i.test(rawSkuPart) || rawDescPart.trim().toLowerCase() === 'factory integrated') &&
-    (!unitPriceUsd || unitPriceUsd === 0) &&
-    !isConfirmedZeroPrice
-  );
+  const isFioModifierCompanion = _isFioModifierCompanionRow(rawSkuPart, rawDescPart, unitPriceUsd, isConfirmedZeroPrice);
 
   return {
     ..._extractOwnershipEntries(parts, activeColumnMap),

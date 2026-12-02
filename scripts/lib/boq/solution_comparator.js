@@ -14,6 +14,7 @@
  */
 
 const { listAllCatalogs, getChassisMap, matchAlletraMpProducts } = require('../catalog/catalog_discovery.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 const { resolveCatalogQueryScope } = require('../catalog/catalog_query_engine.js');
 const { evaluateBOQMultiAspect } = require('./boq_evaluator.js');
 const {
@@ -51,26 +52,57 @@ function _inferPillarFromId(catId, idLower) {
   return 'Server';
 }
 
+// Ordered first-match rules: [pattern, value]. Order preserves original precedence.
+const U_HEIGHT_RULES = [
+  [/dl380a/, 4], [/dl360|dl325|dl145/, 1], [/dl580|dl560/, 4], [/synergy/, 10]
+];
+const SOCKET_RULES = [[/dl145|dl325|dl345/i, 1], [/dl580/i, 4]];
+const BAY_RULES = [[/dl360/i, 10], [/dl145/i, 6]];
+const CHANNEL_RULES = [[/dl145/i, 6], [/dl385|dl325|dl345/i, 12]];
+
+function _firstRuleMatch(rules, text, fallback) {
+  const hit = rules.find(([re]) => re.test(text));
+  return hit ? hit[1] : fallback;
+}
+
+function _uHeightFromManifest(manifest) {
+  const m = String(manifest?.formFactor || '').match(/\b(\d+)\s*u\b/i);
+  if (m) return parseInt(m[1], 10);
+  if (/blade|compute module/i.test(String(manifest?.formFactor || ''))) return 0;
+  return null;
+}
+
+function _resolveManifestMetaOverrides(catId) {
+  const manifest = resolveManifestForKey(catId);
+  return {
+    manifest,
+    uHeight: _uHeightFromManifest(manifest),
+    sockets: Number(manifest?.maxSockets) || null,
+    bays: Number(manifest?.storageBays?.maxFrontSffBays) || null,
+    channels: Number(manifest?.memoryArchitecture?.channelsPerSocket) || null,
+    family: manifest?.family || null,
+    generation: manifest?.generation || null
+  };
+}
+
 function _inferPlatformMeta(cat, chassisMap) {
   const entry = chassisMap[cat.id] || {};
+  const ov = _resolveManifestMetaOverrides(cat.id);
   const idLower = String(cat.id || '').toLowerCase();
   const pillar = _inferPillarFromId(cat.id, idLower);
-  const genMatch = String(entry.gen || cat.gen || cat.id || '').match(/Gen\s*(\d+)/i);
-  const generation = genMatch ? `Gen${genMatch[1]}` : (entry.gen || cat.gen || null);
-  const defaultU = idLower.includes('dl380a') ? 4 : (idLower.includes('dl360') || idLower.includes('dl325') || idLower.includes('dl145') ? 1 : (idLower.includes('dl580') || idLower.includes('dl560') ? 4 : (idLower.includes('synergy') ? 10 : 2)));
-  const defaultSockets = /dl145|dl325|dl345/i.test(cat.id) ? 1 : (/dl580/i.test(cat.id) ? 4 : 2);
-  const defaultBays = /dl360/i.test(cat.id) ? 10 : (/dl145/i.test(cat.id) ? 6 : 24);
+  const genMatch = String(ov.generation || entry.gen || cat.gen || cat.id || '').match(/Gen\s*(\d+)/i);
+  const defaultU = ov.uHeight ?? _firstRuleMatch(U_HEIGHT_RULES, idLower, 2);
   return {
     platform: cat.id,
     model: entry.model || cat.chassis || cat.id.replace(/_/g, ' '),
-    family: entry.family || cat.family || (pillar === 'Storage' ? 'Alletra' : 'ProLiant'),
-    generation,
+    family: ov.family || entry.family || cat.family || (pillar === 'Storage' ? 'Alletra' : 'ProLiant'),
+    generation: genMatch ? `Gen${genMatch[1]}` : (ov.generation || entry.gen || cat.gen || null),
     pillar,
     uHeight: Number.isFinite(entry.uHeight) ? entry.uHeight : defaultU,
     baseSku: entry.baseSku || cat.baseSku || null,
-    channelsPerSocket: /dl145/i.test(cat.id) ? 6 : (/dl385|dl325|dl345/i.test(cat.id) ? 12 : 8),
-    maxSockets: defaultSockets,
-    maxBays: defaultBays
+    channelsPerSocket: ov.channels || _firstRuleMatch(CHANNEL_RULES, cat.id, 8),
+    maxSockets: ov.sockets || _firstRuleMatch(SOCKET_RULES, cat.id, 2),
+    maxBays: ov.bays || _firstRuleMatch(BAY_RULES, cat.id, 24)
   };
 }
 

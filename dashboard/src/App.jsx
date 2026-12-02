@@ -78,6 +78,7 @@ export default function App() {
   const [isTaskRunning, setIsTaskRunning] = useState(false);
   const [activeProgress, setActiveProgress] = useState(null);
   const [runActivity, setRunActivity] = useState(null);
+  const [dismissedRunId, setDismissedRunId] = useState(null);
   const [streamConnected, setStreamConnected] = useState(null);
   const [evalResults, setEvalResults] = useState(null);
   const [restoringEvaluation, setRestoringEvaluation] = useState(() => Boolean(readSessionValue(SESSION_BOQ_RUN_KEY)));
@@ -108,6 +109,7 @@ export default function App() {
   const { isEvalWorkspaceTab, showRunActivityBanner, bannerRun } = computeRunActivityDisplay({
     activeTab: ui.activeTab, runActivity, streamConnected, isTaskRunning
   });
+  const effectiveShowBanner = showRunActivityBanner && !(bannerRun && bannerRun.status !== 'RUNNING' && bannerRun.runId === dismissedRunId);
   const dispatchOmniboxQuery = (queryText, preview = false) => {
     ui.setActiveTab('orchestrator');
     ui.setOmniboxRequest({ id: `omni-${Date.now()}`, query: queryText, preview });
@@ -126,7 +128,8 @@ export default function App() {
       runActivity={runActivity} streamConnected={streamConnected} evalResults={evalResults}
       setEvalResults={setEvalResults} restoringEvaluation={restoringEvaluation}
       activeBannerError={activeBannerError} isEvalWorkspaceTab={isEvalWorkspaceTab}
-      showRunActivityBanner={showRunActivityBanner} bannerRun={bannerRun}
+      showRunActivityBanner={effectiveShowBanner} bannerRun={bannerRun}
+      onDismissRun={(runId) => setDismissedRunId(runId)}
       dispatchOmniboxQuery={dispatchOmniboxQuery}
       drawersHost={(
         <AppDrawersHost

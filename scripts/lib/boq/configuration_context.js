@@ -4,9 +4,26 @@
 // A mixed/frame BOM must be split into explicitly owned configurations first.
 // NOTE: isCtoBaseChassis inlined here to avoid circular dependency with cto_normalizer.js
 
-const KNOWN_CTO_SKU_PREFIXES = new Set([
+const { loadAllProductManifests } = require('../rules/product_manifest_loader.js');
+
+const COMPAT_CTO_SKU_PREFIXES = [
   'P76706', 'P56900', 'P52533', 'P73282', 'R0Q21', 'P52534', 'P76449'
-]);
+];
+
+function _buildDynamicCtoPrefixSet() {
+  const prefixes = new Set(COMPAT_CTO_SKU_PREFIXES);
+  try {
+    for (const manifest of loadAllProductManifests().values()) {
+      for (const alias of (manifest.skuAliases || [])) {
+        const clean = String(alias || '').replace(/[^a-zA-Z0-9-]/g, '').trim().toUpperCase();
+        if (/^[A-Z0-9]{4,8}(?:-[A-Z0-9]+)?$/.test(clean)) prefixes.add(clean.replace(/-.*/, ''));
+      }
+    }
+  } catch (_) {}
+  return prefixes;
+}
+
+const KNOWN_CTO_SKU_PREFIXES = _buildDynamicCtoPrefixSet();
 
 
 function isCtoBaseChassis(it) {

@@ -381,4 +381,4 @@ Dispatch → Heartbeat Cron → Unblock/Approve → Code Review → PR Merge →
 ## 15. Related Workflow Skills
 - [Macro Continuous Learning Lifecycle Orchestrator](../orchestrator-workflow-skill/SKILL.md)
 - [OpenAI Codex Autonomous Peer Review Protocol](../codex-peer-review-skill/SKILL.md)
-- [Code Quality Gate & CC <= 30 Ceiling](../code-quality-gate-skill/SKILL.md)
+- [Code Quality Gate & 3D Maintainability Ratchet (`CC <= 20`, legacy `<= 30`)](../code-quality-gate-skill/SKILL.md)

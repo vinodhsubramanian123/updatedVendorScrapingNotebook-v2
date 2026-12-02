@@ -48,7 +48,7 @@ HALT-BOQ4: If any customer SKU is unmatched in the catalog (customer unmatched S
 ## 2. The 8 Atomic Steps of the BOQ Evaluation Journey
 
 1. **Scraped Catalog Grounding & Freshness Gate (`INV-96`, `INV-118`)**:
-   - Asserts catalog exists and is certified under `outputs/{Family}/{Gen}/{Model}/catalog.json` (plus sibling `*_Services.json` for SaaS/care SKUs and `SELECTOR_STATE_CONDITIONAL` entries revealed by selector probes).
+   - Asserts catalog exists and is certified under `outputs/{Family}/{Gen}/{Model}/*_Catalog.json` (plus sibling `*_Services.json` for SaaS/care SKUs and `SELECTOR_STATE_CONDITIONAL` entries revealed by selector probes).
    - If a customer SKU is absent from default capture, inspect `evidence/<report>_runtime_discovery_plan.json` via `conditional-sku-discovery-skill` rather than guessing or dropping the line.
 2. **Deterministic 7-Aspect Physical Math Pre-Checks**:
    - Executes offline checkers: Compute/Thermal, Memory Channel, Storage/Tri-Mode (validating backplane signal cables separately from sideband and CPU-to-OCP enablement cables), PCIe/Riser, Power/Environment, Networking/OCP, Support/Manufacturing (honoring `Unit Price` vs `Extended Price` precedence and `qty: 1` `global` order headers).

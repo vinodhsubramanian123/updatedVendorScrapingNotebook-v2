@@ -5,6 +5,7 @@
  */
 
 const { cleanBaseSKU } = require('../catalog/sku.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 const DEFAULT_MAX_RACK_U = 42;
 const LOW_LINE_DERATING_FACTOR = 0.8;
@@ -170,9 +171,19 @@ function _checkTransceiverOpticalCompatibility(items) {
   return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'PASS', detail: `Verified ${optics.length} optical/transceiver item(s) compatible with target fabric speeds and media.` };
 }
 
+function _resolveManifestRackUnits(item) {
+  const manifest = resolveManifestForKey(item.productId || item.chassisId || item.sku || item.description);
+  const ff = String(manifest?.formFactor || '');
+  const ffMatch = ff.match(/\b([1-8])u\b/i);
+  if (ffMatch) return parseInt(ffMatch[1], 10);
+  return /blade|compute module/i.test(ff) ? 0 : null;
+}
+
 function _estimateItemRackUnits(item) {
   if (typeof item.rackUnits === 'number' && Number.isFinite(item.rackUnits)) return item.rackUnits;
   if (item._domain === 'OPTICS_CABLING') return 0;
+  const manifestU = _resolveManifestRackUnits(item);
+  if (manifestU !== null) return manifestU;
   const text = String(item.description || item.desc || '').toLowerCase();
   const uMatch = text.match(/\b([1-8])u\b/);
   if (uMatch) return parseInt(uMatch[1], 10);

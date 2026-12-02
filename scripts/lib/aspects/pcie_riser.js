@@ -5,6 +5,7 @@
 
 const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 function isGpuComponent(role, desc) {
   if (desc.includes('fio configuration')) return false;
@@ -309,10 +310,15 @@ function calculatePcieSlots(t, serverCount = 1) {
 
 function evalPcieRiserSlots(items, catalogData = null, mandatorySkus = {}, serverCount = 1) {
   const t = tallyPcieItems(items, catalogData, mandatorySkus);
-  const chassisId = String(catalogData?.metadata?.productId || catalogData?.metadata?.chassis || mandatorySkus?._chassisId || '').toLowerCase();
-  if (chassisId.includes('dl145')) t.platformBaseMechanicalSlots = 1;
+  const rawChassisKey = catalogData?.metadata?.productId || catalogData?.metadata?.chassis || mandatorySkus?._chassisId || '';
+  const chassisId = String(rawChassisKey).toLowerCase();
+  const manifest = resolveManifestForKey(rawChassisKey);
+  const manifestBase = Number(manifest?.basePcieSlots ?? manifest?.slots?.basePcieSlots);
+  const metaBase = Number(catalogData?.metadata?.basePcieSlots);
+  if (Number.isFinite(manifestBase) && manifestBase >= 0) t.platformBaseMechanicalSlots = manifestBase;
+  else if (Number.isFinite(metaBase) && metaBase >= 0) t.platformBaseMechanicalSlots = metaBase;
+  else if (chassisId.includes('dl145')) t.platformBaseMechanicalSlots = 1;
   else if (chassisId.includes('dl360')) t.platformBaseMechanicalSlots = 2;
-  else if (Number.isFinite(catalogData?.metadata?.basePcieSlots)) t.platformBaseMechanicalSlots = Number(catalogData.metadata.basePcieSlots);
   const s = calculatePcieSlots(t, serverCount);
 
   return {

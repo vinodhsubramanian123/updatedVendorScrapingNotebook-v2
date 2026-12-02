@@ -276,15 +276,8 @@ function _checkNs204BootEnablement(ctx, isGen12) {
   }
 }
 
-function _checkControllerCablesAndBatteries(ctx) {
-  const { items, storage, serverCount, mandatorySkus, errors, warnings, mathDeductions, missingDependencies } = ctx;
-  if (storage.hasIncompatibleYCable) {
-    const splitterCableSku = mandatorySkus.TRI_MODE_SPLITTER_CABLE?.sku || 'TRI_MODE_SPLITTER';
-    const enablementCableSku = mandatorySkus.CONTROLLER_CABLE_KIT?.sku || 'P48918-B21';
-    const reason = `CLIC Rules 81354627 & 81354632 Failed: Tri-Mode Splitter Cable Kit (${splitterCableSku}) requires PCIe-type RAID controller and Premium Cage. Not compatible with OCP storage controllers or standard cages. Remove ${splitterCableSku} and use ${enablementCableSku}.`;
-    errors.push(reason);
-    mathDeductions.push(reason);
-  }
+function _checkEnablementAndBatteryDependencies(ctx) {
+  const { items, storage, serverCount, mandatorySkus, warnings, mathDeductions, missingDependencies } = ctx;
   if (storage.hasStorageController && !storage.hasSmartBattery) {
     const reason = 'Storage Math Failed: Storage controller requires Smart Storage Battery to protect write cache.';
     warnings.push(reason);
@@ -305,15 +298,31 @@ function _checkControllerCablesAndBatteries(ctx) {
     warnings.push(reason);
     missingDependencies.push({ key: 'STORAGE_CONTROLLER_ENABLEMENT_CABLE', rule: 'CLIC Rule 81354652: Capacitor Power Link Requirement', sku: controllerCableSku, description: controllerCableName, quantity: serverCount, reasoning: reason });
   }
-  if (storage.needsBackplaneSignalCable) {
-    const isOcpCtrl = Boolean(storage.hasOcpController);
-    const signalCableCfg = isOcpCtrl ? mandatorySkus.OCP_BOX12_CABLE : (mandatorySkus.TRI_MODE_BOX12_CABLE || mandatorySkus.TRI_MODE_SPLITTER_CABLE);
-    const signalCableSku = signalCableCfg?.sku || (isOcpCtrl ? 'OCP_BOX12_CABLE' : 'TRI_MODE_BOX12_CABLE');
-    const signalCableDesc = signalCableCfg?.name || (isOcpCtrl ? 'Backplane Rear OCP Controller Signal Cable Kit' : 'Backplane PCIe Controller Signal Cable Kit');
-    const signalReason = storage.missingSignalReason || `Backplane-to-controller storage signal path requires ${signalCableSku}.`;
-    warnings.push(signalReason);
-    missingDependencies.push({ key: 'CONTROLLER_DRIVE_CABLE_KIT', rule: 'Backplane-to-Controller Signal Cable Requirement', sku: signalCableSku, description: signalCableDesc, quantity: serverCount, reasoning: signalReason });
+}
+
+function _checkBackplaneSignalCableDependency(ctx) {
+  const { storage, serverCount, mandatorySkus, warnings, missingDependencies } = ctx;
+  if (!storage.needsBackplaneSignalCable) return;
+  const isOcpCtrl = Boolean(storage.hasOcpController);
+  const signalCableCfg = isOcpCtrl ? mandatorySkus.OCP_BOX12_CABLE : (mandatorySkus.TRI_MODE_BOX12_CABLE || mandatorySkus.TRI_MODE_SPLITTER_CABLE);
+  const signalCableSku = signalCableCfg?.sku || (isOcpCtrl ? 'OCP_BOX12_CABLE' : 'TRI_MODE_BOX12_CABLE');
+  const signalCableDesc = signalCableCfg?.name || (isOcpCtrl ? 'Backplane Rear OCP Controller Signal Cable Kit' : 'Backplane PCIe Controller Signal Cable Kit');
+  const signalReason = storage.missingSignalReason || `Backplane-to-controller storage signal path requires ${signalCableSku}.`;
+  warnings.push(signalReason);
+  missingDependencies.push({ key: 'CONTROLLER_DRIVE_CABLE_KIT', rule: 'Backplane-to-Controller Signal Cable Requirement', sku: signalCableSku, description: signalCableDesc, quantity: serverCount, reasoning: signalReason });
+}
+
+function _checkControllerCablesAndBatteries(ctx) {
+  const { storage, mandatorySkus, errors, mathDeductions } = ctx;
+  if (storage.hasIncompatibleYCable) {
+    const splitterCableSku = mandatorySkus.TRI_MODE_SPLITTER_CABLE?.sku || 'TRI_MODE_SPLITTER';
+    const enablementCableSku = mandatorySkus.CONTROLLER_CABLE_KIT?.sku || 'P48918-B21';
+    const reason = `CLIC Rules 81354627 & 81354632 Failed: Tri-Mode Splitter Cable Kit (${splitterCableSku}) requires PCIe-type RAID controller and Premium Cage. Not compatible with OCP storage controllers or standard cages. Remove ${splitterCableSku} and use ${enablementCableSku}.`;
+    errors.push(reason);
+    mathDeductions.push(reason);
   }
+  _checkEnablementAndBatteryDependencies(ctx);
+  _checkBackplaneSignalCableDependency(ctx);
 }
 
 function _checkSasExpanderAndRaidTranspilation(storage, serverCount, mandatorySkus, warnings, missingDependencies) {

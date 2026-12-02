@@ -312,6 +312,16 @@ function _isMissingAttr(val) {
   return val === undefined || val === null || String(val).trim() === '';
 }
 
+function _fillMissingLabels(out, fills) {
+  fills.filter(([key, val]) => _isMissingAttr(out[key]) && !_isMissingAttr(val))
+    .forEach(([key, val]) => { out[key] = String(val); });
+}
+
+function _fillMissingFields(out, fills) {
+  fills.filter(([key, val]) => !out[key] && !_isMissingAttr(val))
+    .forEach(([key, val]) => { out[key] = val; });
+}
+
 function _normalizeComparisonSku(sku, entry = {}) {
   if (!sku || typeof sku !== 'object') return sku;
   const out = { ...sku };
@@ -322,18 +332,14 @@ function _normalizeComparisonSku(sku, entry = {}) {
   const rulesText = Array.isArray(entry.rules)
     ? entry.rules.join(' | ')
     : (typeof out.rules === 'string' ? out.rules : '');
-
-  if (_isMissingAttr(out['Main Category']) && !_isMissingAttr(parentCat)) out['Main Category'] = String(parentCat);
-  if (_isMissingAttr(out['Sub-Category']) && !_isMissingAttr(subCat)) out['Sub-Category'] = String(subCat);
-  if (_isMissingAttr(out['Constraint Text']) && !_isMissingAttr(constraint)) out['Constraint Text'] = String(constraint);
-  if (_isMissingAttr(out['Subcategory Max Qty']) && !_isMissingAttr(rawMaxQty)) out['Subcategory Max Qty'] = String(rawMaxQty);
-  if (_isMissingAttr(out['Table Rule/Note']) && !_isMissingAttr(rulesText)) out['Table Rule/Note'] = rulesText;
-
-  if (!out.parentCategory && !_isMissingAttr(parentCat)) out.parentCategory = parentCat;
-  if (!out.subCategory && !_isMissingAttr(subCat)) out.subCategory = subCat;
-  if (!out.constraint && !_isMissingAttr(constraint)) out.constraint = constraint;
+  _fillMissingLabels(out, [
+    ['Main Category', parentCat], ['Sub-Category', subCat], ['Constraint Text', constraint],
+    ['Subcategory Max Qty', rawMaxQty], ['Table Rule/Note', rulesText]
+  ]);
+  _fillMissingFields(out, [
+    ['parentCategory', parentCat], ['subCategory', subCat], ['constraint', constraint], ['rules', rulesText]
+  ]);
   if (out.maxQty === undefined && rawMaxQty !== undefined) out.maxQty = rawMaxQty;
-  if (!out.rules && !_isMissingAttr(rulesText)) out.rules = rulesText;
   return out;
 }
 

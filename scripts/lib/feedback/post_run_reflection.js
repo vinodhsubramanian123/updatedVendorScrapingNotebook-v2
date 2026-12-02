@@ -10,7 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { safeWriteJsonAtomic, safeWriteTextAtomic, withFileLock } = require('../system/fs_compat.js');
-const { isValidHpeSKU, cleanBaseSKU } = require('../catalog/sku.js');
+const { cleanBaseSKU } = require('../catalog/sku.js');
+const { isValidVendorSku } = require('../adapters/adapter_registry.js');
 const { SKU_BLACKLIST } = require('./quarantined_deltas.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -27,19 +28,31 @@ function _resolveChassisName(context = {}, responseData = {}, analysis = {}) {
     'UNSPECIFIED_PLATFORM';
 }
 
-function _isValidTargetSku(rawSku) {
-  if (!rawSku) return true;
-  const clean = cleanBaseSKU(rawSku);
-  return isValidHpeSKU(clean) && !SKU_BLACKLIST.has(clean.toUpperCase());
+function _resolveVendorId(context = {}, responseData = {}, analysis = {}) {
+  const raw = analysis?.contextClassification?.detectedVendor || context.vendor || responseData.vendor || null;
+  if (!raw) return null;
+  const norm = String(raw).trim().toUpperCase();
+  return (!norm || norm === 'GENERIC' || norm === 'UNKNOWN') ? null : norm;
 }
 
-function _isTier0Contaminated(candidate, analysis, responseData) {
+function _isValidTargetSku(rawSku, vendorId = null) {
+  if (!rawSku) return true;
+  const clean = cleanBaseSKU(rawSku);
+  return isValidVendorSku(clean, vendorId) && !SKU_BLACKLIST.has(clean.toUpperCase());
+}
+
+function _isTier0Contaminated(candidate, analysis, responseData, vendorId = null) {
   if (!candidate || typeof candidate !== 'object') return true;
   const text = `${candidate.summary || ''} ${candidate.ruleUpdate || ''} ${candidate.source || ''}`;
   if (UNTRUSTED_TERM_RE.test(text)) return true;
-  if (!_isValidTargetSku(candidate.affectedSku) || !_isValidTargetSku(candidate.targetSku)) return true;
+  if (!_isValidTargetSku(candidate.affectedSku, vendorId) || !_isValidTargetSku(candidate.targetSku, vendorId)) return true;
 
-  const isDeterministicSource = ['DETERMINISTIC_ASPECT_EVALUATION', 'SELF_CORRECTION_WIN', 'CATALOG_COVERAGE_GAP'].includes(candidate.sourceType);
+  const isDeterministicSource = [
+    'DETERMINISTIC_ASPECT_EVALUATION',
+    'SELF_CORRECTION_WIN',
+    'CATALOG_COVERAGE_GAP',
+    'TELEMETRY_COMPLETENESS_AUDIT'
+  ].includes(candidate.sourceType);
   const tier = analysis?.epistemicIntegrity?.tier || 'TIER_0_UNTRUSTED_CLAIM';
   if (tier === 'TIER_0_UNTRUSTED_CLAIM' && !isDeterministicSource) return true;
   if (candidate.sourceType === 'DETERMINISTIC_ASPECT_EVALUATION' && responseData?.aspectChecksCompleted === false) return true;
@@ -99,31 +112,117 @@ function _pushSelfCorrectionCandidates(trail, chassis, candidates) {
   }
 }
 
-function _pushUncatalogedCandidates(uncatalogedSkus, chassis, candidates) {
+function _pushUncatalogedCandidates(uncatalogedSkus, chassis, candidates, vendorId = null) {
   for (const gap of uncatalogedSkus) {
     const sku = cleanBaseSKU(typeof gap === 'string' ? gap : (gap?.sku || ''));
-    if (!sku || !isValidHpeSKU(sku)) continue;
+    if (!sku || !isValidVendorSku(sku, vendorId)) continue;
+    const vendorLabel = vendorId || 'Vendor';
     candidates.push({
       category: 'CATALOG_COVERAGE_GAP',
       sourceType: 'CATALOG_COVERAGE_GAP',
       chassis,
       affectedSku: sku,
       targetSku: null,
-      summary: `Valid HPE SKU ${sku} absent from scraped snapshot for ${chassis}`,
-      ruleUpdate: `Queue targeted catalog refresh for missing HPE option SKU ${sku} on ${chassis}`,
+      summary: `Valid ${vendorLabel} SKU ${sku} absent from scraped snapshot for ${chassis}`,
+      ruleUpdate: `Queue targeted catalog refresh for missing ${vendorLabel} option SKU ${sku} on ${chassis}`,
       verifiedPortalOrHumanReceipt: false
     });
   }
 }
 
+function _addObsGap(candidates, chassis, summary, ruleUpdate) {
+  candidates.push({
+    category: 'OBSERVABILITY_GAP',
+    sourceType: 'TELEMETRY_COMPLETENESS_AUDIT',
+    chassis,
+    affectedSku: null,
+    targetSku: null,
+    summary,
+    ruleUpdate,
+    verifiedPortalOrHumanReceipt: false
+  });
+}
+
+function _collectPhaseAndHookObsGaps(responseData, analysis, chassis, candidates) {
+  const phases = responseData?.evidenceLedger?.phases || analysis?.ledgerPhases;
+  if (Array.isArray(phases)) {
+    const missingTiming = phases.filter(
+      p => ['PASSED', 'FAILED', 'ACTION_REQUIRED'].includes(p?.status) && !Number.isFinite(p?.durationMs)
+    );
+    if (missingTiming.length > 0) {
+      const names = missingTiming.map(p => p?.name || `Phase ${p?.id || '?'}`).join(', ');
+      _addObsGap(
+        candidates,
+        chassis,
+        `Evidence ledger completed phase(s) missing durationMs telemetry: ${names}`,
+        `Record finite durationMs timing metrics on completed evidence ledger phases (${names})`
+      );
+    }
+  }
+  if (analysis?.continuousLearningHook?.hookStatus === 'HOOK_ERROR') {
+    const errMsg = analysis.continuousLearningHook.error || 'unknown hook error';
+    _addObsGap(
+      candidates,
+      chassis,
+      `Continuous learning hook errored during post-analysis: ${errMsg}`,
+      `Add structured error telemetry and recovery guard for continuous learning hook failure (${errMsg})`
+    );
+  }
+  if (responseData?.reflectionError) {
+    _addObsGap(
+      candidates,
+      chassis,
+      `Post-evaluation reflection reported error: ${responseData.reflectionError}`,
+      `Add diagnostic error telemetry around evaluation reflection failure (${responseData.reflectionError})`
+    );
+  }
+}
+
+function _collectAspectAndCallerObsGaps(responseData, analysis, chassis, candidates) {
+  if (responseData?.isDegraded === true && !String(responseData?.degradedReason || '').trim()) {
+    _addObsGap(
+      candidates,
+      chassis,
+      `Degraded execution flagged on ${chassis} without an explicit degradedReason`,
+      'Always emit explicit degradedReason telemetry whenever isDegraded=true'
+    );
+  }
+  if (Array.isArray(responseData?.aspectChecks)) {
+    const unattrUnknown = responseData.aspectChecks.filter(
+      c => c?.status === 'UNKNOWN' && !String(c?.reason || c?.detail || c?.message || c?.error || '').trim()
+    );
+    if (unattrUnknown.length > 0) {
+      _addObsGap(
+        candidates,
+        chassis,
+        `${unattrUnknown.length} UNKNOWN aspect check(s) on ${chassis} lack attribution reason/detail`,
+        'Require non-empty reason/detail attribution whenever an aspect check resolves to UNKNOWN'
+      );
+    }
+  }
+  const explicitGaps = responseData?.telemetryGaps || analysis?.telemetryGaps || [];
+  for (const gap of explicitGaps) {
+    const msg = String(gap?.summary || gap?.message || '').trim();
+    if (!msg) continue;
+    _addObsGap(candidates, chassis, msg, String(gap?.recommendation || gap?.ruleUpdate || msg).trim());
+  }
+}
+
+function _pushObservabilityGapCandidates({ responseData = {}, analysis = {} }, chassis, candidates) {
+  _collectPhaseAndHookObsGaps(responseData, analysis, chassis, candidates);
+  _collectAspectAndCallerObsGaps(responseData, analysis, chassis, candidates);
+}
+
 function _extractCandidatesFromRun({ responseData = {}, analysis = {}, context = {} }) {
   const candidates = [];
   const chassis = _resolveChassisName(context, responseData, analysis);
+  const vendorId = _resolveVendorId(context, responseData, analysis);
   const missingDeps = responseData.missingDependencies || responseData.evaluation?.missingDependencies || [];
   _pushMissingDepCandidates(missingDeps, chassis, candidates);
   _pushDiscrepancyCandidates(responseData.opinionDiscrepancies || [], chassis, candidates);
   _pushSelfCorrectionCandidates(analysis?.selfCorrectionTrail || responseData.selfCorrectionTrail || [], chassis, candidates);
-  _pushUncatalogedCandidates(responseData.uncatalogedSkus || [], chassis, candidates);
+  _pushUncatalogedCandidates(responseData.uncatalogedSkus || [], chassis, candidates, vendorId);
+  _pushObservabilityGapCandidates({ responseData, analysis }, chassis, candidates);
   return candidates;
 }
 
@@ -197,6 +296,7 @@ function refreshActiveLearningsDigest(queue, digestPath = DEFAULT_ACTIVE_DIGEST_
   const entries = Array.isArray(queue?.entries) ? queue.entries : [];
   const pending = entries.filter(e => e.status === 'PENDING');
   const ready = pending.filter(e => e.readyForPromotion);
+  const obsGaps = pending.filter(e => e.category === 'OBSERVABILITY_GAP');
   const promoted = entries.filter(e => e.status === 'PROMOTED');
 
   const lines = [
@@ -210,6 +310,7 @@ function refreshActiveLearningsDigest(queue, digestPath = DEFAULT_ACTIVE_DIGEST_
     '',
     '## Reflection Queue Status',
     `- **Pending Proposals**: ${pending.length} (${ready.length} ready for promotion)`,
+    `- **Pending Observability / Telemetry Gaps**: ${obsGaps.length}`,
     `- **Promoted Instructions / Rules**: ${promoted.length}`,
     `- **Last Updated**: ${queue?.lastUpdated || new Date().toISOString()}`
   ];
@@ -248,12 +349,13 @@ function runPostExecutionReflection({
   const digestPath = path.resolve(options.digestPath || DEFAULT_ACTIVE_DIGEST_PATH);
   const effectiveTraceId = traceId || analysis?.traceId || responseData?.traceId || `TRC-${Date.now()}`;
 
+  const vendorId = _resolveVendorId(context, responseData, analysis);
   const rawCandidates = _extractCandidatesFromRun({ responseData, analysis, context });
   const accepted = [];
   let rejectedTier0Count = 0;
 
   for (const cand of rawCandidates) {
-    if (_isTier0Contaminated(cand, analysis, responseData)) {
+    if (_isTier0Contaminated(cand, analysis, responseData, vendorId)) {
       rejectedTier0Count++;
     } else {
       accepted.push(cand);

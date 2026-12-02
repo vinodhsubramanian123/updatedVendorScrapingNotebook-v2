@@ -52,8 +52,38 @@ function listVendorAdapters() {
   }));
 }
 
+const NON_SKU_NOISE_RE = /^(?:DDR[345]|CAS|CAT|SFP|QSFP|RJ45|PCIE|USB)-|^\d+x\d+/i;
+
+const MULTI_VENDOR_SKU_PATTERNS = Object.freeze({
+  DELL: [/^\d{3}-[A-Z0-9]{4}$/i, /^[A-Z0-9]{3,5}-[A-Z0-9]{3,5}$/i],
+  CISCO: [/^(?:UCS|N9K|C9\d{3}|WS-C|CAB-)[A-Z0-9-]+$/i],
+  LENOVO: [/^[0-9]{4}[A-Z0-9]{3}$/i, /^7[A-Z0-9]{6}$/i],
+  HUAWEI: [/^[0-9]{8}[A-Z0-9]*$/i, /^(?:RH|CE|CH|S\d{4})-[A-Z0-9-]+$/i]
+});
+
+function isValidVendorSku(rawSku, vendorId = null) {
+  const token = String(rawSku || '').trim().toUpperCase();
+  if (!token || token.length < 4 || !/\d/.test(token) || NON_SKU_NOISE_RE.test(token)) return false;
+
+  const { cleanBaseSKU, isValidHpeSKU } = require('../catalog/sku.js');
+  const normVendor = vendorId ? String(vendorId).trim().toUpperCase() : null;
+  if (normVendor === 'HPE') return isValidHpeSKU(cleanBaseSKU(token));
+
+  if (normVendor && MULTI_VENDOR_SKU_PATTERNS[normVendor]) {
+    return MULTI_VENDOR_SKU_PATTERNS[normVendor].some(re => re.test(token));
+  }
+  if (normVendor) {
+    const adapter = getVendorAdapter(normVendor);
+    return Boolean(adapter && typeof adapter.normalizeIdentifier === 'function' && adapter.normalizeIdentifier(token));
+  }
+
+  if (isValidHpeSKU(cleanBaseSKU(token))) return true;
+  return Object.values(MULTI_VENDOR_SKU_PATTERNS).some(patterns => patterns.some(re => re.test(token)));
+}
+
 module.exports = {
   registerVendorAdapter,
   getVendorAdapter,
-  listVendorAdapters
+  listVendorAdapters,
+  isValidVendorSku
 };

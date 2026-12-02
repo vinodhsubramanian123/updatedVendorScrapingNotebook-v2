@@ -24,9 +24,9 @@ const { arbitrateContestedResources } = require('../../scripts/lib/conflict/reso
 test('G-RSN-01: isSkuVisibleAtDefaultAmbient detects conditional visibility in catalog rules', () => {
   const dl380aCatalogDir = path.resolve(__dirname, '../../outputs/ProLiant/Gen12/DL380a_Gen12');
   if (fs.existsSync(dl380aCatalogDir)) {
-    // P74576-B21 is recorded in DL380a_Gen12_Catalog_Rules.json as conditional view
-    const visibility = isSkuVisibleAtDefaultAmbient('P74576-B21', dl380aCatalogDir);
-    assert.equal(visibility.isVisible, false, 'P74576-B21 should be detected as conditionally hidden at default ambient');
+    // P69727-B21 is recorded in DL380a_Gen12_Catalog_Rules.json as PORTAL_CONDITIONAL_VIEW
+    const visibility = isSkuVisibleAtDefaultAmbient('P69727-B21', dl380aCatalogDir);
+    assert.equal(visibility.isVisible, false, 'P69727-B21 should be detected as conditionally hidden at default ambient');
     assert.ok(visibility.conditionType, 'Condition type must be populated');
   }
 
@@ -44,7 +44,7 @@ test('G-RSN-01: buildLeastDeltaCandidate emits isPortalConditional = true when s
   const troublesomeSkus = [
     {
       originalSku: 'P01366-B21',
-      alternativeSku: 'P74576-B21', // Known conditional SKU
+      alternativeSku: 'P69727-B21', // Known conditional SKU in DL380a_Gen12_Catalog_Rules.json
       type: 'DISCONTINUED_SKU_SUPERSEDED',
       troublesomeReason: 'Delisted SKU requires replacement',
       functionalEquivalence: 'Direct functional replacement',
@@ -64,7 +64,7 @@ test('G-RSN-01: buildLeastDeltaCandidate emits isPortalConditional = true when s
   assert.equal(candidate.portalValidationStatus, 'PORTAL_CONDITIONAL', 'portalValidationStatus must be PORTAL_CONDITIONAL');
   assert.ok(Array.isArray(candidate.portalConditionalSkus), 'portalConditionalSkus array must be returned');
   assert.equal(candidate.portalConditionalSkus.length, 1, 'Should record exactly 1 conditional SKU');
-  assert.equal(candidate.portalConditionalSkus[0].sku, 'P74576-B21');
+  assert.equal(candidate.portalConditionalSkus[0].sku, 'P69727-B21');
 });
 
 test('G-STR-03: sniffDomainComposition and boq_preprocessor detect mixed domains and flag heterogeneous router', () => {

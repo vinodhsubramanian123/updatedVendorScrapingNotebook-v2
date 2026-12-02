@@ -123,6 +123,34 @@ function classifyWorkloadProfile(items, evalResults = {}) {
   };
 }
 
+function _resolveObservedUnitPrice(item, catalogData, chassisDir) {
+  if (typeof item?.unitListPrice === 'number' && Number.isFinite(item.unitListPrice) && item.unitListPrice >= 0) {
+    return item.unitListPrice;
+  }
+  const p = getSkuListPrice(item?.sku, catalogData, chassisDir);
+  return (typeof p === 'number' && Number.isFinite(p) && p >= 0) ? p : null;
+}
+
+function _sumObservedCost(items, catalogData, chassisDir) {
+  let qty = 0;
+  let cost = 0;
+  let allPriced = items.length > 0;
+  for (const it of items) {
+    const q = it.quantity || 1;
+    qty += q;
+    const p = _resolveObservedUnitPrice(it, catalogData, chassisDir);
+    if (p === null) allPriced = false;
+    else cost += (p * q);
+  }
+  return { qty, cost, allPriced };
+}
+
+function _computeRealSavings(baselineCost, totalQty, altSku, catalogData, chassisDir, allBaselinePriced) {
+  const altPrice = getSkuListPrice(altSku, catalogData, chassisDir);
+  if (!allBaselinePriced || typeof altPrice !== 'number' || !Number.isFinite(altPrice)) return null;
+  return Math.max(0, baselineCost - (totalQty * altPrice));
+}
+
 function _checkMemoryBusAlignment(items, compute, catalogData, chassisDir) {
   const isSilverOrLowTdpCpu = (compute.maxCpuTdpWatts > 0 && compute.maxCpuTdpWatts <= 165) ||
     items.some(it => {
@@ -137,17 +165,8 @@ function _checkMemoryBusAlignment(items, compute, catalogData, chassisDir) {
 
   if (!isSilverOrLowTdpCpu || ddr5600Items.length === 0) return null;
 
-  let totalDdr5600Qty = 0;
-  let ddr5600Cost = 0;
-  for (const m of ddr5600Items) {
-    const q = m.quantity || 1;
-    totalDdr5600Qty += q;
-    ddr5600Cost += (getSkuListPrice(m.sku, catalogData, chassisDir) * q);
-  }
-
-  const estimated4800Cost = totalDdr5600Qty * 145.0;
-  const savings = Math.max(0, ddr5600Cost - estimated4800Cost);
-  const recSavings = savings > 0 ? savings : (totalDdr5600Qty * 35.0);
+  const { qty: totalDdr5600Qty, cost: ddr5600Cost, allPriced } = _sumObservedCost(ddr5600Items, catalogData, chassisDir);
+  const recSavings = _computeRealSavings(ddr5600Cost, totalDdr5600Qty, 'P43328-B21', catalogData, chassisDir, allPriced);
 
   return {
     savings: recSavings,
@@ -162,20 +181,25 @@ function _checkMemoryBusAlignment(items, compute, catalogData, chassisDir) {
       recommendedAlternative: 'HPE 32GB 2Rx8 DDR5-4800 Smart Memory (P43328-B21)',
       estimatedSavingsUsd: recSavings,
       potentialSavingsUsd: recSavings,
+      pricingUnavailable: recSavings === null,
       rationale: 'Intel Xeon Silver CPUs cap memory bus frequency at 4000-4400 MT/s. Deploying DDR5-5600 yields identical effective bandwidth as DDR5-4800 at a higher acquisition cost.',
-      presalesPitch: 'Switching to DDR5-4800 preserves 100% of memory bandwidth and performance while reducing server BOM cost.'
+      presalesPitch: 'Switching to DDR5-4800 preserves 100% of memory bandwidth and performance while targeting lower memory acquisition cost where catalog pricing confirms savings.'
     }
   };
 }
 
-function _checkPowerSupplyRightSizing(power) {
+function _checkPowerSupplyRightSizing(power, items = [], catalogData = null, chassisDir = null) {
   const estimatedWatts = power.estimatedNodeWattage || 350;
   const psuWattage = power.maxPsuWattage || 800;
   const psuCount = power.psuCount || 2;
 
   if (estimatedWatts >= 450 || psuWattage < 1600 || psuCount < 2) return null;
 
-  const psuSavings = psuCount * 180.0;
+  const psuItems = (items || []).filter(it => /\b(?:psu|power\s*supply|flex\s*slot)\b/i.test(`${it.category || ''} ${it.description || ''}`));
+  const { qty: measuredQty, cost: currentPsuCost, allPriced } = _sumObservedCost(psuItems, catalogData, chassisDir);
+  const effectiveQty = measuredQty > 0 ? measuredQty : psuCount;
+  const psuSavings = _computeRealSavings(currentPsuCost, effectiveQty, 'P38995-B21', catalogData, chassisDir, psuItems.length > 0 && allPriced);
+
   return {
     savings: psuSavings,
     opportunity: {
@@ -189,8 +213,9 @@ function _checkPowerSupplyRightSizing(power) {
       recommendedAlternative: 'HPE 800W Flex Slot Platinum Hot Plug Power Supply (P38995-B21)',
       estimatedSavingsUsd: psuSavings,
       potentialSavingsUsd: psuSavings,
+      pricingUnavailable: psuSavings === null,
       rationale: `Total estimated node draw is ${estimatedWatts}W. 800W power supplies provide full N+1 redundancy while operating closer to the optimal 50% efficiency sweet-spot.`,
-      presalesPitch: 'Right-sizing to 800W Platinum PSUs reduces upfront CapEx and optimizes data center electrical efficiency.'
+      presalesPitch: 'Right-sizing to 800W Platinum PSUs optimizes electrical efficiency and may lower CapEx when verified against live catalog pricing.'
     }
   };
 }
@@ -199,16 +224,19 @@ function _checkUnsolicitedServices(support, catalogData, chassisDir) {
   if (!support.unsolicitedOptionalItems || support.unsolicitedOptionalItems.length === 0) return null;
 
   let serviceCost = 0;
+  let allPriced = true;
   const itemNames = [];
   for (const it of support.unsolicitedOptionalItems) {
     const q = it.quantity || 1;
-    const p = it.unitListPrice || getSkuListPrice(it.sku, catalogData, chassisDir) || 850.0;
-    serviceCost += (p * q);
+    const p = _resolveObservedUnitPrice(it, catalogData, chassisDir);
+    if (p === null) allPriced = false;
+    else serviceCost += (p * q);
     itemNames.push(`${it.sku} (${it.description || 'Optional Service'})`);
   }
+  const savings = (allPriced || serviceCost > 0) ? serviceCost : null;
 
   return {
-    savings: serviceCost,
+    savings,
     opportunity: {
       id: 'VE-OPT-UNSOLICITED-SERVICES',
       component: 'Commercial Services & Add-Ons',
@@ -218,8 +246,9 @@ function _checkUnsolicitedServices(support, catalogData, chassisDir) {
       severity: 'RECOMMENDATION',
       currentSelection: itemNames.join(', '),
       recommendedAlternative: 'Offer as optional a-la-carte lines rather than embedded mandatory BOM items',
-      estimatedSavingsUsd: serviceCost,
-      potentialSavingsUsd: serviceCost,
+      estimatedSavingsUsd: savings,
+      potentialSavingsUsd: savings,
+      pricingUnavailable: !allPriced,
       rationale: 'Unsolicited services inflate headline quotation figures and weaken bid competitiveness in price-sensitive customer tenders.',
       presalesPitch: 'Presenting core hardware independently and offering implementation as optional a-la-carte ensures a more competitive bid price.'
     }
@@ -239,19 +268,9 @@ function _checkProcessorTierAlignment(items, isHighComputeWorkload, catalogData,
 
   if (highTierCpuItems.length === 0) return null;
 
-  let totalCpuQty = 0;
-  let totalCpuCost = 0;
-  const cpuNames = [];
-  for (const it of highTierCpuItems) {
-    const q = it.quantity || 1;
-    totalCpuQty += q;
-    const p = it.unitListPrice || getSkuListPrice(it.sku, catalogData, chassisDir) || 4500.0;
-    totalCpuCost += (p * q);
-    cpuNames.push(it.sku);
-  }
-
-  const estimatedAltCost = totalCpuQty * 2500.0;
-  const cpuSavings = Math.max(totalCpuQty * 1200.0, totalCpuCost - estimatedAltCost);
+  const { qty: totalCpuQty, cost: totalCpuCost, allPriced } = _sumObservedCost(highTierCpuItems, catalogData, chassisDir);
+  const cpuNames = highTierCpuItems.map(it => it.sku);
+  const cpuSavings = _computeRealSavings(totalCpuCost, totalCpuQty, 'P67096-B21', catalogData, chassisDir, allPriced);
 
   return {
     savings: cpuSavings,
@@ -266,8 +285,9 @@ function _checkProcessorTierAlignment(items, isHighComputeWorkload, catalogData,
       recommendedAlternative: 'Intel Xeon Gold 6530 2.1GHz 32-core 185W Processor (P67096-B21)',
       estimatedSavingsUsd: cpuSavings,
       potentialSavingsUsd: cpuSavings,
+      pricingUnavailable: cpuSavings === null,
       rationale: 'Workload DNA is storage/balanced rather than compute-bound. High-frequency Platinum/high-TDP processors operate under-utilized while driving up initial CapEx and power consumption.',
-      presalesPitch: 'Switching to Intel Xeon Gold reduces server cost by up to $1,800 per socket while preserving 100% of storage throughput and application response.'
+      presalesPitch: 'Switching to Intel Xeon Gold preserves storage throughput and application response while reducing CPU cost when verified against catalog pricing.'
     }
   };
 }
@@ -284,19 +304,9 @@ function _checkNicTierAlignment(items, isHighComputeWorkload, catalogData, chass
 
   if (highSpeedNicItems.length === 0) return null;
 
-  let totalNicQty = 0;
-  let totalNicCost = 0;
-  const nicNames = [];
-  for (const it of highSpeedNicItems) {
-    const q = it.quantity || 1;
-    totalNicQty += q;
-    const p = it.unitListPrice || getSkuListPrice(it.sku, catalogData, chassisDir) || 1200.0;
-    totalNicCost += (p * q);
-    nicNames.push(it.sku);
-  }
-
-  const estimatedAltCost = totalNicQty * 450.0;
-  const nicSavings = Math.max(totalNicQty * 650.0, totalNicCost - estimatedAltCost);
+  const { qty: totalNicQty, cost: totalNicCost, allPriced } = _sumObservedCost(highSpeedNicItems, catalogData, chassisDir);
+  const nicNames = highSpeedNicItems.map(it => it.sku);
+  const nicSavings = _computeRealSavings(totalNicCost, totalNicQty, 'P26262-B21', catalogData, chassisDir, allPriced);
 
   return {
     savings: nicSavings,
@@ -311,10 +321,24 @@ function _checkNicTierAlignment(items, isHighComputeWorkload, catalogData, chass
       recommendedAlternative: 'Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 Adapter (P26262-B21)',
       estimatedSavingsUsd: nicSavings,
       potentialSavingsUsd: nicSavings,
-      rationale: '100GbE/200GbE interfaces require expensive 100G leaf switching and specialized optics. Dual 25GbE provides ample bandwidth for storage and enterprise virtualization at 60% lower CapEx.',
-      presalesPitch: 'Aligning NICs to dual 25GbE provides high throughput and redundancy while saving significant budget on adapters and transceivers.'
+      pricingUnavailable: nicSavings === null,
+      rationale: '100GbE/200GbE interfaces require high-cost 100G switching and specialized optics. Dual 25GbE provides ample bandwidth for standard enterprise virtualization.',
+      presalesPitch: 'Aligning NICs to dual 25GbE maintains redundancy while lowering adapter and optic complexity.'
     }
   };
+}
+
+function _computeObservedLeadTimeDelta(maxPerfItems, altSku, catalogData) {
+  const index = catalogData?.entries ? buildCatalogSkuIndex(catalogData) : null;
+  const origDays = maxPerfItems
+    .map(it => it.leadTimeDays ?? index?.get(cleanBaseSKU(it.sku))?.leadTimeDays ?? extractCatalogItemLeadTime(index?.get(cleanBaseSKU(it.sku))?.skuData || it)?.days ?? null)
+    .find(d => Number.isFinite(d));
+  const altEntry = index?.get(cleanBaseSKU(altSku));
+  const altDays = altEntry?.leadTimeDays ?? extractCatalogItemLeadTime(altEntry?.skuData || {})?.days ?? null;
+  if (Number.isFinite(origDays) && Number.isFinite(altDays) && origDays > altDays) {
+    return origDays - altDays;
+  }
+  return null;
 }
 
 function _checkHeatsinkLeadTimeRightSizing(items, compute, workload, catalogData, chassisDir) {
@@ -340,20 +364,14 @@ function _checkHeatsinkLeadTimeRightSizing(items, compute, workload, catalogData
 
   if (detectedMaxTdp <= 0 || detectedMaxTdp > 270) return null;
 
-  let totalMaxHsQty = 0;
-  let totalMaxHsCost = 0;
+  const { qty: totalMaxHsQty, cost: totalMaxHsCost, allPriced } = _sumObservedCost(maxPerfHeatsinkItems, catalogData, chassisDir);
   const altUnitPrice = getSkuListPrice('P74792-B21', catalogData, chassisDir);
-  for (const it of maxPerfHeatsinkItems) {
-    const q = it.quantity || 1;
-    totalMaxHsQty += q;
-    const p = it.unitListPrice || getSkuListPrice(it.sku, catalogData, chassisDir);
-    if (p) totalMaxHsCost += (p * q);
-  }
-
   const totalCpuQty = compute.cpuCount || (totalMaxHsQty * 2);
   const targetHighPerfQty = Math.max(totalCpuQty, totalMaxHsQty);
-  const altTotalCost = altUnitPrice ? targetHighPerfQty * altUnitPrice : null;
-  const hsSavings = (totalMaxHsCost > 0 && altTotalCost !== null) ? Math.max(0, totalMaxHsCost - altTotalCost) : 0;
+  const hsSavings = (allPriced && typeof altUnitPrice === 'number' && Number.isFinite(altUnitPrice))
+    ? Math.max(0, totalMaxHsCost - (targetHighPerfQty * altUnitPrice))
+    : null;
+  const leadTimeSavedDays = _computeObservedLeadTimeDelta(maxPerfHeatsinkItems, 'P74792-B21', catalogData);
 
   return {
     savings: hsSavings,
@@ -361,43 +379,31 @@ function _checkHeatsinkLeadTimeRightSizing(items, compute, workload, catalogData
       id: 'VE-OPT-HEATSINK-TIER-RIGHT-SIZING',
       component: 'Cooling & Thermal Envelope',
       type: 'Cooling & Thermal Envelope',
-      title: 'Right-Size Max Performance Heatsink (45d Lead Time) to High Performance Heatsink (4d Lead Time) (INV-208)',
-      headline: 'Right-Size Max Performance Heatsink (45d Lead Time) to High Performance Heatsink (4d Lead Time) (INV-208)',
+      title: 'Right-Size Max Performance Heatsink to High Performance Heatsink (INV-208)',
+      headline: 'Right-Size Max Performance Heatsink to High Performance Heatsink (INV-208)',
       severity: 'OPPORTUNITY',
-      currentSelection: `P74794-B21 Max Performance Heat Sink Kit (${totalMaxHsQty} kit(s) @ $624/kit, max 1/server, 45-day lead time)`,
-      recommendedAlternative: `HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit (P74792-B21, ${targetHighPerfQty} kit(s) @ $316/kit, 1/socket, 4-day lead time)`,
+      currentSelection: `P74794-B21 Max Performance Heat Sink Kit (${totalMaxHsQty} kit(s), max 1/server)`,
+      recommendedAlternative: `HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit (P74792-B21, ${targetHighPerfQty} kit(s), 1/socket)`,
+      leadTimeSavedDays,
       estimatedSavingsUsd: hsSavings,
       potentialSavingsUsd: hsSavings,
-      leadTimeSavedDays: 41,
-      rationale: `Processors <= 270W TDP (${detectedMaxTdp}W detected) are thermally certified with the High Performance Heat Sink (P74792-B21, rated 185W-270W, 1 kit per socket = $632 per 2P server). Max Performance (P74794-B21, 1 kit per 2P server = $624/server) is only required for 275W-350W+ extreme TDP CPUs and imposes a 45-day lead-time bottleneck.`,
-      presalesPitch: 'Switching from 1x P74794-B21/server ($624) to 2x P74792-B21/server ($632) slashes cooling lead time by 41 days (from 45 days down to 4 days) at virtually identical per-server cost ($8/server delta).'
+      pricingUnavailable: hsSavings === null,
+      rationale: `Processors <= 270W TDP (${detectedMaxTdp}W detected) are thermally supported by the High Performance Heat Sink (P74792-B21, 1 kit per socket).`,
+      presalesPitch: 'Using P74792-B21 instead of P74794-B21 eliminates Max Performance heatsink supply bottlenecks for <= 270W CPUs (confirm live price and EDT in OCA).'
     }
   };
 }
 
-function _checkGeneralAvailabilityLeadTimeOpportunities(items, catalogData, chassisDir) {
-  if (!catalogData || !Array.isArray(catalogData.entries)) return null;
-  const catalogIndex = buildCatalogSkuIndex(catalogData);
-  const foundOpps = [];
-  let totalSavings = 0;
-
-  for (const it of items) {
-    const cleanSku = cleanBaseSKU(it.sku);
-    if (!cleanSku) continue;
-    const catItem = catalogIndex.get(cleanSku);
-    const curLead = it.leadTimeDays ?? catItem?.leadTimeDays ?? extractCatalogItemLeadTime(catItem?.skuData || it)?.days ?? null;
-    if (!Number.isFinite(curLead) || curLead < 21) continue;
-
-    const curPrice = it.unitListPrice || getSkuListPrice(cleanSku, catalogData, chassisDir) || 0;
-    const best = findCatalogAvailabilityMatches(it, curLead, catalogIndex).find(match => curLead - match.leadTimeDays >= 14);
-    if (!best) continue;
-
-    const daysSaved = curLead - best.leadTimeDays;
-    const candidatePrice = getSkuListPrice(best.sku, catalogData, chassisDir) || 0;
-    const qty = it.quantity || 1;
-    const savingsUsd = (curPrice > 0 && candidatePrice > 0 && curPrice > candidatePrice) ? (curPrice - candidatePrice) * qty : 0;
-    totalSavings += savingsUsd;
-    foundOpps.push({
+function _buildLeadTimeOpp(it, curLead, best, curPrice, candidatePrice) {
+  const daysSaved = curLead - best.leadTimeDays;
+  const qty = it.quantity || 1;
+  const savingsUsd = (curPrice !== null && candidatePrice !== null && curPrice > candidatePrice)
+    ? (curPrice - candidatePrice) * qty
+    : null;
+  const cleanSku = cleanBaseSKU(it.sku);
+  return {
+    savingsUsd,
+    opp: {
       id: `VE-OPT-LEADTIME-${cleanSku}`,
       component: it.category || 'Hardware Option',
       type: 'Supply Chain & Lead-Time Availability',
@@ -409,83 +415,104 @@ function _checkGeneralAvailabilityLeadTimeOpportunities(items, catalogData, chas
       leadTimeSavedDays: daysSaved,
       estimatedSavingsUsd: savingsUsd,
       potentialSavingsUsd: savingsUsd,
+      pricingUnavailable: savingsUsd === null,
       rationale: `Catalog match ${best.sku} has a component estimate ${daysSaved} days earlier.`,
       presalesPitch: 'Check compatibility and the delivery estimate for the complete configuration in OCA.'
-    });
-  }
-
-  return foundOpps.length > 0 ? { savings: totalSavings, opportunities: foundOpps } : null;
+    }
+  };
 }
 
-/**
- * Evaluate over-provisioning and synthesize deal-winning recommendations
- * @param {Array<object>} items 
- * @param {object} evalResults 
- * @param {object} catalogData 
- * @param {string} chassisDir 
- * @returns {object} Value engineering report
- */
-function analyzeDealValueEngineering(items, evalResults = {}, catalogData = null, chassisDir = null) {
-  const workload = classifyWorkloadProfile(items, evalResults);
+function _checkGeneralAvailabilityLeadTimeOpportunities(items, catalogData, chassisDir) {
+  if (!catalogData || !Array.isArray(catalogData.entries)) return null;
+  const catalogIndex = buildCatalogSkuIndex(catalogData);
+  const foundOpps = [];
+  let totalSavings = 0;
+  let anyPricedSavings = false;
+
+  for (const it of items) {
+    const cleanSku = cleanBaseSKU(it.sku);
+    const catItem = cleanSku ? catalogIndex.get(cleanSku) : null;
+    const curLead = it.leadTimeDays ?? catItem?.leadTimeDays ?? extractCatalogItemLeadTime(catItem?.skuData || it)?.days ?? null;
+    const best = (Number.isFinite(curLead) && curLead >= 21)
+      ? findCatalogAvailabilityMatches(it, curLead, catalogIndex).find(match => curLead - match.leadTimeDays >= 14)
+      : null;
+    if (!best) continue;
+
+    const { savingsUsd, opp } = _buildLeadTimeOpp(
+      it, curLead, best,
+      _resolveObservedUnitPrice(it, catalogData, chassisDir),
+      getSkuListPrice(best.sku, catalogData, chassisDir)
+    );
+    totalSavings += savingsUsd ?? 0;
+    anyPricedSavings = anyPricedSavings || savingsUsd !== null;
+    foundOpps.push(opp);
+  }
+
+  return foundOpps.length > 0 ? { savings: anyPricedSavings ? totalSavings : null, opportunities: foundOpps } : null;
+}
+
+function _sumBaselineBomCost(items, catalogData, chassisDir) {
+  let totalUsd = 0;
+  let complete = items.length > 0;
+  for (const it of items) {
+    const unitPrice = _resolveObservedUnitPrice(it, catalogData, chassisDir);
+    if (unitPrice === null) complete = false;
+    else totalUsd += (unitPrice * (it.quantity || 1));
+  }
+  return { baselineTotalUsd: totalUsd, hasCompleteBaselinePricing: complete };
+}
+
+function _runDealCheckers(items, evalResults, workload, catalogData, chassisDir) {
   const compute = evalResults.aspects?.compute || {};
   const power = evalResults.aspects?.power || {};
   const support = evalResults.aspects?.support || {};
+  const isHighCompute = workload.profile === 'COMPUTE_INTENSIVE_HPC' || workload.profile === 'AI_ML_ACCELERATED';
 
   const opportunities = [];
-  let baselineTotalUsd = 0;
-  let potentialSavingsUsd = 0;
-
-  // Calculate baseline BOM cost
-  for (const it of items) {
-    const qty = it.quantity || 1;
-    const unitPrice = it.unitListPrice || getSkuListPrice(it.sku, catalogData, chassisDir);
-    baselineTotalUsd += (unitPrice * qty);
-  }
-
-  const isHighComputeWorkload = workload.profile === 'COMPUTE_INTENSIVE_HPC' || workload.profile === 'AI_ML_ACCELERATED';
-
-  // Run modular VE opportunity checkers
+  let knownSavingsUsd = 0;
+  let hasKnownSavings = false;
   const checkers = [
     () => _checkMemoryBusAlignment(items, compute, catalogData, chassisDir),
-    () => _checkPowerSupplyRightSizing(power),
+    () => _checkPowerSupplyRightSizing(power, items, catalogData, chassisDir),
     () => _checkUnsolicitedServices(support, catalogData, chassisDir),
-    () => _checkProcessorTierAlignment(items, isHighComputeWorkload, catalogData, chassisDir),
-    () => _checkNicTierAlignment(items, isHighComputeWorkload, catalogData, chassisDir),
+    () => _checkProcessorTierAlignment(items, isHighCompute, catalogData, chassisDir),
+    () => _checkNicTierAlignment(items, isHighCompute, catalogData, chassisDir),
     () => _checkHeatsinkLeadTimeRightSizing(items, compute, workload, catalogData, chassisDir)
   ];
-
-  for (const checker of checkers) {
-    const res = checker();
-    if (res && res.opportunity) {
-      potentialSavingsUsd += (res.savings || 0);
-      opportunities.push(res.opportunity);
-    }
+  for (const run of checkers) {
+    const res = run();
+    if (!res?.opportunity) continue;
+    if (typeof res.savings === 'number' && Number.isFinite(res.savings)) { knownSavingsUsd += res.savings; hasKnownSavings = true; }
+    opportunities.push(res.opportunity);
   }
-
   const availRes = _checkGeneralAvailabilityLeadTimeOpportunities(items, catalogData, chassisDir);
-  if (availRes?.opportunities?.length) {
-    for (const opp of availRes.opportunities) {
-      if (!opportunities.some(existing => existing.recommendedAlternative?.includes('P74792-B21') && opp.currentSelection?.includes('P74794-B21'))) {
-        potentialSavingsUsd += (opp.estimatedSavingsUsd || 0);
-        opportunities.push(opp);
-      }
-    }
+  for (const opp of (availRes?.opportunities || [])) {
+    const dupHeatsink = opportunities.some(e => e.recommendedAlternative?.includes('P74792-B21') && opp.currentSelection?.includes('P74794-B21'));
+    if (dupHeatsink) continue;
+    if (typeof opp.estimatedSavingsUsd === 'number' && Number.isFinite(opp.estimatedSavingsUsd)) { knownSavingsUsd += opp.estimatedSavingsUsd; hasKnownSavings = true; }
+    opportunities.push(opp);
   }
+  return { opportunities, knownSavingsUsd, hasKnownSavings };
+}
 
-  // Compute metrics
-  const optimizedTotalUsd = Math.max(0, baselineTotalUsd - potentialSavingsUsd);
-  const capexSavingsPercent = baselineTotalUsd > 0 ? ((potentialSavingsUsd / baselineTotalUsd) * 100) : 0;
+function analyzeDealValueEngineering(items, evalResults = {}, catalogData = null, chassisDir = null) {
+  const workload = classifyWorkloadProfile(items, evalResults);
+  const { baselineTotalUsd, hasCompleteBaselinePricing } = _sumBaselineBomCost(items, catalogData, chassisDir);
+  const { opportunities, knownSavingsUsd, hasKnownSavings } = _runDealCheckers(items, evalResults, workload, catalogData, chassisDir);
+
+  const potentialSavingsUsd = hasKnownSavings ? knownSavingsUsd : (opportunities.length > 0 ? null : 0);
+  const effectiveBaseline = (hasCompleteBaselinePricing || baselineTotalUsd > 0) ? baselineTotalUsd : null;
+  const optimizedTotalUsd = (effectiveBaseline !== null && potentialSavingsUsd !== null)
+    ? Math.max(0, effectiveBaseline - potentialSavingsUsd)
+    : effectiveBaseline;
+  const capexSavingsPercent = (effectiveBaseline > 0 && potentialSavingsUsd !== null)
+    ? ((potentialSavingsUsd / effectiveBaseline) * 100)
+    : null;
 
   const profileName = workload.profile;
-  const rationale = (workload.traits && workload.traits.length > 0)
-    ? workload.traits.join('; ')
-    : (workload.isUnknown ? 'No workload telemetry available' : 'Standard enterprise profile');
+  const rationale = workload.traits?.length ? workload.traits.join('; ') : (workload.isUnknown ? 'No workload telemetry available' : 'Standard enterprise profile');
   const workloadProfile = { profileName, rationale };
-  Object.defineProperty(workloadProfile, 'toString', {
-    value: () => profileName,
-    enumerable: false,
-    configurable: true
-  });
+  Object.defineProperty(workloadProfile, 'toString', { value: () => profileName, enumerable: false, configurable: true });
 
   return {
     profile: profileName,
@@ -493,8 +520,9 @@ function analyzeDealValueEngineering(items, evalResults = {}, catalogData = null
     workloadTraits: workload.traits,
     workloadDna: workload.workloadDna || null,
     hasQuotedPricing: items.some(it => typeof it.unitListPrice === 'number'),
-    baselineCapExUsd: baselineTotalUsd,
-    optimizedCapExUsd: optimizedTotalUsd,
+    hasCompleteBaselinePricing,
+    baselineCapExUsd: effectiveBaseline ?? 0,
+    optimizedCapExUsd: optimizedTotalUsd ?? 0,
     potentialSavingsUsd,
     totalEstimatedSavingsUsd: potentialSavingsUsd,
     capexSavingsPercent,

@@ -99,7 +99,7 @@ The agent MUST verify each gate before proceeding to the next step. If a gate fa
 | Step | Name | Verification Gates | Fail Action |
 | :--- | :--- | :--- | :--- |
 | **1** | Parse & Tokenize Requirements | ✅ At least 3 of 7 component roles detected (chassis, CPU, memory, storage, network, power, support) · ✅ Server model/generation resolved | HALT — ask for clarification |
-| **2** | Resolve to Catalog SKUs | ✅ Every detected role has ≥1 candidate SKU · ✅ All candidate SKUs pass `isValidHpeSKU()` · ✅ Prices resolved for ≥80% of SKUs | WARN — flag unresolved roles |
+| **2** | Resolve to Catalog SKUs | ✅ Every detected role has ≥1 candidate SKU · ✅ All candidate SKUs pass `isValidVendorSku()` / `isValidHpeSKU()` · ✅ Prices resolved for ≥80% of SKUs | WARN — flag unresolved roles |
 | **3** | Compile Baseline BOM | ✅ BOM has ≥5 line items · ✅ Chassis base SKU present · ✅ Output format matches eval_boq.js input schema (SKU, Qty, Description columns) | HALT — incomplete BOM |
 | **4** | Validate via 7-Aspect Engine | ✅ Pipe through BOQ Evaluation Track Steps 3-7 · ✅ All BOQ eval verification gates pass | Inherit BOQ eval fail actions |
 | **5** | Present 5-Tier Matrix | ✅ Same as BOQ eval Step 7 | Inherit |
@@ -110,7 +110,7 @@ The agent MUST verify each gate before proceeding to the next step. If a gate fa
 | :--- | :--- | :--- | :--- |
 | **1** | Dual Document Ingestion | ✅ Both BOMs loaded · ✅ ≥5 line items in each · ✅ SKU format validated | HALT — missing/corrupt input |
 | **2** | Line-by-Line SKU Alignment | ✅ Direct matches identified · ✅ Missing items flagged · ✅ Extras flagged · ✅ Substitutions detected | Continue — always produces output |
-| **3** | Financial & Compliance Audit | ✅ Prices cross-referenced against `catalog.json` · ✅ FIO tags checked (`INV-25`) · ✅ Unsolicited services flagged (`INV-32`) | WARN — flag unverified prices |
+| **3** | Financial & Compliance Audit | ✅ Prices cross-referenced against `*_Catalog.json` · ✅ FIO tags checked (`INV-25`) · ✅ Unsolicited services flagged (`INV-32`) | WARN — flag unverified prices |
 | **4** | Reconciliation Report Assembly | ✅ 4 audit dimensions populated · ✅ Net CapEx delta calculated · ✅ 7-column schema compliance | Continue |
 
 ### Track: Freeform Q&A (3-Step Journey)
@@ -144,7 +144,7 @@ When the agent receives a response from Cloud NotebookLM or Local RAG, apply the
 - Response mentions the relevant component category (e.g., "processor", "memory", "storage controller")
 
 ### Level 3: SKU-Level Grounding (Strict)
-- Response references at least 1 specific part number matching `isValidHpeSKU()` regex
+- Response references at least 1 specific part number matching `isValidVendorSku()` / `isValidHpeSKU()` regex
 - Referenced part numbers exist in the certified catalog for the target chassis
 
 ### Badge Assignment Rules
@@ -171,7 +171,7 @@ Every execution trace MUST conclude with a structured delta report:
 | Change Type | SKU | Description | Reason | Source |
 |-------------|-----|-------------|--------|--------|
 | ✅ PRESERVED | P67088-B21 | Xeon Platinum 8580 | Customer intent matched | DETERMINISTIC |
-| ➕ ADDED | P48818-B21 | Secondary CPU Heatsink | Mandatory for dual-socket (INV-61) | DETERMINISTIC |
+| ➕ ADDED | P74792-B21 | Secondary CPU Heatsink (Gen12; Gen11 uses P48818-B21) | Mandatory for dual-socket (INV-61) | DETERMINISTIC |
 | ➕ ADDED | P48820-B21 | High-Perf Fan Kit | Required for 350W TDP (INV-27) | DETERMINISTIC |
 | ➕ ADDED | P35876-B21 | CE Mark Removal Kit | Non-EU Platinum PSU (INV-30) | RAG_VERIFIED |
 | 🔄 SUBSTITUTED | P47777-B21 → MR416i-p | Controller bus pivot | OCP slot conflict (INV-39) | DETERMINISTIC |

@@ -66,11 +66,12 @@ router.post('/scrape', (req, res) => {
 router.post('/scrape-e2e', (req, res) => {
   if (isTaskRunning()) return sendErrorResponse(res, 409, 'Another task is currently running', { source: 'TASKS_ROUTER', context: { task: getActiveTask()?.type } });
 
-  const { mode, chassis, query, recover, syncKnowledge, skipNavigate } = req.body || {};
+  const { mode, chassis, query, vendor, recover, syncKnowledge, skipNavigate } = req.body || {};
   const targetChassis = String(chassis || query || '').trim();
   if (!targetChassis) return sendErrorResponse(res, 400, 'Specify a product name or OCA query before starting E2E scrape', { source: 'TASKS_ROUTER' });
 
   const args = [DASHBOARD_SCRAPE_PIPELINE_PATH, '--chassis', targetChassis, '--mode', mode === 'storage' ? 'storage' : 'solution'];
+  if (vendor) args.push('--vendor', String(vendor).trim());
   if (recover) args.push('--recover');
   if (syncKnowledge) args.push('--sync-knowledge');
   if (skipNavigate) args.push('--skip-navigate');
@@ -136,31 +137,51 @@ router.post('/rebuild', (req, res) => {
   proc.on('close', () => { invalidateChassisMapCache(); invalidateCatalogCache(); });
 });
 
-// ── Navigate OCA ──────────────────────────────────────────────────────────────
-router.post('/navigate-oca', (req, res) => {
+// ── Navigate Portal / OCA ──────────────────────────────────────────────────────
+function _handleNavigatePortal(req, res) {
   if (isTaskRunning()) return sendErrorResponse(res, 409, 'Another task is currently running', { source: 'TASKS_ROUTER' });
 
-  const { chassis, query, recover } = req.body || {};
-  const scriptPath = path.join(PROJECT_ROOT, 'scripts', 'lib', 'scraper', 'navigate_oca.js');
+  const { chassis, query, recover, vendor } = req.body || {};
   const targetChassis = chassis || query;
-  if (!targetChassis) return sendErrorResponse(res, 400, 'Select the exact target product before navigating OCA', { source: 'TASKS_ROUTER' });
-  const args = [scriptPath, String(targetChassis).trim()];
-  if (recover) {
-    args.push('--recover');
+  if (!targetChassis) return sendErrorResponse(res, 400, 'Select the exact target product before navigating portal', { source: 'TASKS_ROUTER' });
+
+  const { inferVendor } = require('../../scripts/lib/scraper/vendor_portal_router.js');
+  let resolvedVendor = vendor ? String(vendor).trim() : '';
+  if (!resolvedVendor) {
+    try { resolvedVendor = inferVendor(String(targetChassis), ''); } catch { resolvedVendor = 'HPE'; }
   }
+  if (resolvedVendor.toUpperCase() !== 'HPE') {
+    return sendErrorResponse(res, 422, `Automated CDP navigation is currently implemented for HPE OCA; ${resolvedVendor} uses ASSISTED_DOM portal launch.`, { source: 'TASKS_ROUTER' });
+  }
+
+  const scriptPath = path.join(PROJECT_ROOT, 'scripts', 'lib', 'scraper', 'navigate_oca.js');
+  const args = [scriptPath, String(targetChassis).trim()];
+  if (recover) args.push('--recover');
 
   const proc = spawnObservedChild('navigate_oca', __filename, (extraEnv) =>
     spawn('node', args, { cwd: PROJECT_ROOT, env: { ...process.env, STRUCTURED_PROGRESS: '1', ...extraEnv } })
   );
   startTask('NAVIGATE_OCA', proc, res, OUTPUTS_DIR, String(targetChassis).trim());
-});
+}
+
+router.post('/navigate-oca', _handleNavigatePortal);
+router.post('/navigate-portal', _handleNavigatePortal);
 
 // ── Launch Browser (Zero-Touch CDP) ──────────────────────────────────────────
 router.post('/launch-browser', async (req, res) => {
   try {
     const { ensureChromeBrowserRunning, getConfiguredCdpPort } = require('../../scripts/lib/scraper/browser_launcher.js');
+    const { resolveVendorPortalLaunchUrl } = require('../../scripts/lib/scraper/vendor_portal_router.js');
+    const { vendor, product, portalUrl, ensurePortalTab } = req?.body || {};
+    const targetUrl = portalUrl || resolveVendorPortalLaunchUrl(vendor || '', product || '');
+    if (!targetUrl) {
+      return sendErrorResponse(res, 422, `No portal launch URL configured for vendor '${vendor || product}'`, { source: 'TASKS_ROUTER' });
+    }
     const requestedPort = typeof getConfiguredCdpPort === 'function' ? getConfiguredCdpPort() : 9222;
-    const result = await ensureChromeBrowserRunning(requestedPort, 'https://partner.hpe.com', { autoSelectFreePort: true });
+    const result = await ensureChromeBrowserRunning(requestedPort, targetUrl, {
+      autoSelectFreePort: true,
+      ensurePortalTab: ensurePortalTab !== false
+    });
     if (!result || !result.ok) {
       return sendErrorResponse(
         res,
@@ -170,7 +191,13 @@ router.post('/launch-browser', async (req, res) => {
       );
     }
     const activePort = result.port || requestedPort;
-    res.json({ status: 'SUCCESS', message: `Browser session active and verified on port ${activePort}`, details: result });
+    res.json({
+      status: 'SUCCESS',
+      message: result.openedTab
+        ? `Opened portal tab on CDP port ${activePort}`
+        : `Browser session active and verified on port ${activePort}`,
+      details: result
+    });
   } catch (err) {
     sendErrorResponse(res, 500, `Failed to launch browser: ${err.message}`, { source: 'TASKS_ROUTER' });
   }

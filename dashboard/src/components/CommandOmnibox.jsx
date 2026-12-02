@@ -28,9 +28,11 @@ function useOmniboxShortcut(inputRef, setIsOpen) {
 function useGlobalSearchFetch(query, isOpen) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const trimmed = query.trim();
+    setError(null);
     if (!isOpen || trimmed.length < 1) {
       setData(null);
       setLoading(false);
@@ -42,7 +44,7 @@ function useGlobalSearchFetch(query, isOpen) {
     const timer = setTimeout(() => {
       requestJson(`/api/global-search?q=${encodeURIComponent(trimmed)}&limit=6`, { signal: controller.signal })
         .then(res => { if (!controller.signal.aborted) setData(res?.results || null); })
-        .catch(() => { if (!controller.signal.aborted) setData(null); })
+        .catch(err => { if (!controller.signal.aborted) setError(err.message || 'Request failed'); })
         .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     }, 180);
 
@@ -52,10 +54,10 @@ function useGlobalSearchFetch(query, isOpen) {
     };
   }, [query, isOpen]);
 
-  return { data, loading };
+  return { data, loading, error };
 }
 
-function OmniboxResultGroups({ trimmed, loading, results, onSelectAction, onSelectSku, onAskStudio, onPreviewStudio, onOpenRag }) {
+function OmniboxResultGroups({ trimmed, loading, error, results, onSelectAction, onSelectSku, onAskStudio, onPreviewStudio, onOpenRag }) {
   const skus = results?.skus || [];
   const platforms = results?.platforms || [];
   const actions = results?.actions || [];
@@ -95,6 +97,7 @@ function OmniboxResultGroups({ trimmed, loading, results, onSelectAction, onSele
       </div>
 
       {loading && <div className="px-2.5 py-1 text-[11px] text-slate-500">Searching catalogs, manifests, and routes...</div>}
+      {error && <div role="alert" className="px-2.5 py-1 text-xs">Catalog search failed: {error}</div>}
 
       {actions.length > 0 && (
         <div>
@@ -154,7 +157,7 @@ export default function CommandOmnibox({
   const containerRef = useRef(null);
 
   useOmniboxShortcut(inputRef, setIsOpen);
-  const { data: results, loading } = useGlobalSearchFetch(query, isOpen);
+  const { data: results, loading, error } = useGlobalSearchFetch(query, isOpen);
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -198,6 +201,7 @@ export default function CommandOmnibox({
         <OmniboxResultGroups
           trimmed={trimmed}
           loading={loading}
+          error={error}
           results={results}
           onSelectAction={(tab, platformId) => {
             if (platformId) onSelectChassis?.(platformId);

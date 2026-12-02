@@ -87,12 +87,12 @@ test('🛠️ DEEP ARCHITECTURAL REVIEW REMEDIATION SUITE', async (t) => {
   await t.test('Fix 4: catalog_rules.js resolves heatsink and cable kits dynamically by generation', () => {
     // Gen12
     const gen12Skus = getMandatorySkusForChassis({ family: 'ProLiant', model: 'DL380 Gen12', gen: 'Gen12' });
-    assert.strictEqual(gen12Skus.HIGH_PERF_HEATSINK.sku, 'P48818-B21', 'Gen12 heatsink must be P48818-B21');
+    assert.strictEqual(gen12Skus.HIGH_PERF_HEATSINK.sku, 'P74792-B21', 'Gen12 heatsink must be P74792-B21');
     assert.strictEqual(gen12Skus.PRIMARY_CABLE_KIT.sku, 'P76453-B21', 'Gen12 riser cable must be P76453-B21');
 
     // Gen11
     const gen11Skus = getMandatorySkusForChassis({ family: 'ProLiant', model: 'DL380 Gen11', gen: 'Gen11' });
-    assert.strictEqual(gen11Skus.HIGH_PERF_HEATSINK.sku, 'P74792-B21', 'Gen11 heatsink must be P74792-B21');
+    assert.strictEqual(gen11Skus.HIGH_PERF_HEATSINK.sku, 'P48818-B21', 'Gen11 heatsink must be P48818-B21');
     assert.strictEqual(gen11Skus.PRIMARY_CABLE_KIT.sku, 'P56073-B21', 'Gen11 riser cable must be P56073-B21');
   });
 

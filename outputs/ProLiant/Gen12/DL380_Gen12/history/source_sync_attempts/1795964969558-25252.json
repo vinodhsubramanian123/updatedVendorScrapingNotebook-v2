@@ -1,0 +1,18 @@
+{
+  "product": "DL380_Gen12",
+  "notebookId": "1d190853-4e9c-48df-aa70-eae66c6f2c1f",
+  "replacementSourceId": "281011ae-38d4-45d3-a2ff-c901e154fc00",
+  "verifiedAt": "2026-11-29T15:09:29.559Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "10095c834e5ce5825c17a4a6fef2f35e7da6367415f05e4edb2f9aeaa6031be2",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "0f91a010-4433-408c-a7f2-495a571e06c7"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "0f91a010-4433-408c-a7f2-495a571e06c7"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

@@ -65,7 +65,7 @@ The OCR engine operates through 4 robust stages:
   - Return clean JSON array or standardized TSV rows.
 
 ### 3. SKU Regex Sanitization & Cleaning
-- Raw OCR text passes through `cleanBaseSKU()` and `isValidHpeSKU()` to fix typical OCR character confusions:
+- Raw OCR text passes through `cleanBaseSKU()`, `isValidVendorSku()` (`adapter_registry.js`), and `isValidHpeSKU()` to fix typical OCR character confusions across supported vendors:
   - `O` (letter O) vs `0` (zero)
   - `I` (capital i) vs `1` (one)
   - Strips leading/trailing punctuation or bracketed prefixes.

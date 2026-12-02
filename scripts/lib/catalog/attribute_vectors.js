@@ -283,7 +283,11 @@ function _extractSoftwareAndServiceAttrs(sku, desc) {
   }
   if (isHardwareBreakFixSupport(sku, desc) || /\b(?:prosupport|hi-care|smart\s*net|premier\s*support)\b/i.test(desc)) {
     const retention = /\bcdmr\b/i.test(desc) ? 'CDMR' : (/\bgdmr\b/i.test(desc) ? 'GDMR' : (/\bdmr\b/i.test(desc) ? 'DMR' : 'NONE'));
-    const slaTier = /critical|24x7|mission|4h/i.test(desc) ? 'CRITICAL_24X7' : (/essential|prosupport\s*plus/i.test(desc) ? 'ESSENTIAL' : 'BASIC_NBD');
+    const slaTier = /critical|24x7|mission|4h/i.test(desc)
+      ? 'CRITICAL_24X7'
+      : (/essential|prosupport\s*plus/i.test(desc)
+          ? 'ESSENTIAL'
+          : (/\bbasic|nbd|next\s*business\s*day\b/i.test(desc) ? 'BASIC_NBD' : null));
     return {
       layer: 'HW_BREAKFIX',
       termYears: extractSupportTermYears(sku, desc),

@@ -150,9 +150,11 @@ function _extractInputSkuAndDesc(itemOrSku) {
 }
 
 function _extractPriceUsd(matchedSkuObj, safeItem) {
-  const rawPrice = matchedSkuObj?.['Unit Price (USD)'] || matchedSkuObj?.['Price (USD)'] || safeItem.unitPriceUsd;
-  if (typeof rawPrice === 'number') return rawPrice;
-  return parseFloat(String(rawPrice || '0').replace(/[$,]/g, '')) || 0;
+  const rawPrice = matchedSkuObj?.['Unit Price (USD)'] ?? matchedSkuObj?.['Price (USD)'] ?? safeItem.unitPriceUsd;
+  if (rawPrice === null || rawPrice === undefined || rawPrice === '') return null;
+  if (typeof rawPrice === 'number') return Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : null;
+  const parsed = parseFloat(String(rawPrice).replace(/[$,]/g, ''));
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
 
 function _resolveCatalogProperties(matchedEntry, matchedSkuObj, safeItem, desc, sku) {
@@ -336,9 +338,11 @@ function analyzeCascadingImpact(changeProposal = {}, currentBom = [], catalogDat
   };
 }
 
-function _parseItemPrice(sku, defaultVal = 0) {
-  const raw = String(sku['Unit Price (USD)'] || sku['Price (USD)'] || defaultVal);
-  return parseFloat(raw.replace(/[$,]/g, '')) || defaultVal;
+function _parseItemPrice(sku, defaultVal = null) {
+  const raw = sku?.['Unit Price (USD)'] ?? sku?.['Price (USD)'] ?? sku?.unitPriceUsd ?? sku?.listPrice;
+  if (raw === null || raw === undefined || raw === '') return defaultVal;
+  const parsed = parseFloat(String(raw).replace(/[$,]/g, ''));
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : defaultVal;
 }
 
 function _findRank2BaselineAddon(parentCat, subCat, skus) {
@@ -348,16 +352,18 @@ function _findRank2BaselineAddon(parentCat, subCat, skus) {
   const validSku = skus.find(s => {
     if (!_isAddonLifecycleEligible(s)) return false;
     const desc = (s.Description || s.description || '').toLowerCase();
-    const price = _parseItemPrice(s, 0);
-    return (desc.includes('rail') || desc.includes('management arm') || desc.includes('cma')) && price > 0 && price < 500;
+    const price = _parseItemPrice(s, null);
+    return (desc.includes('rail') || desc.includes('management arm') || desc.includes('cma')) && price !== null && price > 0 && price < 500;
   });
   if (!validSku) return null;
 
+  const unitPriceUsd = _parseItemPrice(validSku, null);
   return {
     sku: cleanBaseSKU(validSku['Product #'] || validSku.sku),
     description: validSku.Description || validSku.description || 'Factory Baseline Infrastructure',
     quantity: 1,
-    unitPriceUsd: _parseItemPrice(validSku, 200),
+    unitPriceUsd,
+    priceKnown: unitPriceUsd !== null,
     category: 'Factory Baseline Accessory'
   };
 }
@@ -373,11 +379,13 @@ function _findRank3StorageAddon(parentCat, subCat, skus) {
   });
   if (!validSku) return null;
 
+  const unitPriceUsd = _parseItemPrice(validSku, null);
   return {
     sku: cleanBaseSKU(validSku['Product #'] || validSku.sku),
     description: validSku.Description || validSku.description || 'Storage / Throughput Performance Upgrade',
     quantity: 1,
-    unitPriceUsd: _parseItemPrice(validSku, 450),
+    unitPriceUsd,
+    priceKnown: unitPriceUsd !== null,
     category: 'Performance Acceleration'
   };
 }
@@ -393,11 +401,13 @@ function _findRank4ExpansionAddon(parentCat, subCat, skus) {
   });
   if (!validSku) return null;
 
+  const unitPriceUsd = _parseItemPrice(validSku, null);
   return {
     sku: cleanBaseSKU(validSku['Product #'] || validSku.sku),
     description: validSku.Description || validSku.description || 'Chassis Expansion Infrastructure',
     quantity: 1,
-    unitPriceUsd: _parseItemPrice(validSku, 750),
+    unitPriceUsd,
+    priceKnown: unitPriceUsd !== null,
     category: 'Scalability Expansion'
   };
 }

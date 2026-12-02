@@ -85,9 +85,17 @@ async function runTest() {
     await page.waitForTimeout(1000);
     successes.push('Page loaded successfully');
 
-    // 2. Check Header & Badges
-    const headerTitle = await page.textContent('header');
-    if (headerTitle.includes('Catalog Intelligence') || headerTitle.includes('HPE ProLiant AI Studio') || headerTitle.includes('BOQ')) {
+    // 2. Check Header & Sidebar Brand Badges
+    const sidebarText = await page.locator('aside').first().textContent().catch(() => '');
+    const headerTitle = await page.textContent('header').catch(() => '');
+    const brandSurface = `${sidebarText || ''} ${headerTitle || ''}`;
+    if (
+      brandSurface.includes('HPE ProLiant Studio') ||
+      brandSurface.includes('HPE ProLiant AI Studio') ||
+      brandSurface.includes('Catalog Intelligence') ||
+      brandSurface.includes('AI Architecture Engine') ||
+      brandSurface.includes('BOQ')
+    ) {
       successes.push('Header branding loaded');
     } else {
       gaps.push('Header branding missing');

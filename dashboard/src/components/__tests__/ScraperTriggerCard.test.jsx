@@ -6,7 +6,7 @@ import ScraperTriggerCard from '../ScraperTriggerCard';
 describe('ScraperTriggerCard', () => {
   beforeEach(() => {
     global.fetch = vi.fn().mockResolvedValue({
-      json: async () => ({ status: 'READY', pages: [{ title: 'OCA Configurator' }] })
+      ok: true, json: async () => ({ status: 'READY', pages: [{ title: 'OCA Configurator' }] })
     });
   });
 
@@ -24,7 +24,24 @@ describe('ScraperTriggerCard', () => {
       />
     );
     expect(screen.getByText(/Live CDP Scraper & Pipeline Controls/i)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText(/Ready on OCA Portal Page/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Ready on (?:OCA )?Portal Page/i)).toBeInTheDocument());
+  });
+
+  it('rechecks the browser after a dashboard error and identifies a connected browser needing OCA', async () => {
+    let recovered = false;
+    global.fetch = vi.fn(async url => {
+      if (url === '/api/history/runs') return { ok: true, json: async () => [] };
+      return recovered
+        ? { ok: true, json: async () => ({ status: 'NAVIGATING' }) }
+        : { ok: false, status: 503, json: async () => ({ error: 'Backend unavailable' }) };
+    });
+    render(<ScraperTriggerCard targetProduct="DL380_Gen12" logStream={[]} />);
+    expect(await screen.findByText(/Dashboard status unavailable: Backend unavailable/)).toBeVisible();
+    recovered = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Recheck browser' }));
+    expect(await screen.findByRole('button', { name: 'Auto-Navigate to OCA' })).toBeVisible();
+    expect(global.fetch).toHaveBeenCalledWith('/api/cdp-status?refresh=1', expect.anything());
+    expect(screen.queryByText(/CDP Offline/i)).toBeNull();
   });
 
   it('renders task running indicator when task is active', async () => {
@@ -46,7 +63,7 @@ describe('ScraperTriggerCard', () => {
 
   it('allows selecting storage mode before E2E scrape when CDP is offline and clears stale manifest messages', async () => {
     global.fetch = vi.fn().mockResolvedValue({
-      json: async () => ({ status: 'DISCONNECTED', error: 'Port 9222 closed' })
+      ok: true, json: async () => ({ status: 'DISCONNECTED', error: 'Port 9222 closed' })
     });
     const onTriggerScrapeE2E = vi.fn();
     const onTriggerOnboard = vi.fn()
@@ -81,5 +98,27 @@ describe('ScraperTriggerCard', () => {
 
     fireEvent.click(onboardBtn);
     expect(await screen.findByRole('alert')).toHaveTextContent(/did not complete/i);
+  });
+
+  it('shows Open Portal Window on 0-tab background Chrome and self-initiates E2E scrape from Start Scrape', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ status: 'NAVIGATING', noOpenTabs: true, openPageCount: 0, port: 9222 })
+    });
+    const onTriggerScrapeE2E = vi.fn();
+    render(
+      <ScraperTriggerCard
+        targetProduct="DL380_Gen12"
+        logStream={[]}
+        isTaskRunning={false}
+        onTriggerScrape={vi.fn()}
+        onTriggerScrapeE2E={onTriggerScrapeE2E}
+        onTriggerNavigate={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('button', { name: /Open Portal Window/i })).toBeVisible();
+    const startBtn = screen.getByRole('button', { name: /Start Scrape/i });
+    fireEvent.click(startBtn);
+    expect(onTriggerScrapeE2E).toHaveBeenCalledWith('solution');
   });
 });

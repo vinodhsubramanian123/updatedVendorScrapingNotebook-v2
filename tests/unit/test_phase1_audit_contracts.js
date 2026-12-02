@@ -4,7 +4,7 @@
  *
  * Unit & edge-case test suite for Phase 1 Audit Contracts:
  * 1. Old-but-valid captures (discovery contemporaneous with scrape passes in historical mode).
- * 2. Stale promotion (discovery >300s old fails in --pre-promotion mode).
+ * 2. Stale promotion (discovery >900s old fails in --pre-promotion mode).
  * 3. Corrupt baseline (corrupted baseline snapshot JSON throws an explicit assertion error, never swallowed).
  * 4. Same-day rerun (current snapshot is excluded from earlier snapshots, preventing self-comparison).
  * 5. >30% real SKU drop (active hardware drop below 70% retention triggers hard assertion failure).
@@ -144,12 +144,12 @@ test('Phase 1 Contract: Old-but-valid capture passes in historical artifact mode
 });
 
 test('Phase 1 Contract: Stale promotion fails when --pre-promotion is passed with old capture', () => {
-  // Discovery happened 10 minutes ago
-  const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  // Discovery happened 20 minutes ago (exceeds 900s pre-promotion limit)
+  const twentyMinsAgo = new Date(Date.now() - 20 * 60 * 1000).toISOString();
 
   const { tmpDir, xlsxPath } = createMockAuditFixture({
     scrapeTime: new Date().toISOString(),
-    discoveryTime: tenMinsAgo
+    discoveryTime: twentyMinsAgo
   });
 
   try {
@@ -160,7 +160,7 @@ test('Phase 1 Contract: Stale promotion fails when --pre-promotion is passed wit
         stdio: 'pipe'
       });
     }, (err) => {
-      return /maximum 300s/i.test(err.message || err.stderr?.toString());
+      return /maximum 900s/i.test(err.message || err.stderr?.toString());
     });
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

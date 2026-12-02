@@ -150,7 +150,7 @@ test('default-disabled actual canonical and serializer preserve complete old ret
     const payload = JSON.parse(parts[1]);
     for (const k of ['parentRunId', 'candidateDigest', 'serverCount', 'nodeCount', 'quantityBasis', 'candidateReference', 'offlineMode', 'effectivePolicy']) delete payload.data[k];
     if (payload.data.evalResults) {
-      for (const k of ['serverCount', 'nodeCount', 'quantityBasis', 'candidateReference']) delete payload.data.evalResults[k];
+      for (const k of ['serverCount', 'nodeCount', 'quantityBasis', 'candidateReference', 'notebookLmStatus']) delete payload.data.evalResults[k];
     }
     return `${parts[0]}${marker}${JSON.stringify(payload)}${marker}${parts[2] ?? ''}`;
   });

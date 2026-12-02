@@ -68,7 +68,7 @@ function _extractQueryStringAndContext(rawQuery, context) {
 }
 
 function _buildDefaultHardwareQuery(context) {
-  const chassisName = context.chassis || 'HPE ProLiant DL380 Gen12 SFF';
+  const chassisName = context.chassis || 'the target hardware platform';
   const skus = Array.isArray(context.skus) ? context.skus.slice(0, 12).join(', ') : '';
   if (skus) {
     return `What are the hardware configuration rules, memory rules, and QuickSpecs specifications for ${chassisName} regarding parts: ${skus}?`;
@@ -97,7 +97,7 @@ function _hasCodePatterns(clean) {
 }
 
 function _reconstructQueryFromCode(context, uniqueSkus) {
-  const chassisName = context.chassis || 'HPE ProLiant DL380 Gen12 SFF';
+  const chassisName = context.chassis || 'the target hardware platform';
   let reconstructed = `What are the hardware configuration rules, physical cable requirements, and QuickSpecs specifications for ${chassisName}?`;
   if (uniqueSkus.length > 0) {
     reconstructed += ` Specifically regarding part numbers: ${uniqueSkus.join(', ')}.`;
@@ -147,23 +147,23 @@ function sanitizeNotebookQuery(rawQuery, context = {}) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  const chassisName = context.chassis || 'HPE ProLiant DL380 Gen12 SFF';
+  const chassisName = context.chassis || '';
+  const targetLabel = chassisName || 'the target hardware platform';
   const partsListStr = _formatPartsList(context, uniqueSkus);
 
   if (clean.length > 1000 && partsListStr) {
-    return `Validate physical hardware configuration rules, thermal constraints, memory rules, and QuickSpecs specifications for ${chassisName} regarding Part Numbers and Descriptions: ${partsListStr.slice(0, 800)}.`;
+    return `Validate physical hardware configuration rules, thermal constraints, memory rules, and QuickSpecs specifications for ${targetLabel} regarding Part Numbers and Descriptions: ${partsListStr.slice(0, 800)}.`;
   }
 
   if (clean.length === 0) {
     clean = partsListStr
-      ? `What are the hardware configuration rules, cabling requirements, and QuickSpecs rules for ${chassisName} regarding: ${partsListStr}?`
+      ? `What are the hardware configuration rules, cabling requirements, and QuickSpecs rules for ${targetLabel} regarding: ${partsListStr}?`
       : 'What are the hardware configuration rules and QuickSpecs specifications for this model?';
   }
 
-  const meta = parseProductMeta(chassisName);
-  const scope = _resolveProductScope(meta.family);
-
-  if (!clean.toLowerCase().includes(chassisName.toLowerCase())) {
+  if (chassisName && !clean.toLowerCase().includes(chassisName.toLowerCase())) {
+    const meta = parseProductMeta(chassisName);
+    const scope = _resolveProductScope(meta.family);
     clean = `For ${meta.family} ${meta.gen} ${chassisName} ${scope}: ${clean}`;
   }
 
@@ -171,7 +171,7 @@ function sanitizeNotebookQuery(rawQuery, context = {}) {
 }
 
 function getSanitizationBreakdown(rawQuery, context = {}) {
-  const chassisName = context.chassis || 'HPE ProLiant DL380 Gen12 SFF';
+  const chassisName = context.chassis || 'the target hardware platform';
   const meta = parseProductMeta(chassisName);
   
   let scope = 'Server';

@@ -161,7 +161,7 @@ R7A11AAE,HPE Compute Ops Management Enhanced 3-year Upfront ProLiant SaaS,1`,
   },
   {
     id: 'BENCH-08-HEATSINK-GEN11-ISOLATION',
-    name: 'Gen11 High TDP Performance Heatsink Isolation (P74792-B21)',
+    name: 'Gen11 High TDP Performance Heatsink Isolation (P48818-B21)',
     description: 'DL380 Gen11 with dual high-TDP 270W Intel Xeon Gold processors without heatsink',
     boqContent: `Product #,Description,Qty
 P52560-B21,HPE ProLiant DL380 Gen11 8SFF CTO Server,1

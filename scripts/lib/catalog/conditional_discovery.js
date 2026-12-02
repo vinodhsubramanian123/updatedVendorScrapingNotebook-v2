@@ -121,7 +121,14 @@ function _createSelectorDiscoveredRow(observation, sku, rule) {
     'Start Date': observation.startDate || '',
     'Discontinued Date': observation.discontinuedDate || '',
     'Obsolete Date': observation.obsoleteDate || '',
+    ..._selectorGateFields(observation, rule, { badge, lifecycleNorm, scopeProvenance })
+  };
+}
+
+function _selectorGateFields(observation, rule, { badge, lifecycleNorm, scopeProvenance }) {
+  return {
     'CLIC Status': observation.inUnavail ? 'Conditional' : 'Selectable under selector gate',
+
     'Lifecycle Status': _formatLifecycleDisplayLabel(lifecycleNorm, 'Active'),
     lifecycleStatus: lifecycleNorm.lifecycleCanonical,
     lifecycleCanonical: lifecycleNorm.lifecycleCanonical,

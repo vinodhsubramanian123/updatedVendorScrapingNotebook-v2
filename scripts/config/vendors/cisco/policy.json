@@ -13,6 +13,14 @@
     "rulesEngine": "UCS Hardware Compatibility List (HCL)"
   },
   "domains": ["server", "networking", "storage"],
+  "portalConfig": {
+    "portalHomeUrl": "https://apps.cisco.com/Commerce/",
+    "configuratorUrlPatterns": ["apps.cisco.com/Commerce", "apps.cisco.com/ccw", "cisco.com/ccw"],
+    "loginUrlPatterns": ["id.cisco.com"],
+    "staleSessionPatterns": ["/logout", "session_expired"],
+    "solutionRootPatterns": ["estimate", "config"],
+    "automationSupport": "ASSISTED_DOM"
+  },
   "evidenceLimits": [
     "Cisco UCS data sheets provide specification baselines, not live CCW configurator validation.",
     "Live CCW PID validation is required for final ordering acceptance."

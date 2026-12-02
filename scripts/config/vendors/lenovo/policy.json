@@ -13,6 +13,14 @@
     "rulesEngine": "ServerProven / DCSC Rules"
   },
   "domains": ["server", "storage", "networking"],
+  "portalConfig": {
+    "portalHomeUrl": "https://dcsc.lenovo.com/",
+    "configuratorUrlPatterns": ["dcsc.lenovo.com"],
+    "loginUrlPatterns": ["passport.lenovo.com"],
+    "staleSessionPatterns": ["/logout", "session_expired"],
+    "solutionRootPatterns": ["dcsc.lenovo.com"],
+    "automationSupport": "ASSISTED_DOM"
+  },
   "evidenceLimits": [
     "Lenovo Press / DCSC specs provide engineering baselines, not live quote lock receipts.",
     "Live DCSC validation is required for final Lenovo configurator acceptance."

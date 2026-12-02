@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { requestJson } from '../services/api.js';
 import { RefreshCw, AlertTriangle } from 'lucide-react';
 import ChassisHeaderSummary from './summary/ChassisHeaderSummary';
 import ChassisActiveModelCard from './summary/ChassisActiveModelCard';
@@ -80,31 +81,30 @@ export default function ChassisSyncSummaryView({
   const [selectedFamily, setSelectedFamily] = useState('ALL');
   const [selectedStatus, setSelectedStatus] = useState('ALL');
 
-  const fetchSummary = async (signal, forceRefresh = false) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const url = forceRefresh ? '/api/chassis-sync-summary?refresh=1' : '/api/chassis-sync-summary';
-      const res = await fetch(url, { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : AbortSignal.timeout(25000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}: Failed to load sync summary`);
-      const result = await res.json();
-      if (!signal?.aborted) setData(result);
-    } catch (err) {
-      if (err?.name === 'AbortError' || signal?.aborted) return;
-      const message = err?.name === 'TimeoutError'
-        ? 'Sync summary request timed out while scanning catalogs. Click Retry to reload.'
-        : (err?.message || 'Failed to load sync summary');
-      setError(message);
-    } finally {
-      if (!signal?.aborted) setIsLoading(false);
-    }
-  };
-
+  const [refreshTick, setRefreshTick] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
-    fetchSummary(controller.signal, false);
+    const signal = controller.signal;
+    const fetchSummary = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const url = refreshTick > 0 ? '/api/chassis-sync-summary?refresh=1' : '/api/chassis-sync-summary';
+        const result = await requestJson(url, { signal, timeoutMs: 60000 });
+        if (!signal?.aborted) setData(result);
+      } catch (err) {
+        if (err?.name === 'AbortError' || signal?.aborted) return;
+        const message = err?.name === 'TimeoutError'
+          ? 'Sync summary request timed out while scanning catalogs. Click Retry to reload.'
+          : (err?.message || 'Failed to load sync summary');
+        setError(message);
+      } finally {
+        if (!signal?.aborted) setIsLoading(false);
+      }
+    };
+    fetchSummary();
     return () => controller.abort();
-  }, [isTaskRunning]);
+  }, [isTaskRunning, refreshTick]);
 
   const activeProductModel = useMemo(() => {
     if (!selectedChassis || !data?.variants) return null;
@@ -132,7 +132,7 @@ export default function ChassisSyncSummaryView({
         <h3 className="text-sm font-bold text-rose-800">Failed to Load Sync Summary</h3>
         <p className="text-xs text-rose-600 mt-1">{error}</p>
         <button
-          onClick={() => fetchSummary(undefined, true)}
+          onClick={() => setRefreshTick(n => n + 1)}
           className="mt-4 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
         >
           Retry
@@ -143,6 +143,10 @@ export default function ChassisSyncSummaryView({
 
   return (
     <div className="max-w-7xl mx-auto pb-12 animate-fade-in">
+      <div className="flex items-center justify-end gap-2 text-xs mb-2">
+        {data?.summary?.generatedAt && <span role="status">Summary checked at {new Date(data.summary.generatedAt).toLocaleTimeString()}</span>}
+        <button className="btn-secondary text-xs" onClick={() => setRefreshTick(n => n + 1)}>Refresh catalog summary</button>
+      </div>
       <ChassisHeaderSummary
         summary={data?.summary}
         onTriggerSyncKnowledge={onTriggerSyncKnowledge}

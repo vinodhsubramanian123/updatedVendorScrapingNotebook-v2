@@ -13,6 +13,14 @@
     "rulesEngine": "Synthetic Rules Validator"
   },
   "domains": ["server"],
+  "portalConfig": {
+    "portalHomeUrl": null,
+    "configuratorUrlPatterns": [],
+    "loginUrlPatterns": [],
+    "staleSessionPatterns": [],
+    "solutionRootPatterns": [],
+    "automationSupport": "FIXTURE"
+  },
   "evidenceLimits": [
     "Vendor-X is a synthetic conformance fixture for validating multi-vendor architecture abstractions.",
     "Zero live portal scraping or ordering claimed."

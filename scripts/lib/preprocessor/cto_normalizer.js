@@ -8,17 +8,28 @@
  */
 
 const { cleanBaseSKU, isServiceSku } = require('../catalog/sku.js');
+const { loadAllProductManifests } = require('../rules/product_manifest_loader.js');
 
-// Standard CTO Chassis Base SKU prefixes / identifiers
-const KNOWN_CTO_SKU_PREFIXES = new Set([
-  'P76706', // DL380 Gen12 8SFF CTO
-  'P56900', // DL380 Gen11 8SFF CTO
-  'P52533', // DL380 Gen11 8LFF CTO
-  'P73282', // DL380 Gen12 CTO Base
-  'R0Q21',  // MSA Storage Array Base
-  'P52534', // DL360 Gen11 CTO
-  'P76449'  // Alletra Storage Base
-]);
+const COMPAT_CTO_SKU_PREFIXES = [
+  'P76706', 'P56900', 'P52533', 'P73282', 'R0Q21', 'P52534', 'P76449'
+];
+
+function _buildDynamicCtoPrefixSet() {
+  const prefixes = new Set(COMPAT_CTO_SKU_PREFIXES);
+  try {
+    for (const manifest of loadAllProductManifests().values()) {
+      for (const alias of (manifest.skuAliases || [])) {
+        const clean = cleanBaseSKU(alias);
+        if (/^[A-Z0-9]{4,8}(?:-B2[1-5]|-[BFHK]2[1-5])?$/i.test(clean)) {
+          prefixes.add(clean.replace(/-.*/, ''));
+        }
+      }
+    }
+  } catch (_) {}
+  return prefixes;
+}
+
+const KNOWN_CTO_SKU_PREFIXES = _buildDynamicCtoPrefixSet();
 
 /**
  * Helper to identify if an item is a CTO Base Chassis / Enclosure

@@ -141,25 +141,32 @@ function _scorePowerOrServiceMatch(category, srcA, tgtA, gaps) {
   return { score, gaps };
 }
 
+function _scoreGpuMatch(srcA, tgtA, score, gaps) {
+  if (srcA.model && tgtA.model && srcA.model === tgtA.model) return { score: score + 60, gaps };
+  if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb >= srcA.vramGb) return { score: score + 35, gaps };
+  if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb < srcA.vramGb) return { score: -1, gaps: [`VRAM deficit: ${srcA.vramGb}GB -> ${tgtA.vramGb}GB`] };
+  return { score, gaps };
+}
+
+function _scoreControllerEquivalence(srcA, tgtA, score, gaps) {
+  let total = score;
+  if (srcA.formFactor && tgtA.formFactor && srcA.formFactor === tgtA.formFactor) total += 25;
+  if (srcA.cacheGb && tgtA.cacheGb && tgtA.cacheGb >= srcA.cacheGb) total += 25;
+  if (srcA.portCount && tgtA.portCount && tgtA.portCount >= srcA.portCount) total += 25;
+  return { score: total, gaps };
+}
+
+function _scoreChassisMatch(srcA, tgtA, score, gaps) {
+  if (srcA.uHeight && tgtA.uHeight && srcA.uHeight !== tgtA.uHeight) return { score: -1, gaps: [] };
+  const bonus = (srcA.bayFormFactor && tgtA.bayFormFactor && srcA.bayFormFactor === tgtA.bayFormFactor) ? 30 : 0;
+  return { score: score + bonus, gaps };
+}
+
 function _scoreSpecialtyHardwareMatch(category, srcA, tgtA, gaps) {
-  let score = 20;
-  if (category === 'GPU / Accelerator') {
-    if (srcA.model && tgtA.model && srcA.model === tgtA.model) score += 60;
-    else if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb >= srcA.vramGb) score += 35;
-    else if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb < srcA.vramGb) return { score: -1, gaps: [`VRAM deficit: ${srcA.vramGb}GB -> ${tgtA.vramGb}GB`] };
-    return { score, gaps };
-  }
-  if (category === 'Storage Controller') {
-    if (srcA.formFactor && tgtA.formFactor && srcA.formFactor === tgtA.formFactor) score += 25;
-    if (srcA.cacheGb && tgtA.cacheGb && tgtA.cacheGb >= srcA.cacheGb) score += 25;
-    if (srcA.portCount && tgtA.portCount && tgtA.portCount >= srcA.portCount) score += 25;
-    return { score, gaps };
-  }
-  if (category === 'Chassis') {
-    if (srcA.uHeight && tgtA.uHeight && srcA.uHeight !== tgtA.uHeight) return { score: -1, gaps: [] };
-    if (srcA.bayFormFactor && tgtA.bayFormFactor && srcA.bayFormFactor === tgtA.bayFormFactor) score += 30;
-    return { score, gaps };
-  }
+  const score = 20;
+  if (category === 'GPU / Accelerator') return _scoreGpuMatch(srcA, tgtA, score, gaps);
+  if (category === 'Storage Controller') return _scoreControllerEquivalence(srcA, tgtA, score, gaps);
+  if (category === 'Chassis') return _scoreChassisMatch(srcA, tgtA, score, gaps);
   return { score, gaps };
 }
 

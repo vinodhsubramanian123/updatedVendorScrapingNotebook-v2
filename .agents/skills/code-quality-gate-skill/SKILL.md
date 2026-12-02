@@ -2,7 +2,7 @@
 name: code-quality-gate-skill
 description: >-
   **Whole-Repository Code Quality, Complexity Ceiling & Epistemic Verification Gate**.
-  **DO call for**: Enforcing the universal cyclomatic complexity ceiling (CC <= 30),
+  **DO call for**: Enforcing the 3D maintainability ratchet (CC <= 20, LOC <= 80, nesting <= 4; legacy ceiling CC <= 30),
   zero oxlint warnings, clean DAG dependency analysis, clean failure ledgers, and non-empty test matrix discovery.
   **DO NOT call for**: Customer hardware BOQ evaluation (use boq-eval-skill), Google Jules CI/CD (use jules-autonomous-protocol),
   or general text formatting.
@@ -13,7 +13,7 @@ description: >-
 ## 1. Scope & Quality Invariants
 This skill establishes non-negotiable code quality, cyclomatic complexity, static analysis, and verification boundaries for all automated agents, subagents, and human contributors operating on this codebase.
 
-- **3-Dimensional Maintainability Ratchet (`CC <= 15` target / `<= 20` cap, `LOC <= 80`, `maxNesting <= 4`) (`INV-229`, `INV-230`, `INV-233`, `INV-234`, `INV-235`)**: Every new and edited function MUST comply with `CC <= 20` (target `<= 15`), `LOC <= 80`, and `maxNesting <= 4` via `scripts/maintenance/analyze_complexity.js --ratchet` and `scripts/config/complexity_ratchet_baseline.json` (which freezes legacy `21–30` functions strictly at or below baseline, never above `CC 30`). Note: `analyze_complexity.js` uses a brace-depth heuristic rather than a full AST parser, so literal brace characters inside regex literals or template strings (`String.fromCharCode(123, 125)`) can desynchronize block tracking.
+- **3-Dimensional Maintainability Ratchet (`CC <= 15` target / `<= 20` cap, `LOC <= 80`, `maxNesting <= 4`) (`INV-229`, `INV-230`, `INV-233`, `INV-234`, `INV-235`, `INV-287`)**: Every new and edited function MUST comply with `CC <= 20` (target `<= 15`), `LOC <= 80`, and `maxNesting <= 4` via `scripts/maintenance/analyze_complexity.js --ratchet` and `scripts/config/complexity_ratchet_baseline.json` (which freezes legacy `21–30` functions strictly at or below baseline, never above `CC 30`). `analyze_complexity.js` strips comments, string/template literals, and regex literals before brace-depth and branch tracking (`INV-277`).
 - **Zero Lint Warnings**: `oxlint` across both core scripts (`npm run lint:core`) and `dashboard/` (`npm run lint`) MUST return 0 warnings and 0 errors.
 - **Clean DAG (0 Circular Dependencies)**: The module graph across 710+ files MUST remain a strict directed acyclic graph (`npm run test:circular`), alongside Vitest (`npm --workspace dashboard test -- --run`) and the offline Playwright CI release gate ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), `test_dashboard_browser_e2e.js`, `test_dashboard_full_portfolio_e2e.js`).
 - **Non-Empty Isolated Test Discovery (`INV-129`, `INV-218`)**: Every domain test suite MUST discover and execute $>0$ tests; silent passes with 0 assertions or 0 suites are strictly failed.
@@ -86,7 +86,7 @@ npm run test:domain conflict
 ---
 
 ## 3. Autonomous Refactoring Guidelines
-When refactoring functions approaching the CC $\le 30$ threshold:
+When refactoring functions approaching the 3D ratchet ceiling (`CC <= 20`, `LOC <= 80`, `Nest <= 4`; legacy ceiling `CC <= 30`, `INV-287`):
 1. **Extract Predicates**: Move composite boolean conditions (`if (a && b || c && d)`) into well-named private helper functions (`_isEligibleCandidate()`).
 2. **Table-Driven Dispatch**: Replace multi-branch `switch` or `if/else` ladders with lookup dictionaries or Map structures.
 3. **Guard Clauses**: Invert conditions to return early (`if (!item) return;`), eliminating nested indentation blocks.
@@ -102,7 +102,7 @@ When refactoring functions approaching the CC $\le 30$ threshold:
 - [Complexity Analyzer Engine](../../../scripts/maintenance/analyze_complexity.js) via `runAnalysis()` and `analyzeFile()`
 - [Skills Integrity Gate](../../../scripts/maintenance/validate_skills_integrity.js) via `runValidation()` (`npm run test:skills`)
 - [Knowledge Graph Integrity Gate](../../../scripts/maintenance/verify_graph_integrity.js) via `verifyGraphIntegrity()` (`npm run verify:graph`)
-- [Master Operating Charter (CC <= 30 Benchmark)](../../../AGENTS.md)
+- [Master Operating Charter (3D Ratchet `CC <= 20`, legacy `<= 30`)](../../../AGENTS.md)
 - [Epistemic Verification Skill](../epistemic-verification-skill/SKILL.md)
 - [Enterprise Dashboard UX Skill](../enterprise-dashboard-ux-skill/SKILL.md)
 - [System Invariants Directory (INV-229, INV-230, INV-235, INV-287)](../../../docs/INVARIANTS.md)

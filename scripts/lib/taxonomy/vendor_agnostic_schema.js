@@ -24,7 +24,7 @@ const VENDOR_SIGNATURES = [
 
 const VENDOR_SKU_PATTERNS = [
   { vendor: 'HPE', regex: /^[A-Z0-9]{6}-B2[1-5]$/i },
-  { vendor: 'HPE', regex: /^[A-Z0-9]{6}-[BFHK]2[1-5]$/i },
+  { vendor: 'HPE', regex: /^[A-Z0-9]{6}-(?:[BFHK]2[1-5]|A[AB][0-9])$/i },
   { vendor: 'HPE', regex: /^H[A-Z0-9]{6}$/i }, // Pointnext
   { vendor: 'HPE', regex: /^HU4B[A-Z0-9]+$/i },
   { vendor: 'HPE', regex: /^[A-Z][0-9][A-Z0-9]{3}[A-Z]$/i }, // HPE 6-char hardware SKUs (S3U30C, S2L70C, R2E09A, R0Q21A, Q6Q67A)
@@ -33,7 +33,8 @@ const VENDOR_SKU_PATTERNS = [
   { vendor: 'Dell', regex: /^\d{3}-[A-Z0-9]{4}$/i }, // 338-CCUR, 400-BDBY
   { vendor: 'Lenovo', regex: /^[0-9]{4}[A-Z0-9]{3}$/i }, // Lenovo 7-char (4 digits + 3 alphanumeric) e.g. 1234ABC
   { vendor: 'Lenovo', regex: /^7[A-Z0-9]{3}[A-Z0-9]{3}$/i }, // Lenovo ThinkSystem machine type e.g. 7D14A00, 7X02CTO
-  { vendor: 'Dell', regex: /^G[A-Z0-9]{6}$/i, validator: s => /[A-Z]/.test(s) && /\d/.test(s) } // Dell 7-char Option-ID (GEYJA1G, GNS29DW)
+  { vendor: 'Dell', regex: /^G[A-Z0-9]{6}$/i, validator: s => /[A-Z]/.test(s) && /\d/.test(s) }, // Dell 7-char Option-ID (GEYJA1G, GNS29DW)
+  { vendor: 'Huawei', regex: /^[0-9]{8}[A-Z0-9]*$/i }
 ];
 
 const DOMAIN_SIGNATURES = [

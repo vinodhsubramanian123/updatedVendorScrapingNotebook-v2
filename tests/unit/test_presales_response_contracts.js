@@ -29,7 +29,9 @@ const samples = {
   WORKBOOK_GENERATION: { status: 'GENERATED_DRAFT', exportPath: 'outputs/fixture.xlsx' },
   REMARKS_RECONCILIATION: { status: 'FORMATTED', outputRows: [['Fixture', 1]] },
   CONTINUOUS_LEARNING: { feedbackProcessed: { status: 'PENDING', lessonId: 'fixture' } },
-  KNOWLEDGE_SYNC: { status: 'INSPECTED', drift: { localRules: 0 } }
+  KNOWLEDGE_SYNC: { status: 'INSPECTED', drift: { localRules: 0 } },
+  PRESALES_CLEARANCE_STRATEGY: { status: 'ADVISORY', clearanceStrategy: { dualTrackRecommended: true }, dualTrackOptions: [{ track: 'CLEARANCE' }], lifecycleAdvisories: [] },
+  HARDWARE_ENVELOPE_ANALYTICS: { status: 'ANALYZED', envelopeSummary: { platform: 'DL380_Gen12' }, categoryBounds: {}, capabilities: {} }
 };
 
 for (const [intent, payload] of Object.entries(samples)) {
@@ -45,7 +47,7 @@ for (const [intent, payload] of Object.entries(samples)) {
 }
 
 test('profiles are immutable; unknown intents and empty profiles cannot silently pass', () => {
-  assert.equal(Object.keys(RESPONSE_PROFILES).length, 18);
+  assert.equal(Object.keys(RESPONSE_PROFILES).length, 20);
   assert.equal(getPresalesResponseProfile('catalog-intelligence').profileId, 'CATALOG_INTELLIGENCE');
   assert.equal(getPresalesResponseProfile('constructor'), null);
   assert.throws(() => { RESPONSE_PROFILES.CATALOG_INTELLIGENCE.contentFields.push('status'); }, TypeError);

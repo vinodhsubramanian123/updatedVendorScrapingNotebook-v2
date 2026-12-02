@@ -141,7 +141,11 @@ test('hung child retains ownership after timeout until actual close', async () =
   let settled = false;
   const promise = runner.executeGroupChild({ filePath: 'owned.xlsx', sheetName: 'Server Config' },
     { timeoutMs: 5, graceMs: 5, confirmationMs: 10 }).then(result => { settled = true; return result; });
-  await new Promise(resolve => setTimeout(resolve, 80));
+  const deadline = Date.now() + 1000;
+  while (child.kills.length < 2 && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  await new Promise(resolve => setTimeout(resolve, 40));
   assert.equal(settled, false);
   assert.deepEqual(child.kills, ['SIGTERM', 'SIGKILL']);
   child.emit('close', null, 'SIGKILL');

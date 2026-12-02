@@ -9,6 +9,7 @@
 const path = require('path');
 const { cleanBaseSKU } = require('../catalog/sku.js');
 const { getMandatorySkusForChassis, DEFAULT_MANDATORY_SKUS } = require('../catalog/catalog_rules.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 const { detectChassisVariant, validateConflictGraph, getChassisMap } = require('../conflict/conflict_graph.js');
 const { setPhysicalMathValidator } = require('../conflict/strategy_synthesizer.js');
 const { resolveRequirementIntent } = require('./requirement_intent_resolver.js');
@@ -334,11 +335,22 @@ function _runAllAspectRules(ctx) {
   validateMemoryRules(ctx);
 }
 
+function _extractRuFromFormFactor(ff) {
+  if (/blade|compute module/i.test(ff)) return 0;
+  const uMatch = ff.match(/\b(\d+)\s*u\b/i);
+  return uMatch ? parseInt(uMatch[1], 10) : null;
+}
+
 function _determineChassisFormFactorRU(chassisInfo) {
-  const is4U = chassisInfo.formFactor === '4U' || /DL380a|DL384|DL580|4U/i.test(chassisInfo.model || '') || /DL380a|DL384/i.test(chassisInfo.id || '') || /8DW/i.test(chassisInfo.formFactor || '');
-  const is1U = chassisInfo.formFactor === '1U' || /DL360|1U/i.test(chassisInfo.model || '') || /DL360/i.test(chassisInfo.id || '');
-  const isBlade = /blade|compute module/i.test(chassisInfo.formFactor || '') || /SY480|SY100Gb/i.test(chassisInfo.model || '');
-  return Number.isFinite(chassisInfo.uHeight) ? chassisInfo.uHeight : (isBlade ? 0 : is1U ? 1 : is4U ? 4 : 2);
+  if (Number.isFinite(chassisInfo.uHeight)) return chassisInfo.uHeight;
+  const manifest = resolveManifestForKey(chassisInfo.id || chassisInfo.model || chassisInfo.chassisSku);
+  const ff = String(chassisInfo.formFactor || manifest?.formFactor || '');
+  const parsed = _extractRuFromFormFactor(ff);
+  if (parsed !== null) return parsed;
+  if (/SY480|SY100Gb/i.test(chassisInfo.model || '')) return 0;
+  const tag = `${chassisInfo.model || ''} ${chassisInfo.id || ''} ${ff}`;
+  if (/DL380a|DL384|DL580|8DW/i.test(tag)) return 4;
+  return /DL360/i.test(tag) ? 1 : 2;
 }
 
 function _resolvePortalValidationState(options = {}) {

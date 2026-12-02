@@ -9,9 +9,14 @@
 
 const WebSocket = require('ws');
 const http      = require('http');
+const fs        = require('fs');
+const path      = require('path');
 const domExtract = require('./dom_extract.js');
 
 const CDP_PORT = 9222;
+const VENDOR_POLICIES_DIR = path.resolve(__dirname, '..', '..', 'config', 'vendors');
+let _vendorPortalConfigCache = null;
+const _runtimeVendorPortals = [];
 
 function getDefaultCdpTimeout() {
   const parsed = Number(process.env.CDP_COMMAND_TIMEOUT_MS);
@@ -74,25 +79,94 @@ function isAuthenticatedExternalOcaPage(tab) {
   return !/OCAInternalLogin/i.test(url) || /External OCA|Hewlett Packard Enterprise/i.test(title);
 }
 
+function _loadVendorPortalConfigs() {
+  if (_vendorPortalConfigCache) return [..._runtimeVendorPortals, ..._vendorPortalConfigCache];
+  const loaded = [];
+  try {
+    if (fs.existsSync(VENDOR_POLICIES_DIR)) {
+      for (const dir of fs.readdirSync(VENDOR_POLICIES_DIR)) {
+        const policyPath = path.join(VENDOR_POLICIES_DIR, dir, 'policy.json');
+        if (!fs.existsSync(policyPath)) continue;
+        const parsed = JSON.parse(fs.readFileSync(policyPath, 'utf8'));
+        const pc = parsed?.portalConfig;
+        if (!pc || (!pc.configuratorUrlPatterns?.length && !pc.loginUrlPatterns?.length)) continue;
+        loaded.push({
+          vendor: parsed.vendorId || dir.toUpperCase(),
+          portalName: parsed.terminology?.portalName || `${parsed.vendorName || dir} Portal`,
+          ...pc
+        });
+      }
+    }
+  } catch (_) {}
+  _vendorPortalConfigCache = loaded;
+  return [..._runtimeVendorPortals, ...loaded];
+}
+
+function registerCdpVendorPortal(config) {
+  if (!config?.vendor) return;
+  _runtimeVendorPortals.unshift(config);
+}
+
+function _urlMatchesAny(url, patterns = []) {
+  const low = String(url || '').toLowerCase();
+  return Array.isArray(patterns) && patterns.some(p => p && low.includes(String(p).toLowerCase()));
+}
+
+function _classifyNonHpePortalPages(pages, openPageCount) {
+  const configs = _loadVendorPortalConfigs().filter(c => String(c.vendor || '').toUpperCase() !== 'HPE');
+  for (const cfg of configs) {
+    const readyTab = pages.find(t => _urlMatchesAny(t.url, cfg.configuratorUrlPatterns) && !_urlMatchesAny(t.url, cfg.staleSessionPatterns));
+    if (readyTab) {
+      return {
+        status: 'READY', vendor: cfg.vendor, portalName: cfg.portalName,
+        title: readyTab.title, url: readyTab.url,
+        isSolutionRoot: _urlMatchesAny(readyTab.url, cfg.solutionRootPatterns), openPageCount
+      };
+    }
+    const loginTab = pages.find(t => _urlMatchesAny(t.url, cfg.loginUrlPatterns));
+    if (loginTab) {
+      return {
+        status: 'AUTHENTICATING', vendor: cfg.vendor, portalName: cfg.portalName,
+        title: loginTab.title, url: loginTab.url, openPageCount
+      };
+    }
+  }
+  return null;
+}
+
 function classifyCdpPages(pages = []) {
-  const activeOcaPage = pages.find(isAuthenticatedExternalOcaPage);
+  const pageList = Array.isArray(pages) ? pages : [];
+  const openPageCount = pageList.length;
+  const activeOcaPage = pageList.find(isAuthenticatedExternalOcaPage);
   if (activeOcaPage) {
     const isSolutionRoot = activeOcaPage.url.includes('extended_overview_components') || activeOcaPage.url.includes('alletra_5000_wizard');
-    return { status: 'READY', title: activeOcaPage.title, url: activeOcaPage.url, isSolutionRoot };
+    return { status: 'READY', vendor: 'HPE', portalName: 'One Config Advanced (OCA)', title: activeOcaPage.title, url: activeOcaPage.url, isSolutionRoot, openPageCount };
   }
-  const staleOcaLogin = pages.find(t => /OCAInternalLogin|\/logout|login_error|session_expired/i.test(t.url || ''));
+  const staleOcaLogin = pageList.find(t => /OCAInternalLogin|\/logout|login_error|session_expired/i.test(t.url || ''));
   if (staleOcaLogin) {
     return {
-      status: 'AUTHENTICATING',
-      staleSession: true,
-      title: staleOcaLogin.title,
-      url: staleOcaLogin.url,
+      status: 'AUTHENTICATING', vendor: 'HPE', portalName: 'One Config Advanced (OCA)',
+      staleSession: true, title: staleOcaLogin.title, url: staleOcaLogin.url, openPageCount,
       message: 'OCA session expired (OCAInternalLogin); recover via Partner Portal Tab 1'
     };
   }
-  const loginPage = pages.find(t => (t.url || '').includes('login.hpe.com') || (t.url || '').includes('partner.hpe.com'));
-  if (loginPage) return { status: 'AUTHENTICATING', title: loginPage.title, url: loginPage.url };
-  return { status: 'NAVIGATING', message: 'OCA not found in open tabs' };
+  const loginPage = pageList.find(t => (t.url || '').includes('login.hpe.com') || (t.url || '').includes('partner.hpe.com'));
+  if (loginPage) {
+    return { status: 'AUTHENTICATING', vendor: 'HPE', portalName: 'HPE Partner Portal', title: loginPage.title, url: loginPage.url, openPageCount };
+  }
+  const nonHpe = _classifyNonHpePortalPages(pageList, openPageCount);
+  if (nonHpe) return nonHpe;
+  if (openPageCount === 0) {
+    return {
+      status: 'NAVIGATING', noOpenTabs: true, openPageCount: 0, url: null, activeTabUrl: null, vendor: null, portalName: null,
+      message: 'Chrome CDP is running in background with 0 open tabs — open a vendor portal window'
+    };
+  }
+  return {
+    status: 'NAVIGATING', noOpenTabs: false, openPageCount,
+    activeTabUrl: pageList[0]?.url || null, activeTabTitle: pageList[0]?.title || null,
+    url: null, vendor: null, portalName: null, message: 'No registered vendor portal found in open tabs'
+  };
 }
 
 function _buildCdpTimeoutContext(ws, method, params, timeoutMs) {
@@ -816,6 +890,7 @@ module.exports = {
   assertSafeCdpNavigationGuard,
   isAuthenticatedExternalOcaPage,
   classifyCdpPages,
+  registerCdpVendorPortal,
   parseClicInspectionResult,
   sendCommand,
   getOCATarget,

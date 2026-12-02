@@ -74,6 +74,17 @@ function skuSimilarity(left, right) {
   return 1 - (levenshtein(a, b) / Math.max(a.length, b.length));
 }
 
+function _parseCandidateListPrice(skuData) {
+  const p = skuData?.listPrice ?? skuData?.['Unit Price (USD)'];
+  return (p !== null && p !== undefined && p !== '' && Number.isFinite(Number(p))) ? Number(p) : null;
+}
+
+function _parseLeadTimeDaysValue(rawLeadDays) {
+  return (rawLeadDays !== '' && rawLeadDays !== null && Number.isFinite(Number(rawLeadDays)))
+    ? Number(rawLeadDays)
+    : null;
+}
+
 function _buildFlattenedCandidate(skuData, entry) {
   const sku = cleanBaseSKU(skuData['Product #'] || skuData.sku);
   const description = skuData.Description || skuData.description || '';
@@ -81,10 +92,6 @@ function _buildFlattenedCandidate(skuData, entry) {
   const declaredRole = skuData['Component Role'] || '';
   const descriptionRole = classifyComponentRole('', description);
   const role = descriptionRole !== 'Option Component' ? descriptionRole : (declaredRole || classifyComponentRole(entry.parentCategory, description));
-  const rawLeadDays = skuData.leadTimeDays;
-  const parsedLeadDays = (rawLeadDays !== '' && rawLeadDays !== null && Number.isFinite(Number(rawLeadDays)))
-    ? Number(rawLeadDays)
-    : null;
   return {
     sku,
     description,
@@ -96,10 +103,10 @@ function _buildFlattenedCandidate(skuData, entry) {
     lifecycleStatus: skuData['Lifecycle Status'] || skuData.lifecycleStatus || skuData.Status || '',
     vendorSupplyStatus: skuData.vendorSupplyStatus,
     diffStatus: skuData['Diff Status'] || skuData.diffStatus || '',
-    listPrice: Number(skuData.listPrice || skuData['Unit Price (USD)'] || 0),
+    listPrice: _parseCandidateListPrice(skuData),
     hpeRecommended: skuData['HPE Recommended'] || skuData.hpeRecommended || '',
     leadTime: skuData['Lead Time'] || skuData.leadTime || '',
-    leadTimeDays: parsedLeadDays,
+    leadTimeDays: _parseLeadTimeDaysValue(skuData.leadTimeDays),
     vendorAttributes: skuData.vendorAttributes || {}
   };
 }

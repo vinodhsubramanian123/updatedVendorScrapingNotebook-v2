@@ -240,7 +240,7 @@ When the agent classifies intent, it MUST construct a **structured handoff paylo
     "1. Load both BOMs via xlsx-js-style",
     "2. Parse SKU lines from each using boq_parser.js",
     "3. Call vendor_bom_verifier.js verifyVendorBOM(vendorItems, customerItems, catalogDir)",
-    "4. Cross-reference prices against catalog.json (INV-33)",
+    "4. Cross-reference prices against *_Catalog.json (INV-33)",
     "5. Check FIO tagging compliance (INV-25)",
     "6. Flag unsolicited extras (INV-32)",
     "7. Generate 7-column reconciliation report (INV-37)"

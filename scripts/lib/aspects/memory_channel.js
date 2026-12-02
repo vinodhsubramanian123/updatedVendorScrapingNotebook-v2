@@ -6,6 +6,7 @@
 const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
 const { validateNumaMemoryTopology } = require('../conflict/workload_dna.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 function isDriveOrStorageItem(desc, role = '', catRole = '') {
   return (
@@ -193,10 +194,12 @@ function evalMemoryChannel(items, passedCpuCount = 0, catalogData = null, isCtoC
   let cpuCount = hasExplicitCpuCount ? passedCpuCount : 0;
   const activeCatalog = (typeof passedCpuCount === 'object' && passedCpuCount !== null) ? passedCpuCount : catalogData;
   const prodId = String(activeCatalog?.metadata?.productId || activeCatalog?.metadata?.chassis || '');
+  const manifestChannels = Number(resolveManifestForKey(prodId)?.memoryArchitecture?.channelsPerSocket);
+  const metaChannels = Number(activeCatalog?.metadata?.channelsPerSocket);
   const inferredWidth = /dl145/i.test(prodId)
     ? 6
     : (/dl385|dl325|dl345/i.test(prodId) ? 12 : 8);
-  const chWidth = Math.max(1, parseInt(channelWidth ?? activeCatalog?.metadata?.channelsPerSocket ?? inferredWidth, 10) || 8);
+  const chWidth = Math.max(1, parseInt(channelWidth ?? (Number.isFinite(metaChannels) && metaChannels > 0 ? metaChannels : (Number.isFinite(manifestChannels) && manifestChannels > 0 ? manifestChannels : inferredWidth)), 10) || 8);
   const skuIndex = buildCatalogSkuIndex(activeCatalog);
   const isCto = _isCtoChassis(items, isCtoChassis);
 

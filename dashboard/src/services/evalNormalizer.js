@@ -111,7 +111,7 @@ function _buildServerAspectChecks(evalData) {
   const batteryIcon = _boolLabel(evalData.hasSmartBattery, '✅', '❌', '⚠️ Unknown');
   const pcieStatus = (evalData.requiredPcieCards !== undefined && evalData.totalPcieSlotsAvailable !== undefined)
     ? (evalData.requiredPcieCards > evalData.totalPcieSlotsAvailable ? 'FAIL' : 'PASS')
-    : 'PASS';
+    : 'UNKNOWN';
 
   const powerStatus = _computePowerStatus(evalData);
   const dcPsuLabel = evalData.hasDcPowerSupply === true ? 'YES' : evalData.hasDcPowerSupply === false ? 'NO' : 'UNKNOWN';
@@ -140,7 +140,7 @@ function _buildServerAspectChecks(evalData) {
     },
     {
       id: 5, name: 'Networking & OCP',
-      status: 'PASS',
+      status: evalData.hasOcpAdapter === undefined || evalData.hasOcpAdapter === null ? 'UNKNOWN' : 'PASS',
       detail: `OCP Adapter: ${evalData.hasOcpAdapter ? '✅' : '⚠️ Optional'}`
     },
     {
@@ -150,7 +150,7 @@ function _buildServerAspectChecks(evalData) {
     },
     {
       id: 7, name: 'Support Services',
-      status: 'PASS',
+      status: evalData.hasSupportService === undefined || evalData.hasSupportService === null ? 'UNKNOWN' : 'PASS',
       detail: `Tech Care: ${evalData.hasSupportService ? '✅' : '⚠️ Optional'}`
     }
   ];

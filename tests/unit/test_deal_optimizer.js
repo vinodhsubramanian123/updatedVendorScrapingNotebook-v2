@@ -24,6 +24,29 @@ function mkAspects(overrides = {}) {
   };
 }
 
+function mkCatalogData() {
+  return {
+    entries: [
+      {
+        parentCategory: 'Memory',
+        skus: [{ 'Product #': 'P43328-B21', Description: 'HPE 32GB 2Rx8 DDR5-4800 Smart Memory', 'Unit Price (USD)': 145 }]
+      },
+      {
+        parentCategory: 'Power Supplies',
+        skus: [{ 'Product #': 'P38995-B21', Description: 'HPE 800W Flex Slot Platinum PSU', 'Unit Price (USD)': 350 }]
+      },
+      {
+        parentCategory: 'Processors',
+        skus: [{ 'Product #': 'P67096-B21', Description: 'Intel Xeon Gold 6530 2.1GHz 32-core 185W Processor', 'Unit Price (USD)': 2500 }]
+      },
+      {
+        parentCategory: 'Network Adapters',
+        skus: [{ 'Product #': 'P26262-B21', Description: 'Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 Adapter', 'Unit Price (USD)': 450 }]
+      }
+    ]
+  };
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // classifyWorkloadProfile
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -86,17 +109,20 @@ test('DealOptimizer — Detects memory bus alignment opportunity for Silver CPU'
   ];
   const evalResults = { aspects: mkAspects({ compute: { cpuCount: 2, maxCpuTdpWatts: 150 } }) };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
 
   assert.ok(report.opportunitiesCount >= 1, 'Should detect at least 1 opportunity');
   const memOpp = report.opportunities.find(o => o.id === 'VE-OPT-MEMORY-BUS-ALIGNMENT');
   assert.ok(memOpp, 'Must detect VE-OPT-MEMORY-BUS-ALIGNMENT');
   assert.ok(memOpp.rationale.includes('Silver') || memOpp.rationale.includes('4000'), 'Rationale must reference Silver or memory bus limit');
-  assert.ok(memOpp.estimatedSavingsUsd > 0, 'Must have positive savings estimate');
+  assert.strictEqual(memOpp.estimatedSavingsUsd, 440);
 });
 
 test('DealOptimizer — Detects PSU right-sizing opportunity for low draw + high wattage PSUs', () => {
-  const items = [mkItem('P73299-B21', 'CTO Chassis', 1, 3200)];
+  const items = [
+    mkItem('P73299-B21', 'CTO Chassis', 1, 3200),
+    mkItem('P38997-B21', 'HPE 1600W Flex Slot Platinum PSU', 2, 650)
+  ];
   const evalResults = {
     aspects: mkAspects({
       power: { estimatedNodeWattage: 350, maxPsuWattage: 1600, psuCount: 2 },
@@ -104,10 +130,10 @@ test('DealOptimizer — Detects PSU right-sizing opportunity for low draw + high
     })
   };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
   const psuOpp = report.opportunities.find(o => o.id === 'VE-OPT-PSU-RIGHT-SIZING');
   assert.ok(psuOpp, 'Must detect VE-OPT-PSU-RIGHT-SIZING');
-  assert.ok(psuOpp.estimatedSavingsUsd > 0);
+  assert.strictEqual(psuOpp.estimatedSavingsUsd, 600);
 });
 
 test('DealOptimizer — Detects unsolicited services stripping', () => {
@@ -125,7 +151,7 @@ test('DealOptimizer — Detects unsolicited services stripping', () => {
     })
   };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
   const svcOpp = report.opportunities.find(o => o.id === 'VE-OPT-UNSOLICITED-SERVICES');
   assert.ok(svcOpp, 'Must detect VE-OPT-UNSOLICITED-SERVICES');
   assert.ok(svcOpp.estimatedSavingsUsd >= 850);
@@ -143,7 +169,7 @@ test('DealOptimizer — No false positives on clean high-TDP config with appropr
     })
   };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
   const memOpp = report.opportunities.find(o => o.id === 'VE-OPT-MEMORY-BUS-ALIGNMENT');
   assert.strictEqual(memOpp, undefined, 'No memory alignment opportunity for Gold CPU');
   const psuOpp = report.opportunities.find(o => o.id === 'VE-OPT-PSU-RIGHT-SIZING');
@@ -162,10 +188,10 @@ test('DealOptimizer — Detects CPU tier right-sizing for Platinum CPU on storag
     })
   };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
   const cpuOpp = report.opportunities.find(o => o.id === 'VE-OPT-CPU-TIER-ALIGNMENT');
   assert.ok(cpuOpp, 'Must detect VE-OPT-CPU-TIER-ALIGNMENT');
-  assert.ok(cpuOpp.estimatedSavingsUsd > 0);
+  assert.strictEqual(cpuOpp.estimatedSavingsUsd, 5400);
   assert.ok(cpuOpp.recommendedAlternative.includes('Gold'));
 });
 
@@ -181,11 +207,25 @@ test('DealOptimizer — Detects NIC tier alignment for 100GbE on standard enterp
     })
   };
 
-  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const report = analyzeDealValueEngineering(items, evalResults, mkCatalogData(), null);
   const nicOpp = report.opportunities.find(o => o.id === 'VE-OPT-NIC-TIER-ALIGNMENT');
   assert.ok(nicOpp, 'Must detect VE-OPT-NIC-TIER-ALIGNMENT');
-  assert.ok(nicOpp.estimatedSavingsUsd > 0);
+  assert.strictEqual(nicOpp.estimatedSavingsUsd, 1900);
   assert.ok(nicOpp.recommendedAlternative.includes('25Gb'));
+});
+
+test('DealOptimizer — Never fabricates synthetic dollar savings when catalog pricing is unavailable', () => {
+  const items = [
+    mkItem('4410Y', 'Intel Xeon Silver 4410Y Processor', 2, null),
+    mkItem('P73300-B21', 'HPE 32GB DDR5-5600 RDIMM', 8, null)
+  ];
+  const evalResults = { aspects: mkAspects({ compute: { cpuCount: 2, maxCpuTdpWatts: 150 } }) };
+  const report = analyzeDealValueEngineering(items, evalResults, null, null);
+  const memOpp = report.opportunities.find(o => o.id === 'VE-OPT-MEMORY-BUS-ALIGNMENT');
+  assert.ok(memOpp);
+  assert.strictEqual(memOpp.estimatedSavingsUsd, null);
+  assert.strictEqual(memOpp.pricingUnavailable, true);
+  assert.strictEqual(report.potentialSavingsUsd, null);
 });
 
 test('DealOptimizer — Report structure includes required fields and serializes cleanly without undefined tokens', () => {

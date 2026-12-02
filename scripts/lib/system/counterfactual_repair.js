@@ -29,21 +29,36 @@ function _loadCatalogFromDisk(options, result, platform) {
   return null;
 }
 
+function _resolveScopedCatalog(result, options, platform) {
+  const explicit = options.catalogData !== undefined ? options.catalogData : result.catalogData;
+  if (explicit !== undefined) return explicit;
+  return platform ? _loadCatalogFromDisk(options, result, platform) : null;
+}
+
+function _extractActiveScopeRow(row, entry) {
+  const sku = cleanBaseSKU(row.sku || row['Product #']);
+  const lifecycle = String(row.lifecycleStatus || row['Lifecycle Status'] || '');
+  if (!sku || /obsolete|discontinued|removed|end.of.life/i.test(lifecycle)) return null;
+  return {
+    ...row,
+    sku,
+    description: row.description || row.Description || '',
+    category: `${entry.parentCategory || ''} ${entry.subCategory || ''}`.trim()
+  };
+}
+
 function catalogScope(result, options) {
-  let catalog = options.catalogData || result.catalogData;
   const platform = result.chassis || options.chassisName || options.platform || options.chassis;
-  if (!catalog && platform) {
-    catalog = _loadCatalogFromDisk(options, result, platform);
-  }
+  const catalog = _resolveScopedCatalog(result, options, platform);
   const identities = [catalog?.metadata?.model, catalog?.metadata?.chassis].filter(Boolean);
-  if (!platform || !identities.some(id => normalize(id) === normalize(platform))) return { rows: [], platform: platform || null };
+  if (!platform || !identities.some(id => normalize(id) === normalize(platform))) {
+    return { rows: [], platform: platform || null };
+  }
   const rows = [];
   for (const entry of catalog.entries || []) {
     for (const row of entry.skus || []) {
-      const sku = cleanBaseSKU(row.sku || row['Product #']);
-      if (!sku || /obsolete|discontinued|removed|end.of.life/i.test(String(row.lifecycleStatus || row['Lifecycle Status'] || ''))) continue;
-      rows.push({ ...row, sku, description: row.description || row.Description || '',
-        category: `${entry.parentCategory || ''} ${entry.subCategory || ''}`.trim() });
+      const normalized = _extractActiveScopeRow(row, entry);
+      if (normalized) rows.push(normalized);
     }
   }
   return { rows, platform, catalogMetadata: catalog.metadata };

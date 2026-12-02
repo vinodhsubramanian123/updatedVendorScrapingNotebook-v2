@@ -5,6 +5,7 @@
 
 const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 // GPU TDP lookup by description keyword (watts). Ordered by most-specific first.
 // Source: NVIDIA product spec sheets (TDP at max boost).
@@ -74,27 +75,12 @@ function isGpuModeConfiguration(desc) {
   return parseDl380aGpuModeCapacity(desc) > 0;
 }
 
-function tallyChassisFormFactor(tally, it, desc, sku, role, skuIndex = null) {
-  const catDesc = skuIndex ? (skuIndex.get(sku)?.skuData?.Description || '').toLowerCase() : '';
-  const fullDesc = `${desc} ${catDesc}`;
-
-  if (fullDesc.includes('synergy') && fullDesc.includes('12000') && (fullDesc.includes('frame') || fullDesc.includes('configure-to-order'))) {
-    tally.isSynergy12000Frame = true;
-  }
-  if (fullDesc.includes('alletra')) {
-    tally.isAlletraStorage = true;
-  }
-  if (fullDesc.includes('storeever') || fullDesc.includes('msl3040')) {
-    tally.isStoreEverTape = true;
-  }
-  if (fullDesc.includes('switch') || fullDesc.includes('aruba') || fullDesc.includes('sn3600')) {
-    tally.isNetworkSwitch = true;
-  }
+function _tallyDl380aGpuFlags(tally, fullDesc, desc, it, role) {
   if (fullDesc.includes('dl380a')) {
     tally.isDl380aGpuChassis = true;
-    if (!fullDesc.includes('fio configuration') && (fullDesc.includes('configure-to-order') || fullDesc.includes('cto server') || fullDesc.includes('server'))) {
-      tally.dl380aServerCount += (it.quantity || it.qty || 1);
-    }
+    const isCto = !fullDesc.includes('fio configuration') &&
+      (fullDesc.includes('configure-to-order') || fullDesc.includes('cto server') || fullDesc.includes('server'));
+    if (isCto) tally.dl380aServerCount += (it.quantity || it.qty || 1);
   }
   const gpuModeCapacity = parseDl380aGpuModeCapacity(desc);
   if (gpuModeCapacity > 0) {
@@ -103,12 +89,21 @@ function tallyChassisFormFactor(tally, it, desc, sku, role, skuIndex = null) {
   } else if (role === 'GPU / Accelerator' || desc.includes('gpu accelerator')) {
     tally.actualGpuCount += (it.quantity || it.qty || 1);
   }
-  if (fullDesc.includes('dl145')) {
-    tally.isDl145EdgeChassis = true;
+}
+
+function tallyChassisFormFactor(tally, it, desc, sku, role, skuIndex = null) {
+  const catDesc = skuIndex ? (skuIndex.get(sku)?.skuData?.Description || '').toLowerCase() : '';
+  const fullDesc = `${desc} ${catDesc}`;
+
+  if (fullDesc.includes('synergy') && fullDesc.includes('12000') && (fullDesc.includes('frame') || fullDesc.includes('configure-to-order'))) {
+    tally.isSynergy12000Frame = true;
   }
-  if (fullDesc.includes('dl560') || fullDesc.includes('dl580')) {
-    tally.isFourSocketChassis = true;
-  }
+  if (fullDesc.includes('alletra')) tally.isAlletraStorage = true;
+  if (fullDesc.includes('storeever') || fullDesc.includes('msl3040')) tally.isStoreEverTape = true;
+  if (fullDesc.includes('switch') || fullDesc.includes('aruba') || fullDesc.includes('sn3600')) tally.isNetworkSwitch = true;
+  if (fullDesc.includes('dl145')) tally.isDl145EdgeChassis = true;
+  if (fullDesc.includes('dl560') || fullDesc.includes('dl580')) tally.isFourSocketChassis = true;
+  _tallyDl380aGpuFlags(tally, fullDesc, desc, it, role);
 }
 
 function _tallyPsuWattageAndCurrent(tally, desc, it) {
@@ -267,6 +262,9 @@ function _checkPsuDerating(tally, estimatedNodeWattage, options = {}) {
 }
 
 function _resolveMaxPsuBaysPerNode(tally) {
+  if (Number.isFinite(Number(tally.manifestMaxPsuBays)) && Number(tally.manifestMaxPsuBays) > 0) {
+    return Number(tally.manifestMaxPsuBays);
+  }
   if (tally.isSynergy12000Frame) return 12;
   if (tally.isDl380aGpuChassis) return 8;
   if (tally.isFourSocketChassis) return 4;
@@ -337,8 +335,12 @@ function _buildPowerEvaluationResult(tally, items, effectiveServerCount, totalHa
 
 function evalPowerEnvironment(items, catalogData = null, mandatorySkus = {}, serverCount = 1, options = {}) {
   const effectiveServerCount = Math.max(1, _resolveEffectiveServerCount(serverCount, catalogData));
+  const chassisKey = catalogData?.metadata?.productId || catalogData?.metadata?.chassis || mandatorySkus?._chassisId || '';
+  const manifest = resolveManifestForKey(chassisKey);
+  const manifestMaxPsuBays = catalogData?.metadata?.maxPsuBays ?? manifest?.maxPsuBays ?? null;
 
   const tally = {
+    manifestMaxPsuBays,
     hasAcPowerSupply: false,
     hasDcPowerSupply: false,
     acPsuCount: 0,

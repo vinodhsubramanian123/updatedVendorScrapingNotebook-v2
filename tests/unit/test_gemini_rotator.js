@@ -119,6 +119,7 @@ async function runTests() {
         contents: 'Respond with exactly the single word "READY".',
         config: { abortSignal: controller.signal }
       });
+      probePromise.catch(() => {});
       const timeoutPromise = new Promise((_, reject) => {
         timeoutId = setTimeout(() => {
           controller.abort();
@@ -181,6 +182,8 @@ async function runTests() {
 
   cleanup();
   console.log(`\n🎉 All 7 Gemini Key Rotator Tests Passed Successfully!`);
+  // Let aborted fetch/undici TLS handles drain on Windows before exiting (prevents 0xC0000409)
+  await new Promise(resolve => setTimeout(resolve, 150));
   process.exit(0);
 }
 

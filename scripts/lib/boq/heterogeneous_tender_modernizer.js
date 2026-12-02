@@ -431,40 +431,50 @@ class HeterogeneousTenderModernizer {
     this.evidenceLedger.push({ timestamp: new Date().toISOString(), phase, action, details });
   }
 
-  categorizeTenderItems(input = []) {
-    let groups;
+  _normalizeTenderGroupsInput(input = []) {
     if (Array.isArray(input)) {
-      groups = input.some(value => Array.isArray(value.items)) ? input : [{ items: input }];
-    } else if (Array.isArray(input?.tables)) {
-      groups = input.tables;
-    } else {
-      groups = Object.entries(input?.sheets || input || {}).map(([title, items]) => ({ title, items }));
+      return input.some(value => Array.isArray(value.items)) ? input : [{ items: input }];
     }
+    if (Array.isArray(input?.tables)) return input.tables;
+    return Object.entries(input?.sheets || input || {}).map(([title, items]) => ({ title, items }));
+  }
+
+  _buildBaseTenderGroup(group, index) {
+    if (!Array.isArray(group.items)) throw new Error('Each tender group requires an items array.');
+    const base = {
+      ...structuredClone(group),
+      groupTitle: group.title || group.name || group.sheetName || `Group ${index + 1}`,
+      groupId: group.id ?? group.tableId ?? group.groupId ?? `G${index + 1}`,
+      multiplier: positiveInteger(group.multiplier ?? group.chassisCount ?? 1, 'Group multiplier')
+    };
+    for (const item of base.items) positiveInteger(item.quantity ?? item.qty, 'Item quantity');
+    return base;
+  }
+
+  _partitionSingleTenderGroup(group, index, domains, partitioned) {
+    const base = this._buildBaseTenderGroup(group, index);
+    if (group.isAdHocTable || group.isAdHocGroup) {
+      partitioned.unbuildableAdHoc.push(base);
+      return;
+    }
+    const loose = base.items.filter(item => item.isAdHocRow || item.isOrphan);
+    const owned = base.items.filter(item => !item.isAdHocRow && !item.isOrphan);
+    if (loose.length) partitioned.unbuildableAdHoc.push({ ...base, items: loose });
+    if (!owned.length) return;
+    const roles = [...new Set(owned.map(item => topologyRole(item.description || item.desc || '')).filter(Boolean))];
+    const domain = roles.length === 1 ? domains[roles[0]] : null;
+    partitioned[domain || 'unresolved'].push({
+      ...base,
+      items: owned,
+      ...(domain ? {} : { status: 'NOT_EVALUATED', reason: 'Exact owned component domains and containment are required.' })
+    });
+  }
+
+  categorizeTenderItems(input = []) {
+    const groups = this._normalizeTenderGroupsInput(input);
     const partitioned = { servers: [], storage: [], sanFabric: [], tapeBackup: [], unbuildableAdHoc: [], unresolved: [] };
     const domains = { server: 'servers', storage: 'storage', networking: 'sanFabric', archive: 'tapeBackup' };
-    groups.forEach((group, index) => {
-      if (!Array.isArray(group.items)) throw new Error('Each tender group requires an items array.');
-      const base = {
-        ...structuredClone(group),
-        groupTitle: group.title || group.name || group.sheetName || `Group ${index + 1}`,
-        groupId: group.id ?? group.tableId ?? group.groupId ?? `G${index + 1}`,
-        multiplier: positiveInteger(group.multiplier ?? group.chassisCount ?? 1, 'Group multiplier')
-      };
-      for (const item of base.items) positiveInteger(item.quantity ?? item.qty, 'Item quantity');
-      // Spares remain spares; only an explicit loose-group/row marker authorizes carrier planning.
-      if (group.isAdHocTable || group.isAdHocGroup) {
-        partitioned.unbuildableAdHoc.push(base);
-        return;
-      }
-      const loose = base.items.filter(item => item.isAdHocRow || item.isOrphan);
-      const owned = base.items.filter(item => !item.isAdHocRow && !item.isOrphan);
-      if (loose.length) partitioned.unbuildableAdHoc.push({ ...base, items: loose });
-      if (!owned.length) return;
-      const roles = [...new Set(owned.map(item => topologyRole(item.description || item.desc || '')).filter(Boolean))];
-      const domain = roles.length === 1 ? domains[roles[0]] : null;
-      partitioned[domain || 'unresolved'].push({ ...base, items: owned,
-        ...(domain ? {} : { status: 'NOT_EVALUATED', reason: 'Exact owned component domains and containment are required.' }) });
-    });
+    groups.forEach((group, index) => this._partitionSingleTenderGroup(group, index, domains, partitioned));
     this.logEvidence('INGESTION', 'DOMAINS_PARTITIONED', { groups: groups.length });
     return partitioned;
   }

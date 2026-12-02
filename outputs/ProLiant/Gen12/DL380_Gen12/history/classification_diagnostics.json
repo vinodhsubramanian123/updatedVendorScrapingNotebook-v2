@@ -1,20 +1,20 @@
 {
   "version": "1.0.0",
   "chassis": "DL380_Gen12",
-  "generatedAt": "2026-11-22T02:56:49.070Z",
-  "executionDurationMs": 20983,
+  "generatedAt": "2026-11-29T15:03:48.067Z",
+  "executionDurationMs": 11302,
   "summary": {
-    "totalRawTables": 220,
-    "validProductTables": 206,
-    "skippedTablesCount": 68,
-    "rejectedRowsCount": 20,
+    "totalRawTables": 240,
+    "validProductTables": 229,
+    "skippedTablesCount": 65,
+    "rejectedRowsCount": 19,
     "parseFailedPriceCount": 0,
-    "unmeasuredLeadTimeCount": 980,
+    "unmeasuredLeadTimeCount": 1214,
     "selfHealedTablesCount": 0,
     "selfHealedSkusCount": 0,
-    "totalExtractedSKUs": 1418,
+    "totalExtractedSKUs": 1652,
     "totalUniqueSKUs": 781,
-    "totalRulesExtracted": 452,
+    "totalRulesExtracted": 449,
     "chassisVariantsCount": 6
   },
   "skippedTables": [
@@ -30,17 +30,17 @@
     },
     {
       "tableIndex": 2,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
       "tableIndex": 3,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
       "tableIndex": 4,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "tableIndex": 6,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "tableIndex": 13,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "tableIndex": 17,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "tableIndex": 19,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "tableIndex": 24,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "tableIndex": 137,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -190,27 +190,102 @@
     },
     {
       "tableIndex": 157,
-      "reason": "Solution hierarchy BOM summary table",
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
       "tableIndex": 158,
-      "reason": "No valid SKU or headers detected",
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
       "tableIndex": 159,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
       "tableIndex": 160,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 161,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 162,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 163,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 164,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 165,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 166,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 167,
       "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
       "tableIndex": 168,
       "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 169,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 170,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 171,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 172,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 173,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 174,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 175,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 176,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -225,17 +300,17 @@
     },
     {
       "tableIndex": 179,
-      "reason": "No valid SKU or headers detected",
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
       "tableIndex": 180,
-      "reason": "No valid SKU or headers detected",
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
       "tableIndex": 181,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -245,7 +320,7 @@
     },
     {
       "tableIndex": 183,
-      "reason": "No valid SKU or headers detected",
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
@@ -259,102 +334,12 @@
       "sampleSnippet": null
     },
     {
-      "tableIndex": 186,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 187,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 188,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 189,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 190,
+      "tableIndex": 230,
       "reason": "No valid SKU or headers detected",
       "sampleSnippet": null
     },
     {
-      "tableIndex": 191,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 192,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 193,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 194,
-      "reason": "No valid SKU or headers detected",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 195,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 196,
-      "reason": "No valid SKU or headers detected",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 197,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 198,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 199,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 200,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 201,
-      "reason": "No valid SKU or headers detected",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 202,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 203,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 204,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 205,
+      "tableIndex": 238,
       "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     }
@@ -362,63 +347,63 @@
   "rejectedRows": [
     {
       "tableIndex": 2,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Smart Chassis"
       ]
     },
     {
       "tableIndex": 3,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Define connection for x4 Cage\n If no selection is made here it will default to Controller x2"
       ]
     },
     {
       "tableIndex": 4,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Ambient Temperature"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HDD Blank Kit"
       ]
     },
     {
       "tableIndex": 13,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Riser Cards"
       ]
     },
     {
       "tableIndex": 17,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
       ]
     },
     {
       "tableIndex": 19,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Complete Software"
       ]
     },
     {
       "tableIndex": 24,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "SGI Software"
       ]
     },
     {
       "tableIndex": 137,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD46,095.00",
@@ -438,7 +423,63 @@
       ]
     },
     {
-      "tableIndex": 158,
+      "tableIndex": 159,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Smart Chassis"
+      ]
+    },
+    {
+      "tableIndex": 160,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Define connection for x4 Cage\n                \n \n\n\t\t   \n         \n\t    \n         \n\n\n\n\n\n\t\n\t\n\t\t\t\t\n\t\t\t\n\n \n\t\n\n\n\t\n\t\n    \n\tIf no selection is made here it will default to Controller x2"
+      ]
+    },
+    {
+      "tableIndex": 161,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Ambient Temperature"
+      ]
+    },
+    {
+      "tableIndex": 163,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "HDD Blank Kit"
+      ]
+    },
+    {
+      "tableIndex": 170,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Riser Cards"
+      ]
+    },
+    {
+      "tableIndex": 174,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Private Cloud Business Edition"
+      ]
+    },
+    {
+      "tableIndex": 176,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "HPE Complete Software"
+      ]
+    },
+    {
+      "tableIndex": 181,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "SGI Software"
+      ]
+    },
+    {
+      "tableIndex": 230,
       "reason": "NO_VALID_HEADER_OR_SKU",
       "sampleCells": [
         "",
@@ -446,72 +487,6 @@
         "Reactive support",
         "Install",
         "Device specific services"
-      ]
-    },
-    {
-      "tableIndex": 159,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Hardware",
-        "USD46,095.00",
-        "Support",
-        "USD19,306.00"
-      ]
-    },
-    {
-      "tableIndex": 179,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Smart Chassis"
-      ]
-    },
-    {
-      "tableIndex": 180,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Define connection for x4 Cage\n If no selection is made here it will default to Controller x2"
-      ]
-    },
-    {
-      "tableIndex": 181,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Ambient Temperature"
-      ]
-    },
-    {
-      "tableIndex": 183,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "HDD Blank Kit"
-      ]
-    },
-    {
-      "tableIndex": 190,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Riser Cards"
-      ]
-    },
-    {
-      "tableIndex": 194,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Private Cloud Business Edition"
-      ]
-    },
-    {
-      "tableIndex": 196,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "HPE Complete Software"
-      ]
-    },
-    {
-      "tableIndex": 201,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "SGI Software"
       ]
     }
   ],
@@ -727,9 +702,9 @@
     },
     {
       "tableIndex": 47,
-      "subCategory": "Proliant Software Media Kits",
-      "parentCategory": "Software & Licenses",
-      "matchedVia": "direct_taxonomy_keyword",
+      "subCategory": "Tertiary PCIe Risers",
+      "parentCategory": "Drive Enclosures / Drives",
+      "matchedVia": "role_classifier",
       "detectedRole": "Drive Cage / Drive",
       "constraint": "no max",
       "minQty": 0,
@@ -857,19 +832,6 @@
     },
     {
       "tableIndex": 58,
-      "subCategory": "Storage Controller Cable Kits",
-      "parentCategory": "Cables & Enablement Kits",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Cable Kit",
-      "constraint": "max 1",
-      "minQty": 0,
-      "maxQty": 1,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 6,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 59,
       "subCategory": "SFF Drive Cages & Enablement",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -879,6 +841,19 @@
       "maxQty": 1,
       "maxQtySemantics": "BOUNDED",
       "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 59,
+      "subCategory": "Storage Controller Cable Kits",
+      "parentCategory": "Cables & Enablement Kits",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Cable Kit",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 6,
       "rulesCount": 1
     },
     {
@@ -1455,19 +1430,6 @@
     },
     {
       "tableIndex": 104,
-      "subCategory": "Power Cords & Jumper Cables",
-      "parentCategory": "Cables & Enablement Kits",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Cable Kit",
-      "constraint": "max 1",
-      "minQty": 0,
-      "maxQty": 1,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 25,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 105,
       "subCategory": "-48VDC Power Supplies & Cable Kits",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -1480,7 +1442,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 106,
+      "tableIndex": 105,
       "subCategory": "Power Cords & Jumper Cables",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -1490,6 +1452,19 @@
       "maxQty": 1,
       "maxQtySemantics": "BOUNDED",
       "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 106,
+      "subCategory": "Power Cords & Jumper Cables",
+      "parentCategory": "Cables & Enablement Kits",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Cable Kit",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 25,
       "rulesCount": 1
     },
     {
@@ -2078,202 +2053,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 161,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 162,
-      "subCategory": "High Availability Computing - Cluster Software",
-      "parentCategory": "Software & Licenses",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 163,
-      "subCategory": "Energy Star",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "max 1",
-      "minQty": 0,
-      "maxQty": 1,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 164,
-      "subCategory": "Energy Star",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "max 1",
-      "minQty": 0,
-      "maxQty": 1,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 165,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 166,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 3,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 167,
-      "subCategory": "Data Management Framework (SGI DMF)",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 169,
-      "subCategory": "OCP3 Networking Adapters",
-      "parentCategory": "Networking",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Service & Support",
-      "constraint": "max 8",
-      "minQty": 0,
-      "maxQty": 8,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 170,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 171,
-      "subCategory": "Red Hat (add-ons)",
-      "parentCategory": "Software & Licenses",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 172,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 1,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 173,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 6,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 174,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 175,
-      "subCategory": "System Options",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "N/A",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 0
-    },
-    {
-      "tableIndex": 176,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 207,
+      "tableIndex": 187,
       "subCategory": "AmbientTemperature",
       "parentCategory": "Accessories & Infrastructure",
       "matchedVia": "role_classifier",
@@ -2286,7 +2066,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 208,
+      "tableIndex": 188,
       "subCategory": "Graphics",
       "parentCategory": "Graphics & GPU",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2299,7 +2079,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 209,
+      "tableIndex": 189,
       "subCategory": "NVIDIA GPU SW",
       "parentCategory": "Graphics & GPU",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2312,7 +2092,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 210,
+      "tableIndex": 190,
       "subCategory": "Graphics Accessories",
       "parentCategory": "Graphics & GPU",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2325,7 +2105,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 211,
+      "tableIndex": 191,
       "subCategory": "Power Supplies",
       "parentCategory": "Power Supplies",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2338,7 +2118,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 212,
+      "tableIndex": 192,
       "subCategory": "Flex Slot Power Supplies",
       "parentCategory": "Power Supplies",
       "matchedVia": "role_classifier",
@@ -2351,7 +2131,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 213,
+      "tableIndex": 193,
       "subCategory": "-48VDC Power Supplies & Cable Kits",
       "parentCategory": "Power Supplies",
       "matchedVia": "role_classifier",
@@ -2364,7 +2144,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 214,
+      "tableIndex": 194,
       "subCategory": "Power Cooling Options",
       "parentCategory": "Cooling / Thermal",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2377,7 +2157,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 215,
+      "tableIndex": 195,
       "subCategory": "-48VDC Power Supplies & Cable Kits",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -2390,7 +2170,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 216,
+      "tableIndex": 196,
       "subCategory": "Power Cords",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2403,20 +2183,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 217,
-      "subCategory": "Power Cords & Jumper Cables",
-      "parentCategory": "Cables & Enablement Kits",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Cable Kit",
-      "constraint": "max 1",
-      "minQty": 0,
-      "maxQty": 1,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 25,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 218,
+      "tableIndex": 197,
       "subCategory": "-48VDC Power Supplies & Cable Kits",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -2429,7 +2196,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 219,
+      "tableIndex": 198,
       "subCategory": "Power Cords & Jumper Cables",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
@@ -2442,7 +2209,20 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 220,
+      "tableIndex": 199,
+      "subCategory": "Power Cords & Jumper Cables",
+      "parentCategory": "Cables & Enablement Kits",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Cable Kit",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 25,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 200,
       "subCategory": "Proliant Software Media Kits",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2455,7 +2235,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 221,
+      "tableIndex": 201,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -2468,7 +2248,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 222,
+      "tableIndex": 202,
       "subCategory": "HPC Software Products",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2481,7 +2261,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 223,
+      "tableIndex": 203,
       "subCategory": "High Availability Computing - Cluster Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2494,7 +2274,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 224,
+      "tableIndex": 204,
       "subCategory": "Partner Software - Interconnect Management Array",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2507,7 +2287,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 225,
+      "tableIndex": 205,
       "subCategory": "NVIDIA GPU SW",
       "parentCategory": "Graphics & GPU",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2520,7 +2300,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 226,
+      "tableIndex": 206,
       "subCategory": "Partner Software - Operating System",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2533,7 +2313,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 227,
+      "tableIndex": 207,
       "subCategory": "Compute Ops Management SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2542,37 +2322,11 @@
       "minQty": 1,
       "maxQty": null,
       "maxQtySemantics": "REQUIRED",
-      "skuCount": 2,
+      "skuCount": 7,
       "rulesCount": 1
     },
     {
-      "tableIndex": 228,
-      "subCategory": "Compute Ops Management SKUs",
-      "parentCategory": "Software & Licenses",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Operating System / License",
-      "constraint": "required",
-      "minQty": 1,
-      "maxQty": null,
-      "maxQtySemantics": "REQUIRED",
-      "skuCount": 2,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 229,
-      "subCategory": "Compute Ops Management SKUs",
-      "parentCategory": "Software & Licenses",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Operating System / License",
-      "constraint": "required",
-      "minQty": 1,
-      "maxQty": null,
-      "maxQtySemantics": "REQUIRED",
-      "skuCount": 3,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 230,
+      "tableIndex": 208,
       "subCategory": "Compute Ops Management Enablement SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2585,7 +2339,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 231,
+      "tableIndex": 209,
       "subCategory": "OEM Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2598,7 +2352,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 232,
+      "tableIndex": 210,
       "subCategory": "Proliant Software Media Kits",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2611,7 +2365,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 233,
+      "tableIndex": 211,
       "subCategory": "Red Hat (add-ons)",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2624,7 +2378,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 234,
+      "tableIndex": 212,
       "subCategory": "SUSE Add-ons",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2637,7 +2391,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 235,
+      "tableIndex": 213,
       "subCategory": "iLO",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2650,7 +2404,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 236,
+      "tableIndex": 214,
       "subCategory": "OneView Management Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2663,7 +2417,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 237,
+      "tableIndex": 215,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -2676,7 +2430,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 238,
+      "tableIndex": 216,
       "subCategory": "INTEL VROC Products",
       "parentCategory": "Storage Controllers",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2689,7 +2443,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 239,
+      "tableIndex": 217,
       "subCategory": "Supported Operating System",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2702,7 +2456,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 240,
+      "tableIndex": 218,
       "subCategory": "MS Windows Server",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2715,7 +2469,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 241,
+      "tableIndex": 219,
       "subCategory": "MS Windows Server - Essentials",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2728,7 +2482,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 242,
+      "tableIndex": 220,
       "subCategory": "MS Windows Server - Essentials",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2741,7 +2495,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 243,
+      "tableIndex": 221,
       "subCategory": "Red Hat OpenShift Platform Container",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2754,7 +2508,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 244,
+      "tableIndex": 222,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -2767,7 +2521,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 245,
+      "tableIndex": 223,
       "subCategory": "SUSE containers",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2780,7 +2534,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 246,
+      "tableIndex": 224,
       "subCategory": "SUSE Linux Enterprise Server",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2793,7 +2547,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 247,
+      "tableIndex": 225,
       "subCategory": "Microsoft Windows CAL Packs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2806,7 +2560,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 248,
+      "tableIndex": 226,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -2819,7 +2573,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 249,
+      "tableIndex": 227,
       "subCategory": "Red Hat Enterprise Linux Server-Virtualization",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2832,7 +2586,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 250,
+      "tableIndex": 228,
       "subCategory": "Energy Star",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -2845,7 +2599,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 251,
+      "tableIndex": 229,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -2858,7 +2612,202 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 252,
+      "tableIndex": 231,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 232,
+      "subCategory": "High Availability Computing - Cluster Software",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 233,
+      "subCategory": "Energy Star",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 234,
+      "subCategory": "Energy Star",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 235,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 236,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 237,
+      "subCategory": "Data Management Framework (SGI DMF)",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 239,
+      "subCategory": "OCP3 Networking Adapters",
+      "parentCategory": "Networking",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "max 8",
+      "minQty": 0,
+      "maxQty": 8,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 240,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 241,
+      "subCategory": "Red Hat (add-ons)",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 242,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 1,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 243,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 6,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 244,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 245,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 246,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 247,
       "subCategory": "AmbientTemperature",
       "parentCategory": "Accessories & Infrastructure",
       "matchedVia": "role_classifier",
@@ -2871,7 +2820,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 253,
+      "tableIndex": 248,
       "subCategory": "Compute Ops Management SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2884,7 +2833,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 254,
+      "tableIndex": 249,
       "subCategory": "Compute Ops Management SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2897,7 +2846,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 255,
+      "tableIndex": 250,
       "subCategory": "Compute Ops Management SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2910,7 +2859,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 256,
+      "tableIndex": 251,
       "subCategory": "Compute Ops Management Enablement SKUs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2923,7 +2872,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 257,
+      "tableIndex": 252,
       "subCategory": "OEM Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2936,7 +2885,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 258,
+      "tableIndex": 253,
       "subCategory": "Proliant Software Media Kits",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2949,7 +2898,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 259,
+      "tableIndex": 254,
       "subCategory": "Red Hat (add-ons)",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2962,7 +2911,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 260,
+      "tableIndex": 255,
       "subCategory": "SUSE Add-ons",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2975,7 +2924,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 261,
+      "tableIndex": 256,
       "subCategory": "iLO",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -2988,7 +2937,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 262,
+      "tableIndex": 257,
       "subCategory": "OneView Management Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3001,7 +2950,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 263,
+      "tableIndex": 258,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -3014,7 +2963,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 264,
+      "tableIndex": 259,
       "subCategory": "INTEL VROC Products",
       "parentCategory": "Storage Controllers",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3027,7 +2976,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 265,
+      "tableIndex": 260,
       "subCategory": "Supported Operating System",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3040,7 +2989,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 266,
+      "tableIndex": 261,
       "subCategory": "MS Windows Server",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3053,7 +3002,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 267,
+      "tableIndex": 262,
       "subCategory": "MS Windows Server - Essentials",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3066,7 +3015,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 268,
+      "tableIndex": 263,
       "subCategory": "MS Windows Server - Essentials",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3079,7 +3028,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 269,
+      "tableIndex": 264,
       "subCategory": "Red Hat OpenShift Platform Container",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3092,7 +3041,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 270,
+      "tableIndex": 265,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -3105,7 +3054,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 271,
+      "tableIndex": 266,
       "subCategory": "SUSE containers",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3118,7 +3067,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 272,
+      "tableIndex": 267,
       "subCategory": "SUSE Linux Enterprise Server",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3131,7 +3080,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 273,
+      "tableIndex": 268,
       "subCategory": "Microsoft Windows CAL Packs",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3144,7 +3093,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 274,
+      "tableIndex": 269,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Software & Licenses",
       "matchedVia": "role_classifier",
@@ -3157,7 +3106,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 275,
+      "tableIndex": 270,
       "subCategory": "Red Hat Enterprise Linux Server-Virtualization",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -3170,7 +3119,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 276,
+      "tableIndex": 271,
       "subCategory": "Energy Star",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -3183,7 +3132,332 @@
       "rulesCount": 1
     },
     {
+      "tableIndex": 272,
+      "subCategory": "Server Management & Operating System Licenses",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 273,
+      "subCategory": "Compute Ops Management SKUs",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "required",
+      "minQty": 1,
+      "maxQty": null,
+      "maxQtySemantics": "REQUIRED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 274,
+      "subCategory": "Compute Ops Management SKUs",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "required",
+      "minQty": 1,
+      "maxQty": null,
+      "maxQtySemantics": "REQUIRED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 275,
+      "subCategory": "Compute Ops Management SKUs",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "required",
+      "minQty": 1,
+      "maxQty": null,
+      "maxQtySemantics": "REQUIRED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 276,
+      "subCategory": "Compute Ops Management Enablement SKUs",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Option Component",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
       "tableIndex": 277,
+      "subCategory": "OEM Software",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 7,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 278,
+      "subCategory": "Proliant Software Media Kits",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 279,
+      "subCategory": "Red Hat (add-ons)",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 26,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 280,
+      "subCategory": "SUSE Add-ons",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 281,
+      "subCategory": "iLO",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 6,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 282,
+      "subCategory": "OneView Management Software",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 7,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 283,
+      "subCategory": "Server Management & Operating System Licenses",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 24,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 284,
+      "subCategory": "INTEL VROC Products",
+      "parentCategory": "Storage Controllers",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 4,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 285,
+      "subCategory": "Supported Operating System",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 96,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 286,
+      "subCategory": "MS Windows Server",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 29,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 287,
+      "subCategory": "MS Windows Server - Essentials",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 1,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 288,
+      "subCategory": "MS Windows Server - Essentials",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 35,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 289,
+      "subCategory": "Red Hat OpenShift Platform Container",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 9,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 290,
+      "subCategory": "Server Management & Operating System Licenses",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 30,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 291,
+      "subCategory": "SUSE containers",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 292,
+      "subCategory": "SUSE Linux Enterprise Server",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 44,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 293,
+      "subCategory": "Microsoft Windows CAL Packs",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 30,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 294,
+      "subCategory": "Server Management & Operating System Licenses",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Operating System / License",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 295,
+      "subCategory": "Red Hat Enterprise Linux Server-Virtualization",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 36,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 296,
+      "subCategory": "Energy Star",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 2,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 297,
       "subCategory": "Server Management & Operating System Licenses",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -3204,9 +3478,9 @@
     "Memory": 19,
     "Drive Enclosures / Drives": 136,
     "PCIe Risers": 10,
-    "Storage Controllers": 54,
+    "Storage Controllers": 56,
     "Cables & Enablement Kits": 96,
-    "Software & Licenses": 907,
+    "Software & Licenses": 1139,
     "Networking": 72,
     "Graphics & GPU": 25,
     "Power Supplies": 10
@@ -3216,7 +3490,7 @@
       "description": "HPE ProLiant Compute DL380 Gen12 SFF NC Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
       "listPrice": 5584,
-      "diffStatus": "UNCHANGED"
+      "diffStatus": "ATTRIBUTE_CHANGED"
     },
     "P73283-B21": {
       "description": "HPE ProLiant Compute DL380 Gen12 24SFF NC Configure-to-order Server",
@@ -3258,18 +3532,18 @@
   "attributeFidelity": {
     "skusWithLeadTime": 438,
     "skusWithCost": 0,
-    "skusWithPriceDelta": 171,
-    "skusWithPricePerGb": 16,
+    "skusWithPriceDelta": 207,
+    "skusWithPricePerGb": 17,
     "clicStatusDistribution": {
       "Valid": 5,
-      "Unpublished": 1315,
-      "Selectable under selector gate": 98
+      "Unpublished": 1550,
+      "Selectable under selector gate": 97
     },
     "lifecycleStatusDistribution": {
-      "Active": 1032,
+      "Active": 1165,
       "Constrained Supply (CS)": 8,
-      "Obsolete (OB)": 262,
-      "EOL Warning (90-Day)": 116
+      "Obsolete (OB)": 327,
+      "EOL Warning (90-Day)": 152
     }
   }
 }

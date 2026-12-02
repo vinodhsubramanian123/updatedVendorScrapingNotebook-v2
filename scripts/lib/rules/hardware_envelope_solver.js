@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getPlatformProfile, PLATFORM_PROFILES } = require('./platform_profiles.js');
+const { resolveManifestForKey } = require('./product_manifest_loader.js');
 const { GPU_SPEC_TABLE, lookupGpuQuickSpecs } = require('../catalog/gpu_specs_lookup.js');
 
 const DEFAULT_CHANNEL_VALID_COUNTS = Object.freeze({
@@ -51,8 +52,10 @@ function _loadPlatformCatalogAndRules(platformId, catalogData = null, rulesData 
 }
 
 function _inferProfileFromId(platformId, catalogData) {
+  const manifest = resolveManifestForKey(platformId) || resolveManifestForKey(catalogData?.metadata?.productId);
   const exact = getPlatformProfile(platformId) || getPlatformProfile(catalogData?.metadata?.productId);
   if (exact) return exact;
+  if (manifest) return manifest;
 
   const key = String(platformId || catalogData?.metadata?.productId || '').toUpperCase();
   for (const [k, v] of Object.entries(PLATFORM_PROFILES)) {
@@ -134,6 +137,40 @@ function _resolveCpuDefaults(profile, platformId, catalogData) {
   };
 }
 
+function _buildDl380aPcieScenario(key, cpuCount) {
+  const active = cpuCount >= 2 ? 6 : 3;
+  const resolvedManifest = resolveManifestForKey(key);
+  const baseSlots = Number(resolvedManifest?.basePcieSlots ?? resolvedManifest?.slots?.basePcieSlots);
+  return {
+    minOcpSlots: 0, maxOcpSlots: cpuCount >= 2 ? 2 : 1,
+    ocpNotes: 'Up to 2 OCP 3.0 slots on 2P; front-bay GPUs use SXM/EDSFF/FHFL risers separately.',
+    baseMechanicalPcieSlots: Number.isFinite(baseSlots) && baseSlots > 0 ? baseSlots : 4,
+    maxMechanicalPcieSlots: 6,
+    maxActivePcieSlots: active,
+    maxX16Slots: cpuCount >= 2 ? 4 : 2,
+    riserMatrix: [
+      { cpus: 1, risers: 'Base 3x Rear Slots', mechanicalSlots: 3, activeSlots: 3, x16Slots: 2, cableKitsRequired: false },
+      { cpus: 2, risers: 'Base + Rear Secondary', mechanicalSlots: 6, activeSlots: 6, x16Slots: 4, cableKitsRequired: true }
+    ]
+  };
+}
+
+function _buildDl580PcieScenario(cpuCount) {
+  const maxSlots = cpuCount >= 4 ? 16 : 8;
+  return {
+    minOcpSlots: 0, maxOcpSlots: 2,
+    ocpNotes: 'Supports up to 2 OCP 3.0 slots across processor I/O complex.',
+    baseMechanicalPcieSlots: 8,
+    maxMechanicalPcieSlots: maxSlots,
+    maxActivePcieSlots: maxSlots,
+    maxX16Slots: Math.floor(maxSlots / 2),
+    riserMatrix: [
+      { cpus: 2, risers: '2P Riser Banks', mechanicalSlots: 8, activeSlots: 8, x16Slots: 4, cableKitsRequired: false },
+      { cpus: 4, risers: '4P Full Riser Expansion', mechanicalSlots: 16, activeSlots: 16, x16Slots: 8, cableKitsRequired: true }
+    ]
+  };
+}
+
 function _buildPcieSlotScenarios(key, maxSockets, cpuCount) {
   const isDl145 = /DL145/.test(key);
   const isDl325 = /DL325/.test(key);
@@ -181,36 +218,8 @@ function _buildPcieSlotScenarios(key, maxSockets, cpuCount) {
       ]
     };
   }
-  if (isDl380a) {
-    const active = cpuCount >= 2 ? 6 : 3;
-    return {
-      minOcpSlots: 0, maxOcpSlots: cpuCount >= 2 ? 2 : 1,
-      ocpNotes: 'Up to 2 OCP 3.0 slots on 2P; front-bay GPUs use SXM/EDSFF/FHFL risers separately.',
-      baseMechanicalPcieSlots: 3,
-      maxMechanicalPcieSlots: 6,
-      maxActivePcieSlots: active,
-      maxX16Slots: cpuCount >= 2 ? 4 : 2,
-      riserMatrix: [
-        { cpus: 1, risers: 'Base 3x Rear Slots', mechanicalSlots: 3, activeSlots: 3, x16Slots: 2, cableKitsRequired: false },
-        { cpus: 2, risers: 'Base + Rear Secondary', mechanicalSlots: 6, activeSlots: 6, x16Slots: 4, cableKitsRequired: true }
-      ]
-    };
-  }
-  if (isDl580) {
-    const maxSlots = cpuCount >= 4 ? 16 : 8;
-    return {
-      minOcpSlots: 0, maxOcpSlots: 2,
-      ocpNotes: 'Supports up to 2 OCP 3.0 slots across processor I/O complex.',
-      baseMechanicalPcieSlots: 8,
-      maxMechanicalPcieSlots: maxSlots,
-      maxActivePcieSlots: maxSlots,
-      maxX16Slots: Math.floor(maxSlots / 2),
-      riserMatrix: [
-        { cpus: 2, risers: '2P Riser Banks', mechanicalSlots: 8, activeSlots: 8, x16Slots: 4, cableKitsRequired: false },
-        { cpus: 4, risers: '4P Full Riser Expansion', mechanicalSlots: 16, activeSlots: 16, x16Slots: 8, cableKitsRequired: true }
-      ]
-    };
-  }
+  if (isDl380a) return _buildDl380aPcieScenario(key, cpuCount);
+  if (isDl580) return _buildDl580PcieScenario(cpuCount);
   // Standard 2U 2P ProLiant (DL380 / DL385 Gen11 / Gen12)
   const effectiveCpus = Math.min(maxSockets, cpuCount || maxSockets);
   const maxActive = effectiveCpus >= 2 ? 8 : 3;
@@ -360,44 +369,54 @@ function solveMemoryEnvelope(platformId, catalogData = null, options = {}) {
   };
 }
 
+function _resolveStorageDriveBounds(profile, key) {
+  const manifestSff = Number(profile?.storageBays?.maxFrontSffBays);
+  let maxSffDrives = Number.isFinite(manifestSff) && manifestSff > 0 ? manifestSff : 24;
+  let maxLffDrives = 12;
+  let maxEdsffDrives = 36;
+  if (/DL380A/.test(key)) {
+    return { minDrives: 0, maxSffDrives: Number.isFinite(manifestSff) && manifestSff > 0 ? manifestSff : 8, maxLffDrives: 0, maxEdsffDrives: 16 };
+  }
+  if (!Number.isFinite(manifestSff) || manifestSff <= 0) {
+    if (/DL360|DL325/.test(key)) { maxSffDrives = 10; maxLffDrives = 4; maxEdsffDrives = 20; }
+    else if (/DL145/.test(key)) { maxSffDrives = 6; maxLffDrives = 2; maxEdsffDrives = 6; }
+    else if (/ALLETRA/.test(key)) { maxSffDrives = 24; maxLffDrives = 0; maxEdsffDrives = 24; }
+  }
+  return { minDrives: 0, maxSffDrives, maxLffDrives, maxEdsffDrives };
+}
+
+function _resolvePowerEnvelopeBounds(profile, isSynergy, key) {
+  const manifestMaxPsu = Number(profile?.maxPsuBays);
+  const maxPsusPerNode = Number.isFinite(manifestMaxPsu) && manifestMaxPsu > 0
+    ? manifestMaxPsu
+    : (isSynergy ? 12 : (/DL380A|DL580/.test(key) ? 8 : 2));
+  const validPsuCounts = isSynergy
+    ? [6, 12]
+    : (maxPsusPerNode >= 8 ? [1, 2, 4, 6, 8] : (maxPsusPerNode >= 4 ? [1, 2, 4, 6].filter(n => n <= maxPsusPerNode) : [1, 2]));
+  return {
+    minPsusPerNode: isSynergy ? 6 : 1,
+    recommendedRedundantPsus: isSynergy ? 6 : 2,
+    maxPsusPerNode,
+    validPsuCounts,
+    supportsDc48V: !isSynergy && !/DL380A/.test(key),
+    highLineRequiredAboveWatts: 800
+  };
+}
+
 function solveStorageAndPowerEnvelope(platformId, catalogData = null, options = {}) {
   const { catalogData: loadedCat } = _loadPlatformCatalogAndRules(platformId, catalogData, options.rulesData);
   const profile = _inferProfileFromId(platformId, loadedCat);
   const key = String(platformId || loadedCat?.metadata?.productId || '').toUpperCase();
-
-  let minDrives = 0;
-  let maxSffDrives = 24;
-  let maxLffDrives = 12;
-  let maxEdsffDrives = 36;
-  if (/DL360|DL325/.test(key)) {
-    maxSffDrives = 10; maxLffDrives = 4; maxEdsffDrives = 20;
-  } else if (/DL380A/.test(key)) {
-    maxSffDrives = 8; maxLffDrives = 0; maxEdsffDrives = 16;
-  } else if (/DL145/.test(key)) {
-    maxSffDrives = 6; maxLffDrives = 2; maxEdsffDrives = 6;
-  } else if (/ALLETRA/.test(key)) {
-    maxSffDrives = 24; maxLffDrives = 0; maxEdsffDrives = 24;
-  }
-
+  const driveBounds = _resolveStorageDriveBounds(profile, key);
   const isSynergy = /SYNERGY/.test(key);
   return {
     storage: {
-      minDrives,
-      maxSffDrives,
-      maxLffDrives,
-      maxEdsffDrives,
+      ...driveBounds,
       controllerDirectPortOptions: [8, 16, 32],
       requiresExpanderAboveDirectPorts: true,
       alletraVariants: profile.variants || null
     },
-    power: {
-      minPsusPerNode: isSynergy ? 6 : 1,
-      recommendedRedundantPsus: isSynergy ? 6 : 2,
-      maxPsusPerNode: isSynergy ? 12 : (/DL380A|DL580/.test(key) ? 6 : 2),
-      validPsuCounts: isSynergy ? [6, 12] : (/DL380A|DL580/.test(key) ? [1, 2, 4, 6] : [1, 2]),
-      supportsDc48V: !isSynergy && !/DL380A/.test(key),
-      highLineRequiredAboveWatts: 800
-    }
+    power: _resolvePowerEnvelopeBounds(profile, isSynergy, key)
   };
 }
 

@@ -1,3 +1,4 @@
+import { requestJson } from '../services/api.js';
 import Tooltip from './Tooltip';
 import React, { useState, useEffect } from 'react';
 import TaskStatusBadge from './TaskStatusBadge';
@@ -7,15 +8,23 @@ import ScrapingHistorySection from './ScrapingHistorySection';
 
 function getCdpBannerMessage(cdpState) {
   if (cdpState.status === 'READY') {
-    return `Ready on ${(cdpState.title || 'OCA Portal Page').substring(0, 40)}...`;
+    const portalLabel = cdpState.portalName || 'Portal Page';
+    return `Ready on ${(cdpState.title || portalLabel).substring(0, 40)}...`;
   }
-  if (cdpState.status === 'AUTHENTICATING') return 'Waiting for HPE Partner Login...';
-  if (cdpState.status === 'NAVIGATING') return 'Navigate to an OCA Solution or Chassis page...';
-  if (cdpState.status === 'DISCONNECTED') return 'CDP Disconnected (Port 9222 closed)';
+  if (cdpState.status === 'AUTHENTICATING') return `Waiting for ${cdpState.vendor || 'Vendor'} Partner Login...`;
+  if (cdpState.status === 'NAVIGATING') {
+    if (cdpState.noOpenTabs) return 'Chrome CDP is running in background with 0 open tabs — click Open Portal Window or Start Scrape.';
+    return cdpState.activeTabUrl
+      ? `Active tab (${cdpState.activeTabUrl.slice(0, 48)}) is not a vendor configurator — click Start Scrape or Auto-Navigate.`
+      : 'Navigate to a vendor configurator page, or click Start Scrape to auto-open.';
+  }
+  if (cdpState.status === 'DISCONNECTED') return `Chrome CDP disconnected on port ${cdpState.port || 9222}.`;
+  if (cdpState.status === 'UNAVAILABLE') return `Dashboard status unavailable: ${cdpState.message}`;
+  if (cdpState.status === 'STANDBY') return cdpState.warning || cdpState.message || 'Offline catalog mode';
   return 'Probing...';
 }
 
-function CdpHandshakeBanner({ cdpState }) {
+function CdpHandshakeBanner({ cdpState, onRecheck }) {
   const containerClass = cdpState.status === 'READY'
     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
     : cdpState.status === 'AUTHENTICATING'
@@ -33,6 +42,7 @@ function CdpHandshakeBanner({ cdpState }) {
           <strong>Browser State:</strong> {getCdpBannerMessage(cdpState)}
         </span>
       </div>
+      <button type="button" className="btn-secondary text-xs" onClick={onRecheck}>Recheck browser</button>
       {cdpState.status === 'READY' && !cdpState.isSolutionRoot && (
         <span className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded text-emerald-700">Sub-Menu Detected</span>
       )}
@@ -53,7 +63,7 @@ function LiveScrapeActionButtons({ targetRequired, targetProduct, canScrape, cdp
         title={canScrape ? `Start Scraping ${targetProduct || ''}` : 'Click for connection instructions'}
       >
         {isTaskRunning ? <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" /> : <Play className="w-3.5 h-3.5 shrink-0" />}
-        <span>{targetRequired ? 'Choose or enter a product' : canScrape ? 'Start Scrape' : 'Live Scrape Disabled (CDP Offline)'}</span>
+        <span>{targetRequired ? 'Choose or enter a product' : canScrape ? 'Start Scrape' : (onTriggerScrapeE2E ? 'Start Scrape (Auto-Launch & Navigate)' : 'Waiting for OCA readiness')}</span>
       </button>
 
       {onTriggerScrapeE2E && (
@@ -69,7 +79,7 @@ function LiveScrapeActionButtons({ targetRequired, targetProduct, canScrape, cdp
         </button>
       )}
 
-      {!canScrape && cdpStatus !== 'DISCONNECTED' && (
+      {['NAVIGATING', 'AUTHENTICATING'].includes(cdpStatus) && (
         <button onClick={onTriggerNavigate} disabled={isTaskRunning || targetRequired} className="w-full justify-center text-xs btn-secondary">
           <Navigation className="w-3.5 h-3.5 text-blue-600" /> Auto-Navigate to OCA
         </button>
@@ -78,14 +88,19 @@ function LiveScrapeActionButtons({ targetRequired, targetProduct, canScrape, cdp
   );
 }
 
-function LiveScrapeControlCard({ targetRequired, targetProduct, canScrape, cdpState, scrapeMode, setScrapeMode, isTaskRunning, onTriggerScrape, onTriggerScrapeE2E, onTriggerNavigate }) {
+function LiveScrapeControlCard({ targetRequired, targetProduct, canScrape, cdpState, scrapeMode, setScrapeMode, isTaskRunning, onTriggerScrape, onTriggerScrapeE2E, onTriggerNavigate, onRecheck }) {
   const [launchFeedback, setLaunchFeedback] = useState('');
   const handleLaunchBrowser = async () => {
-    setLaunchFeedback('Launching Chrome CDP session...');
+    setLaunchFeedback('Opening vendor portal browser window...');
     try {
-      const res = await fetch('/api/launch-browser', { method: 'POST' });
+      const res = await fetch('/api/launch-browser', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: targetProduct || undefined, ensurePortalTab: true })
+      });
       const data = await res.json();
-      setLaunchFeedback(res.ok ? (data.message || 'Browser launched on port 9222') : (data.error || 'Launch failed'));
+      setLaunchFeedback(res.ok ? (data.message || 'Browser portal window ready') : (data.error || 'Launch failed'));
+      if (res.ok) onRecheck?.();
     } catch (e) {
       setLaunchFeedback(`Failed to launch browser: ${e.message}`);
     }
@@ -93,18 +108,25 @@ function LiveScrapeControlCard({ targetRequired, targetProduct, canScrape, cdpSt
 
   const handleStartScrapeClick = () => {
     if (!canScrape) {
-      setLaunchFeedback('Chrome CDP Port 9222 is not attached to the HPE OCA portal page yet. Launch browser or Auto-Navigate below.');
+      if (onTriggerScrapeE2E && !targetRequired) {
+        setLaunchFeedback('No active portal tab detected — starting autonomous launch, navigation & scrape...');
+        onTriggerScrapeE2E(scrapeMode);
+        return;
+      }
+      setLaunchFeedback(getCdpBannerMessage(cdpState));
       return;
     }
     onTriggerScrape(scrapeMode);
   };
 
+  const needsWindowLaunch = cdpState.status === 'DISCONNECTED' || cdpState.noOpenTabs === true || (cdpState.status === 'STANDBY' && cdpState.error);
+
   return (
-    <div className={`rounded-xl p-4 border transition-all ${canScrape ? 'bg-blue-50/50 border-blue-200/80 shadow-sm ring-1 ring-blue-50' : 'bg-slate-50/80 border-slate-200/80 opacity-60'}`}>
+    <div className={`rounded-xl p-4 border transition-all ${canScrape ? 'bg-blue-50/50 border-blue-200/80 shadow-sm ring-1 ring-blue-50' : 'bg-slate-50/80 border-slate-200/80'}`}>
       <h4 className="font-bold text-slate-800 text-xs mb-1 flex items-center gap-1.5">
         <Server className={`w-4 h-4 ${canScrape ? 'text-blue-600' : 'text-slate-400'}`} /> Live Scrape Portal
       </h4>
-      <p className="text-[11px] text-slate-500 mb-3">Target active OCA browser session to extract full SKU catalog.</p>
+      <p className="text-[11px] text-slate-500 mb-3">Target active vendor configurator session or auto-launch end-to-end.</p>
 
       <div className="flex items-center gap-2 mb-3">
         {['solution', 'storage'].map((modeVal) => (
@@ -115,20 +137,22 @@ function LiveScrapeControlCard({ targetRequired, targetProduct, canScrape, cdpSt
         ))}
       </div>
 
-      {!canScrape && cdpState.status === 'DISCONNECTED' && (
+      {needsWindowLaunch && (
         <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-lg mb-2">
-          <strong className="block text-rose-900 text-[11px] font-bold mb-1.5">Chrome CDP Port 9222 Offline</strong>
-          <button onClick={handleLaunchBrowser} className="w-full justify-center text-xs btn-primary bg-rose-600 hover:bg-rose-500 py-1.5 mb-1.5">
-            <Server className="w-3.5 h-3.5 inline mr-1" /> Launch Scraper Browser
+          <strong className="block text-rose-900 text-[11px] font-bold mb-1.5">
+            {cdpState.noOpenTabs ? `Background Chrome alive on port ${cdpState.port || 9222} (0 tabs open)` : `Chrome CDP unavailable on port ${cdpState.port || 9222}`}
+          </strong>
+          <button type="button" onClick={handleLaunchBrowser} className="w-full justify-center text-xs btn-primary bg-rose-600 hover:bg-rose-500 py-1.5 mb-1.5">
+            <Server className="w-3.5 h-3.5 inline mr-1" /> {cdpState.noOpenTabs ? 'Open Portal Window' : 'Launch Scraper Browser'}
           </button>
-          <div className="text-[10px] text-rose-700 leading-tight">Note: After launch, log in at partner.hpe.com and open OCA Configurator.</div>
+          <div className="text-[10px] text-rose-700 leading-tight">Opens the vendor portal window using your persistent SSO profile.</div>
         </div>
       )}
 
-      {!canScrape && cdpState.status !== 'DISCONNECTED' && (
+      {['NAVIGATING', 'AUTHENTICATING'].includes(cdpState.status) && !cdpState.noOpenTabs && (
         <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800 mb-2 leading-relaxed">
-          <strong className="block text-amber-900 font-bold mb-0.5">Browser is on a non-OCA page.</strong>
-          Complete SSO login and open OCA Configurator, or click Auto-Navigate below.
+          <strong className="block text-amber-900 font-bold mb-0.5">Browser is not on an active configurator tab.</strong>
+          Complete SSO login or click Start Scrape / Auto-Navigate below to proceed autonomously.
         </div>
       )}
 
@@ -297,28 +321,26 @@ export default function ScraperTriggerCard({
 }) {
   const [scrapeMode, setScrapeMode] = useState('solution');
   const [cdpState, setCdpState] = useState({ status: 'CHECKING', message: 'Probing browser...' });
+  const [probeAttempt, setProbeAttempt] = useState(0);
   const [logFilter, setLogFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [manifestMsg, setManifestMsg] = useState(null);
 
   useEffect(() => {
-    let interval;
-    const checkCDP = async () => {
+    const controller = new AbortController();
+    let timer;
+    const checkCDP = async (refresh) => {
       try {
-        const res = await fetch('/api/cdp-status');
-        const data = await res.json();
-        setCdpState(data);
-      } catch {
-        setCdpState({ status: 'DISCONNECTED', error: 'Backend unreachable' });
+        const data = await requestJson(refresh ? '/api/cdp-status?refresh=1' : '/api/cdp-status', { signal: controller.signal });
+        if (!controller.signal.aborted) setCdpState(data);
+      } catch (err) {
+        if (!controller.signal.aborted) setCdpState({ status: 'UNAVAILABLE', message: err.message });
       }
+      if (!controller.signal.aborted && !isTaskRunning) timer = setTimeout(() => checkCDP(false), 3000);
     };
-
-    checkCDP();
-    if (!isTaskRunning) {
-      interval = setInterval(checkCDP, 3000);
-    }
-    return () => clearInterval(interval);
-  }, [isTaskRunning]);
+    checkCDP(probeAttempt > 0);
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [isTaskRunning, probeAttempt]);
 
   const canScrape = cdpState.status === 'READY';
   const handleManifestClick = async () => {
@@ -363,7 +385,7 @@ export default function ScraperTriggerCard({
           </div>
         </div>
 
-        {!isTaskRunning && <CdpHandshakeBanner cdpState={cdpState} />}
+        {!isTaskRunning && <CdpHandshakeBanner cdpState={cdpState} onRecheck={() => { setCdpState({ status: 'CHECKING' }); setProbeAttempt(n => n + 1); }} />}
 
         {(!runActivity || runActivity.task?.startsWith('SCRAPE')) && (
           <VendorScraperProgress
@@ -386,6 +408,7 @@ export default function ScraperTriggerCard({
             onTriggerScrape={onTriggerScrape}
             onTriggerScrapeE2E={onTriggerScrapeE2E}
             onTriggerNavigate={onTriggerNavigate}
+            onRecheck={() => setProbeAttempt(n => n + 1)}
           />
 
           <RebuildManifestCard

@@ -90,7 +90,14 @@ async function main() {
   results.forEach(res => {
     assert.ok(res.validationResult, 'Missing validation result');
     assert.ok(res.pricingResult, 'Missing pricing result');
-    assert.strictEqual(typeof res.pricingResult.totalCapExUsd, 'number', 'Invalid pricing total');
+    assert.strictEqual(typeof res.pricingResult.pricedSubtotalUsd, 'number', 'Invalid priced subtotal');
+    assert.strictEqual(
+      res.pricingResult.isPricingComplete
+        ? typeof res.pricingResult.totalCapExUsd === 'number'
+        : res.pricingResult.totalCapExUsd === null,
+      true,
+      'Invalid pricing total contract'
+    );
   });
 
   if (global.gc) {

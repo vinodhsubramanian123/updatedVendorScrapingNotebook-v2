@@ -10,6 +10,35 @@
 const path = require('path');
 const { safeWriteJsonAtomic } = require('../system/fs_compat.js');
 
+const _isPresent = value => Boolean(value) && value !== '';
+
+function _tallyOneSku(s, acc, summary) {
+  const cs = s['CLIC Status'] || 'Unpublished';
+  const ls = s['Lifecycle Status'] || 'Active';
+  acc.clicDist[cs] = (acc.clicDist[cs] || 0) + 1;
+  acc.lifeDist[ls] = (acc.lifeDist[ls] || 0) + 1;
+  if (s['Lead Time'] && s['Lead Time'] !== 'Unpublished' && Number.isFinite(s.leadTimeDays)) acc.skusWithLeadTime++;
+  else summary.unmeasuredLeadTimeCount++;
+  if (s.priceState === 'PARSE_FAILED' || s.priceState === 'CONFLICTING_EVIDENCE') {
+    summary.parseFailedPriceCount++;
+  }
+  if (_isPresent(s['Cost (USD)'])) acc.skusWithCost++;
+  if (_isPresent(s['Price Delta (USD)'])) acc.skusWithPriceDelta++;
+  if (_isPresent(s['Price per GB (USD)'])) acc.skusWithPricePerGb++;
+}
+
+function _tallyAttributeFidelity(entries, summary) {
+  const acc = {
+    dist: {}, clicDist: {}, lifeDist: {},
+    skusWithLeadTime: 0, skusWithCost: 0, skusWithPriceDelta: 0, skusWithPricePerGb: 0
+  };
+  entries.forEach(e => {
+    acc.dist[e.parentCategory] = (acc.dist[e.parentCategory] || 0) + (e.skuCount || (e.skus || []).length);
+    (e.skus || []).forEach(s => _tallyOneSku(s, acc, summary));
+  });
+  return acc;
+}
+
 class ClassificationDiagnostics {
   /**
    * @param {string} chassisName 
@@ -115,40 +144,15 @@ class ClassificationDiagnostics {
     this.trace.summary.totalRulesExtracted = (rulesObj.rules || []).length;
     this.trace.summary.chassisVariantsCount = (rulesObj.chassisVariants || []).length;
 
-    // Calculate category distribution and attribute fidelity
-    const dist = {};
-    const clicDist = {};
-    const lifeDist = {};
-    let skusWithLeadTime = 0;
-    let skusWithCost = 0;
-    let skusWithPriceDelta = 0;
-    let skusWithPricePerGb = 0;
-
-    (finalCatalog.entries || []).forEach(e => {
-      dist[e.parentCategory] = (dist[e.parentCategory] || 0) + (e.skuCount || (e.skus || []).length);
-      (e.skus || []).forEach(s => {
-        const cs = s['CLIC Status'] || 'Unpublished';
-        const ls = s['Lifecycle Status'] || 'Active';
-        clicDist[cs] = (clicDist[cs] || 0) + 1;
-        lifeDist[ls] = (lifeDist[ls] || 0) + 1;
-        if (s['Lead Time'] && s['Lead Time'] !== 'Unpublished' && Number.isFinite(s.leadTimeDays)) skusWithLeadTime++;
-        else this.trace.summary.unmeasuredLeadTimeCount++;
-        if (s.priceState === 'PARSE_FAILED' || s.priceState === 'CONFLICTING_EVIDENCE') {
-          this.trace.summary.parseFailedPriceCount++;
-        }
-        if (s['Cost (USD)'] && s['Cost (USD)'] !== '') skusWithCost++;
-        if (s['Price Delta (USD)'] && s['Price Delta (USD)'] !== '') skusWithPriceDelta++;
-        if (s['Price per GB (USD)'] && s['Price per GB (USD)'] !== '') skusWithPricePerGb++;
-      });
-    });
-    this.trace.categoryDistribution = dist;
+    const fidelity = _tallyAttributeFidelity(finalCatalog.entries || [], this.trace.summary);
+    this.trace.categoryDistribution = fidelity.dist;
     this.trace.attributeFidelity = {
-      skusWithLeadTime,
-      skusWithCost,
-      skusWithPriceDelta,
-      skusWithPricePerGb,
-      clicStatusDistribution: clicDist,
-      lifecycleStatusDistribution: lifeDist
+      skusWithLeadTime: fidelity.skusWithLeadTime,
+      skusWithCost: fidelity.skusWithCost,
+      skusWithPriceDelta: fidelity.skusWithPriceDelta,
+      skusWithPricePerGb: fidelity.skusWithPricePerGb,
+      clicStatusDistribution: fidelity.clicDist,
+      lifecycleStatusDistribution: fidelity.lifeDist
     };
 
     // Record variants matrix summary

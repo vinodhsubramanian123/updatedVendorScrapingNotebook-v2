@@ -164,9 +164,21 @@ assert(result.cpuCount === 18, `INV-209: 0D1 row skipped so cpuCount is 18 (not 
 assert(result.hasOverprovisionedMaxHeatsink === true, `INV-208: P74794-B21 on 225W CPU flagged as over-provisioned`);
 assert(result.recommendedHeatsinkSku === 'P74792-B21', `INV-208: Recommends P74792-B21 High Performance Heatsink`);
 
-const veReport = analyzeDealValueEngineering(items, { aspects: { compute: result } });
+const hsMockCatalog = {
+  entries: [{
+    parentCategory: 'Thermal',
+    skus: [
+      { 'Product #': 'P74794-B21', Description: 'Max Performance Heat Sink Kit', leadTimeDays: 45, 'Unit Price (USD)': 624 },
+      { 'Product #': 'P74792-B21', Description: 'High Performance Heat Sink Kit', leadTimeDays: 4, 'Unit Price (USD)': 316 }
+    ]
+  }]
+};
+const veReport = analyzeDealValueEngineering(items, { aspects: { compute: result } }, hsMockCatalog);
 const hsOpt = veReport.opportunities.find(o => o.id === 'VE-OPT-HEATSINK-TIER-RIGHT-SIZING');
 assert(Boolean(hsOpt) && hsOpt.leadTimeSavedDays === 41 && hsOpt.recommendedAlternative.includes('18 kit(s)'), `INV-208: Deal optimizer recommends 18x P74792-B21 (2/server) replacing 9x P74794-B21 (1/server) with 41-day lead-time reduction`);
+const veUnmeasured = analyzeDealValueEngineering(items, { aspects: { compute: result } }, null);
+const hsUnmeasured = veUnmeasured.opportunities.find(o => o.id === 'VE-OPT-HEATSINK-TIER-RIGHT-SIZING');
+assert(Boolean(hsUnmeasured) && hsUnmeasured.leadTimeSavedDays === null && hsUnmeasured.estimatedSavingsUsd === null, `INV-208: Deal optimizer does not fabricate lead-time delta or savings without catalog data`);
 
 // Test 7B: PCIe Riser 0D1 Deduplication (INV-209) & S1A05A vs R7A11AAE Separation (INV-207)
 const pcieItems = [

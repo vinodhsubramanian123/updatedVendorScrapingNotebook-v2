@@ -109,21 +109,6 @@ export function identifySubProducts(items = [], productFamily = 'ProLiant') {
         type: 'SUB_PRODUCT_MODULE'
       });
     });
-  } else if (productFamily === 'Synergy') {
-    subProducts.push({
-      id: 'subprod-synergy-compute',
-      sku: 'SY480-GEN11',
-      name: 'Synergy 480 Gen11 Compute Module',
-      quantity: 1,
-      type: 'SUB_PRODUCT_MODULE'
-    });
-    subProducts.push({
-      id: 'subprod-synergy-vc',
-      sku: 'SY100Gb_F32_Module',
-      name: 'Synergy Virtual Connect 100Gb F32 Module',
-      quantity: 2,
-      type: 'SUB_PRODUCT_MODULE'
-    });
   }
 
   return subProducts;
@@ -212,9 +197,19 @@ function _isSkuItemAmbiguous(item, evalResults) {
   );
 }
 
+function _parseNullableItemPrice(item) {
+  const rawUnitPrice = item.unitPriceUsd ?? item.price ?? null;
+  if (rawUnitPrice === null || rawUnitPrice === undefined || rawUnitPrice === '') return null;
+  const num = Number(rawUnitPrice);
+  return Number.isFinite(num) ? num : null;
+}
+
 function _buildSkuNode(item, idx, subsystem, productFamily, status, isAmbiguous) {
   const quantity = Number(item.quantity || item.qty || 1);
-  const unitPriceUsd = Number(item.unitPriceUsd || item.price || 0);
+  const unitPriceUsd = _parseNullableItemPrice(item);
+  const extendedPriceUsd = Number.isFinite(item.extendedPriceUsd)
+    ? item.extendedPriceUsd
+    : (unitPriceUsd !== null ? quantity * unitPriceUsd : null);
   return {
     id: `node-sku-${item.sku || idx}-${idx}`,
     type: 'SKU_ITEM',
@@ -224,7 +219,7 @@ function _buildSkuNode(item, idx, subsystem, productFamily, status, isAmbiguous)
     subCategory: item.subCategory || '',
     quantity,
     unitPriceUsd,
-    extendedPriceUsd: Number(item.extendedPriceUsd || quantity * unitPriceUsd),
+    extendedPriceUsd,
     subsystem,
     productFamily,
     status,

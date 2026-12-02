@@ -229,9 +229,13 @@ function _tallyInstallationAndServices(it, tally) {
 
 function _tallyUnsolicitedOptional(it, sku, qty, tally) {
   if (!isUnsolicitedOptionalService(it.sku, it.description)) return;
-  const uPrice = parseFloat(String(it.unitPrice || it.price || it['Unit Price (USD)'] || '0').replace(/[^0-9.]/g, '')) || 0;
-  const extPrice = uPrice * qty;
-  tally.totalUnsolicitedCostUsd += extPrice;
+  const rawPrice = it.unitPrice ?? it.price ?? it['Unit Price (USD)'] ?? null;
+  const parsed = rawPrice !== null && rawPrice !== undefined && rawPrice !== ''
+    ? parseFloat(String(rawPrice).replace(/[^0-9.]/g, ''))
+    : NaN;
+  const uPrice = Number.isFinite(parsed) && (parsed > 0 || it.isConfirmedZeroPrice === true) ? parsed : null;
+  const extPrice = uPrice !== null ? uPrice * qty : null;
+  if (extPrice !== null) tally.totalUnsolicitedCostUsd += extPrice;
   const isFioCloudToken = sku === 'S1A05A';
   tally.unsolicitedOptionalItems.push({
     sku: it.sku,
@@ -453,6 +457,21 @@ function _computeManagementTermAlignment(t) {
   };
 }
 
+function _resolveProductDefaultSupportSku(items, catalogData, options) {
+  const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
+  const directKey = catalogData?.metadata?.productId || catalogData?.metadata?.chassis || options?.chassisId;
+  if (directKey) {
+    return resolveManifestForKey(directKey)?.defaultSupportPolicy?.hardwareSupportSku || null;
+  }
+  for (const it of (items || [])) {
+    const manifest = resolveManifestForKey(it?.sku) || resolveManifestForKey(it?.description);
+    if (manifest?.defaultSupportPolicy?.hardwareSupportSku) {
+      return manifest.defaultSupportPolicy.hardwareSupportSku;
+    }
+  }
+  return null;
+}
+
 function evalSupportManufacturing(items, catalogData = null, totalSocketCores = 0, serverCount = 1, options = {}) {
   const nodes = Math.max(1, parseInt(serverCount, 10) || 1);
   const t = tallySupportItems(items, catalogData);
@@ -521,7 +540,7 @@ function evalSupportManufacturing(items, catalogData = null, totalSocketCores = 
     onsiteInstallItems: t.onsiteInstallItems,
     remoteInstallItems: t.remoteInstallItems,
     serverCount: nodes,
-    defaultSupportSku: 'HU4B2A3',
+    defaultSupportSku: _resolveProductDefaultSupportSku(items, catalogData, options),
     supportPolicy: require('../boq/support_policy').resolveSupportPolicy(items),
     defaultManagementSku: null,
     managementLicenses: t.managementLicenses,

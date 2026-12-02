@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-22T09:31:12.030Z",
+  "verifiedAt": "2026-11-29T15:12:58.097Z",
   "productId": "DL380_Gen12",
   "family": "ProLiant",
   "generation": "Gen12",
   "preflight": {
-    "recordedAt": "2026-11-20T09:51:12.593Z",
+    "recordedAt": "2026-11-29T09:29:33.187Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -15,8 +15,8 @@
       "notebookId": "1d190853-4e9c-48df-aa70-eae66c6f2c1f",
       "canonicalDriveEnabled": false,
       "publishDriveWorkbook": true,
-      "expectedWorkbookSheets": 26,
-      "requiredSheetsCount": 0
+      "expectedWorkbookSheets": null,
+      "requiredSheetsCount": 8
     },
     "notebookLm": {
       "pass": true,
@@ -42,31 +42,30 @@
     "status": "VERIFIED",
     "qualityAuditPassed": true,
     "diffSummaryError": null,
-    "hwSkuCount": 717,
-    "serviceSkuCount": 523,
-    "totalSkuCount": 1240,
-    "conditionalSkusCount": 308,
+    "hwSkuCount": 781,
+    "serviceSkuCount": 462,
+    "totalSkuCount": 1243,
+    "conditionalSkusCount": 306,
     "unavailableRulesCount": 37,
     "diffSummaryPresent": true,
     "diffCounts": {
-      "ADDED": 98,
-      "MODIFIED": 1709,
+      "ADDED": 0,
+      "MODIFIED": 412,
       "PRICE_CHANGED": 0,
-      "ATTRIBUTE_CHANGED": 1699,
-      "PRICE_AND_ATTRIBUTE_CHANGED": 10,
+      "ATTRIBUTE_CHANGED": 208,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 204,
       "REINSTATED": 0,
-      "REMOVED": 0,
+      "REMOVED": 1,
       "DISCONTINUED": 0,
-      "UNCHANGED": 5
+      "UNCHANGED": 1701
     },
     "cloudSyncState": "CLOUD_VERIFIED",
     "notebookId": "1d190853-4e9c-48df-aa70-eae66c6f2c1f",
-    "verifiedSourceId": "0f91a010-4433-408c-a7f2-495a571e06c7",
-    "verifiedSourceName": "DL380_Gen12_OCA_Catalog_2026-11-20",
-    "payloadSha256": "0d051f07d1034d912f83b8114983a7cb8b058d3306389fcc4333965aaa55ef63",
-    "cloudVerifiedAt": "2026-11-22T09:31:12.030Z",
+    "verifiedSourceId": "281011ae-38d4-45d3-a2ff-c901e154fc00",
+    "verifiedSourceName": "DL380_Gen12_OCA_Catalog_2026-11-29",
+    "payloadSha256": "8ad3c065d0aabe8f3a457f2a28f9163e8c4397fd0c6a32638d0e133a068f9f24",
+    "cloudVerifiedAt": "2026-11-29T15:12:58.097Z",
     "readbackVerified": true,
     "canaryVerified": true
-  },
-  "overallPass": true
+  }
 }

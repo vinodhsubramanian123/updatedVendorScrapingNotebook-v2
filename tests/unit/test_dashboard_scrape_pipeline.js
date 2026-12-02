@@ -32,4 +32,8 @@ test('buildNavigateArgs and buildScrapeArgs avoid duplicate --recover when navig
 
   const skipNav = { chassis: 'DL380_Gen12', recover: true, skipNavigate: true };
   assert.deepEqual(buildScrapeArgs(skipNav), ['--chassis', 'DL380_Gen12', '--recover']);
+
+  const withVendor = parsePipelineArgs(['--chassis', 'PowerEdge R760', '--vendor', 'Dell']);
+  assert.equal(withVendor.vendor, 'Dell');
+  assert.equal(withVendor.chassis, 'PowerEdge R760');
 });

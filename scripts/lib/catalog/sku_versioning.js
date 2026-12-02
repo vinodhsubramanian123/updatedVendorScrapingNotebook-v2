@@ -21,6 +21,7 @@ const {
 
 const catalogPriceCache = new Map();
 const snapshotIndexCache = new Map();
+const historyJsonCache = new Map();
 const MAX_SNAPSHOT_INDEX_CACHE = 128;
 
 /**
@@ -29,6 +30,23 @@ const MAX_SNAPSHOT_INDEX_CACHE = 128;
 function _clearCatalogPriceCache() {
   catalogPriceCache.clear();
   snapshotIndexCache.clear();
+  historyJsonCache.clear();
+}
+
+function _readHistoryJsonIndexed(filePath, buildIndex) {
+  if (!fs.existsSync(filePath)) return null;
+  const stat = fs.statSync(filePath, { bigint: true });
+  const fingerprint = [stat.ino, stat.mtimeNs, stat.size].join('|');
+  const cached = historyJsonCache.get(filePath);
+  if (cached?.fingerprint === fingerprint) return cached.value;
+  const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  const value = buildIndex ? buildIndex(data) : data;
+  if (historyJsonCache.size >= MAX_SNAPSHOT_INDEX_CACHE) {
+    const oldestKey = historyJsonCache.keys().next().value;
+    if (oldestKey !== undefined) historyJsonCache.delete(oldestKey);
+  }
+  historyJsonCache.set(filePath, { fingerprint, value });
+  return value;
 }
 
 /**
@@ -95,54 +113,69 @@ function _loadPriceTimeline(historyDir, resolvedChassisDir, cleanSku, rawSku, ra
 
   // 1. Read price history
   const priceHistoryPath = path.join(historyDir, 'price_history.json');
-  if (fs.existsSync(priceHistoryPath)) {
-    try {
-      const priceHistory = JSON.parse(fs.readFileSync(priceHistoryPath, 'utf-8'));
-      const found = _findInSkuMap(priceHistory, cleanSku, rawSku, rawSkuWithHash);
-      if (found) priceTimeline = found;
-    } catch (err) {
-      console.warn(`[sku_versioning] Error reading price_history.json: ${err.message}`);
-    }
+  try {
+    const priceHistory = _readHistoryJsonIndexed(priceHistoryPath);
+    const found = _findInSkuMap(priceHistory, cleanSku, rawSku, rawSkuWithHash);
+    if (found) priceTimeline = found;
+  } catch (err) {
+    console.warn(`[sku_versioning] Error reading price_history.json: ${err.message}`);
   }
 
   // 1b. Read services price history
   const servicesPriceHistoryPath = path.join(resolvedChassisDir, 'services_history', 'services_price_history.json');
-  if (fs.existsSync(servicesPriceHistoryPath)) {
-    try {
-      const sPriceHistory = JSON.parse(fs.readFileSync(servicesPriceHistoryPath, 'utf-8'));
-      const sFound = _findInSkuMap(sPriceHistory, cleanSku, rawSku, rawSkuWithHash);
-      if (sFound && priceTimeline.every(e => !e.price || e.price <= 0)) {
-        priceTimeline = sFound;
-      }
-    } catch (err) {
-      console.warn(`[sku_versioning] Error reading services_price_history.json: ${err.message}`);
+  try {
+    const sPriceHistory = _readHistoryJsonIndexed(servicesPriceHistoryPath);
+    const sFound = _findInSkuMap(sPriceHistory, cleanSku, rawSku, rawSkuWithHash);
+    if (sFound && priceTimeline.every(e => !e.price || e.price <= 0)) {
+      priceTimeline = sFound;
     }
+  } catch (err) {
+    console.warn(`[sku_versioning] Error reading services_price_history.json: ${err.message}`);
   }
 
   return priceTimeline;
 }
 
+function _buildAttributeMutationMap(attrHistory) {
+  const bySku = new Map();
+  if (!Array.isArray(attrHistory)) return bySku;
+  for (const item of attrHistory) {
+    const keys = new Set([item?.productNumber, item?.sku].filter(Boolean));
+    for (const key of keys) {
+      if (!bySku.has(key)) bySku.set(key, []);
+      bySku.get(key).push(item);
+    }
+  }
+  return bySku;
+}
+
 function _loadAttributeMutations(historyDir, cleanSku) {
   const attrHistoryPath = path.join(historyDir, 'attribute_history.json');
-  if (!fs.existsSync(attrHistoryPath)) return [];
   try {
-    const attrHistory = JSON.parse(fs.readFileSync(attrHistoryPath, 'utf-8'));
-    if (Array.isArray(attrHistory)) {
-      return attrHistory.filter(item => item.productNumber === cleanSku || item.sku === cleanSku);
-    }
+    const bySku = _readHistoryJsonIndexed(attrHistoryPath, _buildAttributeMutationMap);
+    return bySku ? (bySku.get(cleanSku) || []) : [];
   } catch (err) {
     console.warn(`[sku_versioning] Error reading attribute_history.json: ${err.message}`);
   }
   return [];
 }
 
+function _buildDiscontinuedSkuMap(discontinuedList) {
+  const bySku = new Map();
+  const candidates = Array.isArray(discontinuedList) ? discontinuedList : Object.values(discontinuedList || {});
+  for (const item of candidates) {
+    for (const key of [item?.productNumber, item?.sku]) {
+      if (key && !bySku.has(key)) bySku.set(key, item);
+    }
+  }
+  return bySku;
+}
+
 function _loadDiscontinuedInfo(historyDir, cleanSku) {
   const discontinuedPath = path.join(historyDir, 'discontinued_skus.json');
-  if (!fs.existsSync(discontinuedPath)) return { discontinuedInfo: null, currentStatus: 'UNKNOWN' };
   try {
-    const discontinuedList = JSON.parse(fs.readFileSync(discontinuedPath, 'utf-8'));
-    const candidates = Array.isArray(discontinuedList) ? discontinuedList : Object.values(discontinuedList || {});
-    const match = candidates.find(d => d.productNumber === cleanSku || d.sku === cleanSku);
+    const bySku = _readHistoryJsonIndexed(discontinuedPath, _buildDiscontinuedSkuMap);
+    const match = bySku ? bySku.get(cleanSku) : null;
     if (match) {
       const st = String(match.status || '').toUpperCase();
       const isActivelyDiscontinued = st === 'DISCONTINUED' || st === 'REMOVED';

@@ -12,6 +12,7 @@ const INSPECT_BACKPLANE_STATE_EXPR = `(() => {
     && !/\\b(?:Cable\\s+Kit|Power\\s+Cable|Blank|Optical|DVD|Thermal|Fan|Heatsink|Riser|Adapter|Controller)\\b/i.test(d);
   const allRows = Array.from(document.querySelectorAll('tr.item_tr'));
   let visibleHotPlugCount = 0;
+  let hasHiddenCage = false;
   const candRows = [];
   for (const tr of allRows) {
     if (tr.closest('table.UavailableTable')) continue;
@@ -23,7 +24,7 @@ const INSPECT_BACKPLANE_STATE_EXPR = `(() => {
       continue;
     }
     const looksCage = /smartChassisDriveCage|storage_Backplane|driveCage|Backplane/i.test(id) || isDriveCageDesc(desc);
-    if (!looksCage || !isVis(tr)) continue;
+    if (!looksCage) continue;
     const raw0 = (tr.children[0]?.textContent || '').replace(/\\s+/g, ' ').trim();
     const badgeMatch = raw0.match(/^(OB|CS|90|DS|PVT)\\s+(.+)$/i);
     const badge = badgeMatch ? badgeMatch[1].toUpperCase() : '';
@@ -31,12 +32,17 @@ const INSPECT_BACKPLANE_STATE_EXPR = `(() => {
     const qtyDiv = tr.querySelector('.item_qty_div, span[id^="selectedQty_"]');
     const qtyText = (qtyDiv?.textContent || '').trim();
     if (id && sku && !/^(?:OB|CS|DS|PVT)$/i.test(badge) && qtyText === '0') {
+      if (!isVis(tr)) {
+        hasHiddenCage = true;
+        continue;
+      }
       candRows.push({ id, badge, sku, description: desc, qtyText });
     }
   }
   return {
     hasVisibleHotPlug: visibleHotPlugCount >= 5,
     visibleHotPlugCount,
+    hasHiddenCage,
     candidates: candRows
   };
 })()`;
@@ -62,16 +68,21 @@ const EXTRACT_VISIBLE_DRIVE_ROWS_EXPR = `(() => {
   };
   const out = [];
   for (const tr of document.querySelectorAll('tr.item_tr')) {
-    if (tr.closest('table.UavailableTable')) continue;
+    if (tr.classList.contains('unavailable') || tr.closest('table.UavailableTable')) continue;
     const id = tr.id || '';
     const desc = (tr.children[1]?.textContent || tr.querySelector('.item_desc')?.textContent || '').replace(/\\s+/g, ' ').trim();
     if (!(/HotPlugSFFChoice|HotPlugLFFChoice|EDSFFChoice|SolidStateDrive|HardDrive|NVMeDrive|SSDReadIntensive|SSDMixedUse|SSDWriteIntensive/i.test(id) || isActualDriveDesc(desc))) {
       continue;
     }
-    if (!isVis(tr)) continue;
-    const headers = getHeaders(tr.closest('table'));
+    const table = tr.closest('table');
+    const visible = isVis(tr);
+    // OCA can keep overflow rows hidden even when the Show More checkbox is checked.
+    const availableOverflow = tr.classList.contains('overflow-row') &&
+      table?.matches('table.availableTable1.table-showmore') && isVis(table);
+    if (!visible && !availableOverflow) continue;
+    const headers = getHeaders(table);
     const cells = Array.from(tr.children).map(td => (td.textContent || '').replace(/\\s+/g, ' ').trim());
-    out.push({ id, className: tr.className || '', inUnavail: false, visible: true, headers, cells });
+    out.push({ id, className: tr.className || '', inUnavail: false, visible, availableOverflow, headers, cells });
   }
   return out;
 })()`;
@@ -210,7 +221,7 @@ function _buildRevealedDriveObject(rawRow, colMap, { cleanSku, rawCell0, badge, 
 }
 
 function _parseRevealedDriveRow(rawRow, seenSkus, baselineSkus, triggerSku, triggerDesc) {
-  if (!rawRow || rawRow.inUnavail || !rawRow.visible) return null;
+  if (!rawRow || rawRow.inUnavail || (!rawRow.visible && !rawRow.availableOverflow)) return null;
   const cells = rawRow.cells || [];
   const colMap = _buildColMap(rawRow.headers, cells);
   const rawCell0 = String(colMap['Product #'] ?? colMap['Product#'] ?? colMap['Part #'] ?? colMap['SKU'] ?? cells[0] ?? '')
@@ -327,7 +338,7 @@ async function probeBackplaneSelectorSkus(ws, sendCommand, options = {}) {
   const maxSelectors = Number.isInteger(options.maxSelectors) && options.maxSelectors > 0 ? options.maxSelectors : 2;
   const sleepFn = options.sleep || (ms => new Promise(r => setTimeout(r, ms)));
 
-  const state = await _evaluate(ws, sendCommand, INSPECT_BACKPLANE_STATE_EXPR);
+  const state = await inspectExpandedBackplanes(ws, sendCommand, options.expandSections, sleepFn);
   if (!Array.isArray(state?.candidates)) throw new Error('BACKPLANE_SELECTOR_STATE_UNVERIFIED');
   if (state.hasVisibleHotPlug || state.candidates.length === 0) {
     return {
@@ -360,6 +371,15 @@ async function probeBackplaneSelectorSkus(ws, sendCommand, options = {}) {
   const skipped = observedSelectors.length === 0;
   const reason = skipped ? 'NO_BACKPLANE_SELECTOR_ACTIVATION_VERIFIED' : 'BACKPLANE_SELECTOR_PROBED_AND_RESTORED';
   return { conditionalSkus, observedSelectors, skipped, reason };
+}
+
+async function inspectExpandedBackplanes(ws, sendCommand, expandSections, pause) {
+  const state = await _evaluate(ws, sendCommand, INSPECT_BACKPLANE_STATE_EXPR);
+  if (state?.hasVisibleHotPlug || state?.candidates?.length || !state?.hasHiddenCage || !expandSections) return state;
+  // Ambient recalculation can replace the Menu and collapse the drive-cage section.
+  await expandSections(ws);
+  await pause(3000);
+  return _evaluate(ws, sendCommand, INSPECT_BACKPLANE_STATE_EXPR);
 }
 
 module.exports = {

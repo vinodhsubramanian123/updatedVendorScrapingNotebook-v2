@@ -26,9 +26,13 @@ async function readAmbientRows(ws, sendCommand) {
   return result.result.value;
 }
 
-async function selectAmbientRow(ws, sendCommand, row, options = {}) {
+async function clickAmbientRow(ws, sendCommand, row) {
   const response = await sendCommand(ws, 'Runtime.evaluate', { expression: `(() => {
-    const el = document.getElementById(${JSON.stringify(row.id)});
+    const sku = ${JSON.stringify(row.sku || null)};
+    const matches = sku ? Array.from(document.querySelectorAll('tr.item_tr[data-elementid="temperatureSection_ambientTemperature"]'))
+      .filter(item => item.querySelector('._pid')?.textContent.trim() === sku) : [];
+    const previous = document.getElementById(${JSON.stringify(row.id)});
+    const el = sku ? (matches.includes(previous) ? previous : matches.length === 1 ? matches[0] : null) : previous;
     if (!el) return { success: false, reason: 'ROW_NOT_FOUND' };
     if (el.classList.contains('unavailable') || !!el.closest('table.UavailableTable')) {
       return { success: false, reason: 'AMBIENT_ROW_UNAVAILABLE' };
@@ -43,7 +47,17 @@ async function selectAmbientRow(ws, sendCommand, row, options = {}) {
     return { success: true };
   })()`, returnByValue: true });
 
-  const val = response?.result?.value;
+  return response?.result?.value;
+}
+
+async function selectAmbientRow(ws, sendCommand, row, options = {}) {
+  let restoreMenu = options.restoreMenu;
+  let val = await clickAmbientRow(ws, sendCommand, row);
+  if (val?.reason === 'ROW_NOT_FOUND' && restoreMenu) {
+    await restoreMenu();
+    restoreMenu = null;
+    val = await clickAmbientRow(ws, sendCommand, row);
+  }
   if (!val?.success) {
     if (val?.reason === 'AMBIENT_ROW_UNAVAILABLE') {
       return null; // Row is unavailable under current config, skip gracefully
@@ -58,14 +72,22 @@ async function selectAmbientRow(ws, sendCommand, row, options = {}) {
   do {
     await pause(500);
     const state = await readAmbientRows(ws, sendCommand);
+    if (!state.ambient.length && restoreMenu) {
+      await restoreMenu();
+      restoreMenu = null;
+    }
     const selected = state.ambient.filter(item => item.selected);
-    if (selected.length === 1 && selected[0].id === row.id && !state.loading) {
+    if (selected.length === 1 && matchesAmbientRow(selected[0], row) && !state.loading) {
       const signature = JSON.stringify(state);
       if (signature === previous) return state;
       previous = signature;
     } else previous = null;
   } while (Date.now() - start < timeoutMs);
   throw new Error('AMBIENT_ROW_READBACK_TIMEOUT');
+}
+
+function matchesAmbientRow(current, expected) {
+  return expected.sku ? current.sku === expected.sku : current.id === expected.id;
 }
 
 async function probeAmbientRows(ws, sendCommand, thresholds, captureState = null, options = {}) {

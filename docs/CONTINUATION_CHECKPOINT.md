@@ -98,7 +98,7 @@ This is the historical engineering status following the completion and verificat
   - Unified single-user architecture eliminating multi-party approval bottlenecks.
   - Exposed via `POST /api/query/route` and `POST /api/query/classify`.
 - **Thermal & Heatsink Gen11 Isolation (`compute_thermal.js`)**:
-  - Re-ordered aspect checks to enforce `isGen11` isolation and prevent PSU SKUs (such as `P48818-B21`) from falsely satisfying heatsink requirements, achieving **15/15 Scenarios PASSED (100.0%)** in `test_boq_eval_benchmarks.js`.
+  - Re-ordered aspect checks to enforce `isGen11` isolation and prevent PSU-described rows (note: later live catalog verification in `INV-292` confirmed real `P48818-B21` is the DL380/DL560 Gen11 High Performance Heat Sink Kit and `P74792-B21` is the DL380 Gen12 High Performance Heat Sink Kit, while `HEATSINK_EXCLUSION_PATTERN` blocks any synthetic PSU descriptions) from falsely satisfying heatsink requirements, achieving **15/15 Scenarios PASSED (100.0%)** in `test_boq_eval_benchmarks.js`.
 - **Expanded Test Matrix**:
   - Added 5 new unit test suites: `test_least_delta_combinator.js` (10/10 PASS), `test_decision_trace_ledger.js` (10/10 PASS), `test_deal_optimizer.js` (13/13 PASS), `test_quickspecs_oca_reconciliation.js` (8/8 PASS), `test_query_router.js` (7/7 PASS).
   - Total isolated test matrix certified at **158/158 suites PASSED (100.0%)** (92 Unit, 38 Chaos, 25 Integration, 3 E2E) in 458.97s with zero failures in ledger.

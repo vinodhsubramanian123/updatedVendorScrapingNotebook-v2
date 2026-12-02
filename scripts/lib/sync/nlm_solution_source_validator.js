@@ -89,11 +89,6 @@ function resolveProductNotebookId(chassisInfo) {
       }
     }
 
-    if (cfg.defaultNotebookId && cfg.defaultNotebookId.trim()) {
-      logger.warn('NLM_SOURCE_VALIDATOR', `No dedicated notebook mapped for "${name}". Falling back to generic family fallback notebook: ${cfg.defaultNotebookId}`);
-      return cfg.defaultNotebookId.trim();
-    }
-
     return null;
   } catch (err) {
     logger.warn('NLM_SOURCE_VALIDATOR', `Failed to read notebooks.json: ${err.message}`);
@@ -138,16 +133,12 @@ function getProductNotebookResolution(chassisInfo) {
       }
     }
 
-    if (cfg.defaultNotebookId && cfg.defaultNotebookId.trim()) {
-      return {
-        notebookId: cfg.defaultNotebookId.trim(),
-        isFallback: true,
-        cloudGroundingScope: 'GENERIC_FAMILY_FALLBACK',
-        warning: `No chassis-specific notebook found for "${name}". Using general ProLiant family fallback notebook.`
-      };
-    }
-
-    return { notebookId: null, isFallback: false, cloudGroundingScope: 'NONE' };
+    return {
+      notebookId: null,
+      isFallback: false,
+      cloudGroundingScope: 'NONE',
+      warning: `No dedicated notebook mapped for "${name}". Cross-product fallback is disabled.`
+    };
   } catch (err) {
     return { notebookId: null, isFallback: false, cloudGroundingScope: 'NONE', error: err.message };
   }

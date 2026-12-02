@@ -95,7 +95,7 @@ test('Guardrail Prompt Factory & Query Sanitizer Unit Tests', async (t) => {
       const clean = sanitizeNotebookQuery('');
       assert.strictEqual(
         clean,
-        'What are the hardware configuration rules and QuickSpecs specifications for HPE ProLiant DL380 Gen12 SFF?'
+        'What are the hardware configuration rules and QuickSpecs specifications for the target hardware platform?'
       );
     });
 
@@ -103,13 +103,14 @@ test('Guardrail Prompt Factory & Query Sanitizer Unit Tests', async (t) => {
       const clean = sanitizeNotebookQuery('', { skus: ['P11111-B21', 'P22222-B21'] });
       assert.strictEqual(
         clean,
-        'What are the hardware configuration rules, memory rules, and QuickSpecs specifications for HPE ProLiant DL380 Gen12 SFF regarding parts: P11111-B21, P22222-B21?'
+        'What are the hardware configuration rules, memory rules, and QuickSpecs specifications for the target hardware platform regarding parts: P11111-B21, P22222-B21?'
       );
     });
 
-    await t2.test('sanitizeNotebookQuery falls back to default chassis if missing', () => {
+    await t2.test('sanitizeNotebookQuery does not fabricate a default chassis when missing', () => {
       const clean = sanitizeNotebookQuery('what is the meaning of life?');
-      assert.ok(clean.includes('For ProLiant Gen12 HPE ProLiant DL380 Gen12 SFF Server: what is the meaning of life?'));
+      assert.strictEqual(clean, 'what is the meaning of life?');
+      assert.ok(!clean.includes('DL380'));
     });
 
     await t2.test('sanitizeNotebookQuery limits parts string on long descriptions', () => {

@@ -19,21 +19,22 @@ const {
 } = require('../../scripts/lib/sync/nlm_solution_source_validator.js');
 const { generatePresalesLifecycleAdvisories } = require('../../scripts/lib/catalog/sku_versioning.js');
 
-test('G-EVD-01: resolveProductNotebookId and getProductNotebookResolution fall back to default general notebook', () => {
+test('G-EVD-01: resolveProductNotebookId and getProductNotebookResolution fail closed for unprofiled chassis', () => {
   // Test dedicated resolution
   const dedicated = getProductNotebookResolution('DL380_Gen12');
   assert.equal(dedicated.isFallback, false, 'Dedicated chassis must not be marked as fallback');
   assert.equal(dedicated.cloudGroundingScope, 'PRODUCT_DEDICATED');
   assert.ok(dedicated.notebookId, 'Dedicated notebook ID must be returned');
 
-  // Test unprofiled chassis fallback
-  const fallbackRes = getProductNotebookResolution('DL999_Gen99_Unprofiled_Chassis');
-  assert.equal(fallbackRes.isFallback, true, 'Unprofiled chassis must be marked as fallback');
-  assert.equal(fallbackRes.cloudGroundingScope, 'GENERIC_FAMILY_FALLBACK');
-  assert.equal(fallbackRes.notebookId, '1d190853-4e9c-48df-aa70-eae66c6f2c1f', 'Should fall back to general ProLiant notebook ID');
+  // Test unprofiled chassis fails closed instead of cross-contaminating via defaultNotebookId (INV-292)
+  const unmappedRes = getProductNotebookResolution('DL999_Gen99_Unprofiled_Chassis');
+  assert.equal(unmappedRes.isFallback, false, 'Unprofiled chassis must fail closed without cross-product fallback');
+  assert.equal(unmappedRes.cloudGroundingScope, 'NONE');
+  assert.equal(unmappedRes.notebookId, null, 'Unprofiled chassis must not resolve to a fallback notebook UUID');
+  assert.match(unmappedRes.warning || '', /cross-product fallback is disabled/i);
 
   const resolvedId = resolveProductNotebookId('DL999_Gen99_Unprofiled_Chassis');
-  assert.equal(resolvedId, '1d190853-4e9c-48df-aa70-eae66c6f2c1f', 'resolveProductNotebookId should return default fallback UUID');
+  assert.equal(resolvedId, null, 'resolveProductNotebookId must return null for unprofiled chassis');
 });
 
 test('G-RSN-02: Per-rank grounded micro-citations decorate rankedSolutions candidates', () => {

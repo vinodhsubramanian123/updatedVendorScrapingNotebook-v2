@@ -11,7 +11,7 @@ import { AppToolModals } from "./AppDrawers.jsx";
 
 function MainWorkspaceBody({
   activeTab, setActiveTab, showRunActivityBanner, bannerRun, activeProgress, evalResults,
-  streamConnected, handleTriggerKillTask, isEvalWorkspaceTab, handleSelectClarification,
+  streamConnected, handleTriggerKillTask, onDismissRun, isEvalWorkspaceTab, handleSelectClarification,
   setEvalResults, activeModal, evaluatedProduct, handleReEvaluate, currentCatObj, catalogs,
   isTaskRunning, handleEvaluateBoq, boqLocalOnly, setBoqLocalOnly, serverOffline,
   omniboxRequest, setOmniboxRequest, restoringEvaluation, auditReport, setAuditReport,
@@ -27,6 +27,7 @@ function MainWorkspaceBody({
         <RunActivity
           run={bannerRun} progress={activeProgress} evaluation={evalResults}
           reconnecting={streamConnected === false} onNavigate={setActiveTab} onCancelTask={handleTriggerKillTask}
+          onDismissRun={onDismissRun}
         />
       )}
       {isEvalWorkspaceTab && evalResults?.clarificationRequired && (
@@ -97,7 +98,9 @@ export default function AppWorkspaceShell(props) {
         {activeBannerError && (
           <div role="alert" className="p-3 bg-rose-50 text-rose-800 text-sm">
             {activeBannerError}
-            <button className="ml-3 underline" onClick={() => { setActionError(null); refreshCatalogs(); }}>Retry catalog / dismiss</button>
+            {activeBannerError === props.actionError
+              ? <button className="ml-3 underline" onClick={() => setActionError(null)}>Dismiss message</button>
+              : <button className="ml-3 underline" onClick={refreshCatalogs}>Retry catalog load</button>}
           </div>
         )}
         <Header

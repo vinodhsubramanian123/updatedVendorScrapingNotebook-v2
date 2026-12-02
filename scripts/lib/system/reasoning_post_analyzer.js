@@ -100,6 +100,14 @@ function determineEpistemicTier(responseData, _classification, context = {}) {
   };
 }
 
+function _shouldEnableContinuousLearningHook(context = {}) {
+  const isIsolated = Boolean(context.isolatedMode || process.env.SKILL_ISOLATION_ROOT);
+  if (isIsolated || context.enableFeedback === false) return false;
+  const isTestEnv = process.env.NODE_ENV === 'test' || Boolean(process.env.NODE_TEST_CONTEXT);
+  if (context.enableFeedback === true) return process.env.NODE_ENV !== 'test';
+  return !isTestEnv && context.persistLedger !== false;
+}
+
 /**
  * Helper to execute the feedback reflection loop in a contained routine.
  */
@@ -115,7 +123,7 @@ function _runContinuousLearningHook(context, responseData, missingDeps, effectiv
   };
 
   try {
-    const shouldEnable = Boolean(context.enableFeedback === true && process.env.NODE_ENV !== 'test' && !context.isolatedMode);
+    const shouldEnable = _shouldEnableContinuousLearningHook(context);
     const chassisDir = context.chassisDir || context.targetDir || responseData.chassisDir || responseData.catalogDir;
     if (!shouldEnable) return { ...feedbackResult, hookStatus: 'DISABLED' };
     if (missingDeps.length && (!chassisDir || !fs.existsSync(chassisDir))) {

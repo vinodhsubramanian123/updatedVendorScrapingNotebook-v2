@@ -16,6 +16,7 @@ function exporterCandidate() {
   return { chassis: 'DL380_Gen12', acceptanceGate: { isValid: true, status: 'PASSED', blockersCount: 0, blockers: [] },
     items: [{ sku: 'P74573-B21', quantity: 2, unitPriceUsd: 1200 }],
     rankedSolutions: [{ rank: 1, name: 'Rank 1: Preserved Intent',
+      physicalMathClean: true,
       skuPartsList: [{ sku: 'P74573-B21', quantity: 2, unitPriceUsd: 1200 }] }] };
 }
 function localFixture(root) {

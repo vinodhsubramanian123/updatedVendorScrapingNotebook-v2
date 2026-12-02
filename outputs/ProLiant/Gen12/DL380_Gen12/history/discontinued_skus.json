@@ -8345,7 +8345,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-20",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-11-29",
+    "daysActive": 9,
+    "lastKnownPrice": "12352.00",
+    "fullPriceTrail": "2026-11-20: $12352.00 → 2026-11-29: $12352.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P40560-B21": {
     "productNumber": "P40560-B21",

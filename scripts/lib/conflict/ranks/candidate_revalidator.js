@@ -250,7 +250,7 @@ function _injectManagementLicenseIfMissing(updatedParts, partSkus, getPrice, inj
     const d = (p.description || '').toLowerCase();
     const s = cleanBaseSKU(p.sku);
     return ((d.includes('cto') || d.includes('configure-to-order')) && !/alletra|synergy|sn3600|msl|storeever|cray/.test(d)) ||
-      ['P73282-B21', 'P52534-B21', 'P52533-B21', 'P52532-B21', 'P74700-B21', 'P75741-B21', 'P72176-B21', 'P72175-B21', 'P72174-B21'].includes(s);
+      ['P73282-B21', 'P52534-B21', 'P52533-B21', 'P52532-B21', 'P74700-B21', 'P72176-B21', 'P72175-B21', 'P72174-B21'].includes(s);
   });
   const hasMgmt = updatedParts.some(p => {
     const s = cleanBaseSKU(p.sku);
@@ -260,7 +260,8 @@ function _injectManagementLicenseIfMissing(updatedParts, partSkus, getPrice, inj
   });
   if (isCto && !hasMgmt && !partSkus.has('R7A11AAE')) {
     const mgmtSku = 'R7A11AAE';
-    const price = typeof getPrice === 'function' ? getPrice(mgmtSku) : 0;
+    const rawPrice = typeof getPrice === 'function' ? getPrice(mgmtSku) : null;
+    const price = Number.isFinite(rawPrice) ? rawPrice : null;
     updatedParts.push({
       sku: mgmtSku,
       description: 'HPE GreenLake for Compute Ops Management Enhanced 3-year Upfront SaaS (CLIC Rule 81322276)',

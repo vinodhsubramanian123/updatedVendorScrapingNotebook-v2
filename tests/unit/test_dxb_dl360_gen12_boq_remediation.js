@@ -341,6 +341,18 @@ test('Area B: Synthesizes topology-aware Rank 2 OCP fast-ship candidate with str
   }
 });
 
+test('Area A2: expands collapsed cage controls before deciding whether to probe', async () => {
+  let expanded = false;
+  const expandSections = test.mock.fn(async () => { expanded = true; });
+  const send = async (_ws, _method, { expression }) => {
+    assert.match(expression, /hasVisibleHotPlug/);
+    return { result: { value: { hasVisibleHotPlug: expanded, hasHiddenCage: !expanded, candidates: [] } } };
+  };
+  const result = await probeBackplaneSelectorSkus({}, send, { expandSections, sleep: async () => {} });
+  assert.equal(expandSections.mock.callCount(), 1);
+  assert.equal(result.reason, 'HOT_PLUG_DRIVES_ALREADY_VISIBLE');
+});
+
 test('Area A2: probeBackplaneSelectorSkus captures P40497-B21 when hot-plug drives are hidden, restores qty 0, and fails loudly if restore fails', async () => {
   assert.equal(_rankBackplaneCandidates([
     { sku: 'P72221-B21', description: '1U 4EDSFF NVMe Stacking Backplane Kit' },
@@ -395,7 +407,8 @@ test('Area A2: probeBackplaneSelectorSkus captures P40497-B21 when hot-plug driv
             id: 'item_tr_P40497-B21_storage_HotPlugSFFChoice',
             className: 'item_tr hpe-preferred',
             inUnavail: false,
-            visible: true,
+            visible: false,
+            availableOverflow: true,
             headers,
             cells: ['P40497-B21', 'HPE 480GB SATA 6G Read Intensive SFF BC Multi Vendor SSD', '', '$4,411.00', '', '', '', '3', '04/05/2021', '06/30/2027', '07/31/2027']
           },

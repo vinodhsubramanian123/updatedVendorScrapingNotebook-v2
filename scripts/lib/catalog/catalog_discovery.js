@@ -16,11 +16,37 @@ const { cleanBaseSKU } = require('./sku.js');
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 const OUTPUTS_ROOT = path.join(PROJECT_ROOT, 'outputs');
 
-// ── Cache for Chassis Map ───────────────────────────────────────────────────
+// ── Cache for Chassis Map & Stat-Fingerprinted Catalog Discovery ──────────────
 let _chassisMapCache = null;
+let _chassisSearchIndex = null;
+const MAX_DISCOVERY_CACHE_ENTRIES = 256;
+let _notebooksOfficialCountsCache = { sig: null, map: {} };
+const _pdfInfoCache = new Map();
+const _catalogMetaCache = new Map();
+
+function _statSig(stat) {
+  return `${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}`;
+}
+
+function _setBoundedCache(map, key, value) {
+  if (map.size >= MAX_DISCOVERY_CACHE_ENTRIES) {
+    map.delete(map.keys().next().value);
+  }
+  map.set(key, value);
+}
+
+/**
+ * Invalidate in-memory catalog discovery summary, PDF MD5, and notebook count caches.
+ */
+function invalidateCatalogDiscoveryCache() {
+  _notebooksOfficialCountsCache = { sig: null, map: {} };
+  _pdfInfoCache.clear();
+  _catalogMetaCache.clear();
+}
 
 function invalidateChassisMapCache() {
   _chassisMapCache = null;
+  _chassisSearchIndex = null;
 }
 
 function _resolveDefaultUHeight(info) {
@@ -174,6 +200,42 @@ function _matchPlatformDescription(desc, chassisMap, dynamicMatchers) {
   return null;
 }
 
+function _getChassisSearchIndex(chassisMap) {
+  if (_chassisSearchIndex && _chassisSearchIndex.source === chassisMap) {
+    return _chassisSearchIndex;
+  }
+  const entries = [];
+  for (const [id, info] of Object.entries(chassisMap)) {
+    entries.push({
+      idLower: id.toLowerCase(),
+      baseSku: info?.baseSku,
+      result: { ...info, id: info?.catalogProductId || info?.id || id }
+    });
+  }
+  const dynamicMatchers = _buildDynamicPlatformMatchers(chassisMap);
+  _chassisSearchIndex = { source: chassisMap, entries, dynamicMatchers };
+  return _chassisSearchIndex;
+}
+
+function _findDirectItemChassisMatch(items, chassisMap, searchIndex) {
+  for (const it of (items || [])) {
+    const clean = cleanBaseSKU(it.sku);
+    if (chassisMap[clean]) {
+      return {
+        ...chassisMap[clean],
+        id: chassisMap[clean].catalogProductId || chassisMap[clean].id || clean
+      };
+    }
+    const descLower = it.description ? it.description.toLowerCase() : '';
+    for (const entry of searchIndex.entries) {
+      if (clean === entry.baseSku || (descLower && descLower.includes(entry.idLower))) {
+        return { ...entry.result };
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Detect chassis variant and generation from raw BOQ items or override.
  * @param {Array<object>} items - Parsed BOQ items
@@ -194,7 +256,6 @@ function detectChassisVariant(items, overrideVariant = '') {
     if (found) {
       return { ...found, id: overrideVariant, formFactor: overrideVariant };
     }
-    // Dynamic metadata detection for unknown overrides
     try {
       const { parseProductMeta } = require('./product_meta.js');
       const meta = parseProductMeta(overrideVariant);
@@ -210,26 +271,13 @@ function detectChassisVariant(items, overrideVariant = '') {
     }
   }
 
-  // Scan items for direct base chassis SKU match
-  for (const it of (items || [])) {
-    const clean = cleanBaseSKU(it.sku);
-    if (chassisMap[clean]) {
-      return {
-        ...chassisMap[clean],
-        id: chassisMap[clean].catalogProductId || chassisMap[clean].id || clean
-      };
-    }
-    for (const [id, info] of Object.entries(chassisMap)) {
-      if (clean === info.baseSku || (it.description && it.description.toLowerCase().includes(id.toLowerCase()))) {
-        return { ...info, id: info.catalogProductId || info.id || id };
-      }
-    }
-  }
+  const searchIndex = _getChassisSearchIndex(chassisMap);
+  const directMatch = _findDirectItemChassisMatch(items, chassisMap, searchIndex);
+  if (directMatch) return directMatch;
 
-  const dynamicMatchers = _buildDynamicPlatformMatchers(chassisMap);
   for (const it of (items || [])) {
     const desc = (it.description || '').toLowerCase();
-    const matched = _matchPlatformDescription(desc, chassisMap, dynamicMatchers);
+    const matched = _matchPlatformDescription(desc, chassisMap, searchIndex.dynamicMatchers);
     if (matched) return matched;
   }
 
@@ -274,7 +322,12 @@ resolve({ ok: false, pages: [], hasActiveOca: false });
   });
 }
 
-const IGNORED_DISCOVERY_DIRS = new Set(['history', 'temp', 'node_modules', '.git', 'test_payloads', 'test_portal_stress', 'test_reconciliation', 'test_tenders', 'split_clusters']);
+const IGNORED_DISCOVERY_DIRS = new Set([
+  'history', 'temp', 'node_modules', '.git', 'test_payloads',
+  'test_portal_stress', 'test_reconciliation', 'test_tenders', 'split_clusters',
+  'reports', 'evidence', 'raw_data', 'services_history', 'intermittent_scraps',
+  'runs', 'uploads', 'backups'
+]);
 
 function isIgnoredDiscoveryPath(file, filePath) {
   if (file.startsWith('.')) return true;
@@ -295,13 +348,14 @@ function findCatalogJsonFiles(dir) {
   let results = [];
   if (!fs.existsSync(dir)) return results;
 
-  const list = fs.readdirSync(dir);
-  list.forEach(file => {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const file = entry.name;
     const filePath = path.join(dir, file);
-    if (isIgnoredDiscoveryPath(file, filePath)) return;
+    if (isIgnoredDiscoveryPath(file, filePath)) continue;
     try {
-      const stat = fs.statSync(filePath);
-      if (stat && stat.isDirectory()) {
+      const isDir = entry.isDirectory() || (entry.isSymbolicLink() && fs.statSync(filePath).isDirectory());
+      if (isDir) {
         results = results.concat(findCatalogJsonFiles(filePath));
       } else if (file.endsWith('_Catalog.json') && !filePath.includes('raw_data')) {
         results.push(filePath);
@@ -312,7 +366,7 @@ function findCatalogJsonFiles(dir) {
         _logger.warn('ERROR', 'catalog_discovery.js', e);
       }
     }
-  });
+  }
 
   return results;
 }
@@ -326,11 +380,16 @@ function _loadNotebooksOfficialCounts() {
   try {
     const nbPath = path.join(PROJECT_ROOT, 'scripts', 'config', 'notebooks.json');
     if (!fs.existsSync(nbPath)) return {};
+    const sig = _statSig(fs.statSync(nbPath));
+    if (_notebooksOfficialCountsCache.sig === sig) {
+      return _notebooksOfficialCountsCache.map;
+    }
     const nb = JSON.parse(fs.readFileSync(nbPath, 'utf8')).notebooks || {};
     const map = {};
     for (const [key, val] of Object.entries(nb)) {
       map[key] = Array.isArray(val?.officialSourceIds) ? val.officialSourceIds.length : 0;
     }
+    _notebooksOfficialCountsCache = { sig, map };
     return map;
   } catch {
     return {};
@@ -345,12 +404,34 @@ function _resolveLocalPdfInfo(dir, fileBase) {
   }
   if (!pdfPath || !fs.existsSync(pdfPath)) return null;
   const pStat = fs.statSync(pdfPath);
+  const sig = _statSig(pStat);
+  const hit = _pdfInfoCache.get(pdfPath);
+  if (hit && hit.sig === sig) return { ...hit.info };
   const md5 = crypto.createHash('md5').update(fs.readFileSync(pdfPath)).digest('hex').substring(0, 8);
-  return {
+  const info = {
     path: pdfPath,
     sizeMb: parseFloat((pStat.size / 1024 / 1024).toFixed(2)),
     md5Prefix: md5
   };
+  _setBoundedCache(_pdfInfoCache, pdfPath, { sig, info });
+  return { ...info };
+}
+
+function _readCatalogSummaryMetadata(jsonPath) {
+  const sig = _statSig(fs.statSync(jsonPath));
+  const hit = _catalogMetaCache.get(jsonPath);
+  if (hit && hit.sig === sig) return hit.meta;
+  const data = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
+  const raw = data.metadata || {};
+  const meta = {
+    chassis: raw.chassis || null,
+    totalUniqueSKUs: raw.totalUniqueSKUs || 0,
+    totalSubcategories: raw.totalSubcategories || 0,
+    totalTables: raw.totalTables || 0,
+    scrapeDate: raw.scrapeDate || null
+  };
+  _setBoundedCache(_catalogMetaCache, jsonPath, { sig, meta });
+  return meta;
 }
 
 /**
@@ -365,11 +446,11 @@ function listAllCatalogs(outputsRoot = OUTPUTS_ROOT) {
 
   catalogJsons.sort().forEach(jsonPath => {
     try {
-      const data = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
-      const meta = data.metadata || {};
+      const meta = _readCatalogSummaryMetadata(jsonPath);
       const dir  = path.dirname(jsonPath);
       const fileBase = path.basename(jsonPath, '_Catalog.json');
       const xlsxPath = path.join(dir, `${fileBase}_OCA_Catalog.xlsx`);
+      const hasExcel = fs.existsSync(xlsxPath);
       const pdfInfo = _resolveLocalPdfInfo(dir, fileBase);
       const historyDir = path.join(dir, 'history');
       const hasDiffHistory = fs.existsSync(historyDir) &&
@@ -385,8 +466,8 @@ function listAllCatalogs(outputsRoot = OUTPUTS_ROOT) {
         catalogJsonPath: jsonPath,
         catalogDir: dir,
         relativeDir: path.relative(PROJECT_ROOT, dir),
-        hasExcel: fs.existsSync(xlsxPath),
-        xlsxPath: fs.existsSync(xlsxPath) ? xlsxPath : null,
+        hasExcel,
+        xlsxPath: hasExcel ? xlsxPath : null,
         pdf: pdfInfo,
         cloudQuickSpecsCount: officialCounts[fileBase] || 0,
         hasDiffHistory
@@ -854,6 +935,7 @@ module.exports = {
   getChassisMap,
   matchAlletraMpProducts,
   invalidateChassisMapCache,
+  invalidateCatalogDiscoveryCache,
   detectChassisVariant,
   isCatalogCertified
 };

@@ -14,7 +14,10 @@ const STATUS_BADGE_MAP = {
 export default function MultiNotebookPanel({ availablePlatforms = DEFAULT_PLATFORMS, initialChassis, localOnly = false }) {
   const [selected, setSelected] = useState(() => {
     const initial = initialChassis ? [initialChassis] : [];
-    const merged = [...new Set([...initial, 'DL380_Gen12', 'DL360_Gen12'])];
+    const fallbackPool = Array.isArray(availablePlatforms) && availablePlatforms.length > 0
+      ? availablePlatforms
+      : DEFAULT_PLATFORMS;
+    const merged = [...new Set([...initial, ...fallbackPool])];
     return merged.slice(0, 3);
   });
   const [query, setQuery] = useState('Verify PCIe riser, OCP 3.0 slot limits, and thermal fan rules');

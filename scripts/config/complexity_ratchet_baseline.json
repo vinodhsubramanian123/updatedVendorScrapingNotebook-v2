@@ -5,108 +5,8 @@
     "maxLoc": 80,
     "maxNesting": 4
   },
-  "legacyRatchetCount": 427,
+  "legacyRatchetCount": 396,
   "entries": {
-    "scripts/lib/boq/evaluators/power_memory_support_rules.js::_evaluateItemAgainstChassisDefaults": {
-      "cc": 30,
-      "loc": 20,
-      "nesting": 1
-    },
-    "scripts/lib/boq/solution_comparator.js::_inferPlatformMeta": {
-      "cc": 30,
-      "loc": 22,
-      "nesting": 0
-    },
-    "scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js::_scoreCpuAndMemoryParity": {
-      "cc": 30,
-      "loc": 28,
-      "nesting": 2
-    },
-    "scripts/lib/scraper/vendor_scraper_adapter.js::constructor#7": {
-      "cc": 30,
-      "loc": 35,
-      "nesting": 0
-    },
-    "scripts/lib/boq/boq_parser.js::extractStructuredSkuRow": {
-      "cc": 29,
-      "loc": 52,
-      "nesting": 0
-    },
-    "scripts/lib/catalog/catalog_query_engine.js::_loadSearchableRowsForCatalog": {
-      "cc": 29,
-      "loc": 61,
-      "nesting": 3
-    },
-    "scripts/lib/catalog/classification_diagnostics.js::finalize": {
-      "cc": 29,
-      "loc": 61,
-      "nesting": 1
-    },
-    "scripts/lib/catalog/conditional_discovery.js::_createSelectorDiscoveredRow": {
-      "cc": 29,
-      "loc": 69,
-      "nesting": 0
-    },
-    "scripts/lib/catalog/diff_catalog.js::_normalizeComparisonSku": {
-      "cc": 29,
-      "loc": 24,
-      "nesting": 0
-    },
-    "scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js::_scoreGpuNetworkPsuParity": {
-      "cc": 29,
-      "loc": 32,
-      "nesting": 2
-    },
-    "scripts/lib/scraper/navigate_oca.js::_sortAndFilterEligibleCandidates": {
-      "cc": 29,
-      "loc": 31,
-      "nesting": 0
-    },
-    "scripts/lib/system/fs_compat.js::promoteStagingDirectory": {
-      "cc": 29,
-      "loc": 62,
-      "nesting": 3
-    },
-    "scripts/scrapers/scrape_oca_solution.js::resolveBaseSkuForProduct": {
-      "cc": 29,
-      "loc": 35,
-      "nesting": 4
-    },
-    "scripts/scrapers/scrape_oca_solution.js::extractPageDomPayload": {
-      "cc": 29,
-      "loc": 140,
-      "nesting": 4
-    },
-    "scripts/lib/aspects/power_environment.js::tallyChassisFormFactor": {
-      "cc": 28,
-      "loc": 36,
-      "nesting": 2
-    },
-    "scripts/lib/boq/attribute_equivalence_mapper.js::_scoreSpecialtyHardwareMatch": {
-      "cc": 28,
-      "loc": 21,
-      "nesting": 2
-    },
-    "scripts/lib/boq/evaluators/compute_storage_rules.js::_checkControllerCablesAndBatteries": {
-      "cc": 28,
-      "loc": 39,
-      "nesting": 1
-    },
-    "scripts/lib/boq/gates/portal_receipt_gates.js::_normalizeClicEvidence": {
-      "cc": 28,
-      "loc": 23,
-      "nesting": 0
-    },
-    "scripts/lib/boq/heterogeneous_tender_modernizer.js::categorizeTenderItems": {
-      "cc": 28,
-      "loc": 37,
-      "nesting": 1
-    },
-    "scripts/lib/boq/requirement_intent_resolver.js::_buildFlattenedCandidate": {
-      "cc": 28,
-      "loc": 29,
-      "nesting": 0
-    },
     "scripts/lib/catalog/builder/table_sku_parser.js::parseSingleTableRow": {
       "cc": 28,
       "loc": 70,
@@ -141,11 +41,6 @@
       "cc": 28,
       "loc": 203,
       "nesting": 2
-    },
-    "dashboard/src/components/CdpHealthBadge.jsx::CdpHealthBadge": {
-      "cc": 28,
-      "loc": 137,
-      "nesting": 1
     },
     "dashboard/src/components/matrix/RankCard.jsx::RankCard": {
       "cc": 28,
@@ -206,11 +101,6 @@
       "cc": 27,
       "loc": 50,
       "nesting": 2
-    },
-    "scripts/lib/boq/deal_optimizer.js::_checkHeatsinkLeadTimeRightSizing": {
-      "cc": 27,
-      "loc": 57,
-      "nesting": 3
     },
     "scripts/lib/boq/evaluators/aspect_summary_builders.js::_buildAspect1Compute": {
       "cc": 27,
@@ -396,11 +286,6 @@
       "cc": 26,
       "loc": 45,
       "nesting": 2
-    },
-    "scripts/lib/catalog/catalog_query_engine.js::_evaluateRowCandidate": {
-      "cc": 26,
-      "loc": 57,
-      "nesting": 0
     },
     "scripts/lib/catalog/diff_catalog.js::_createTombstoneSku": {
       "cc": 26,
@@ -762,6 +647,11 @@
       "loc": 31,
       "nesting": 0
     },
+    "scripts/lib/boq/solution_comparator.js::_inferPlatformMeta": {
+      "cc": 24,
+      "loc": 20,
+      "nesting": 0
+    },
     "scripts/lib/boq/solution_evidence.js::canonicalReviewEnvelope": {
       "cc": 24,
       "loc": 41,
@@ -812,11 +702,6 @@
       "loc": 35,
       "nesting": 0
     },
-    "scripts/lib/conflict/ranks/availability_and_budget_candidates.js::_applyFastShipTopologyTransitions": {
-      "cc": 24,
-      "loc": 53,
-      "nesting": 2
-    },
     "scripts/lib/conflict/ranks/candidate_revalidator.js::_applyDependencyMutationToParts": {
       "cc": 24,
       "loc": 38,
@@ -841,11 +726,6 @@
       "cc": 24,
       "loc": 50,
       "nesting": 1
-    },
-    "scripts/lib/rag/guardrail_transport.js::sendGuardrailMessage": {
-      "cc": 24,
-      "loc": 62,
-      "nesting": 4
     },
     "scripts/lib/router/catalog_and_clearance_handlers.js::_handleFreeformQa": {
       "cc": 24,
@@ -967,6 +847,11 @@
       "loc": 53,
       "nesting": 2
     },
+    "scripts/lib/boq/deal_optimizer.js::_checkHeatsinkLeadTimeRightSizing": {
+      "cc": 23,
+      "loc": 52,
+      "nesting": 3
+    },
     "scripts/lib/boq/evaluators/aspect_summary_builders.js::_buildAspect2Memory": {
       "cc": 23,
       "loc": 29,
@@ -992,11 +877,6 @@
       "loc": 22,
       "nesting": 1
     },
-    "scripts/lib/boq/multi_cluster_splitter.js::applyClusterManagementAndSupportPolicy": {
-      "cc": 23,
-      "loc": 58,
-      "nesting": 1
-    },
     "scripts/lib/boq/pipeline/eval_boq_intake.js::parseEvaluationArguments": {
       "cc": 23,
       "loc": 61,
@@ -1006,6 +886,11 @@
       "cc": 23,
       "loc": 45,
       "nesting": 3
+    },
+    "scripts/lib/boq/requirement_intent_resolver.js::_buildFlattenedCandidate": {
+      "cc": 23,
+      "loc": 25,
+      "nesting": 0
     },
     "scripts/lib/boq/runtime_discovery_plan.js::_inspectRowProbesAndGates": {
       "cc": 23,
@@ -1142,11 +1027,6 @@
       "loc": 72,
       "nesting": 3
     },
-    "scripts/lib/system/counterfactual_repair.js::catalogScope": {
-      "cc": 23,
-      "loc": 19,
-      "nesting": 2
-    },
     "scripts/lib/system/evidence_ledger.js::getHealth": {
       "cc": 23,
       "loc": 25,
@@ -1217,11 +1097,6 @@
       "loc": 34,
       "nesting": 2
     },
-    "scripts/lib/boq/deal_optimizer.js::analyzeDealValueEngineering": {
-      "cc": 22,
-      "loc": 78,
-      "nesting": 3
-    },
     "scripts/lib/boq/eval_output_serializer.js::_buildWorkloadSection": {
       "cc": 22,
       "loc": 38,
@@ -1290,6 +1165,11 @@
     "scripts/lib/catalog/category_dependencies.js::_classifyCageItem": {
       "cc": 22,
       "loc": 13,
+      "nesting": 0
+    },
+    "scripts/lib/catalog/conditional_discovery.js::_createSelectorDiscoveredRow": {
+      "cc": 22,
+      "loc": 53,
       "nesting": 0
     },
     "scripts/lib/catalog/diff_catalog.js::_diffExistingSku": {
@@ -1362,11 +1242,6 @@
       "loc": 69,
       "nesting": 3
     },
-    "scripts/lib/scraper/cdp.js::getOCATarget": {
-      "cc": 22,
-      "loc": 50,
-      "nesting": 2
-    },
     "scripts/lib/scraper/navigate_oca.js::waitForAuthenticatedPartnerTarget": {
       "cc": 22,
       "loc": 61,
@@ -1376,16 +1251,6 @@
       "cc": 22,
       "loc": 22,
       "nesting": 0
-    },
-    "scripts/lib/sync/nlm_solution_source_validator.js::resolveProductNotebookId": {
-      "cc": 22,
-      "loc": 47,
-      "nesting": 4
-    },
-    "scripts/lib/sync/nlm_solution_source_validator.js::getProductNotebookResolution": {
-      "cc": 22,
-      "loc": 46,
-      "nesting": 4
     },
     "scripts/lib/sync/nlm_sync_client.js::retireStaleNotebookSources": {
       "cc": 22,
@@ -1487,19 +1352,9 @@
       "loc": 58,
       "nesting": 1
     },
-    "scripts/lib/boq/deal_optimizer.js::_checkGeneralAvailabilityLeadTimeOpportunities": {
-      "cc": 21,
-      "loc": 41,
-      "nesting": 1
-    },
     "scripts/lib/boq/evaluators/power_memory_support_rules.js::validateBaseChassisRules": {
       "cc": 21,
       "loc": 16,
-      "nesting": 1
-    },
-    "scripts/lib/boq/eval_output_serializer.js::_buildValueEngineeringSection": {
-      "cc": 21,
-      "loc": 25,
       "nesting": 1
     },
     "scripts/lib/boq/eval_output_serializer.js::_completeLedgerPhase9": {
@@ -1627,11 +1482,6 @@
       "loc": 48,
       "nesting": 2
     },
-    "scripts/lib/rules/hardware_envelope_solver.js::_buildPcieSlotScenarios": {
-      "cc": 21,
-      "loc": 94,
-      "nesting": 1
-    },
     "scripts/lib/scraper/vendor_portal_router.js::resolvePortalSessionPolicy": {
       "cc": 21,
       "loc": 39,
@@ -1704,7 +1554,7 @@
     },
     "scripts/lib/ocr/ocr_service.js::performGeminiOcr": {
       "cc": 20,
-      "loc": 141,
+      "loc": 138,
       "nesting": 1
     },
     "scripts/services/google_sheets_service.js::checkGoogleAuth": {
@@ -1766,11 +1616,6 @@
       "cc": 18,
       "loc": 81,
       "nesting": 1
-    },
-    "dashboard/src/components/ChassisSyncSummaryView.jsx::ChassisSyncSummaryView": {
-      "cc": 18,
-      "loc": 106,
-      "nesting": 2
     },
     "dashboard/src/components/RuleLogicVisualizer.jsx::RuleLogicVisualizer": {
       "cc": 18,

@@ -49,7 +49,7 @@ describe('⚡ Cascading Impact Analyzer Chaos & Boundary Stress Suite', () => {
       assert.doesNotThrow(() => {
         const profile = introspectSku(input);
         assert(profile && typeof profile === 'object', 'Must return profile object');
-        assert(typeof profile.priceUsd === 'number' && !isNaN(profile.priceUsd), 'Price must be a valid number');
+        assert(profile.priceUsd === null || (typeof profile.priceUsd === 'number' && Number.isFinite(profile.priceUsd)), 'Price must be null or a valid finite number');
         assert(typeof profile.role === 'string', 'Role must be a string');
       }, `Failed on input: ${JSON.stringify(input)}`);
     });

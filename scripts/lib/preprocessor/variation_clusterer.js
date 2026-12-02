@@ -10,6 +10,7 @@
  */
 
 const { cleanBaseSKU } = require('../catalog/sku.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 /**
  * Split reason taxonomy constants
@@ -161,10 +162,11 @@ function extractHardwareProfile(items) {
   };
 }
 
-function _extractDynamicSubcategoryLimits(subcategoryConstraints) {
-  let maxCpus = 2;
-  let maxDimms = 32;
-  let maxPsus = 2;
+function _extractDynamicSubcategoryLimits(subcategoryConstraints, platformKey = null) {
+  const manifest = platformKey ? resolveManifestForKey(platformKey) : null;
+  let maxCpus = Number(manifest?.maxSockets) || 2;
+  let maxDimms = Number(manifest?.memoryArchitecture?.maxDimmsPerChassis) || 32;
+  let maxPsus = Number(manifest?.maxPsuBays) || 2;
   const tdpThreshold = 240;
 
   if (Array.isArray(subcategoryConstraints)) {
@@ -268,7 +270,8 @@ function calculateImprobabilityMetrics(v, subcategoryConstraints = []) {
   const anomalies = [...(v.ctoAnomalies || [])];
   let improbabilityIndex = 0.0;
 
-  const { maxCpus, maxDimms, maxPsus, tdpThreshold } = _extractDynamicSubcategoryLimits(subcategoryConstraints);
+  const platformKey = v.chassis || v.platformId || v.profile?.chassis || null;
+  const { maxCpus, maxDimms, maxPsus, tdpThreshold } = _extractDynamicSubcategoryLimits(subcategoryConstraints, platformKey);
 
   if (v.hasNonIntegerDivisor) {
     improbabilityIndex += 0.35;

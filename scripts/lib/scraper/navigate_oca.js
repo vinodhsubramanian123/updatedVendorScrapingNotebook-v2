@@ -744,35 +744,25 @@ function _candidateSpecialtyPenalty(candidate, query) {
   return specialtyTokens.some((tok) => text.includes(tok) && !q.includes(tok)) ? 1 : 0;
 }
 
+function _candidateSortDelta(a, b, query) {
+  const rules = [
+    c => _candidateSpecialtyPenalty(c, query),
+    c => (/smart\s+cto/i.test(c.text || '') ? 1 : 0),
+    c => (c.isWizard || /wizard/i.test(c.sku || '') ? 1 : 0),
+    c => ((c.sku || '').endsWith('-B21') ? 0 : 1),
+    c => (/proliant/i.test(c.text || '') ? 0 : 1),
+    c => (/8sff/i.test(c.text || '') ? 0 : 1)
+  ];
+  for (const scoreFn of rules) {
+    const delta = scoreFn(a) - scoreFn(b);
+    if (delta !== 0) return delta;
+  }
+  return 0;
+}
+
 function _sortAndFilterEligibleCandidates(candidates, query) {
   const eligible = candidates.filter(candidate => isExactProductCandidate(query, candidate));
-  eligible.sort((a, b) => {
-    const aSpec = _candidateSpecialtyPenalty(a, query);
-    const bSpec = _candidateSpecialtyPenalty(b, query);
-    if (aSpec !== bSpec) return aSpec - bSpec;
-
-    const aSmart = /smart\s+cto/i.test(a.text || '') ? 1 : 0;
-    const bSmart = /smart\s+cto/i.test(b.text || '') ? 1 : 0;
-    if (aSmart !== bSmart) return aSmart - bSmart; // 0 (standard CTO) before 1 (Smart CTO)
-
-    const aWiz = a.isWizard || /wizard/i.test(a.sku || '') ? 1 : 0;
-    const bWiz = b.isWizard || /wizard/i.test(b.sku || '') ? 1 : 0;
-    if (aWiz !== bWiz) return aWiz - bWiz;
-
-    const aB21 = (a.sku || '').endsWith('-B21') ? 1 : 0;
-    const bB21 = (b.sku || '').endsWith('-B21') ? 1 : 0;
-    if (bB21 !== aB21) return bB21 - aB21;
-
-    const aProLiant = /proliant/i.test(a.text || '') ? 1 : 0;
-    const bProLiant = /proliant/i.test(b.text || '') ? 1 : 0;
-    if (bProLiant !== aProLiant) return bProLiant - aProLiant;
-
-    const a8Sff = /8sff/i.test(a.text || '') ? 1 : 0;
-    const b8Sff = /8sff/i.test(b.text || '') ? 1 : 0;
-    if (b8Sff !== a8Sff) return b8Sff - a8Sff;
-
-    return 0;
-  });
+  eligible.sort((a, b) => _candidateSortDelta(a, b, query));
   return eligible;
 }
 

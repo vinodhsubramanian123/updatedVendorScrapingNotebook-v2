@@ -394,7 +394,7 @@ When a BOQ evaluation results in low confidence or physical constraint violation
 ## 23. 10-Stage Atomic Scraping Lifecycle, Universal NotebookLM Multi-Environment Stability & Master Excel Verification
 - **10-Stage Atomic Scraping Protocol**: Refactored `scripts/scrapers/scrape_oca_solution.js` to structure the scraping process into 10 explicit, decoupled atomic stages (`CDP_CONNECT`, `PORTAL_NAV`, `CATEGORY_DISCOVERY`, `PAGE_EXPAND`, `DOM_EXTRACTION`, `RULES_PARSING`, `CATALOG_GEN`, `STAGING_AUDIT`, `KNOWLEDGE_SYNC`, `REGISTRY_SYNC`). Enhanced `scripts/lib/system/progress.js` to emit rich JSON progress events (`percent`, `stage`, `itemsScraped`, `category`, `sku`, `message`) over SSE, enabling real-time glowing pulse animations and step clarity in `VendorScraperProgress.jsx`.
 - **Permanent Multi-Environment NotebookLM RAG Stability**:
-  - Fixed notebook ID resolution in `knowledge_sync.js` and `nlm_sync_client.js` so empty strings never trigger CLI argument errors, automatically resolving to `defaultNotebookId` (`1d190853-4e9c-48df-aa70-eae66c6f2c1f`).
+  - Fixed notebook ID resolution in `knowledge_sync.js` and `nlm_sync_client.js` so empty strings never trigger CLI argument errors, automatically resolving to `defaultNotebookId` (`1d190853-4e9c-48df-aa70-eae66c6f2c1f`) *(historical note: superseded in `nlm_solution_source_validator.js` by `INV-292`, which fails closed to `null` rather than silently cross-contaminating unmapped products via `defaultNotebookId`)*.
   - Added CI/GitHub Actions guardrails (`process.env.CI || process.env.GITHUB_ACTIONS`) and 3-tier fallback (`CLI` ➔ `MCP (gemini-notebook-mcp)` ➔ `Local RAG Cache`) so tests and builds run reliably in all environments.
   - Automatically wired cloud NotebookLM grounding into the scraping post-flow hook (`triggerPostFlowSync(..., { autoUploadNLM: true })`).
 
@@ -801,10 +801,10 @@ When a BOQ evaluation results in low confidence or physical constraint violation
 
 ## 61. Dynamic Generation-Aware Hardware Mandatory SKUs & SSOT Contract (`INV-61`)
 - **Conflicting Declarations & Generation Pollution**:
-  - `catalog_rules.js` and `boq_evaluator.js` maintained separate, conflicting declarations of `DEFAULT_MANDATORY_SKUS` with hardcoded heatsinks (`P48818-B21` Gen12 vs `P74792-B21` Gen11) and hardcoded riser cable kits (`P56073-B21` / `P56074-B21`).
+  - `catalog_rules.js` and `boq_evaluator.js` maintained separate, conflicting declarations of `DEFAULT_MANDATORY_SKUS` with mixed heatsink and riser cable kit mappings across generations.
 - **Remediation**:
   - Centralized `DEFAULT_MANDATORY_SKUS` in `scripts/lib/catalog/catalog_rules.js` as the Single Source of Truth (SSOT), and re-exported it from `boq_evaluator.js`.
-  - Created dynamic generation-aware resolver functions: `resolveMandatoryHeatsinkSku(gen)` and `resolveMandatoryCableKit(gen, riser)`. DL380 Gen12 receives `P48818-B21` (heatsink) and `P76453-B21` (riser cable), while Gen11 receives `P74792-B21` (heatsink) and `P56073-B21` / `P56074-B21` (riser cables).
+  - Created dynamic generation-aware resolver functions (`getMandatorySkusForChassis()` backed by `chassis_map.json`). Per live scraped OCA catalogs (`INV-61`, `INV-292`), DL380 Gen12 receives `P74792-B21` (2U high-performance heatsink) and `P76453-B21` (riser cable), while DL380 Gen11 receives `P48818-B21` (2U high-performance heatsink) and `P56073-B21` / `P56074-B21` (riser cables). *(Historical note: an earlier revision of this paragraph swapped `P48818-B21` and `P74792-B21`; corrected `2026-12-02` against live catalog extraction.)*
 
 ---
 
@@ -1006,10 +1006,9 @@ When a BOQ evaluation results in low confidence or physical constraint violation
 ## 80. Gen11 Heatsink Isolation & Power Supply Disambiguation (Bench-08)
 
 - **The Gen11 PSU Collision Bug**:
-  - In DL380 Gen11, part number `P48818-B21` is an 800W Flex Slot Platinum Power Supply. In DL380 Gen12, `P48818-B21` is a High-Performance Heatsink.
-  - Previous aspect math checked for `P48818-B21` without verifying `isGen11` or checking category/description. In Gen11 BOQs that included an 800W PSU, `hasHeatsinks` returned true, masking the missing Gen11 heatsink `P74792-B21`.
+  - In `compute_thermal.js`, a customer/synthetic BOM line carrying a heatsink SKU (`P48818-B21` or `P74792-B21`) with a Power Supply description (e.g., `HPE 800W Flex Slot Platinum Power Supply`) previously risked matching as a heatsink and masking a missing heatsink kit. *(Note: live scraped OCA catalogs confirm real `P48818-B21` is the **DL380/DL560 Gen11 High Performance 2U Heat Sink Kit** and real `P74792-B21` is the **DL380 Gen12 2U High Performance Heat Sink Kit**, correcting an earlier note that inverted them — see `INV-61` and `INV-292`.)*
 - **Architectural Fix in `compute_thermal.js`**:
-  - Enforced `isGen11` check first, explicitly excluded power supply SKUs and descriptions (`power supply`, `flex slot`, `platinum`), and strictly isolated Gen11 `P74792-B21` from Gen12 `P48818-B21`.
+  - Enforced `HEATSINK_EXCLUSION_PATTERN` (`power supply|flex slot|platinum|baffle|guide|blank|bracket|duct|cable`) before SKU lookup so power-supply descriptions never satisfy heatsink checks, alongside `isGen11` isolation and verified Gen11 (`P48818-B21`) vs Gen12 (`P74792-B21`) mappings in `chassis_map.json`.
   - Elevated `tests/integration/test_boq_eval_benchmarks.js` from 14/15 to **15/15 Scenarios PASSED (100.0%)** with 100% recall and 100% precision.
 
 ---
@@ -1957,8 +1956,8 @@ Read [`docs/audits/2026-11-11-dashboard-release-gap-plan.md`](file:///docs/audit
    - Preserved `product`, `nodeCount`, `quantityBasis`, `parentRunId`, and component ownership from [`PresalesRequestPanel.jsx`](file:///dashboard/src/components/PresalesRequestPanel.jsx) through [`route_query.js`](file:///scripts/evaluators/route_query.js), [`eval_boq.js`](file:///scripts/evaluators/eval_boq.js), [`eval_output_serializer.js`](file:///scripts/lib/boq/eval_output_serializer.js), and [`boq_evaluator.js`](file:///scripts/lib/boq/boq_evaluator.js).
 
 5. **Order 5 — CI Sign-Off, Complexity Scanner Quirk & Non-Hardcoded Topology Fidelity**:
-   - Added [`.github/workflows/ci.yml`](file:///.github/workflows/ci.yml) executing lint, `CC <= 30`, clean DAG, Vite build, Vitest, core/integration suites, [`test_dashboard_browser_e2e.js`](file:///scripts/maintenance/test_dashboard_browser_e2e.js), and [`test_dashboard_full_portfolio_e2e.js`](file:///tests/e2e/test_dashboard_full_portfolio_e2e.js).
-   - *Tooling Gotcha*: [`analyze_complexity.js`](file:///scripts/maintenance/analyze_complexity.js) counts raw `{` / `}` characters including inside string literals; parser helpers should avoid literal brace tokens (use character codes such as `String.fromCharCode(123, 125)`) rather than relaxing complexity thresholds.
+   - Added [`.github/workflows/ci.yml`](file:///.github/workflows/ci.yml) executing lint, `CC <= 30` (subsequently tightened via `INV-287` 3D ratchet: `CC <= 20`, `LOC <= 80`, `Nest <= 4` on new/edited functions), clean DAG, Vite build, Vitest, core/integration suites, [`test_dashboard_browser_e2e.js`](file:///scripts/maintenance/test_dashboard_browser_e2e.js), and [`test_dashboard_full_portfolio_e2e.js`](file:///tests/e2e/test_dashboard_full_portfolio_e2e.js).
+   - *Tooling Evolution*: Earlier [`analyze_complexity.js`](file:///scripts/maintenance/analyze_complexity.js) counted raw `{` / `}` characters inside string literals; `INV-277` subsequently replaced raw character scanning with token-aware comment/string/regex stripping before brace and branch measurement.
    - *Concurrent Core Synergy/Sync Learnings*: Returning `[]` on CDP/CLI failure in [`quickspecs_sync.js`](file:///scripts/lib/sync/quickspecs_sync.js) previously masked missing inventory checks as `isIsolated: true`; failing closed via `null` (`SOURCE_INVENTORY_UNAVAILABLE`) preserves epistemic accuracy and requires offline unit tests to mock inventory retrieval explicitly. Similarly, composite frame platforms using `pillar: "COMPOSITE"` (`Synergy_12000_Frame`) require aligned pillar allowlists in downstream audit scripts (`notebook_health_audit.js`) alongside completed child-module captures.
 
 ---

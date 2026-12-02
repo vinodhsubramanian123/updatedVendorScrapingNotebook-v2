@@ -285,8 +285,8 @@ async function extractHiddenElements(ws, sendCommand) {
   }
 }
 
-async function _handleMissingAmbientSelector(ws, sendCommand, thresholds, captureState, seen) {
-  const rowResults = await require('./ambient_row_probe').probeAmbientRows(ws, sendCommand, thresholds, captureState);
+async function _handleMissingAmbientSelector(ws, sendCommand, thresholds, captureState, seen, options) {
+  const rowResults = await require('./ambient_row_probe').probeAmbientRows(ws, sendCommand, thresholds, captureState, options);
   if (rowResults !== null) return rowResults;
   const conditionalSkus = [];
   const hiddenAtDefault = await extractHiddenElements(ws, sendCommand);
@@ -391,7 +391,7 @@ async function _restoreAmbientSelector(ws, sendCommand, selectorInfo, originalVa
  * @param {Array<number>} [thresholds=[35, 30, 27, 25]] Ambient °C values to probe
  * @returns {Promise<Array<{ sku: string, conditionType: string, operator: string, thresholdDegC: number, visibleAtDefaultC: boolean, evidence: string }>>}
  */
-async function probeConditionalSkuVisibility(ws, sendCommand, thresholds = [35, 30, 27, 25], captureState = null) {
+async function probeConditionalSkuVisibility(ws, sendCommand, thresholds = [35, 30, 27, 25], captureState = null, options = {}) {
   const conditionalSkus = [];
   const seen = new Set();
 
@@ -404,7 +404,7 @@ async function probeConditionalSkuVisibility(ws, sendCommand, thresholds = [35, 
   try { selectorInfo = JSON.parse(selectorRes.result?.value || '{}'); } catch (_) {}
 
   if (!selectorInfo.found) {
-    return await _handleMissingAmbientSelector(ws, sendCommand, thresholds, captureState, seen);
+    return await _handleMissingAmbientSelector(ws, sendCommand, thresholds, captureState, seen, options);
   }
 
   const originalValue = selectorInfo.currentValue;

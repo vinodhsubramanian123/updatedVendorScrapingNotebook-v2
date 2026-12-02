@@ -8,5 +8,6 @@
 
 ## Reflection Queue Status
 - **Pending Proposals**: 0 (0 ready for promotion)
+- **Pending Observability / Telemetry Gaps**: 0
 - **Promoted Instructions / Rules**: 0
-- **Last Updated**: 2026-11-27T05:32:13.006Z
+- **Last Updated**: 2026-12-02T10:31:07.154Z

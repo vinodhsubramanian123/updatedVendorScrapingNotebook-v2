@@ -6,26 +6,26 @@
     "generation": "Gen12",
     "pillar": "SERVER",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-20",
-    "scrapeTimestamp": "2026-11-20T09:56:38.188Z",
-    "builtAt": "2026-11-22T02:56:53.786Z",
+    "scrapeDate": "2026-11-29",
+    "scrapeTimestamp": "2026-11-29T15:03:46.728Z",
+    "builtAt": "2026-11-29T15:03:52.472Z",
     "totalSubcategories": 69,
     "totalUniqueSKUs": 781,
-    "totalTables": 163,
+    "totalTables": 181,
     "diffSummary": {
-      "added": 233,
-      "removed": 0,
-      "categoryMigrated": 3,
+      "added": 0,
+      "removed": 1,
+      "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 1170,
-      "priceAndAttributeChanged": 10,
-      "unchanged": 5,
+      "attributeChanged": 208,
+      "priceAndAttributeChanged": 181,
+      "unchanged": 1262,
       "reinstated": 0,
-      "discontinuedTotal": 15
+      "discontinuedTotal": 16
     },
-    "historySnapshot": "catalog_2026-11-20.json",
+    "historySnapshot": "catalog_2026-11-29.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-20",
+      "scrapeDate": "2026-11-29",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 5,
@@ -159,13 +159,13 @@
               "avgPrice": 216.4375
             },
             "SFF Drive Cages & Enablement": {
-              "totalSKUs": 10,
-              "totalPrice": 233,
-              "avgPrice": 23.3
+              "totalSKUs": 1,
+              "totalPrice": 224,
+              "avgPrice": 224
             },
             "Tertiary PCIe Risers": {
-              "totalSKUs": 1,
-              "totalPrice": 1,
+              "totalSKUs": 10,
+              "totalPrice": 10,
               "avgPrice": 1
             },
             "Optical Drive": {
@@ -221,8 +221,8 @@
           "avgPrice": 330.1
         },
         "Storage Controllers": {
-          "totalSKUs": 54,
-          "totalPrice": 59703,
+          "totalSKUs": 56,
+          "totalPrice": 60303,
           "minPrice": 1,
           "maxPrice": 12999,
           "subcategories": {
@@ -247,12 +247,12 @@
               "avgPrice": 1
             },
             "INTEL VROC Products": {
-              "totalSKUs": 6,
-              "totalPrice": 1800,
+              "totalSKUs": 8,
+              "totalPrice": 2400,
               "avgPrice": 300
             }
           },
-          "avgPrice": 1105.611111111111
+          "avgPrice": 1076.8392857142858
         },
         "Cables & Enablement Kits": {
           "totalSKUs": 94,
@@ -260,15 +260,15 @@
           "minPrice": 1,
           "maxPrice": 14999,
           "subcategories": {
-            "Storage Controller Cable Kits": {
-              "totalSKUs": 6,
-              "totalPrice": 409,
-              "avgPrice": 68.16666666666667
-            },
             "SFF Drive Cages & Enablement": {
               "totalSKUs": 3,
               "totalPrice": 242,
               "avgPrice": 80.66666666666667
+            },
+            "Storage Controller Cable Kits": {
+              "totalSKUs": 6,
+              "totalPrice": 409,
+              "avgPrice": 68.16666666666667
             },
             "Energy Star": {
               "totalSKUs": 11,
@@ -324,15 +324,15 @@
           "avgPrice": 516.7340425531914
         },
         "Software & Licenses": {
-          "totalSKUs": 830,
-          "totalPrice": 17584801,
+          "totalSKUs": 1039,
+          "totalPrice": 20240661,
           "minPrice": 1,
           "maxPrice": 543984,
           "subcategories": {
             "Server Management & Operating System Licenses": {
-              "totalSKUs": 194,
-              "totalPrice": 2626099,
-              "avgPrice": 13536.592783505155
+              "totalSKUs": 218,
+              "totalPrice": 3381490,
+              "avgPrice": 15511.422018348623
             },
             "Software & Licenses Options": {
               "totalSKUs": 1,
@@ -340,9 +340,9 @@
               "avgPrice": 1
             },
             "Proliant Software Media Kits": {
-              "totalSKUs": 8,
-              "totalPrice": 12428,
-              "avgPrice": 1553.5
+              "totalSKUs": 10,
+              "totalPrice": 16570,
+              "avgPrice": 1657
             },
             "HPC Software Products": {
               "totalSKUs": 58,
@@ -356,75 +356,75 @@
             },
             "Partner Software - Operating System": {
               "totalSKUs": 18,
-              "totalPrice": 80888,
-              "avgPrice": 4493.777777777777
+              "totalPrice": 84648,
+              "avgPrice": 4702.666666666667
             },
             "Compute Ops Management SKUs": {
-              "totalSKUs": 3,
-              "totalPrice": 3,
+              "totalSKUs": 4,
+              "totalPrice": 4,
               "avgPrice": 1
             },
             "OEM Software": {
-              "totalSKUs": 18,
-              "totalPrice": 313764,
-              "avgPrice": 17431.333333333332
+              "totalSKUs": 24,
+              "totalPrice": 422136,
+              "avgPrice": 17589
             },
             "Red Hat (add-ons)": {
-              "totalSKUs": 36,
-              "totalPrice": 83643,
-              "avgPrice": 2323.4166666666665
+              "totalSKUs": 48,
+              "totalPrice": 112408,
+              "avgPrice": 2341.8333333333335
             },
             "SUSE Add-ons": {
-              "totalSKUs": 3,
-              "totalPrice": 6120,
+              "totalSKUs": 4,
+              "totalPrice": 8160,
               "avgPrice": 2040
             },
             "iLO": {
-              "totalSKUs": 18,
-              "totalPrice": 7806,
+              "totalSKUs": 24,
+              "totalPrice": 10408,
               "avgPrice": 433.6666666666667
             },
             "OneView Management Software": {
-              "totalSKUs": 15,
-              "totalPrice": 10878,
+              "totalSKUs": 20,
+              "totalPrice": 14504,
               "avgPrice": 725.2
             },
             "Supported Operating System": {
-              "totalSKUs": 114,
-              "totalPrice": 1656195,
-              "avgPrice": 14528.026315789473
+              "totalSKUs": 152,
+              "totalPrice": 2222724,
+              "avgPrice": 14623.184210526315
             },
             "MS Windows Server": {
-              "totalSKUs": 72,
-              "totalPrice": 1319400,
-              "avgPrice": 18325
+              "totalSKUs": 96,
+              "totalPrice": 1759416,
+              "avgPrice": 18327.25
             },
             "MS Windows Server - Essentials": {
-              "totalSKUs": 87,
-              "totalPrice": 603165,
-              "avgPrice": 6932.931034482759
+              "totalSKUs": 116,
+              "totalPrice": 804508,
+              "avgPrice": 6935.413793103448
             },
             "SUSE Linux Enterprise Server": {
-              "totalSKUs": 48,
-              "totalPrice": 258222,
+              "totalSKUs": 64,
+              "totalPrice": 344296,
               "avgPrice": 5379.625
             },
             "Microsoft Windows CAL Packs": {
-              "totalSKUs": 81,
-              "totalPrice": 1024008,
-              "avgPrice": 12642.074074074075
+              "totalSKUs": 108,
+              "totalPrice": 1365176,
+              "avgPrice": 12640.518518518518
             },
             "Red Hat Enterprise Linux Server-Virtualization": {
-              "totalSKUs": 54,
-              "totalPrice": 318753,
-              "avgPrice": 5902.833333333333
+              "totalSKUs": 72,
+              "totalPrice": 430784,
+              "avgPrice": 5983.111111111111
             }
           },
-          "avgPrice": 21186.507228915663
+          "avgPrice": 19480.905678537056
         },
         "Networking": {
           "totalSKUs": 72,
-          "totalPrice": 300087,
+          "totalPrice": 301993,
           "minPrice": 17,
           "maxPrice": 15334,
           "subcategories": {
@@ -435,8 +435,8 @@
             },
             "InfiniBand PCIe": {
               "totalSKUs": 14,
-              "totalPrice": 103591,
-              "avgPrice": 7399.357142857143
+              "totalPrice": 105497,
+              "avgPrice": 7535.5
             },
             "Transceivers": {
               "totalSKUs": 19,
@@ -464,7 +464,7 @@
               "avgPrice": 17
             }
           },
-          "avgPrice": 4167.875
+          "avgPrice": 4194.347222222223
         },
         "Graphics & GPU": {
           "totalSKUs": 23,
@@ -516,18 +516,9 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 781,
-      "unchangedSkusCount": 772,
-      "modifiedSkusCount": 5,
-      "addedSkusCount": 4,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "d97bd0a8fb9625a133ec0561340ee03880738257ece4df79324706277f15e475",
+    "snapshotFingerprint": "cff9a280fd8b7314639222c206f340dbe2cd3ed6cf9cfa3c9315395f9b137363",
     "chassisVariantCount": 6,
-    "rulesGeneratedAt": "2026-11-22T02:57:00.499Z"
+    "rulesGeneratedAt": "2026-11-29T15:03:57.771Z"
   },
   "chassisVariants": [
     {
@@ -539,12 +530,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "2026-08-24",
-      "discontinuedDate": "2026-09-09",
+      "startDate": "02/24/2025",
+      "discontinuedDate": "06/30/2029",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-08-12: $5584.00 → 2026-08-13: $5584.00 → 2026-08-14: $5584.00 → 2026-08-16: $5584.00 → 2026-08-19: $5584.00 → 2026-08-22: $5584.00 (✕ REMOVED) → 2026-09-09: $5584.00 (✕ REMOVED) → 2026-09-10: $5584.00 [Δ Attr] → 2026-09-30: $5584.00 [Δ Attr] → 2026-10-17: $5584.00 [Δ Attr] → 2026-10-29: $5584.00 [Δ Attr]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-08-12: $5584.00 → 2026-08-13: $5584.00 → 2026-08-14: $5584.00 → 2026-08-16: $5584.00 → 2026-08-19: $5584.00 → 2026-08-22: $5584.00 (✕ REMOVED) → 2026-09-09: $5584.00 (✕ REMOVED) → 2026-09-10: $5584.00 [Δ Attr] → 2026-09-30: $5584.00 [Δ Attr] → 2026-10-17: $5584.00 [Δ Attr] → 2026-10-29: $5584.00 [Δ Attr] → 2026-11-29: $5584.00 [Δ Attr: Start Date: \"2026-08-24\" -> \"02/24/2025\"; Discontinued Date: \"2026-09-09\" -> \"06/30/2029\"; Lead Time: \"(None)\" -> \"4 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     },
     {
       "sku": "P73283-B21",
@@ -636,12 +627,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "2026-08-24",
-      "discontinuedDate": "2026-09-09",
+      "startDate": "02/24/2025",
+      "discontinuedDate": "06/30/2029",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-08-12: $5584.00 → 2026-08-13: $5584.00 → 2026-08-14: $5584.00 → 2026-08-16: $5584.00 → 2026-08-19: $5584.00 → 2026-08-22: $5584.00 (✕ REMOVED) → 2026-09-09: $5584.00 (✕ REMOVED) → 2026-09-10: $5584.00 [Δ Attr] → 2026-09-30: $5584.00 [Δ Attr] → 2026-10-17: $5584.00 [Δ Attr] → 2026-10-29: $5584.00 [Δ Attr]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-08-12: $5584.00 → 2026-08-13: $5584.00 → 2026-08-14: $5584.00 → 2026-08-16: $5584.00 → 2026-08-19: $5584.00 → 2026-08-22: $5584.00 (✕ REMOVED) → 2026-09-09: $5584.00 (✕ REMOVED) → 2026-09-10: $5584.00 [Δ Attr] → 2026-09-30: $5584.00 [Δ Attr] → 2026-10-17: $5584.00 [Δ Attr] → 2026-10-29: $5584.00 [Δ Attr] → 2026-11-29: $5584.00 [Δ Attr: Start Date: \"2026-08-24\" -> \"02/24/2025\"; Discontinued Date: \"2026-09-09\" -> \"06/30/2029\"; Lead Time: \"(None)\" -> \"4 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     },
     "P73283-B21": {
       "sku": "P73283-B21",
@@ -894,12 +885,12 @@
       "total": 67855
     },
     "deliveryAndSupport": {
-      "iconId": "I158522125-01",
-      "edt": "70 - 88 days",
-      "configName": "OCA Config 2",
+      "iconId": "I158673312-01",
+      "edt": "24 - 30 days",
+      "configName": "OCA Config 2Icon ID: I158673312-01EDT: 24 - 30 days",
       "attachedServices": [
         {
-          "deviceTarget": "DL380 Gen12 #1\nP73282-B21CTO",
+          "deviceTarget": "DL380 Gen12 #1P73282-B21CTO",
           "reactiveSupport": "HU4A6A50C4V HPE 5Y Tech Care Essential Service",
           "installation": "H39VPA1#5A6 HPE Technology Remote Installation and Startup Service",
           "deviceSpecific": ""
@@ -1909,9 +1900,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77955-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77955-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -1926,9 +1917,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77958-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77958-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -1943,9 +1934,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77931-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77931-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -1960,9 +1951,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P78064-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P78064-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -1977,9 +1968,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77934-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77934-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -1994,9 +1985,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77937-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77937-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2011,9 +2002,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77940-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77940-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2028,9 +2019,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77961-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77961-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2045,9 +2036,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P78070-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P78070-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2062,9 +2053,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P78047-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P78047-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2079,9 +2070,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P78058-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P78058-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2096,9 +2087,9 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P78061-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P78061-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
       "maxQty": ""
     },
@@ -2113,7 +2104,7 @@
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77943-B21 conditional visibility: portal selector activation required (Nvme option not available with 8sff smart chassis choice.); PORTAL_CONDITIONAL",
+      "rule": "P77943-B21 conditional visibility: portal selector activation required (Define connection for 8SFF x4 Cage only needed if cage is selected.); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Tertiary PCIe Risers",
       "constraint": "",
@@ -2174,16 +2165,50 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P76473-B21"
+        "P76476-B21"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
       "conditionKey": "portalSelector",
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P76473-B21 conditional visibility: portal selector activation required (Supported with 8LFF and 12LFF CTO Server only.); PORTAL_CONDITIONAL",
+      "rule": "P76476-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Storage Controller Cable Kits",
+      "subCategory": "SFF Drive Cages & Enablement",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P77481-B21"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "P77481-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "SFF Drive Cages & Enablement",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P77480-B21"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "P77480-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "SFF Drive Cages & Enablement",
       "constraint": "",
       "maxQty": ""
     },
@@ -2242,6 +2267,23 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P76473-B21"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "P76473-B21 conditional visibility: portal selector activation required (Supported with 8LFF and 12LFF CTO Server only.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Storage Controller Cable Kits",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P76474-B21"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -2276,50 +2318,16 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P77481-B21"
+        "P83799-B21"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
       "conditionKey": "portalSelector",
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "P77481-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
+      "rule": "P83799-B21 conditional visibility: portal selector activation required (Supported with 12EDSFF CTO Server only.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "SFF Drive Cages & Enablement",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P76476-B21"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "P76476-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "SFF Drive Cages & Enablement",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P77480-B21"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "P77480-B21 conditional visibility: portal selector activation required (Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "SFF Drive Cages & Enablement",
+      "subCategory": "Energy Star",
       "constraint": "",
       "maxQty": ""
     },
@@ -2335,23 +2343,6 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "P83798-B21 conditional visibility: portal selector activation required (Supported with 12EDSFF CTO Server only.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Energy Star",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P83799-B21"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "P83799-B21 conditional visibility: portal selector activation required (Supported with 12EDSFF CTO Server only.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Energy Star",
       "constraint": "",
@@ -2548,6 +2539,23 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "AJ837A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Energy Star",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "AJ838A"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -2590,23 +2598,6 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "AJ834A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Energy Star",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "AJ837A"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Energy Star",
       "constraint": "",
@@ -2752,14 +2743,31 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "AF556A"
+        "P22173-B21"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
       "conditionKey": "portalSelector",
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "AF556A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
+      "rule": "P22173-B21 conditional visibility: portal selector activation required (If AC Power Supply is selected then only AC Power Cords should be in the drop-down.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "-48VDC Power Supplies & Cable Kits",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "A0K02A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "A0K02A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "",
@@ -2769,14 +2777,31 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "AF568A"
+        "A0N33A"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
       "conditionKey": "portalSelector",
       "conditionOperator": "requires_selection",
       "thresholdValue": null,
       "portalVerificationRequired": true,
-      "rule": "AF568A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
+      "rule": "A0N33A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Power Cords & Jumper Cables",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "AF556A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "AF556A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "",
@@ -2947,6 +2972,23 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "AF567A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Power Cords & Jumper Cables",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "AF568A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "AF568A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "",
@@ -3168,57 +3210,6 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "R1C65A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Power Cords & Jumper Cables",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P22173-B21"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "P22173-B21 conditional visibility: portal selector activation required (If AC Power Supply is selected then only AC Power Cords should be in the drop-down.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "-48VDC Power Supplies & Cable Kits",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "A0K02A"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "A0K02A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Power Cords & Jumper Cables",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "A0N33A"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "A0N33A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "",
@@ -3602,6 +3593,24 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P64999-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64999-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P84236-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -3611,6 +3620,24 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P84236-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84244-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84244-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -3638,42 +3665,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P28352-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P28352-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P28586-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P28586-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P40430-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -3683,24 +3674,6 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P40430-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P40502-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40502-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -3944,24 +3917,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P64999-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P64999-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P65007-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -4070,24 +4025,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P83347-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P83347-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P84239-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -4115,24 +4052,6 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P84242-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P84244-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P84244-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -4196,132 +4115,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P40506-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40506-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P40508-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40508-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P85676-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J37A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J37A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J38A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J38A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J39A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J39A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J42A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J42A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P40501-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -4331,6 +4124,78 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P40501-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61035-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P28352-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P28352-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P28586-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P28586-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P40502-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40502-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -4358,7 +4223,7 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P40557-B21"
+        "P40506-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
       "conditionKey": "backplaneSelector",
@@ -4366,7 +4231,25 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
-      "rule": "P40557-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "rule": "P40506-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P40508-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40508-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -4502,24 +4385,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P61035-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P74743-B21",
-      "portalVerificationRequired": true,
-      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P61043-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -4619,6 +4484,24 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P83344-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P83347-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P83347-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -4763,6 +4646,24 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "P85674-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85676-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -5006,6 +4907,60 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "S8J37A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J37A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J38A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J38A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J39A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J39A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "S8J40A"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -5033,6 +4988,24 @@
       "selectorTriggerSku": "P74743-B21",
       "portalVerificationRequired": true,
       "rule": "S8J41A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J42A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P74743-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J42A conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -5366,6 +5339,24 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P64999-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64999-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P84236-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -5375,6 +5366,24 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P84236-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84244-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84244-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -5402,42 +5411,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P28352-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P28352-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P28586-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P28586-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P40430-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -5447,24 +5420,6 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P40430-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P40502-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40502-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -5708,24 +5663,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P64999-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P64999-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P65007-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -5834,24 +5771,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P83347-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P83347-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P84239-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -5879,24 +5798,6 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P84242-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P84244-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P84244-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -5960,132 +5861,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P40506-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40506-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P40508-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P40508-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "P85676-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J37A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J37A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J38A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J38A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J39A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J39A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S8J42A"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "S8J42A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P40501-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -6095,6 +5870,78 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P40501-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61035-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P28352-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P28352-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P28586-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P28586-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P40502-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40502-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -6122,7 +5969,7 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P40557-B21"
+        "P40506-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
       "conditionKey": "backplaneSelector",
@@ -6130,7 +5977,25 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
-      "rule": "P40557-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "rule": "P40506-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P40508-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40508-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -6266,24 +6131,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P61035-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75807-B21",
-      "portalVerificationRequired": true,
-      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P61043-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -6383,6 +6230,24 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P83344-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P83347-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P83347-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -6527,6 +6392,24 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "P85674-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85676-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -6770,6 +6653,60 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "S8J37A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J37A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J38A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J38A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J39A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J39A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "S8J40A"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -6797,6 +6734,24 @@
       "selectorTriggerSku": "P75807-B21",
       "portalVerificationRequired": true,
       "rule": "S8J41A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "S8J42A"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P75807-B21",
+      "portalVerificationRequired": true,
+      "rule": "S8J42A conditional visibility: portal selector activation required (Revealed when P75807-B21 (HPE ProLiant Compute DL3XX Gen12 Front SFF for 2SFF Enablement U.3 HDD Front Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -7037,13 +6992,13 @@
     {
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
-      "vendorRuleClassification": "CHASSIS_GATE",
+      "vendorRuleClassification": "MUTUAL_EXCLUSION",
       "parentCategory": "Smart Chassis",
       "subCategory": "Configuration Rules",
-      "constraint": "Nvme option not available with 8sff smart chassis choice.",
+      "constraint": "Define connection for 8SFF x4 Cage only needed if cage is selected.",
       "maxQty": "",
-      "rule": "[CHASSIS_GATE] Nvme option not available with 8sff smart chassis choice.",
-      "conditionKey": "chassisModel",
+      "rule": "[MUTUAL_EXCLUSION] Define connection for 8SFF x4 Cage only needed if cage is selected.",
+      "conditionKey": "portalSelection",
       "conditionOperator": "unknown",
       "thresholdValue": null,
       "observedTemperatureC": null,
@@ -7066,7 +7021,7 @@
         "P78061-B21",
         "P77943-B21"
       ],
-      "ineligibilityReason": "Nvme option not available with 8sff smart chassis choice.",
+      "ineligibilityReason": "Define connection for 8SFF x4 Cage only needed if cage is selected.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },
@@ -7118,22 +7073,19 @@
       "vendorRuleClassification": "CHASSIS_GATE",
       "parentCategory": "Storage Devices",
       "subCategory": "Configuration Rules",
-      "constraint": "Supported with 8LFF and 12LFF CTO Server only.",
+      "constraint": "Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
       "maxQty": "",
-      "rule": "[CHASSIS_GATE] Supported with 8LFF and 12LFF CTO Server only.",
+      "rule": "[CHASSIS_GATE] Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
       "conditionKey": "chassisModel",
       "conditionOperator": "unknown",
       "thresholdValue": null,
       "observedTemperatureC": null,
       "affectedSkus": [
-        "P76473-B21",
-        "P77474-B21",
-        "P77484-B21",
-        "P77485-B21",
-        "P76474-B21",
-        "P77475-B21"
+        "P76476-B21",
+        "P77481-B21",
+        "P77480-B21"
       ],
-      "ineligibilityReason": "Supported with 8LFF and 12LFF CTO Server only.",
+      "ineligibilityReason": "Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },
@@ -7143,19 +7095,22 @@
       "vendorRuleClassification": "CHASSIS_GATE",
       "parentCategory": "Storage Devices",
       "subCategory": "Configuration Rules",
-      "constraint": "Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
+      "constraint": "Supported with 8LFF and 12LFF CTO Server only.",
       "maxQty": "",
-      "rule": "[CHASSIS_GATE] Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
+      "rule": "[CHASSIS_GATE] Supported with 8LFF and 12LFF CTO Server only.",
       "conditionKey": "chassisModel",
       "conditionOperator": "unknown",
       "thresholdValue": null,
       "observedTemperatureC": null,
       "affectedSkus": [
-        "P77481-B21",
-        "P76476-B21",
-        "P77480-B21"
+        "P77474-B21",
+        "P77484-B21",
+        "P77485-B21",
+        "P76473-B21",
+        "P76474-B21",
+        "P77475-B21"
       ],
-      "ineligibilityReason": "Supported with 8LFF CTO Server only and requires 2SFF SBS Cage.",
+      "ineligibilityReason": "Supported with 8LFF and 12LFF CTO Server only.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },
@@ -7173,8 +7128,8 @@
       "thresholdValue": null,
       "observedTemperatureC": null,
       "affectedSkus": [
-        "P83798-B21",
         "P83799-B21",
+        "P83798-B21",
         "P87968-B21"
       ],
       "ineligibilityReason": "Supported with 12EDSFF CTO Server only.",
@@ -7278,10 +7233,10 @@
       "affectedSkus": [
         "AJ833A",
         "AJ836A",
+        "AJ837A",
         "AJ838A",
         "AJ839A",
-        "AJ834A",
-        "AJ837A"
+        "AJ834A"
       ],
       "ineligibilityReason": "BTO products are not allowed in CTO Base Model.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
@@ -7394,50 +7349,6 @@
     {
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
-      "vendorRuleClassification": "MUTUAL_EXCLUSION",
-      "parentCategory": "Power Supplies",
-      "subCategory": "Configuration Rules",
-      "constraint": "Max quantity of product limited by space available.",
-      "maxQty": "",
-      "rule": "[MUTUAL_EXCLUSION] Max quantity of product limited by space available.",
-      "conditionKey": "portalSelection",
-      "conditionOperator": "unknown",
-      "thresholdValue": null,
-      "observedTemperatureC": null,
-      "affectedSkus": [
-        "AF556A",
-        "AF568A",
-        "AF557A",
-        "AF558A",
-        "AF559A",
-        "AF560A",
-        "AF561A",
-        "AF562A",
-        "AF564A",
-        "AF565A",
-        "AF566A",
-        "AF567A",
-        "AF569A",
-        "AF570A",
-        "AF572A",
-        "AF573A",
-        "AF591A",
-        "P78130-B21",
-        "P78131-B21",
-        "P78144-B21",
-        "P78147-B21",
-        "P78156-B21",
-        "P78940-B21",
-        "P78941-B21",
-        "R1C65A"
-      ],
-      "ineligibilityReason": "Max quantity of product limited by space available.",
-      "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
-      "portalVerificationRequired": true
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
       "vendorRuleClassification": "BTO_DISALLOWED",
       "parentCategory": "Power Supplies",
       "subCategory": "Configuration Rules",
@@ -7453,6 +7364,50 @@
         "A0N33A"
       ],
       "ineligibilityReason": "BTO products are not allowed in CTO Base Model.",
+      "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
+      "portalVerificationRequired": true
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "vendorRuleClassification": "MUTUAL_EXCLUSION",
+      "parentCategory": "Power Supplies",
+      "subCategory": "Configuration Rules",
+      "constraint": "Max quantity of product limited by space available.",
+      "maxQty": "",
+      "rule": "[MUTUAL_EXCLUSION] Max quantity of product limited by space available.",
+      "conditionKey": "portalSelection",
+      "conditionOperator": "unknown",
+      "thresholdValue": null,
+      "observedTemperatureC": null,
+      "affectedSkus": [
+        "AF556A",
+        "AF557A",
+        "AF558A",
+        "AF559A",
+        "AF560A",
+        "AF561A",
+        "AF562A",
+        "AF564A",
+        "AF565A",
+        "AF566A",
+        "AF567A",
+        "AF568A",
+        "AF569A",
+        "AF570A",
+        "AF572A",
+        "AF573A",
+        "AF591A",
+        "P78130-B21",
+        "P78131-B21",
+        "P78144-B21",
+        "P78147-B21",
+        "P78156-B21",
+        "P78940-B21",
+        "P78941-B21",
+        "R1C65A"
+      ],
+      "ineligibilityReason": "Max quantity of product limited by space available.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },
@@ -7662,17 +7617,10 @@
     },
     {
       "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "SFF Drive Cages & Enablement",
-      "constraint": "no max",
-      "maxQty": "",
-      "rule": "Nvme option not available with 8sff smart chassis choice."
-    },
-    {
-      "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Tertiary PCIe Risers",
       "constraint": "no max",
       "maxQty": "",
-      "rule": "Nvme option not available with 8sff smart chassis choice."
+      "rule": "Define connection for 8SFF x4 Cage only needed if cage is selected."
     },
     {
       "parentCategory": "PCIe Risers",
@@ -7732,17 +7680,17 @@
     },
     {
       "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Storage Controller Cable Kits",
-      "constraint": "max 1",
-      "maxQty": 1,
-      "rule": "Supported with 8LFF and 12LFF CTO Server only."
-    },
-    {
-      "parentCategory": "Cables & Enablement Kits",
       "subCategory": "SFF Drive Cages & Enablement",
       "constraint": "max 1",
       "maxQty": 1,
       "rule": "Supported with 8LFF CTO Server only and requires 2SFF SBS Cage."
+    },
+    {
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Storage Controller Cable Kits",
+      "constraint": "max 1",
+      "maxQty": 1,
+      "rule": "Supported with 8LFF and 12LFF CTO Server only."
     },
     {
       "parentCategory": "Cables & Enablement Kits",
@@ -8085,14 +8033,14 @@
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "max 1",
       "maxQty": 1,
-      "rule": "Max quantity of product limited by space available."
+      "rule": "BTO products are not allowed in CTO Base Model."
     },
     {
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Power Cords & Jumper Cables",
       "constraint": "max 1",
       "maxQty": 1,
-      "rule": "BTO products are not allowed in CTO Base Model."
+      "rule": "Max quantity of product limited by space available."
     },
     {
       "parentCategory": "Software & Licenses",

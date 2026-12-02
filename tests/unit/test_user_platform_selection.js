@@ -119,7 +119,7 @@ test('owner-aware lease prevents concurrent preference writes', () => {
 test('explicit context and all 17 public routes retain dispatch under non-ambiguous input', async () => {
   const filename = path.join(root,'scripts/evaluators/route_query.js');
   const source = fs.readFileSync(filename,'utf8');
-  const handlers = [...source.matchAll(/(?:async )?function (_handle\w+)\(/g)].map(m=>m[1]);
+  const handlers = [...new Set([...source.matchAll(/\b(_handle[A-Z]\w+)\b/g)].map(m=>m[1]))];
   const sandbox = {require: p=>require(require.resolve(p,{paths:[path.dirname(filename)]})), module:{exports:{}}, exports:{}, __filename:filename, __dirname:path.dirname(filename), process, console, Buffer, setTimeout, clearTimeout};
   const replacement = handlers.map(h=>`${h} = async (q,c) => ({handler:'${h}',chassis:c.chassisName});`).join('\n');
   vm.runInNewContext(source+'\n'+replacement,sandbox,{filename});

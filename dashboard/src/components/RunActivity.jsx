@@ -83,7 +83,7 @@ function StageTrack({ task, progress, reconnecting }) {
   );
 }
 
-export default function RunActivity({ run, progress, evaluation, reconnecting, onNavigate, onCancelTask }) {
+export default function RunActivity({ run, progress, evaluation, reconnecting, onNavigate, onCancelTask, onDismissRun }) {
   const running = run?.status === 'RUNNING';
   const elapsed = useElapsed(run, running);
   if (!run && !reconnecting) return <div role="status" className="sr-only" />;
@@ -114,6 +114,16 @@ export default function RunActivity({ run, progress, evaluation, reconnecting, o
         {action && (
           <button type="button" onClick={() => onNavigate(view)} className="btn-secondary inline-flex items-center gap-1.5 text-xs">
             {action}<ArrowRight aria-hidden="true" className="size-3.5" />
+          </button>
+        )}
+        {!running && onDismissRun && run?.runId && (
+          <button
+            type="button"
+            onClick={() => onDismissRun(run.runId)}
+            aria-label="Dismiss run banner"
+            className="text-xs font-medium text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100"
+          >
+            Dismiss
           </button>
         )}
       </div>

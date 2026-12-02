@@ -290,9 +290,9 @@ Large enterprise tenders (e.g. 60-node RFQs) often combine distinct processor ti
 flowchart TD
     Tender["60-Node Aggregated Tender BOQ<br/>(Mixed Platinum & Gold CPUs, OCP Controller + Dual OCP NICs)"] --> Splitter["multi_cluster_splitter.js<br/>(Diophantine CPU Allocation)"]
     
-    Splitter --> ClusterA["Cluster A: 20x Nodes (Compute Tier)<br/>• 2x Intel Xeon Platinum 8580 (60C / 350W TDP)<br/>• Dual 1800W Titanium PSUs (P44712-B21)<br/>• High-Perf Heatsinks (P48818-B21)"]
+    Splitter --> ClusterA["Cluster A: 20x Nodes (Compute Tier)<br/>• 2x Intel Xeon Platinum 8580 (60C / 350W TDP)<br/>• Dual 1800W Titanium PSUs (P44712-B21)<br/>• High-Perf Heatsinks (P74792-B21 Gen12 / P48818-B21 Gen11)"]
     
-    Splitter --> ClusterB["Cluster B: 40x Nodes (Workload Tier)<br/>• 2x Intel Xeon Gold 6530 (32C / 270W TDP)<br/>• Dual 1600W Platinum PSUs (P38997-B21)<br/>• High-Perf Heatsinks (P48818-B21)"]
+    Splitter --> ClusterB["Cluster B: 40x Nodes (Workload Tier)<br/>• 2x Intel Xeon Gold 6530 (32C / 270W TDP)<br/>• Dual 1600W Platinum PSUs (P38997-B21)<br/>• High-Perf Heatsinks (P74792-B21 Gen12 / P48818-B21 Gen11)"]
     
     ClusterA --> Pivot["Form-Factor Storage Pivot (MR416i-p PCIe)<br/>• Frees OCP Slot 1<br/>• Enables 10/25Gb OCP3 (P10115) + 1Gb OCP3 (P51181)"]
     ClusterB --> Pivot
@@ -445,7 +445,7 @@ flowchart TD
 - **Physical Min/Max Envelope Solver (`INV-281`)**: `scripts/lib/rules/hardware_envelope_solver.js` computes exact category `min`/`max` envelopes (OCP/PCIe ports across riser trees, CPUs, GPUs, Flex Slot `N+1` PSU bays capped via `_resolveMaxPsuBaysPerNode`, DIMMs, drive bays) from `platform_profiles.js` and declarative manifests; `compute_thermal.js` permits homogeneous cluster CPU splits only on integer socket multiples (`qty % socketsPerNode === 0`).
 - **5-Level Catalog Rule IR & Buildable Constraint Graph (`INV-282`, `INV-283`)**: `catalog_rule_evaluator.js` evaluates structured IR rules (`min_max_select`, `requires`, `mutually_exclusive`, `dependency_gate`, `portal_conditional`), and `buildable_graph_solver.js` (`solveBuildableCandidate`) enforces constraint closure across `solution_comparator.js` and `cross_vendor_transformer.js` without emitting silent `PASS` fallbacks.
 - **Tiered Gemini Routing & Negation-Guarded RAG (`INV-284`)**: `scripts/config/model_routing.json` + `resolveModelForTask` route LLM calls by task complexity (`ocr_vision`, `guardrail_fast`, `reasoning_deep`, `synthesis_structured`, `adversarial_audit`); Prompt `v4` (`guardrail_prompt.js`), `extractRagClaimsWithNegationGuard` (`eval_boq_rag_stage.js`), deterministic `trusted_query_v3` cache keys, and `multi_notebook_coordinator.js` harden cloud RAG grounding.
-- **Declarative Manifests, Adapter Registry & Facade Decomposition (`INV-285`, `INV-286`)**: `product_manifest_loader.js` deep-merges 17 schema-verified `scripts/config/products/*.json` manifests via `_mergeSubSection`, `adapter_registry.js` dispatches `hpe`/`dell`/`huawei`/`cisco`/`lenovo` adapters, `onboard_product.js` automates catalog onboarding, and four decomposed `< 800` LOC facades (`solution_comparator.js`, `conflict_graph.js`, `resource_arbitrator.js`, `least_delta_combinator.js`) maintain `CC <= 30`, `0` cycles, and `0` orphans.
+- **Declarative Manifests, Adapter Registry & Facade Decomposition (`INV-285`, `INV-286`)**: `product_manifest_loader.js` deep-merges 17 schema-verified `scripts/config/products/*.json` manifests via `_mergeSubSection` (manifests winning over static JS, `INV-291`), `adapter_registry.js` dispatches `hpe`/`dell`/`huawei`/`cisco`/`lenovo` adapters (`isValidVendorSku`, `INV-292`), `onboard_product.js` automates catalog onboarding, and four decomposed `< 800` LOC facades (`solution_comparator.js`, `conflict_graph.js`, `resource_arbitrator.js`, `least_delta_combinator.js`) enforce `0` cycles, `0` orphans, and the 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `Nest <= 4`; legacy ceiling `<= 30`, `INV-287`).
 
 
 

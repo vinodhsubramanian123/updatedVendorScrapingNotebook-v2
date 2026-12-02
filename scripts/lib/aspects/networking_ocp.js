@@ -5,6 +5,7 @@
 
 const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 function buildSkuCategoryMap(catalogData) {
   const index = buildCatalogSkuIndex(catalogData);
@@ -88,7 +89,7 @@ function tallyFcHbas(tally, desc, sku, qty, role) {
     const totalPorts = ports * qty;
     const cleanSku = cleanBaseSKU(sku);
     // HPE SN1610Q / SN1610E / SN1620E include optical transceivers pre-installed in the box per HPE QuickSpecs
-    const includesTransceivers = ['R2E09A', 'R2E08A', 'R2J62A', 'R2J63A', 'S4S01A', 'S4T09A'].includes(cleanSku);
+    const includesTransceivers = PRE_INSTALLED_OPTIC_SKUS.has(cleanSku);
 
     if (desc.includes('32gb')) {
       tally.fcHbaPortCount32Gb += totalPorts;
@@ -240,25 +241,34 @@ function validateSynergyFabrics(synergyInterconnects, synergyMezzCards) {
   return { hasSynergyFabricMismatch, synergyFabricErrors };
 }
 
+function _readCatalogOcpEntryMaxQty(entries) {
+  if (!entries) return null;
+  const ocpEntry = entries.find(e => {
+    const sub = (e.subCategory || '').toLowerCase();
+    const cat = (e.parentCategory || '').toLowerCase();
+    return (sub.includes('ocp') && !cat.includes('storage')) || (!sub && cat.includes('network'));
+  });
+  return (ocpEntry && typeof ocpEntry.maxQty === 'number' && ocpEntry.maxQty > 0) ? ocpEntry.maxQty : null;
+}
+
 function _resolveMaxOcpSlots(catalogData, mandatorySkus) {
+  const rawChassisKey = catalogData?.metadata?.productId || catalogData?.metadata?.chassis || mandatorySkus?._chassisId || '';
+  const rawMetaSlots = catalogData?.metadata?.ocpSlots;
+  const metaSlots = (rawMetaSlots !== null && rawMetaSlots !== undefined && rawMetaSlots !== '') ? Number(rawMetaSlots) : NaN;
+  if (Number.isFinite(metaSlots) && metaSlots >= 0) return metaSlots;
+
+  const manifest = resolveManifestForKey(rawChassisKey);
+  const manifestSlots = Number(manifest?.ocpSlots ?? manifest?.slots?.ocpSlots);
+  if (Number.isFinite(manifestSlots) && manifestSlots >= 0) return manifestSlots;
+
   let maxOcpSlots = 2;
-  const chassisId = String(catalogData?.metadata?.productId || catalogData?.metadata?.chassis || mandatorySkus?._chassisId || '').toLowerCase();
+  const chassisId = String(rawChassisKey).toLowerCase();
   if (chassisId.includes('synergy')) maxOcpSlots = 0;
   else if (chassisId.includes('dl145') || chassisId.includes('dl325') || chassisId.includes('dl345')) maxOcpSlots = 1;
 
-  const entries = catalogData?.entries;
-  if (entries) {
-    const ocpEntry = entries.find(e => {
-      const sub = (e.subCategory || '').toLowerCase();
-      const cat = (e.parentCategory || '').toLowerCase();
-      return (sub.includes('ocp') && !cat.includes('storage')) || (!sub && cat.includes('network'));
-    });
-    if (ocpEntry && typeof ocpEntry.maxQty === 'number' && ocpEntry.maxQty > 0) {
-      maxOcpSlots = ocpEntry.maxQty;
-    }
-  }
-  const metaSlots = Number(catalogData?.metadata?.ocpSlots);
-  return metaSlots > 0 ? metaSlots : maxOcpSlots;
+  const entryMax = _readCatalogOcpEntryMaxQty(catalogData?.entries);
+  if (entryMax !== null) maxOcpSlots = entryMax;
+  return maxOcpSlots;
 }
 
 function evalNetworkingOcp(items, catalogData = null, mandatorySkus = {}, serverCount = 1) {
@@ -302,7 +312,7 @@ function evalNetworkingOcp(items, catalogData = null, mandatorySkus = {}, server
 }
 
 const PRE_INSTALLED_OPTIC_SKUS = new Set([
-  'R2E09A', 'R2E08A', 'R2J62A', 'R2J63A'
+  'R2E09A', 'R2E08A', 'R2J62A', 'R2J63A', 'S4S01A', 'S4T09A'
 ]);
 
 const SPEED_TIER_PATTERNS = [

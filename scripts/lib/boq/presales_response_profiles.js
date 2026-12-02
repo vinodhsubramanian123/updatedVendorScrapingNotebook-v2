@@ -19,7 +19,9 @@ const definitions = [
   ['WORKBOOK_GENERATION', 'ARTIFACT_REFERENCE', 'ARTIFACT_REFERENCED', ['exportPath'], 'Verify artifact completeness and use the existing delivery-authorization gate.'],
   ['REMARKS_RECONCILIATION', 'REMARKS_REPORT', 'REPORT', ['outputRows'], 'Verify source-row parity and quantity bridges against the reconciliation baseline.'],
   ['CONTINUOUS_LEARNING', 'LEARNING_RESULT', 'OPERATIONAL_RESULT', ['feedbackProcessed'], 'Review lesson scope/status and demonstrate exact consumer/effect.'],
-  ['KNOWLEDGE_SYNC', 'SYNC_RESULT', 'OPERATIONAL_RESULT', ['syncResult', 'drift'], 'Inspect exact local/cloud outcomes and recovery/readback evidence.']
+  ['KNOWLEDGE_SYNC', 'SYNC_RESULT', 'OPERATIONAL_RESULT', ['syncResult', 'drift'], 'Inspect exact local/cloud outcomes and recovery/readback evidence.'],
+  ['PRESALES_CLEARANCE_STRATEGY', 'CLEARANCE_STRATEGY_ADVISORY', 'ADVISORY', ['clearanceStrategy', 'dualTrackOptions', 'lifecycleAdvisories'], 'Review 90-day clearance versus active baseline options and verify live orderability before quoting.'],
+  ['HARDWARE_ENVELOPE_ANALYTICS', 'ENVELOPE_ANALYTICS_REPORT', 'INFORMATIONAL', ['envelopeSummary', 'categoryBounds', 'capabilities'], 'Verify target platform manifest bounds and run scoped BOQ evaluation for concrete configurations.']
 ];
 
 const RESPONSE_PROFILES = Object.freeze(Object.fromEntries(definitions.map(([intent, profileId, disposition, contentFields, nextAction]) => [intent, Object.freeze({

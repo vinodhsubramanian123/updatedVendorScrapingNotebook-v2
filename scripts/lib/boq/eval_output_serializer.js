@@ -181,45 +181,6 @@ function _formatSolutionCostCell(rs) {
   return `\$${Number(completeTotal).toLocaleString()}`;
 }
 
-function _buildWorkloadSection(graph, chassisDir, chassisDetection) {
-  if (!graph) return '';
-  if (graph?.chassisInfo?.family === 'SAN') return `## SAN Configuration Scope\n\nFixed Fibre Channel switch; server CPU, memory, drive and riser rules do not apply. Bundle composition is verified against retained official evidence. Live exact-configuration acceptance remains pending.\n\n`;
-  let md = `## 1. Workload Fingerprint & Intent Analysis  \n`;
-  const fallbackModel = (typeof chassisDir === 'string' && chassisDir.length > 0)
-    ? (chassisDir.split(/[/\\]/).pop() || 'Unknown')
-    : 'Unknown';
-  md += `- **Detected Chassis Variant**: \`${graph?.chassisInfo ? graph.chassisInfo.model : fallbackModel}\`  \n`;
-  md += `- **Primary Workload DNA**: \`${graph?.workloadDna?.workloadDescription || 'UNCLASSIFIED'}\`  \n`;
-  if (chassisDetection) {
-    md += `- **Chassis Auto-Detection**: Match Type \`${chassisDetection.matchType}\` (Confidence: ${Math.round(chassisDetection.confidenceScore * 100)}%)  \n`;
-  }
-
-  const rulesSrcName = (typeof chassisDir === 'string' && chassisDir.length > 0)
-    ? `${chassisDir.split(/[/\\]/).pop()}_Catalog.json`
-    : 'Unknown_Catalog.json';
-  md += `- **Rules Loaded Source**: \`${graph?.rulesSource || rulesSrcName}\` ${graph?.isFallbackSource ? '(Fallback Safety Net)' : '(Dual Safety Net)'}  \n\n`;
-
-  if (typeof _buildAuditLogTable === 'function') {
-    md += _buildAuditLogTable(graph.auditLog);
-  }
-
-  if (typeof _formatDnaSummary === 'function') {
-    md += _formatDnaSummary(graph.workloadDna);
-  }
-
-  if (graph.recommendedSolutions && graph.recommendedSolutions.length > 0) {
-    md += `| Rank | Solution Tier Name | Score | Est. Cost (USD) | Workload Match | SKU Mods | Technical Tradeoff Rationale |\n`;
-    md += `|---|---|---|---|---|---|---|\n`;
-    graph.recommendedSolutions.forEach(rs => {
-      const costCell = _formatSolutionCostCell(rs);
-      md += `| **Rank ${rs.rank}** | ${rs.name || 'Custom Solution'} | \`${rs.score || 'N/A'}\` | ${costCell} | ${rs.workloadDnaMatch || 'N/A'} | ${rs.changesCount ?? 0} | ${rs.reasoning || 'N/A'} |\n`;
-    });
-    md += `\n`;
-    md += _renderAvailabilitySection(graph.recommendedSolutions);
-  }
-  return md;
-}
-
 function _renderAvailabilitySection(solutions) {
   const candidates = solutions.filter(solution => solution.supplyMetrics?.maxLeadTimeDays != null);
   if (!candidates.length) return '';
@@ -243,6 +204,41 @@ function _renderAvailabilitySection(solutions) {
     if (candidate.liveSolutionEdt?.fastShipRange) lines.push(`  - Live OCA solution estimate ${candidate.liveSolutionEdt.fastShipRange}`);
   }
   return `${lines.join('\n')}\n\n`;
+}
+
+function _buildWorkloadSection(graph, chassisDir, chassisDetection) {
+  if (!graph) return '';
+  if (graph?.chassisInfo?.family === 'SAN') return `## SAN Configuration Scope\n\nFixed Fibre Channel switch; server CPU, memory, drive and riser rules do not apply. Bundle composition is verified against retained official evidence. Live exact-configuration acceptance remains pending.\n\n`;
+  let md = `## 1. Workload Fingerprint & Intent Analysis  \n`;
+  const dirBase = (typeof chassisDir === 'string' && chassisDir.length > 0) ? chassisDir.split(/[/\\]/).pop() : '';
+  md += `- **Detected Chassis Variant**: \`${graph?.chassisInfo ? graph.chassisInfo.model : (dirBase || 'Unknown')}\`  \n`;
+  md += `- **Primary Workload DNA**: \`${graph?.workloadDna?.workloadDescription || 'UNCLASSIFIED'}\`  \n`;
+  if (chassisDetection) {
+    md += `- **Chassis Auto-Detection**: Match Type \`${chassisDetection.matchType}\` (Confidence: ${Math.round(chassisDetection.confidenceScore * 100)}%)  \n`;
+  }
+
+  const rulesSrcName = dirBase ? `${dirBase}_Catalog.json` : 'Unknown_Catalog.json';
+  md += `- **Rules Loaded Source**: \`${graph?.rulesSource || rulesSrcName}\` ${graph?.isFallbackSource ? '(Fallback Safety Net)' : '(Dual Safety Net)'}  \n\n`;
+
+  if (typeof _buildAuditLogTable === 'function') {
+    md += _buildAuditLogTable(graph.auditLog);
+  }
+
+  if (typeof _formatDnaSummary === 'function') {
+    md += _formatDnaSummary(graph.workloadDna);
+  }
+
+  if (graph.recommendedSolutions && graph.recommendedSolutions.length > 0) {
+    md += `| Rank | Solution Tier Name | Score | Est. Cost (USD) | Workload Match | SKU Mods | Technical Tradeoff Rationale |\n`;
+    md += `|---|---|---|---|---|---|---|\n`;
+    graph.recommendedSolutions.forEach(rs => {
+      const costCell = _formatSolutionCostCell(rs);
+      md += `| **Rank ${rs.rank}** | ${rs.name || 'Custom Solution'} | \`${rs.score || 'N/A'}\` | ${costCell} | ${rs.workloadDnaMatch || 'N/A'} | ${rs.changesCount ?? 0} | ${rs.reasoning || 'N/A'} |\n`;
+    });
+    md += `\n`;
+    md += _renderAvailabilitySection(graph.recommendedSolutions);
+  }
+  return md;
 }
 
 function _buildBudgetSection(budgetOpt, targetBudgetUsd) {
@@ -274,28 +270,34 @@ function _buildBudgetSection(budgetOpt, targetBudgetUsd) {
   return md;
 }
 
+function _formatVeDollar(raw, suffix = '') {
+  return (typeof raw === 'number' && Number.isFinite(raw))
+    ? `$${raw.toLocaleString()}${suffix}`
+    : 'Pending Pricing';
+}
+
+function _formatVeOpportunityRow(opp) {
+  const cat = opp.type || opp.component || 'General';
+  const headline = opp.headline || opp.title || 'Optimization Opportunity';
+  const savingsCell = _formatVeDollar(opp.potentialSavingsUsd ?? opp.estimatedSavingsUsd ?? null);
+  return `| **${cat}** | ${headline} | ${savingsCell} | ${opp.presalesPitch || opp.rationale || ''} |\n`;
+}
+
 function _buildValueEngineeringSection(evalResults) {
   if (!evalResults.valueEngineering) return '';
   const ve = evalResults.valueEngineering;
-  let md = `---\n\n`;
-  md += `## 💡 3.5 Value Engineering & Deal Optimization Analysis\n\n`;
   const workloadName = ve.workloadProfile?.profileName || (typeof ve.workloadProfile === 'string' ? ve.workloadProfile : null) || ve.profile || 'General Enterprise';
-  const workloadRationale = ve.workloadProfile?.rationale || (Array.isArray(ve.workloadTraits) && ve.workloadTraits.length > 0 ? ve.workloadTraits.join('; ') : 'Standard enterprise profile');
-  const totalSavings = ve.totalEstimatedSavingsUsd ?? ve.potentialSavingsUsd ?? 0;
-  md += `- **Workload Classification**: \`${workloadName}\`\n`;
-  md += `- **Workload Rationale**: ${workloadRationale}\n`;
-  md += `- **Total Identified Savings**: \`$${totalSavings.toLocaleString()} USD\`\n\n`;
+  const workloadRationale = ve.workloadProfile?.rationale ||
+    (Array.isArray(ve.workloadTraits) && ve.workloadTraits.length > 0 ? ve.workloadTraits.join('; ') : 'Standard enterprise profile');
+  const totalSavingsStr = _formatVeDollar(ve.totalEstimatedSavingsUsd ?? ve.potentialSavingsUsd ?? null, ' USD');
+  let md = `---\n\n## 💡 3.5 Value Engineering & Deal Optimization Analysis\n\n` +
+    `- **Workload Classification**: \`${workloadName}\`\n` +
+    `- **Workload Rationale**: ${workloadRationale}\n` +
+    `- **Total Identified Savings**: \`${totalSavingsStr}\`\n\n`;
 
-  if (ve.opportunities && ve.opportunities.length > 0) {
-    md += `| Optimization Category | Opportunity Headline | Est. Savings (USD) | Presales Value Pitch |\n`;
-    md += `|---|---|---|---|\n`;
-    ve.opportunities.forEach(opp => {
-      const cat = opp.type || opp.component || 'General';
-      const headline = opp.headline || opp.title || 'Optimization Opportunity';
-      const savings = opp.potentialSavingsUsd ?? opp.estimatedSavingsUsd ?? 0;
-      md += `| **${cat}** | ${headline} | \$${savings.toLocaleString()} | ${opp.presalesPitch || opp.rationale || ''} |\n`;
-    });
-    md += `\n`;
+  if (Array.isArray(ve.opportunities) && ve.opportunities.length > 0) {
+    md += `| Optimization Category | Opportunity Headline | Est. Savings (USD) | Presales Value Pitch |\n|---|---|---|---|\n`;
+    md += ve.opportunities.map(_formatVeOpportunityRow).join('') + '\n';
   }
   return md;
 }
@@ -1061,7 +1063,6 @@ function _buildNestedEvalMeta(evalResults) {
     nodeCount: evalResults.nodeCount || serverCount,
     quantityBasis: evalResults.quantityBasis || (serverCount > 1 ? 'CLUSTER_MULTIPLIED' : 'SINGLE_NODE'),
     candidateReference: evalResults.candidateReference || null,
-    notebookLmStatus: evalResults.notebookLmStatus || null,
     postFlowSync: evalResults.postFlowSync || null
   };
 }
@@ -1074,7 +1075,6 @@ function _buildNestedEvalResults(evalResults, provenanceTrace, narrative, soluti
     needsActions: evalResults.evalSummary?.needsActions || [],
     unsolicitedOptionalItems: evalResults.unsolicitedOptionalItems || [],
     totalUnsolicitedCostUsd: evalResults.totalUnsolicitedCostUsd || 0,
-    aspectChecks: evalResults.aspectChecks || [],
     stageBreakdown: evalResults.stageBreakdown || {},
     provenanceTrace,
     evaluationNarrative: narrative,

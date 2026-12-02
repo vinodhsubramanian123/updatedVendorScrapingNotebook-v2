@@ -243,15 +243,37 @@ function _isVerifiedChassisComponent(c, baseKey) {
   return c.isVerified === true && c.sourceCitation && /^[a-f0-9]{64}$/i.test(c.evidence?.artifactSha256 || '') && c.evidence?.page && c.evidence?.baseSku === baseKey;
 }
 
+const FAN_UPGRADE_MARKERS = ['high perf', 'performance', 'p48820', 'p40502'];
+const HEATSINK_UPGRADE_MARKERS = ['performance', 'high perf', 'p48818', 'p74792'];
+
+function _hasAny(text, markers) {
+  return markers.some(m => text.includes(m));
+}
+
+function _classifyStandardChassisItem(description) {
+  const isStdFan = description.includes('standard fan') ||
+    (description.includes('fan kit') && !_hasAny(description, FAN_UPGRADE_MARKERS));
+  const isStdHeatsink = description.includes('standard heatsink') ||
+    (description.includes('heat sink') && !_hasAny(description, HEATSINK_UPGRADE_MARKERS));
+  const isLomNic = description.includes('1gb 4-port') && description.includes('bcm5719') && !description.includes('pcie');
+  return { isStdFan, isStdHeatsink, isLomNic };
+}
+
+function _findIncludedChassisDefault(chassisDefaults, kind) {
+  const isCooling = c => c.category === 'Cooling / Thermal';
+  return chassisDefaults.find(c =>
+    (kind.isStdFan && isCooling(c) && c.description.includes('Fan')) ||
+    (kind.isStdHeatsink && isCooling(c) && c.description.includes('Heatsink')) ||
+    (kind.isLomNic && c.category === 'Network Adapter'));
+}
+
 function _evaluateItemAgainstChassisDefaults(item, chassisDefaults, baseKey, warnings, redundantDefaults) {
   const description = (item.description || '').toLowerCase();
   const clean = cleanBaseSKU(item.sku);
-  const isStdFan = description.includes('standard fan') || (description.includes('fan kit') && !description.includes('high perf') && !description.includes('performance') && !description.includes('p48820') && !description.includes('p40502'));
-  const isStdHeatsink = description.includes('standard heatsink') || (description.includes('heat sink') && !description.includes('performance') && !description.includes('high perf') && !description.includes('p48818') && !description.includes('p74792'));
-  const isLomNic = description.includes('1gb 4-port') && description.includes('bcm5719') && !description.includes('pcie');
-  if (!isStdFan && !isStdHeatsink && !isLomNic) return;
+  const kind = _classifyStandardChassisItem(description);
+  if (!kind.isStdFan && !kind.isStdHeatsink && !kind.isLomNic) return;
 
-  const includedDefault = chassisDefaults.find(c => (isStdFan && c.category === 'Cooling / Thermal' && c.description.includes('Fan')) || (isStdHeatsink && c.category === 'Cooling / Thermal' && c.description.includes('Heatsink')) || (isLomNic && c.category === 'Network Adapter'));
+  const includedDefault = _findIncludedChassisDefault(chassisDefaults, kind);
   if (!includedDefault || !_isVerifiedChassisComponent(includedDefault, baseKey)) return;
 
   if (includedDefault.isManagementOnly) {

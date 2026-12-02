@@ -21,7 +21,7 @@ This skill guides the agent in querying, analyzing, and explaining catalog updat
 ## ⛔ HALT Conditions
 
 ```
-HALT-CAT1: If target directory or catalog.json does not exist for the queried chassis:
+HALT-CAT1: If target directory or `*_Catalog.json` does not exist for the queried chassis:
   emit [ERR_CATALOG_NOT_FOUND] and HALT. Scrape target catalog first.
 
 HALT-CAT2: If queried SKU is not found across any certified catalog:
@@ -85,7 +85,7 @@ HALT-CAT2: If queried SKU is not found across any certified catalog:
   - In WebLogic OCA portals, complex configuration choices (such as GPU accelerators, high-count drive cages, and captive risers) are NOT rendered in the initial page HTML.
   - WebLogic relies on server-side event dispatchers: selecting a top-level parent radio button or checkbox (e.g. *"8DW Accelerator Choice"* or *"Show More Options"*) triggers an AJAX postback that dynamically renders dependent subchoice tables (e.g., `S3U30C` NVIDIA H200 NVL, `P74700-B21` GPU power cables, `P75008-B21` 8DW enablement kit, and `P74714-B21` switchboards).
 - **SKU Regex vs. DOM Absence**:
-  - When an expected SKU fails to appear in a newly scraped catalog, verify whether it passed `isValidHpeSKU()`.
+  - When an expected SKU fails to appear in a newly scraped catalog, verify whether it passed `isValidVendorSku()` / `isValidHpeSKU()`.
   - For example, `S3U30C` matches `/^[A-Z0-9]{3,8}-[A-Z0-9]{3,4}$/` or `/^[A-Z0-9]{6}$/` and is a 100% valid HPE part number. Its absence from initial scrape logs is an extraction trigger issue (un-rendered AJAX panel), NOT a regex rejection.
 - **Remediation & Master Workbook Reconciliation**:
   - When dynamic options are discovered via customer tenders, partner quotes, or QuickSpecs citations, the agent MUST:
@@ -111,7 +111,7 @@ When migrating customer infrastructure from DL380 Gen11 to DL380 Gen12:
 
 | Component Role | DL380 Gen11 (Intel 4th/5th Gen) | DL380 Gen12 (Intel 5th/6th Gen) | Architectural Note |
 | :--- | :--- | :--- | :--- |
-| **2nd CPU Heatsink** | `P74792-B21` | `P48818-B21` | Gen-specific heatsink mounting (`INV-61`) |
+| **2nd CPU Heatsink** | `P48818-B21` | `P74792-B21` | Gen-specific heatsink mounting (`INV-61`) |
 | **High-Perf Fan Kit**| `P48820-B21` | `P48820-B21` | Cross-generation fan form-factor |
 | **Tri-Mode Controller**| `MR416i-p Gen11` (`P47777-B21`) | `MR416i-p Gen11` (`P47777-B21`) | PCIe Gen4 x16 controller |
 | **Controller Cable** | `P56073-B21` / `P56074-B21` | `P76453-B21` / `P48832-B21` | Gen12 backplane cabling revision |

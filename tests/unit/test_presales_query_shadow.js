@@ -146,7 +146,7 @@ test('CP7b unsupported scope and question-style cases remain pure proposals', as
 const handlerNames = ['CrossVendorTransformation', 'HeterogeneousTenderModernization', 'FreeformQa', 'BoqEvaluation',
   'OcrQuoteIngestion', 'CatalogIntelligence', 'RfpSizing', 'BomReconciliation', 'WorkloadDna', 'ValueEngineering',
   'LeastDeltaSynthesis', 'WorkbookGeneration', 'RemarksReconciliation', 'MultiClusterTender', 'AdversarialValidation',
-  'ContinuousLearning', 'KnowledgeSync', 'PresalesClearanceStrategy', 'SolutionComparison'];
+  'ContinuousLearning', 'KnowledgeSync', 'PresalesClearanceStrategy', 'SolutionComparison', 'HardwareEnvelopeAnalytics'];
 
 function loadStubbedRouter(source, enabled, shadowLoader) {
   const calls = []; let helperLoads = 0;

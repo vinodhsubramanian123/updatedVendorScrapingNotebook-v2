@@ -304,7 +304,7 @@ router.post('/notebook-query-async', (req, res) => {
     const { registerRagJob } = require('../services/runState.cjs');
     registerRagJob(runId, jobInfo.jobId);
   }
-  broadcastSSE({ type: 'LOG', text: `🤖 [ASYNC_RAG_LAUNCHED] Job ${jobInfo.jobId} started for ${chassis || 'DL380 Gen12 SFF'}`, stream: 'stdout', runId });
+  broadcastSSE({ type: 'LOG', text: `🤖 [ASYNC_RAG_LAUNCHED] Job ${jobInfo.jobId} started for ${chassis || 'unspecified chassis'}`, stream: 'stdout', runId });
   res.status(202).json({ ...jobInfo, effectivePolicy });
 });
 

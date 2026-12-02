@@ -334,7 +334,7 @@ function searchCategorySkusInEntry(entry, folderName, catalogJson, activeTerms, 
 function _formatVariantPrice(variant) {
   if (variant.listPriceFormatted) return variant.listPriceFormatted;
   if (variant['Unit Price (USD)']) return `$${variant['Unit Price (USD)']}`;
-  return variant.listPrice ? `$${variant.listPrice}` : '$0.00';
+  return variant.listPrice ? `$${variant.listPrice}` : 'Unpriced';
 }
 
 function _buildVariantMatch(variant, varScore, folderName, catalogJson) {
@@ -484,30 +484,24 @@ function filterCatalogsByChassisFirewall(catalogPaths, chassisName) {
 
   const isDl380a = normChassis.includes('380a');
   const isDl380NonA = normChassis.includes('380') && !isDl380a;
-  const hasGen11 = normChassis.includes('gen11');
-  const hasGen12 = normChassis.includes('gen12');
+  const chassisGen = normChassis.match(/gen(\d+)/i)?.[1] || null;
 
   return catalogPaths.filter(cDir => {
     const folderBase = baseProductId(path.basename(cDir));
     const normFolder = folderBase.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-    // Direct match
     if (normChassis === normFolder) return true;
 
-    // Generation isolation firewall (INV-48)
-    if (hasGen11 && !normFolder.includes('gen11')) return false;
-    if (hasGen12 && !normFolder.includes('gen12')) return false;
+    // Dynamic generation isolation firewall (INV-48: Gen11, Gen12, Gen13+ never cross-pollinate)
+    if (chassisGen) {
+      const folderGen = normFolder.match(/gen(\d+)/i)?.[1] || null;
+      if (folderGen !== chassisGen) return false;
+    }
 
     // Strict DL380a vs DL380 isolation
-    if (isDl380a) {
-      return normFolder.includes('380a');
-    }
-    if (isDl380NonA) {
-      if (normFolder.includes('380a')) return false; // Never match DL380a when standard DL380 is requested
-      return normFolder.includes('380');
-    }
+    if (isDl380a) return normFolder.includes('380a');
+    if (isDl380NonA) return !normFolder.includes('380a') && normFolder.includes('380');
 
-    // Normalized prefix match (e.g. "dl145" matches "dl145gen11")
     return normFolder.startsWith(normChassis) || normChassis.startsWith(normFolder);
   });
 }

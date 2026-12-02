@@ -27,6 +27,7 @@ function parsePipelineArgs(argv = process.argv.slice(2)) {
     const tok = argv[i];
     if (tok === '--chassis' && argv[i + 1]) opts.chassis = String(argv[++i]).trim();
     else if (tok === '--mode' && argv[i + 1]) opts.mode = String(argv[++i]).trim();
+    else if (tok === '--vendor' && argv[i + 1]) opts.vendor = String(argv[++i]).trim();
     else if (tok === '--recover') opts.recover = true;
     else if (tok === '--sync-knowledge') opts.syncKnowledge = true;
     else if (tok === '--skip-navigate') opts.skipNavigate = true;
@@ -71,12 +72,24 @@ function buildScrapeArgs(opts) {
 async function runDashboardE2EScrape(opts) {
   if (!opts.chassis) throw new Error('--chassis <product> is required for E2E scrape pipeline');
   const productId = opts.chassis.replace(/\s+/g, '_');
+  const { resolveVendorPortalLaunchUrl, inferVendor } = require('./vendor_portal_router.js');
+  let vendor = opts.vendor || '';
+  if (!vendor) {
+    try { vendor = inferVendor(opts.chassis, ''); } catch { vendor = 'HPE'; }
+  }
+  const launchUrl = resolveVendorPortalLaunchUrl(vendor, opts.chassis);
 
-  emitProgress(1, 5, 'Checking Chrome CDP Port 9222', 'in_progress', `Target: ${opts.chassis}`, { stage: 'CDP_PREFLIGHT', percent: 10 });
+  emitProgress(1, 5, 'Checking Chrome CDP Session', 'in_progress', `Target: ${opts.chassis} (${vendor})`, { stage: 'CDP_PREFLIGHT', percent: 10 });
   const cdpPort = typeof getConfiguredCdpPort === 'function' ? getConfiguredCdpPort() : 9222;
-  const cdpReady = await ensureChromeBrowserRunning(cdpPort, 'https://partner.hpe.com', { autoSelectFreePort: true });
+  const cdpReady = await ensureChromeBrowserRunning(cdpPort, launchUrl || 'https://partner.hpe.com/group/prp', {
+    autoSelectFreePort: true,
+    ensurePortalTab: true
+  });
   if (!cdpReady?.ok) {
     throw new Error(cdpReady?.error || `Chrome CDP port ${cdpPort} is not ready for portal navigation.`);
+  }
+  if (vendor.toUpperCase() !== 'HPE') {
+    throw new Error(`VENDOR_SCRAPER_NOT_IMPLEMENTED: Portal opened for ${vendor} (${launchUrl || 'custom URL'}), but automated DOM extraction is currently only implemented for HPE OCA.`);
   }
 
   if (!opts.skipNavigate) {

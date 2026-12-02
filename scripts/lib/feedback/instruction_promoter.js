@@ -19,6 +19,10 @@ const { MASTER_REGISTRY_PATH } = require('../catalog/active_knowledge_router.js'
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 
+function _isHardwareRuleProposal(entry) {
+  return entry?.category !== 'OBSERVABILITY_GAP';
+}
+
 function _isEligibleForPromotion(entry) {
   if (!entry || typeof entry !== 'object') return false;
   if (entry.status !== 'PENDING' && entry.status !== 'READY_FOR_PROMOTION') return false;
@@ -124,6 +128,71 @@ function _appendRuleToChassisFile(rulesPath, entry, now) {
   }
 }
 
+function _collectChassisRulesTargets(eligible, options) {
+  const targets = new Map();
+  if (options.updateCatalogRules === false) return targets;
+  for (const e of eligible) {
+    if (!_isHardwareRuleProposal(e)) continue;
+    const targetPath = _findChassisRulesPath(e.chassis, options.catalogRulesMap);
+    if (targetPath) targets.set(e.chassis, targetPath);
+  }
+  return targets;
+}
+
+async function _applyPromotionsTransactional({
+  queue,
+  queuePath,
+  masterRegistryPath,
+  digestPath,
+  eligible,
+  chassisRulesTargets,
+  options,
+  snapshots,
+  now
+}) {
+  try {
+    const registry = _loadJsonOrDefault(masterRegistryPath, { registryVersion: '2.0.0', deltas: [], chassisSpecificRules: [] });
+    for (const entry of eligible) {
+      entry.status = 'PROMOTED';
+      entry.promotedAt = now;
+      _appendRuleToRegistry(registry, entry, now);
+      const rulesPath = chassisRulesTargets.get(entry.chassis);
+      if (rulesPath && _isHardwareRuleProposal(entry)) _appendRuleToChassisFile(rulesPath, entry, now);
+    }
+    queue.lastUpdated = now;
+    safeWriteJsonAtomic(queuePath, queue);
+    safeWriteJsonAtomic(masterRegistryPath, registry);
+    if (options.refreshDigest !== false) refreshActiveLearningsDigest(queue, digestPath);
+
+    let gateResult = { skipped: true };
+    if (typeof options.validatorFn === 'function') {
+      gateResult = await options.validatorFn();
+      if (gateResult === false || gateResult?.valid === false || gateResult?.ok === false || gateResult?.releaseGate?.passed === false) {
+        throw new Error(gateResult?.error || gateResult?.reason || 'Promotion validation gate rejected candidate update');
+      }
+    }
+    return {
+      mode: 'APPLIED',
+      status: 'PROMOTED',
+      eligibleCount: eligible.length,
+      promotedCount: eligible.length,
+      rolledBack: false,
+      promotedIds: eligible.map(e => e.proposalId),
+      gateResult
+    };
+  } catch (err) {
+    _restoreSnapshots(snapshots);
+    return {
+      mode: 'APPLIED',
+      status: 'ROLLED_BACK',
+      eligibleCount: eligible.length,
+      promotedCount: 0,
+      rolledBack: true,
+      error: err.message
+    };
+  }
+}
+
 async function promoteLearnedInstructions(options = {}) {
   const queuePath = path.resolve(options.queuePath || DEFAULT_IMPROVEMENT_QUEUE_PATH);
   const digestPath = path.resolve(options.digestPath || DEFAULT_ACTIVE_DIGEST_PATH);
@@ -152,71 +221,27 @@ async function promoteLearnedInstructions(options = {}) {
   }
 
   if (eligible.length === 0) {
-    return {
-      mode: 'APPLIED',
-      status: 'NOTHING_TO_PROMOTE',
-      eligibleCount: 0,
-      promotedCount: 0,
-      rolledBack: false,
-      promotedIds: []
-    };
+    return { mode: 'APPLIED', status: 'NOTHING_TO_PROMOTE', eligibleCount: 0, promotedCount: 0, rolledBack: false, promotedIds: [] };
   }
 
-  const chassisRulesTargets = new Map();
-  if (options.updateCatalogRules !== false) {
-    for (const e of eligible) {
-      const targetPath = _findChassisRulesPath(e.chassis, options.catalogRulesMap);
-      if (targetPath) chassisRulesTargets.set(e.chassis, targetPath);
-    }
-  }
-
+  const chassisRulesTargets = _collectChassisRulesTargets(eligible, options);
   const trackedFiles = [queuePath, masterRegistryPath, digestPath, ...chassisRulesTargets.values()];
   const snapshots = _captureSnapshots(trackedFiles);
   const now = new Date().toISOString();
 
-  return withFileLock(queuePath, async () => {
-    try {
-      const registry = _loadJsonOrDefault(masterRegistryPath, { registryVersion: '2.0.0', deltas: [], chassisSpecificRules: [] });
-      for (const entry of eligible) {
-        entry.status = 'PROMOTED';
-        entry.promotedAt = now;
-        _appendRuleToRegistry(registry, entry, now);
-        const rulesPath = chassisRulesTargets.get(entry.chassis);
-        if (rulesPath) _appendRuleToChassisFile(rulesPath, entry, now);
-      }
-      queue.lastUpdated = now;
-      safeWriteJsonAtomic(queuePath, queue);
-      safeWriteJsonAtomic(masterRegistryPath, registry);
-      if (options.refreshDigest !== false) refreshActiveLearningsDigest(queue, digestPath);
-
-      let gateResult = { skipped: true };
-      if (typeof options.validatorFn === 'function') {
-        gateResult = await options.validatorFn();
-        if (gateResult === false || gateResult?.valid === false || gateResult?.ok === false || gateResult?.releaseGate?.passed === false) {
-          throw new Error(gateResult?.error || gateResult?.reason || 'Promotion validation gate rejected candidate update');
-        }
-      }
-      return {
-        mode: 'APPLIED',
-        status: 'PROMOTED',
-        eligibleCount: eligible.length,
-        promotedCount: eligible.length,
-        rolledBack: false,
-        promotedIds: eligible.map(e => e.proposalId),
-        gateResult
-      };
-    } catch (err) {
-      _restoreSnapshots(snapshots);
-      return {
-        mode: 'APPLIED',
-        status: 'ROLLED_BACK',
-        eligibleCount: eligible.length,
-        promotedCount: 0,
-        rolledBack: true,
-        error: err.message
-      };
-    }
-  });
+  return withFileLock(queuePath, () =>
+    _applyPromotionsTransactional({
+      queue,
+      queuePath,
+      masterRegistryPath,
+      digestPath,
+      eligible,
+      chassisRulesTargets,
+      options,
+      snapshots,
+      now
+    })
+  );
 }
 
 module.exports = {

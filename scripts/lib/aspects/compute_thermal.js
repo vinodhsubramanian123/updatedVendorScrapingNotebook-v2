@@ -5,6 +5,7 @@
 
 const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
+const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
 const KNOWN_HEATSINK_SKUS = new Set([
   'P74792-B21', 'P74794-B21', 'P49145-B21', 'P48818-B21', 'P58459-B21',
@@ -154,7 +155,9 @@ function _resolveMaxSockets(catalogData) {
   if (Number.isFinite(Number(catalogData?.metadata?.maxSockets)) && Number(catalogData.metadata.maxSockets) > 0) {
     return Number(catalogData.metadata.maxSockets);
   }
-  const prodId = String(catalogData?.metadata?.productId || '');
+  const prodId = String(catalogData?.metadata?.productId || catalogData?.metadata?.chassis || '');
+  const manifestSockets = Number(resolveManifestForKey(prodId)?.maxSockets);
+  if (Number.isFinite(manifestSockets) && manifestSockets > 0) return manifestSockets;
   if (/dl145|dl325/i.test(prodId)) return 1;
   if (/dl580/i.test(prodId)) return 4;
   return 2;

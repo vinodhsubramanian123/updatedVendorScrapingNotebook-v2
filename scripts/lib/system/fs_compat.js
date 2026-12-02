@@ -315,13 +315,52 @@ function recoverUnfinishedPromotion(liveTargetDir) {
   try { return recoverPromotionUnderLease(target); } finally { release(); }
 }
 
+function _assertPromotionDirectoriesValid(stage, target) {
+  const within = (parent, child) => { const rel = path.relative(parent, child); return !rel || (!rel.startsWith('..') && !path.isAbsolute(rel)); };
+  if (within(stage, target) || within(target, stage) || target === path.parse(target).root) {
+    throw new Error('Overlapping or root promotion paths are forbidden.');
+  }
+  if (!fs.statSync(stage).isDirectory() || fs.lstatSync(stage).isSymbolicLink()) {
+    throw new Error('Staging must be a real directory.');
+  }
+  if (fs.existsSync(target) && (!fs.statSync(target).isDirectory() || fs.lstatSync(target).isSymbolicLink())) {
+    throw new Error('Live target must be a real directory.');
+  }
+}
+
+function _preparePromotionStagedCopy(stage, target, prepared, parent, prefix, journalPath, journal) {
+  for (const file of fs.readdirSync(parent).filter(name => name.startsWith(path.basename(prefix)) && name.endsWith('.json'))) {
+    const previous = JSON.parse(fs.readFileSync(path.join(parent, file), 'utf8'));
+    if (!['COMMITTED', 'ROLLED_BACK'].includes(previous.status)) throw new Error(`Unfinished promotion requires recovery: ${file}`);
+  }
+  safeWriteJsonAtomic(journalPath, journal);
+  copyDirRecursive(stage, prepared);
+  for (const folder of ['history', 'services_history', 'evidence', 'reports']) {
+    const prior = path.join(target, folder);
+    const next = path.join(prepared, folder);
+    if (fs.existsSync(prior)) mergeDirRecursive(prior, next);
+  }
+  preservePriorProductFiles(target, prepared);
+}
+
+function _rollbackPromotionTransaction(target, prepared, backup, journal, journalPath, baselineMoved, preparedPublished, error) {
+  if (baselineMoved) {
+    if (fs.existsSync(target) && !fs.existsSync(prepared)) moveDirWithFallback(target, prepared);
+    if (!fs.existsSync(target)) moveDirWithFallback(backup, target);
+  } else if (preparedPublished && journal.baselineExisted === false && fs.existsSync(target) && !fs.existsSync(prepared)) {
+    moveDirWithFallback(target, prepared);
+  }
+  if (fs.existsSync(journalPath)) {
+    journal.status = fs.existsSync(prepared) ? 'ROLLED_BACK' : 'RECOVERY_REQUIRED';
+    journal.error = error.message;
+    safeWriteJsonAtomic(journalPath, journal);
+  }
+}
+
 function promoteStagingDirectory(stagingDir, liveTargetDir) {
   const stage = path.resolve(stagingDir);
   const target = path.resolve(liveTargetDir);
-  const within = (parent, child) => { const rel = path.relative(parent, child); return !rel || (!rel.startsWith('..') && !path.isAbsolute(rel)); };
-  if (within(stage, target) || within(target, stage) || target === path.parse(target).root) throw new Error('Overlapping or root promotion paths are forbidden.');
-  if (!fs.statSync(stage).isDirectory() || fs.lstatSync(stage).isSymbolicLink()) throw new Error('Staging must be a real directory.');
-  if (fs.existsSync(target) && (!fs.statSync(target).isDirectory() || fs.lstatSync(target).isSymbolicLink())) throw new Error('Live target must be a real directory.');
+  _assertPromotionDirectoriesValid(stage, target);
   const parent = path.dirname(target);
   fs.mkdirSync(parent, { recursive: true });
   const prefix = path.join(parent, `.${path.basename(target)}.promotion`);
@@ -335,21 +374,7 @@ function promoteStagingDirectory(stagingDir, liveTargetDir) {
   const journal = { transactionId, stage, target, prepared, backup, status: 'PREPARING', baselineExisted: fs.existsSync(target), startedAt: new Date().toISOString() };
   try {
     recoverPromotionUnderLease(target);
-    for (const file of fs.readdirSync(parent).filter(name => name.startsWith(path.basename(prefix)) && name.endsWith('.json'))) {
-      const previous = JSON.parse(fs.readFileSync(path.join(parent, file), 'utf8'));
-      if (!['COMMITTED', 'ROLLED_BACK'].includes(previous.status)) throw new Error(`Unfinished promotion requires recovery: ${file}`);
-    }
-    safeWriteJsonAtomic(journalPath, journal);
-    copyDirRecursive(stage, prepared);
-    // Retain historical customer/evidence records without inheriting current
-    // raw captures, TSVs, catalog artifacts or NotebookLM payloads.
-    // Deep merge so older records are preserved even if staging contains partial history.
-    for (const folder of ['history', 'services_history', 'evidence', 'reports']) {
-      const prior = path.join(target, folder);
-      const next = path.join(prepared, folder);
-      if (fs.existsSync(prior)) mergeDirRecursive(prior, next);
-    }
-    preservePriorProductFiles(target, prepared);
+    _preparePromotionStagedCopy(stage, target, prepared, parent, prefix, journalPath, journal);
     journal.status = 'PREPARED';
     safeWriteJsonAtomic(journalPath, journal);
     if (fs.existsSync(target)) { moveDirWithFallback(target, backup); baselineMoved = true; }
@@ -361,17 +386,7 @@ function promoteStagingDirectory(stagingDir, liveTargetDir) {
     safeWriteJsonAtomic(journalPath, journal);
     return { success: true, liveTargetDir: target, backupDir: baselineMoved ? backup : null, journalPath };
   } catch (error) {
-    if (baselineMoved) {
-      if (fs.existsSync(target) && !fs.existsSync(prepared)) moveDirWithFallback(target, prepared);
-      if (!fs.existsSync(target)) moveDirWithFallback(backup, target);
-    } else if (preparedPublished && journal.baselineExisted === false && fs.existsSync(target) && !fs.existsSync(prepared)) {
-      moveDirWithFallback(target, prepared);
-    }
-    if (fs.existsSync(journalPath)) {
-      journal.status = fs.existsSync(prepared) ? 'ROLLED_BACK' : 'RECOVERY_REQUIRED';
-      journal.error = error.message;
-      safeWriteJsonAtomic(journalPath, journal);
-    }
+    _rollbackPromotionTransaction(target, prepared, backup, journal, journalPath, baselineMoved, preparedPublished, error);
     throw new Error(`Failed to promote staging directory: ${error.message}`);
   } finally {
     release();

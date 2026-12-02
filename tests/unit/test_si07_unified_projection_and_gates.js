@@ -599,10 +599,13 @@ describe('SI-07 Unified Decision Projection, Delivery Gates, Exports, Dashboard,
   });
 
   it('7) preserves legacy guardrail prompts and appends hard requirements & flagged constraints when present', () => {
-    assert.equal(ACTIVE_VERSION, 'v3');
-    const baseV3 = buildGuardrailSystemPrompt('DL380_Gen12');
+    assert.equal(ACTIVE_VERSION, 'v4');
+    const baseV3 = buildGuardrailSystemPrompt('DL380_Gen12', 'v3');
+    const baseActive = buildGuardrailSystemPrompt('DL380_Gen12');
     assert.equal(buildGuardrailSystemPrompt('DL380_Gen12', 'v3', null), baseV3);
     assert.equal(buildGuardrailSystemPrompt('DL380_Gen12', 'v3', {}), baseV3);
+    assert.equal(buildGuardrailSystemPrompt('DL380_Gen12', ACTIVE_VERSION, null), baseActive);
+    assert.equal(buildGuardrailSystemPrompt('DL380_Gen12', ACTIVE_VERSION, {}), baseActive);
     assert.equal(formatGuardrailContextSuffix(null), '');
 
     const promptContext = {

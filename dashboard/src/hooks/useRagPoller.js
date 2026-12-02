@@ -47,7 +47,6 @@ export function useRagPoller({ onResult, onTimeout, onFail } = {}) {
         detach(); callbacks.current.onTimeout?.(context); return;
       }
       job.controller = new AbortController();
-      const timeout = setTimeout(() => job.controller.abort(), 30000);
       try {
         const data = await requestJson('/api/notebook-query-status/' + encodeURIComponent(job.id), { signal: job.controller.signal });
         if (!ownsJob()) return;
@@ -62,10 +61,9 @@ export function useRagPoller({ onResult, onTimeout, onFail } = {}) {
         }
       } catch (err) {
         if (!ownsJob()) return;
-        if (err.name === 'AbortError' || err.message?.includes('aborted')) return;
         job.failures++;
         if (job.failures >= 3) { detach(); callbacks.current.onFail?.(err.message, context); return; }
-      } finally { clearTimeout(timeout); }
+      }
       if (ownsJob()) job.timer = setTimeout(poll, POLL_INTERVAL_MS);
     };
     job.timer = setTimeout(poll, POLL_INTERVAL_MS);

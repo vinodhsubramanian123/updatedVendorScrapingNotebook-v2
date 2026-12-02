@@ -82,7 +82,7 @@ test('Presales Disambiguation — Ingests decision into feedback loop and certif
 });
 
 test('Presales Disambiguation — Closed-loop verification re-runs query to achieve autonomous confidence', async () => {
-  const query = 'Size a DL380 server with 128GB RAM';
+  const query = 'What memory works in DL380?';
   const resolvedChassis = 'DL380_Gen12';
   const target12 = fixtures.find(f => f.id === 'DL380_Gen12').catalogDir;
 

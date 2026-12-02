@@ -186,11 +186,11 @@ function _calculateTotalBOMPrice(rankedSolutions, output) {
     const parts = rank1.skuPartsList || rank1.skuList || [];
     partsCount = parts.length;
     if (parts.length > 0) {
-      totalPrice = parts.reduce((sum, p) => sum + (p.extendedPriceUsd || (p.quantity || 1) * (p.unitPriceUsd || 0)), 0);
+      totalPrice = parts.reduce((sum, p) => sum + (Number.isFinite(p?.extendedPriceUsd) ? p.extendedPriceUsd : (Number.isFinite(p?.unitPriceUsd) ? (p.quantity || 1) * p.unitPriceUsd : 0)), 0);
     }
   } else if (Array.isArray(output?.items) && output.items.length > 0) {
     partsCount = output.items.length;
-    totalPrice = output.items.reduce((sum, p) => sum + (p.extendedPriceUsd || (p.quantity || 1) * (p.unitPriceUsd || 0)), 0);
+    totalPrice = output.items.reduce((sum, p) => sum + (Number.isFinite(p?.extendedPriceUsd) ? p.extendedPriceUsd : (Number.isFinite(p?.unitPriceUsd) ? (p.quantity || 1) * p.unitPriceUsd : 0)), 0);
   }
   const partsToCheck = (rankedSolutions.length > 0 ? (rankedSolutions[0].skuPartsList || rankedSolutions[0].skuList || []) : output?.items) || [];
   return { totalPrice, partsCount, partsToCheck };

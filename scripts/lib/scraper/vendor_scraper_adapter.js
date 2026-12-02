@@ -490,15 +490,37 @@ function _matchesPatternList(value = '', patterns = []) {
   return patterns.some(pat => (pat instanceof RegExp ? pat.test(text) : text.toLowerCase().includes(String(pat).toLowerCase())));
 }
 
+function _resolveAdapterSpec(vendorNameOrSpec, maybeSpec) {
+  const isSpecOnly = typeof vendorNameOrSpec === 'object' && vendorNameOrSpec !== null;
+  const spec = isSpecOnly ? vendorNameOrSpec : (maybeSpec || {});
+  const vendorName = isSpecOnly
+    ? (spec.vendor || 'Custom')
+    : String(vendorNameOrSpec || spec.vendor || 'Custom');
+  return { spec, vendorName };
+}
+
+function _hasPortalExtraction(spec) {
+  return Boolean(spec.selectors?.tableSelector || spec.tableSelectors?.tableSelector ||
+    (spec.urlPatterns || []).length > 0 || spec.portalUrl);
+}
+
+const COLUMN_ALIAS_KEYS = ['sku', 'description', 'price', 'category', 'subCategory', 'constraint', 'qty'];
+
+function _mergeColumnAliases(custom = {}) {
+  const merged = {};
+  for (const key of COLUMN_ALIAS_KEYS) {
+    merged[key] = [...(custom?.[key] || []), ...DEFAULT_COLUMN_ALIASES[key]];
+  }
+  return merged;
+}
+
 class ConfigurablePortalDomAdapter extends BaseVendorScraperAdapter {
   constructor(vendorNameOrSpec, maybeSpec = {}) {
-    const isSpecOnly = typeof vendorNameOrSpec === 'object' && vendorNameOrSpec !== null;
-    const spec = isSpecOnly ? vendorNameOrSpec : (maybeSpec || {});
-    const vendorName = isSpecOnly ? (spec.vendor || 'Custom') : String(vendorNameOrSpec || spec.vendor || 'Custom');
+    const { spec, vendorName } = _resolveAdapterSpec(vendorNameOrSpec, maybeSpec);
     super(vendorName, {
       adapterType: spec.adapterType || 'CONFIGURABLE_DOM',
       supportedPillars: spec.supportedPillars || ['Server', 'Storage', 'Networking'],
-      portalExtraction: Boolean(spec.selectors?.tableSelector || spec.tableSelectors?.tableSelector || (spec.urlPatterns || []).length > 0 || spec.portalUrl),
+      portalExtraction: _hasPortalExtraction(spec),
       capabilities: spec.capabilities
     });
     this.adapterType = spec.adapterType || 'CONFIGURABLE_DOM';
@@ -514,15 +536,7 @@ class ConfigurablePortalDomAdapter extends BaseVendorScraperAdapter {
       ...spec.ruleSelectors,
       ...spec.selectors
     };
-    this.columnAliases = {
-      sku: [...(spec.columnAliases?.sku || []), ...DEFAULT_COLUMN_ALIASES.sku],
-      description: [...(spec.columnAliases?.description || []), ...DEFAULT_COLUMN_ALIASES.description],
-      price: [...(spec.columnAliases?.price || []), ...DEFAULT_COLUMN_ALIASES.price],
-      category: [...(spec.columnAliases?.category || []), ...DEFAULT_COLUMN_ALIASES.category],
-      subCategory: [...(spec.columnAliases?.subCategory || []), ...DEFAULT_COLUMN_ALIASES.subCategory],
-      constraint: [...(spec.columnAliases?.constraint || []), ...DEFAULT_COLUMN_ALIASES.constraint],
-      qty: [...(spec.columnAliases?.qty || []), ...DEFAULT_COLUMN_ALIASES.qty]
-    };
+    this.columnAliases = _mergeColumnAliases(spec.columnAliases);
     this.ruleExtraction = spec.ruleExtraction || {};
     this.domainOverrides = spec.domainOverrides || {};
   }

@@ -6,7 +6,8 @@ const { createHash } = require('crypto');
 const { isDeepStrictEqual } = require('util');
 const { enqueueCatalogProbe } = require('./catalog_probe_queue.js');
 const { listAllCatalogs, matchAlletraMpProducts } = require('./catalog_discovery.js');
-const { cleanBaseSKU, isValidHpeSKU } = require('./sku.js');
+const { cleanBaseSKU } = require('./sku.js');
+const { isValidVendorSku } = require('../adapters/adapter_registry.js');
 const { classifyComponentRole } = require('./product_meta.js');
 const { extractCanonicalAttributes } = require('./attribute_vectors.js');
 const { isRemovalTombstone } = require('./diff_catalog.js');
@@ -324,45 +325,48 @@ function parseCatalogSearchQuery(query, options = {}) {
   };
 }
 
-function _loadSearchableRowsForCatalog(cat) {
-  const rows = [];
-  const sources = [];
-  const loadJson = (filePath, defaultKind) => {
-    const source = { product: cat.id, kind: defaultKind, file: filePath || null, status: 'MISSING' };
-    sources.push(source);
-    if (!filePath) return;
-    try {
-      const bytes = fs.readFileSync(filePath);
-      const data = JSON.parse(bytes.toString('utf8'));
-      if (!Array.isArray(data?.entries) || data.entries.some(entry => !Array.isArray(entry?.skus) ||
-          entry.skus.some(row => !row || typeof row !== 'object' || Array.isArray(row)))) {
-        source.status = 'INVALID';
-        return;
-      }
-      source.status = 'READ';
-      source.sha256 = createHash('sha256').update(bytes).digest('hex');
-      source.capturedAt = data.metadata?.scrapeTimestamp || data.metadata?.scrapeDate || cat.scrapeDate || null;
-      for (const entry of data.entries) {
-        for (const skuRow of entry.skus) {
-          if (isRemovalTombstone(skuRow)) continue;
-          rows.push({
-            catalog: cat,
-            entry,
-            skuRow,
-            source,
-            sourceKind: defaultKind,
-            scrapeDate: data?.metadata?.scrapeDate || cat.scrapeDate || null
-          });
-        }
-      }
-    } catch (error) {
-      source.status = error.code === 'ENOENT' ? 'MISSING' : 'UNREADABLE';
-    }
-  };
-  loadJson(cat.catalogJsonPath, 'CATALOG');
-  const servicesPath = cat.servicesJsonPath || path.join(cat.catalogDir, `${cat.id}_Services.json`);
-  loadJson(servicesPath, 'SERVICES');
+function _isValidCatalogShape(data) {
+  return Array.isArray(data?.entries) && data.entries.every(entry => Array.isArray(entry?.skus) &&
+    entry.skus.every(row => row && typeof row === 'object' && !Array.isArray(row)));
+}
 
+function _appendCatalogRows(rows, cat, data, source, defaultKind) {
+  for (const entry of data.entries) {
+    for (const skuRow of entry.skus) {
+      if (isRemovalTombstone(skuRow)) continue;
+      rows.push({
+        catalog: cat,
+        entry,
+        skuRow,
+        source,
+        sourceKind: defaultKind,
+        scrapeDate: data?.metadata?.scrapeDate || cat.scrapeDate || null
+      });
+    }
+  }
+}
+
+function _loadCatalogJsonSource(cat, filePath, defaultKind, rows, sources) {
+  const source = { product: cat.id, kind: defaultKind, file: filePath || null, status: 'MISSING' };
+  sources.push(source);
+  if (!filePath) return;
+  try {
+    const bytes = fs.readFileSync(filePath);
+    const data = JSON.parse(bytes.toString('utf8'));
+    if (!_isValidCatalogShape(data)) {
+      source.status = 'INVALID';
+      return;
+    }
+    source.status = 'READ';
+    source.sha256 = createHash('sha256').update(bytes).digest('hex');
+    source.capturedAt = data.metadata?.scrapeTimestamp || data.metadata?.scrapeDate || cat.scrapeDate || null;
+    _appendCatalogRows(rows, cat, data, source, defaultKind);
+  } catch (error) {
+    source.status = error.code === 'ENOENT' ? 'MISSING' : 'UNREADABLE';
+  }
+}
+
+function _loadConditionalObservations(cat, sources) {
   const condPath = path.join(cat.catalogDir, 'raw_data', 'conditional_skus.json');
   const condMap = new Map();
   const conditionalSource = { product: cat.id, kind: 'CONDITIONAL', file: condPath, status: 'MISSING' };
@@ -383,6 +387,16 @@ function _loadSearchableRowsForCatalog(cat) {
   } catch (error) {
     conditionalSource.status = error.code === 'ENOENT' ? 'MISSING' : 'UNREADABLE';
   }
+  return condMap;
+}
+
+function _loadSearchableRowsForCatalog(cat) {
+  const rows = [];
+  const sources = [];
+  _loadCatalogJsonSource(cat, cat.catalogJsonPath, 'CATALOG', rows, sources);
+  const servicesPath = cat.servicesJsonPath || path.join(cat.catalogDir, `${cat.id}_Services.json`);
+  _loadCatalogJsonSource(cat, servicesPath, 'SERVICES', rows, sources);
+  const condMap = _loadConditionalObservations(cat, sources);
   return { rows, condMap, sources };
 }
 
@@ -604,18 +618,24 @@ function lookupCatalogSku(catalog, sku) {
       : primary.price };
 }
 
-function _evaluateRowCandidate(item, condMap, parsedQuery) {
+function _extractRowAvailabilityContext(item, baseSku, condMap) {
   const { catalog, entry, skuRow } = item;
-  const rawSku = String(skuRow['Product #'] || skuRow.sku || '').trim();
-  const baseSku = cleanBaseSKU(rawSku);
-  if (!baseSku || !isValidHpeSKU(baseSku)) return null;
-
   const desc = String(skuRow.Description || skuRow.description || '').trim();
   const componentRole = classifyComponentRole(`${entry.parentCategory || ''} ${entry.subCategory || ''}`, desc, null);
   const canonical = extractCanonicalAttributes({ sku: baseSku, description: desc, category: entry.parentCategory || '' }, entry);
   const cond = _applicableConditionalEntries(condMap.get(baseSku), skuRow, catalog);
   const availability = buildAvailabilityContract({ skuRow, conditionalEntry: cond, capturedAt: item.source.capturedAt });
   const rowType = classifyRowType(skuRow, { isBase: /^(?:base\s*)?chassis$/i.test(entry.parentCategory || '') && /variants|chassis/i.test(entry.subCategory || '') });
+  return { desc, componentRole, canonical, cond, availability, rowType };
+}
+
+function _evaluateRowCandidate(item, condMap, parsedQuery) {
+  const { catalog, entry, skuRow } = item;
+  const rawSku = String(skuRow['Product #'] || skuRow.sku || '').trim();
+  const baseSku = cleanBaseSKU(rawSku);
+  if (!baseSku || !isValidVendorSku(baseSku, catalog.vendor || null)) return null;
+
+  const { desc, componentRole, canonical, cond, availability, rowType } = _extractRowAvailabilityContext(item, baseSku, condMap);
 
   const candidate = {
     product: catalog.id,

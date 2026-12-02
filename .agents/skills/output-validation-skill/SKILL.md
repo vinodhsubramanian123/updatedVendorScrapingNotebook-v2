@@ -23,7 +23,7 @@ Every output, regardless of track, MUST pass these universal checks:
 |---|-----------|----------------|----------|-------------|
 | U1 | **Non-Empty Response** | Output contains ≥1 actionable recommendation, answer, or finding | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | U2 | **Server Model Identified** | Target server model/generation is explicitly stated in the output | 🟡 WARN | Programmatic (`bom_verifier.js`) |
-| U3 | **No Hallucinated SKUs** | Every part number mentioned passes `isValidHpeSKU()` and exists in certified `catalog.json` for the target chassis | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
+| U3 | **No Hallucinated SKUs** | Every part number mentioned passes `isValidVendorSku()` / `isValidHpeSKU()` and exists in certified `*_Catalog.json` for the target product | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | U4 | **Timestamp & Provenance** | Output includes execution timestamp and source attribution (which catalog version, which NLM notebook) | 🟡 WARN | Programmatic (`bom_verifier.js`) |
 | U5 | **Honest Uncertainty** | Any unresolvable gaps are explicitly flagged (never silently omitted or filled with guesses) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | U6 | **BOQ-scoped Conditional Discovery** | Investigate absent/conditional SKUs in exact live configuration; a catalog miss is not proof of incompatibility | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
@@ -93,7 +93,7 @@ When reviewing a server BOM with an availability alternative, verify that the co
 
 | # | Criterion | Validation Rule | Severity |
 |---|-----------|----------------|----------|
-| I1 | **Price Data Sourced from History** | Prices come from `price_history.json` or `catalog.json`, never fabricated (`INV-33`) | 🔴 BLOCK |
+| I1 | **Price Data Sourced from History** | Prices come from `price_history.json` or `*_Catalog.json`, never fabricated (`INV-33`) | 🔴 BLOCK |
 | I2 | **Date-Stamped Observations** | Each price point includes the observation date | 🟡 WARN |
 | I3 | **Replacement Suggestion for Obsolete** | If queried SKU is `OB`/`EOL`, suggest a current replacement SKU with price | 🟡 WARN |
 

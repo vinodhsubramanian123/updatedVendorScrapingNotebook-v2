@@ -323,15 +323,107 @@ async function _resolveLaunchPortAndReuse(requestedPort, options) {
   return { ready: false, launchPort: fallback.port, resolvedFromConflictPort: requestedPort, initialProbe: { alive: false, occupiedByNonCdp: false, statusCode: null } };
 }
 
+function _requestHttpJson(url, method = 'GET', timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (val) => {
+      if (!settled) { settled = true; resolve(val); }
+    };
+    try {
+      const req = http.request(url, { method }, (res) => {
+        let body = '';
+        res.on('data', chunk => { body += chunk; });
+        res.on('end', () => {
+          try {
+            finish({ ok: res.statusCode >= 200 && res.statusCode < 300, statusCode: res.statusCode, data: body ? JSON.parse(body) : null });
+          } catch {
+            finish({ ok: false, statusCode: res.statusCode, data: null });
+          }
+        });
+      });
+      req.on('error', () => finish({ ok: false, statusCode: null, data: null }));
+      req.setTimeout(timeoutMs, () => { req.destroy(); finish({ ok: false, statusCode: null, data: null }); });
+      req.end();
+    } catch {
+      finish({ ok: false, statusCode: null, data: null });
+    }
+  });
+}
+
+async function listCdpPageTargets(port = DEFAULT_CDP_PORT) {
+  const res = await _requestHttpJson(`http://127.0.0.1:${port}/json`, 'GET', 1500);
+  if (!res.ok || !Array.isArray(res.data)) return null;
+  return res.data.filter(t => t && t.type === 'page');
+}
+
+async function _waitForOpenedPageTarget(port, timeoutMs = 4000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 400));
+    const pages = await listCdpPageTargets(port);
+    if (Array.isArray(pages) && pages.length > 0) return pages;
+  }
+  return [];
+}
+
+async function openNewCdpTab(port, targetUrl, options = {}) {
+  const url = String(targetUrl || 'about:blank');
+  const putRes = await _requestHttpJson(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`, 'PUT', 2500);
+  if (putRes.ok && putRes.data) {
+    return { opened: true, method: 'cdp_put', target: putRes.data };
+  }
+  if (options.skipProcessFallback) {
+    return { opened: false, method: 'cdp_put_failed', statusCode: putRes.statusCode };
+  }
+  const useHeadless = Boolean(options.headless || process.env.OCA_HEADLESS_MODE === '1');
+  if (!fs.existsSync(PROFILE_DIR)) fs.mkdirSync(PROFILE_DIR, { recursive: true });
+  const chromeBin = findChromeExecutable();
+  _spawnDetachedChromeProcess(chromeBin, [
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${PROFILE_DIR}`,
+    '--remote-allow-origins=*',
+    '--no-first-run',
+    '--no-default-browser-check',
+    ...(useHeadless ? ['--headless=new', '--window-size=1920,1080'] : []),
+    url
+  ], useHeadless);
+  const pages = await _waitForOpenedPageTarget(port, 4000);
+  return { opened: pages.length > 0, method: 'chrome_window_spawn', openPageCount: pages.length };
+}
+
+async function _ensureVisibleTabIfNeeded(result, initialUrl, options) {
+  if (!result?.ok || !initialUrl) return result;
+  const activePort = result.port;
+  const pages = await listCdpPageTargets(activePort);
+  if (!Array.isArray(pages)) return result;
+  if (pages.length > 0 && options.ensurePortalTab !== true) {
+    return { ...result, openPageCount: pages.length };
+  }
+  if (pages.length > 0 && options.ensurePortalTab === true) {
+    const alreadyOpen = pages.some(t => (t.url || '').startsWith(initialUrl) || initialUrl.includes(t.url || '__none__'));
+    if (alreadyOpen) return { ...result, openPageCount: pages.length };
+  }
+  const tabRes = await openNewCdpTab(activePort, initialUrl, options);
+  const updatedPages = await listCdpPageTargets(activePort);
+  return {
+    ...result,
+    openedTab: Boolean(tabRes.opened),
+    openMethod: tabRes.method,
+    openPageCount: Array.isArray(updatedPages) ? updatedPages.length : (tabRes.openPageCount ?? pages.length)
+  };
+}
+
 /**
  * Ensure Chrome is running with remote debugging on specified port.
  * @param {number} port - Remote debugging port (default 9222)
  * @param {string} initialUrl - Initial URL to load (default Partner Portal)
- * @returns {Promise<{ ok: boolean, wasLaunched: boolean, port: number, occupiedByNonCdp?: boolean, statusCode?: number|null, error?: string, resolvedFromConflictPort?: number }>}
+ * @returns {Promise<{ ok: boolean, wasLaunched: boolean, port: number, occupiedByNonCdp?: boolean, statusCode?: number|null, error?: string, resolvedFromConflictPort?: number, openedTab?: boolean, openPageCount?: number }>}
  */
 async function ensureChromeBrowserRunning(port = DEFAULT_CDP_PORT, initialUrl = 'https://partner.hpe.com/web/prp', options = {}) {
   const resolution = await _resolveLaunchPortAndReuse(port, options);
-  if (resolution.ready) return resolution.result;
+  if (resolution.ready) {
+    return _ensureVisibleTabIfNeeded(resolution.result, initialUrl, options);
+  }
 
   const { launchPort, resolvedFromConflictPort, initialProbe } = resolution;
   const useHeadless = Boolean(options.headless || process.env.OCA_HEADLESS_MODE === '1' || process.argv.includes('--headless'));
@@ -445,6 +537,8 @@ module.exports = {
   resolveAvailableFallbackCdpPort,
   findPlaywrightChromiumExecutable,
   findChromeExecutable,
+  listCdpPageTargets,
+  openNewCdpTab,
   ensureChromeBrowserRunning,
   launchPlaywrightChromium,
   PROFILE_DIR

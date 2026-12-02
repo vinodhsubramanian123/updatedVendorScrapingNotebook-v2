@@ -218,7 +218,10 @@ function _isServiceSku(desc) {
 }
 
 function _resolveProfileMappings(profile) {
-  const profileMappings = profile && profile.component_mapping ? profile.component_mapping : {};
+  const profileMappings = profile && profile.component_mapping ? profile.component_mapping : null;
+  if (!profileMappings || Object.keys(profileMappings).length === 0) {
+    return DEFAULT_ROLE_MAPPINGS;
+  }
   const knownRoles = new Set(DEFAULT_ROLE_MAPPINGS.map(({ role }) => role));
   const mappings = DEFAULT_ROLE_MAPPINGS.map(({ role, keywords }) => ({
     role,

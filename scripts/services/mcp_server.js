@@ -611,13 +611,24 @@ function _readReceiptsAndNotebookStatus(catalogDir, productId, notebookConfig) {
   return { verificationReceipt, captureReceipt, notebookSyncStatus, nlmSyncConfirmed };
 }
 
+function _resolveDynamicProductVendor(productId, nbEntry, cat = null) {
+  if (nbEntry?.vendor) return nbEntry.vendor;
+  if (cat?.vendor) return cat.vendor;
+  try {
+    const { resolveManifestForKey } = require('../lib/rules/product_manifest_loader.js');
+    const manifest = resolveManifestForKey(productId);
+    if (manifest?.vendor) return manifest.vendor;
+  } catch (_) {}
+  return null;
+}
+
 function _inspectSingleCatalogDeltas(cat, includeUnchanged, notebookConfig, portalMods) {
   const productId = cat.id;
   const nbEntry = notebookConfig?.notebooks?.[productId] || null;
   const { router, scope } = portalMods;
   const rawPillar = nbEntry?.pillar || scope.inferPillar(nbEntry?.family || cat.family, productId);
   const pillar = router.normalizeSolutionPillar(rawPillar, 'Server');
-  const vendor = nbEntry?.vendor || 'HPE';
+  const vendor = _resolveDynamicProductVendor(productId, nbEntry, cat);
   const rows = _collectCatalogSkuRows(cat.catalogDir, cat.catalogJsonPath);
   const diffCounts = _tallyDiffCounts(rows);
   const modifiedSkus = rows.filter(r => r.diffStatus !== 'UNCHANGED');
@@ -852,7 +863,7 @@ function _buildSingleProductSyncReadiness(productId, nbEntry, catalogs, portalMo
   const receipts = _readReceiptsAndNotebookStatus(matchedCat?.catalogDir || null, productId, { notebooks: { [productId]: nbEntry } });
   return {
     product: productId,
-    vendor: entry.vendor || 'HPE',
+    vendor: _resolveDynamicProductVendor(productId, entry),
     pillar,
     family: entry.family || null,
     gen: entry.gen || null,
@@ -880,7 +891,8 @@ function _collectMatchingProductsForReadiness(args, notebookConfig, catalogs, po
   }
   const results = [];
   for (const [productId, nbEntry] of Object.entries(notebooks)) {
-    const entryVendor = String(nbEntry?.vendor || 'HPE').toLowerCase();
+    const resolvedVendor = _resolveDynamicProductVendor(productId, nbEntry);
+    const entryVendor = String(resolvedVendor || '').toLowerCase();
     const entryPillar = router.normalizeSolutionPillar(nbEntry?.pillar || scope.inferPillar(nbEntry?.family, productId), 'Server');
     if (targetVendor && entryVendor !== targetVendor) continue;
     if (targetPillar && entryPillar !== targetPillar) continue;

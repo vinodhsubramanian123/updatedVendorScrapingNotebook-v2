@@ -71,8 +71,8 @@ HALT-EPI3: If a test suite reports 0 assertions or 0 discovered suites (INV-129)
 # 1. Fast smoke test suite
 npm run test:smoke
 
-# 2. Universal cyclomatic complexity audit (CC <= 30 ceiling)
-node scripts/maintenance/analyze_complexity.js
+# 2. Universal cyclomatic complexity & 3D ratchet audit (CC <= 20, LOC <= 80, Nest <= 4; legacy ceiling <= 30)
+node scripts/maintenance/analyze_complexity.js --fail-on-breach --max-cc=20 --max-loc=80 --max-nesting=4 --ratchet
 
 # 3. Static circular dependency analysis (clean DAG)
 node scripts/maintenance/analyze_circular_deps.js

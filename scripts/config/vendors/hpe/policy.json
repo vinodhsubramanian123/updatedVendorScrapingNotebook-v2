@@ -13,6 +13,14 @@
     "rulesEngine": "CLIC WebLogic"
   },
   "domains": ["server", "storage", "networking", "archive"],
+  "portalConfig": {
+    "portalHomeUrl": "https://partner.hpe.com/group/prp",
+    "configuratorUrlPatterns": ["oca.ext.hpe.com", "oca.hpe.com"],
+    "loginUrlPatterns": ["partner.hpe.com", "login.hpe.com"],
+    "staleSessionPatterns": ["OCAInternalLogin", "/logout", "login_error", "session_expired"],
+    "solutionRootPatterns": ["extended_overview_components", "alletra_5000_wizard"],
+    "automationSupport": "FULL"
+  },
   "evidenceLimits": [
     "QuickSpecs citations provide document evidence, not live ordering availability.",
     "CLIC WebLogic portal verification is required for final vendor acceptance receipt."

@@ -1,68 +1,68 @@
 {
   "schemaVersion": "1.0.0",
   "product": "DL380_Gen12",
-  "generatedAt": "2026-11-22T02:57:00.331Z",
-  "rejectedCount": 20,
+  "generatedAt": "2026-11-29T15:03:57.409Z",
+  "rejectedCount": 19,
   "rows": [
     {
       "tableIndex": 2,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Smart Chassis"
       ]
     },
     {
       "tableIndex": 3,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Define connection for x4 Cage\n If no selection is made here it will default to Controller x2"
       ]
     },
     {
       "tableIndex": 4,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Ambient Temperature"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HDD Blank Kit"
       ]
     },
     {
       "tableIndex": 13,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Riser Cards"
       ]
     },
     {
       "tableIndex": 17,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
       ]
     },
     {
       "tableIndex": 19,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Complete Software"
       ]
     },
     {
       "tableIndex": 24,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "SGI Software"
       ]
     },
     {
       "tableIndex": 137,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD46,095.00",
@@ -82,7 +82,63 @@
       ]
     },
     {
-      "tableIndex": 158,
+      "tableIndex": 159,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Smart Chassis"
+      ]
+    },
+    {
+      "tableIndex": 160,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Define connection for x4 Cage\n                \n \n\n\t\t   \n         \n\t    \n         \n\n\n\n\n\n\t\n\t\n\t\t\t\t\n\t\t\t\n\n \n\t\n\n\n\t\n\t\n    \n\tIf no selection is made here it will default to Controller x2"
+      ]
+    },
+    {
+      "tableIndex": 161,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Ambient Temperature"
+      ]
+    },
+    {
+      "tableIndex": 163,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "HDD Blank Kit"
+      ]
+    },
+    {
+      "tableIndex": 170,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Riser Cards"
+      ]
+    },
+    {
+      "tableIndex": 174,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Private Cloud Business Edition"
+      ]
+    },
+    {
+      "tableIndex": 176,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "HPE Complete Software"
+      ]
+    },
+    {
+      "tableIndex": 181,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "SGI Software"
+      ]
+    },
+    {
+      "tableIndex": 230,
       "reason": "NO_VALID_HEADER_OR_SKU",
       "sampleCells": [
         "",
@@ -90,72 +146,6 @@
         "Reactive support",
         "Install",
         "Device specific services"
-      ]
-    },
-    {
-      "tableIndex": 159,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Hardware",
-        "USD46,095.00",
-        "Support",
-        "USD19,306.00"
-      ]
-    },
-    {
-      "tableIndex": 179,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Smart Chassis"
-      ]
-    },
-    {
-      "tableIndex": 180,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Define connection for x4 Cage\n If no selection is made here it will default to Controller x2"
-      ]
-    },
-    {
-      "tableIndex": 181,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Ambient Temperature"
-      ]
-    },
-    {
-      "tableIndex": 183,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "HDD Blank Kit"
-      ]
-    },
-    {
-      "tableIndex": 190,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Riser Cards"
-      ]
-    },
-    {
-      "tableIndex": 194,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "Private Cloud Business Edition"
-      ]
-    },
-    {
-      "tableIndex": 196,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "HPE Complete Software"
-      ]
-    },
-    {
-      "tableIndex": 201,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "SGI Software"
       ]
     }
   ]

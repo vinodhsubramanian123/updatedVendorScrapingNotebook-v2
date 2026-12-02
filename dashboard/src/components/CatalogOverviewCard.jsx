@@ -38,13 +38,13 @@ function isEntryBaseCategory(entry) {
 
 function parseCatalogSkuRawPrice(sku) {
   for (const key of ['Unit Price (USD)', 'Price (USD)', 'List Price (USD)', 'List Price', 'Price', 'listPriceFormatted', 'listPrice']) {
-    if (sku[key]) return sku[key];
+    if (sku[key] !== undefined && sku[key] !== null && sku[key] !== '') return sku[key];
   }
-  return '0';
+  return null;
 }
 
 function matchesBaseVariantDesc(descLower, parentLower, priceNum) {
-  if (priceNum > 0) return true;
+  if (Number.isFinite(priceNum) && priceNum > 0) return true;
   if (parentLower.includes('chassis') || parentLower.includes('base')) return true;
   return BASE_DESC_KEYWORDS.some(kw => descLower.includes(kw));
 }
@@ -62,25 +62,26 @@ function extractBaseVariants(entries) {
       if (!skuId || seenSkus.has(skuId)) return;
 
       const rawPrice = parseCatalogSkuRawPrice(sku);
-      const priceNum = typeof rawPrice === 'number' ? rawPrice : parseFloat(String(rawPrice).replace(/[$,]/g, '')) || 0;
+      const parsed = rawPrice === null ? NaN : (typeof rawPrice === 'number' ? rawPrice : parseFloat(String(rawPrice).replace(/[$,]/g, '')));
+      const priceNum = Number.isFinite(parsed) && parsed > 0 ? parsed : null;
       const desc = sku.Description || sku.description || '';
 
       if (matchesBaseVariantDesc(desc.toLowerCase(), parentLower, priceNum)) {
         seenSkus.add(skuId);
-        const formattedPrice = priceNum > 0
+        const formattedPrice = priceNum !== null
           ? `$${priceNum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-          : (sku.listPriceFormatted || '$1,850.00');
+          : (sku.listPriceFormatted || 'Unpriced');
         baseVariants.push({
           sku: skuId,
           desc,
           price: formattedPrice,
-          priceNum: priceNum || 1850
+          priceNum
         });
       }
     });
   });
 
-  baseVariants.sort((a, b) => a.priceNum - b.priceNum);
+  baseVariants.sort((a, b) => (a.priceNum ?? Infinity) - (b.priceNum ?? Infinity));
   return baseVariants;
 }
 

@@ -606,6 +606,26 @@ test('CDP Navigator Resilience Test Suite', async (t) => {
 
     const authed = cdp.classifyCdpPages([{ type: 'page', title: 'External OCA | Hewlett Packard Enterprise', url: 'https://oca.ext.hpe.com/oca/OCAInternalLogin' }]);
     assert.strictEqual(authed.status, 'READY');
+    assert.strictEqual(authed.vendor, 'HPE');
+
+    const zeroTabs = cdp.classifyCdpPages([]);
+    assert.strictEqual(zeroTabs.status, 'NAVIGATING');
+    assert.strictEqual(zeroTabs.noOpenTabs, true);
+    assert.strictEqual(zeroTabs.openPageCount, 0);
+
+    const dellReady = cdp.classifyCdpPages([{ type: 'page', title: 'Dell Premier OSC', url: 'https://premier.dell.com/configurator' }]);
+    assert.strictEqual(dellReady.status, 'READY');
+    assert.strictEqual(dellReady.vendor, 'DELL');
+    assert.strictEqual(dellReady.url, 'https://premier.dell.com/configurator');
+
+    const ciscoReady = cdp.classifyCdpPages([{ type: 'page', title: 'Cisco CCW', url: 'https://apps.cisco.com/Commerce/estimate' }]);
+    assert.strictEqual(ciscoReady.status, 'READY');
+    assert.strictEqual(ciscoReady.vendor, 'CISCO');
+
+    const nonPortal = cdp.classifyCdpPages([{ type: 'page', title: 'Example', url: 'https://example.com/' }]);
+    assert.strictEqual(nonPortal.status, 'NAVIGATING');
+    assert.strictEqual(nonPortal.noOpenTabs, false);
+    assert.strictEqual(nonPortal.activeTabUrl, 'https://example.com/');
   });
 });
 

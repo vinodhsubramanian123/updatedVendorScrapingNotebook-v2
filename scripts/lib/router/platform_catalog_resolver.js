@@ -209,6 +209,9 @@ function _loadCatalogDataSafe(catalogJsonPath) {
 
 function _resolvePresalesCatalog(queryText, target, catalogs, preferNamedProduct) {
   let matchedProducts = catalogDiscovery.matchAlletraMpProducts(queryText);
+  const explicitTargetCatalog = target
+    ? catalogs.find(c => c.id.toLowerCase() === target || c.chassis?.toLowerCase() === target)
+    : null;
   if (!matchedProducts.length && preferNamedProduct) {
     const { resolveCatalogQueryScope } = require('../catalog/catalog_query_engine.js');
     const scope = resolveCatalogQueryScope(queryText, catalogs);
@@ -225,6 +228,9 @@ function _resolvePresalesCatalog(queryText, target, catalogs, preferNamedProduct
     }
     matchedProducts = scope.products;
   }
+  if (matchedProducts.length > 1 && explicitTargetCatalog && matchedProducts.includes(explicitTargetCatalog.id)) {
+    matchedProducts = [explicitTargetCatalog.id];
+  }
   if (matchedProducts.length > 1) {
     return {
       earlyReturn: {
@@ -236,8 +242,9 @@ function _resolvePresalesCatalog(queryText, target, catalogs, preferNamedProduct
     };
   }
   const product = matchedProducts[0];
-  const matchedCatalog = catalogs.find(c => product ? c.id === product :
-    target && (c.id.toLowerCase() === target || c.chassis?.toLowerCase() === target));
+  const matchedCatalog = product
+    ? catalogs.find(c => c.id === product)
+    : explicitTargetCatalog;
   if (product && !matchedCatalog) {
     return {
       earlyReturn: {
@@ -248,7 +255,7 @@ function _resolvePresalesCatalog(queryText, target, catalogs, preferNamedProduct
       }
     };
   }
-  return { matchedCatalog, explicitProduct: Boolean(product) };
+  return { matchedCatalog, explicitProduct: Boolean(product || explicitTargetCatalog) };
 }
 
 function _auditCatalogHealth(catalogData) {

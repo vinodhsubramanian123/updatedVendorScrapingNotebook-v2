@@ -15,6 +15,14 @@
     "fleetMgmtTerm": "iMaster NCE / FusionDirector"
   },
   "domains": ["server", "storage", "networking"],
+  "portalConfig": {
+    "portalHomeUrl": "https://e.huawei.com/en/partner",
+    "configuratorUrlPatterns": ["unistar.huawei.com", "sct.huawei.com"],
+    "loginUrlPatterns": ["uniportal.huawei.com"],
+    "staleSessionPatterns": ["/logout", "session_expired"],
+    "solutionRootPatterns": ["sct", "unistar"],
+    "automationSupport": "ASSISTED_DOM"
+  },
   "evidenceLimits": [
     "Huawei technical datasheets and SCT exports provide specification evidence, not live HPE CLIC acceptance.",
     "Live Huawei partner portal scraping requires authenticated SCT/UniSTAR session."

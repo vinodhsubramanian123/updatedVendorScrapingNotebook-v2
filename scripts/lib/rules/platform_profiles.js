@@ -149,8 +149,8 @@ const PLATFORM_PROFILES = {
     enablementKits: {
       secondaryRiser: { sku: 'P76453-B21', description: 'HPE ProLiant DL380 Gen12 2U x16/x16 Secondary Riser Kit' },
       ocp2Networking: { sku: 'P72203-B21', description: 'HPE ProLiant DL380 Gen12 OCP2 Slot Enablement Cable Kit' },
-      fanKit: { sku: 'P74780-B21', description: 'HPE ProLiant DL380 Gen12 High Performance Fan Kit', fansPerKit: 6 },
-      heatsinkKit: { sku: 'P48818-B21', description: 'HPE ProLiant DL380 Gen12 High Performance Heat Sink Kit', minSockets: 2 },
+      fanKit: { sku: 'P48820-B21', description: 'HPE ProLiant DL380/DL560 Gen11 2U High Performance Fan Kit', fansPerKit: 6 },
+      heatsinkKit: { sku: 'P74792-B21', description: 'HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit', minSockets: 2 },
       driveCage8SffTriMode: { sku: 'P75741-B21', description: 'HPE ProLiant DL380 Gen12 8SFF Tri-Mode Drive Cage Kit' },
       railKit: { sku: 'P52341-B21', description: 'HPE ProLiant DL3XX Gen12 Easy Install Rail 3 Kit' }
     },
@@ -244,9 +244,9 @@ const PLATFORM_PROFILES = {
       storageControllerCable: { sku: 'P76700-B21', description: 'HPE ProLiant Compute DL380a Gen12 NVMe to Tri-Mode PCIe FIO Cable Kit' },
       storageBattery: { sku: 'P01367-B21', description: 'HPE 96W Smart Storage Lithium-ion Battery with 260mm Cable Kit' },
       defaultStorageController: { sku: 'P76458-B21', description: 'HPE MR408i-o Gen12 Storage Controller' },
-      fanKit: { sku: 'P74780-B21', description: 'HPE ProLiant DL380 Gen12 High Performance Fan Kit', fansPerKit: 6 },
-      heatsinkKit: { sku: 'P48818-B21', description: 'HPE ProLiant DL380 Gen12 High Performance Heat Sink Kit', minSockets: 2 },
-      railKit: { sku: 'P52341-B21', description: 'HPE ProLiant DL3XX Gen12 Easy Install Rail 3 Kit' }
+      fanKit: { sku: 'P79656-B21', description: 'HPE ProLiant Compute DL380a Gen12 Front Chassis Fan Module Kit', fansPerKit: 6 },
+      heatsinkKit: { sku: 'P74792-B21', description: 'HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit', minSockets: 2 },
+      railKit: { sku: 'P69770-B21', description: 'HPE ProLiant Compute DL380a Gen12 Ball Bearing Rail Kit' }
     },
     defaultSupportPolicy: {
       hardwareSupportSku: 'HU4B2A30C4V',
@@ -519,7 +519,7 @@ const PLATFORM_PROFILES = {
 function _mergeSubSection(manifestSection, staticSection) {
   if (!manifestSection) return staticSection;
   if (!staticSection) return manifestSection;
-  return { ...manifestSection, ...staticSection };
+  return { ...staticSection, ...manifestSection };
 }
 
 function _mergeProfileWithManifest(manifest, staticProfile) {

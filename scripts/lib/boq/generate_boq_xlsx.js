@@ -217,14 +217,14 @@ function _createSkusSheet(wb, skus, sheetName, emptyMessage, evalResults, header
   const diagSuffix = diagLabel ? ` ${diagLabel}` : '';
 
   skus.forEach(s => {
-    const uPrice = s.unitPriceUsd || 0;
+    const uPrice = typeof s.unitPriceUsd === 'number' && Number.isFinite(s.unitPriceUsd) ? s.unitPriceUsd : null;
     const totalQty = outputQuantities(s, serverCount).totalQty;
-    const isPriceKnown = uPrice > 0 || s.isConfirmedZeroPrice === true;
+    const isPriceKnown = uPrice !== null && (uPrice > 0 || s.isConfirmedZeroPrice === true);
     data.push([
       s.sku, totalQty, s.description || '', s.category || 'Standard',
       isPriceKnown ? uPrice : 'UNRESOLVED',
       isPriceKnown ? { t: 'n', f: `B${rowNum}*E${rowNum}`, v: totalQty * uPrice } : 'UNRESOLVED',
-      _determinePricingRole(s, uPrice) + diagSuffix
+      _determinePricingRole(s, uPrice ?? 0) + diagSuffix
     ]);
     rowNum++;
   });
@@ -318,24 +318,36 @@ function _normalizeClusterList(clusters, options = {}) {
   return [{ name: 'Default_Cluster', multiplier: 1, items: [] }];
 }
 
+function _resolveObservedPortalUnitPrice(it) {
+  const rawPrice = it.unitPriceUsd ?? it.price ?? it.unitPrice;
+  if (rawPrice === null || rawPrice === undefined || rawPrice === '') return { unitPrice: null, isPriceKnown: false };
+  const parsed = Number(rawPrice);
+  const isPriceKnown = Number.isFinite(parsed) && (parsed > 0 || it.isConfirmedZeroPrice === true);
+  return { unitPrice: isPriceKnown ? parsed : null, isPriceKnown };
+}
+
 function _formatPortalItemRow(it, mult, cluster) {
   const { perNodeQty: perServerQty, nodeMult: nodeMultiplier } = outputQuantities(it, mult);
-  const unitPrice = it.unitPriceUsd || it.price || it.unitPrice || 0;
-  const ext = perServerQty * nodeMultiplier * unitPrice;
+  const { unitPrice, isPriceKnown } = _resolveObservedPortalUnitPrice(it);
+  const ext = isPriceKnown ? perServerQty * nodeMultiplier * unitPrice : 0;
 
   const statusBase = it.portalStatus || it.clicStatus || (receiptMatches(cluster.portalReceipt, cluster) ? `CLIC ACCEPTED — ${cluster.portalReceipt.capturedAt}` : 'Ready for Portal Upload');
-  const portalStatus = statusBase + (it.priceKnown === false || (unitPrice === 0 && it.isConfirmedZeroPrice !== true) ? '; PRICE UNAVAILABLE / UNCONFIRMED' : '');
+  const portalStatus = statusBase + (it.priceKnown === false || !isPriceKnown ? '; PRICE UNAVAILABLE / UNCONFIRMED' : '');
 
   const row = [
     it.sku || it['Product #'] || '',
     perServerQty,
     nodeMultiplier,
     it.description || it.desc || '',
-    unitPrice > 0 || it.isConfirmedZeroPrice === true ? unitPrice : 'UNRESOLVED',
-    unitPrice > 0 || it.isConfirmedZeroPrice === true ? ext : 'UNRESOLVED',
+    isPriceKnown ? unitPrice : 'UNRESOLVED',
+    isPriceKnown ? ext : 'UNRESOLVED',
     portalStatus
   ];
   return { row, ext };
+}
+
+function _hasClusterIncompletePrices(items) {
+  return items.some(item => !_resolveObservedPortalUnitPrice(item).isPriceKnown);
 }
 
 function _buildPortalRowsForClusters(clusterList, options = {}) {
@@ -367,10 +379,7 @@ function _buildPortalRowsForClusters(clusterList, options = {}) {
     });
 
     grandTotal += configSubtotal;
-    const hasIncompletePrices = items.some(item => {
-      const p = item.unitPriceUsd || item.price || item.unitPrice || 0;
-      return !(p > 0) && !item.isConfirmedZeroPrice;
-    });
+    const hasIncompletePrices = _hasClusterIncompletePrices(items);
     portalData.push(['', '', `CONFIG #${cIdx + 1} SUBTOTAL:${hasIncompletePrices ? ' (KNOWN-PRICE INCOMPLETE)' : ''}`, '', '', configSubtotal, `${diagTag}${mult} Nodes Ready for Portal Feed`]);
   });
 

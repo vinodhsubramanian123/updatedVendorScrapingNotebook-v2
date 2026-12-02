@@ -63,8 +63,8 @@ function isValidHpeSKU(skuStr) {
     const [pfx, sfx] = parts;
     // Reject foreign switch models like 93180YC or C93180
     if (/^[0-9]+[A-Z]{2,}$/i.test(pfx)) return false;
-    // Standard HPE hyphenated hardware suffixes: -B21, -F21, -K21, -H21, -B22, -B23, -B19, -0D1, -001, -AA1, -AB1, -291, -371, -D63, -KD3, -B##, -###, -[A-Z]##
-    if (!/^(B2[1-9]|F2[1-9]|K2[1-9]|H2[1-9]|B19|0D1|001|AA1|AB1|291|371|D63|KD3|B[0-9]{2}|[0-9]{3}|[A-Z][0-9]{2})$/i.test(sfx)) return false;
+    // Standard HPE hyphenated hardware suffixes: -B21, -F21, -K21, -H21, -B22, -B23, -B19, -0D1, -001, -AA#, -AB#, -291, -371, -D63, -KD3, -B##, -###, -[A-Z]##
+    if (!/^(B2[1-9]|F2[1-9]|K2[1-9]|H2[1-9]|B19|0D1|001|AA[0-9]|AB[0-9]|291|371|D63|KD3|B[0-9]{2}|[0-9]{3}|[A-Z][0-9]{2})$/i.test(sfx)) return false;
   }
 
   // For bare 6-character matches (no hyphen), enforce standard HPE 6-char hardware SKU structure or Service SKU

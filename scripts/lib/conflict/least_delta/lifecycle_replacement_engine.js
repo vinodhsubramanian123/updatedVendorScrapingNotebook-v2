@@ -13,6 +13,7 @@ const { analyzeRetirementDate } = require('../../catalog/lifecycle.js');
 const logger = require('../../system/pipeline_logger.js');
 
 const REPLACEMENT_CATEGORY_RULES = [
+  ['CHASSIS', /\b(?:configure-to-order|cto\s+server|cto\s+chassis|base\s+chassis|cto)\b/i, /\b(?:cable|rail|bezel|kit|fio|enablement|license|operating\s*system|memory|rdimm|lrdimm|mrdimm|ssd|hdd|drive|controller|raid)\b/i],
   ['GPU', /\b(?:nvidia|gpu|h100|h200|l40s?|l4|a100|a40|b100|b200|rtx\s*\d+|accelerator)\b/i, /\b(?:enablement|cable|trigger)\b/i],
   ['FC_HBA', /\b(?:fibre\s*channel|fc\s+hba|sn1[67]\d{2}|qlogic|emulex|host\s*bus\s*adapter)\b/i, /\b(?:transceiver|cable)\b/i],
   ['CONTROLLER', /\b(?:storage\s*controller|raid|tri-mode|mr\d{3}i|sr\d{3}i|smart\s*array)\b/i, /\b(?:cable|battery|capacitor|enablement)\b/i],
@@ -141,66 +142,81 @@ function _scoreBudgetProximity(histPrice, candidatePrice) {
   return 0;
 }
 
-function _scoreCpuAndMemoryParity(origAttrs, cAttrs) {
+function _scoreCpuParity(o, c) {
   let score = 0;
-  if (origAttrs.componentCategory === 'CPU') {
-    if (origAttrs.cores > 0 && cAttrs.cores > 0) {
-      if (cAttrs.cores < origAttrs.cores) return -1;
-      score += origAttrs.cores === cAttrs.cores ? 120 : Math.max(40, 100 - Math.abs(cAttrs.cores - origAttrs.cores) * 3);
-    }
-    if (origAttrs.freqGhz > 0 && cAttrs.freqGhz > 0) {
-      score += cAttrs.freqGhz >= origAttrs.freqGhz ? 40 : Math.max(0, 25 - (origAttrs.freqGhz - cAttrs.freqGhz) * 30);
-    }
-    if (origAttrs.isXeon6 === cAttrs.isXeon6) score += 40;
-    if (origAttrs.tdpWatts > 0 && cAttrs.tdpWatts > 0 && cAttrs.tdpWatts <= origAttrs.tdpWatts + 25) score += 20;
-    return score;
+  if (o.cores > 0 && c.cores > 0) {
+    if (c.cores < o.cores) return -1;
+    score += o.cores === c.cores ? 120 : Math.max(40, 100 - Math.abs(c.cores - o.cores) * 3);
   }
-  if (origAttrs.componentCategory === 'MEMORY') {
-    if (origAttrs.ddrGen && cAttrs.ddrGen && origAttrs.ddrGen !== cAttrs.ddrGen) return -1;
-    if (origAttrs.memGb > 0 && cAttrs.memGb > 0) {
-      if (origAttrs.memGb !== cAttrs.memGb) return -1;
-      score += 120;
-    }
-    if (origAttrs.dimmType && cAttrs.dimmType && origAttrs.dimmType === cAttrs.dimmType) score += 50;
-    if (origAttrs.mts > 0 && cAttrs.mts > 0) {
-      score += cAttrs.mts >= origAttrs.mts ? (cAttrs.mts === origAttrs.mts ? 50 : 35) : 0;
-    }
-    if (origAttrs.rankWidth && cAttrs.rankWidth && origAttrs.rankWidth === cAttrs.rankWidth) score += 25;
+  if (o.freqGhz > 0 && c.freqGhz > 0) {
+    score += c.freqGhz >= o.freqGhz ? 40 : Math.max(0, 25 - (o.freqGhz - c.freqGhz) * 30);
   }
+  if (o.isXeon6 === c.isXeon6) score += 40;
+  if (o.tdpWatts > 0 && c.tdpWatts > 0 && c.tdpWatts <= o.tdpWatts + 25) score += 20;
   return score;
 }
 
-function _scoreGpuNetworkPsuParity(origAttrs, cAttrs) {
+function _scoreMemoryParity(o, c) {
   let score = 0;
-  if (origAttrs.componentCategory === 'GPU') {
-    if (origAttrs.gpuSeries && cAttrs.gpuSeries && origAttrs.gpuSeries === cAttrs.gpuSeries) score += 120;
-    if (origAttrs.vramGb > 0 && cAttrs.vramGb > 0) {
-      if (cAttrs.vramGb < origAttrs.vramGb) return -1;
-      score += origAttrs.vramGb === cAttrs.vramGb ? 80 : 40;
-    }
-    if (origAttrs.isNvlink === cAttrs.isNvlink) score += 30;
-    return score;
+  if (o.ddrGen && c.ddrGen && o.ddrGen !== c.ddrGen) return -1;
+  if (o.memGb > 0 && c.memGb > 0) {
+    if (o.memGb !== c.memGb) return -1;
+    score += 120;
   }
-  if (origAttrs.componentCategory === 'NETWORK') {
-    if (origAttrs.speedGbps > 0 && cAttrs.speedGbps > 0) {
-      if (cAttrs.speedGbps < origAttrs.speedGbps) return -1;
-      score += origAttrs.speedGbps === cAttrs.speedGbps ? 90 : 45;
-    }
-    if (origAttrs.portCount > 0 && cAttrs.portCount > 0 && cAttrs.portCount >= origAttrs.portCount) {
-      score += origAttrs.portCount === cAttrs.portCount ? 45 : 20;
-    }
-    if (origAttrs.isOcp === cAttrs.isOcp) score += 35;
-    return score;
+  if (o.dimmType && c.dimmType && o.dimmType === c.dimmType) score += 50;
+  if (o.mts > 0 && c.mts > 0) {
+    score += c.mts >= o.mts ? (c.mts === o.mts ? 50 : 35) : 0;
   }
-  if (origAttrs.componentCategory === 'PSU') {
-    if (Boolean(origAttrs.isDcPsu) !== Boolean(cAttrs.isDcPsu)) return -1;
-    if (origAttrs.psuWatts > 0 && cAttrs.psuWatts > 0) {
-      if (cAttrs.psuWatts < origAttrs.psuWatts) return -1;
-      score += origAttrs.psuWatts === cAttrs.psuWatts ? 100 : 50;
-    }
-    if (origAttrs.efficiency && cAttrs.efficiency && origAttrs.efficiency === cAttrs.efficiency) score += 40;
-  }
+  if (o.rankWidth && c.rankWidth && o.rankWidth === c.rankWidth) score += 25;
   return score;
+}
+
+function _scoreCpuAndMemoryParity(origAttrs, cAttrs) {
+  if (origAttrs.componentCategory === 'CPU') return _scoreCpuParity(origAttrs, cAttrs);
+  if (origAttrs.componentCategory === 'MEMORY') return _scoreMemoryParity(origAttrs, cAttrs);
+  return 0;
+}
+
+function _scoreGpuParity(o, c) {
+  let score = 0;
+  if (o.gpuSeries && c.gpuSeries && o.gpuSeries === c.gpuSeries) score += 120;
+  if (o.vramGb > 0 && c.vramGb > 0) {
+    if (c.vramGb < o.vramGb) return -1;
+    score += o.vramGb === c.vramGb ? 80 : 40;
+  }
+  if (o.isNvlink === c.isNvlink) score += 30;
+  return score;
+}
+
+function _scoreNetworkParity(o, c) {
+  let score = 0;
+  if (o.speedGbps > 0 && c.speedGbps > 0) {
+    if (c.speedGbps < o.speedGbps) return -1;
+    score += o.speedGbps === c.speedGbps ? 90 : 45;
+  }
+  if (o.portCount > 0 && c.portCount > 0 && c.portCount >= o.portCount) {
+    score += o.portCount === c.portCount ? 45 : 20;
+  }
+  if (o.isOcp === c.isOcp) score += 35;
+  return score;
+}
+
+function _scorePsuParity(o, c) {
+  let score = 0;
+  if (Boolean(o.isDcPsu) !== Boolean(c.isDcPsu)) return -1;
+  if (o.psuWatts > 0 && c.psuWatts > 0) {
+    if (c.psuWatts < o.psuWatts) return -1;
+    score += o.psuWatts === c.psuWatts ? 100 : 50;
+  }
+  if (o.efficiency && c.efficiency && o.efficiency === c.efficiency) score += 40;
+  return score;
+}
+
+const GPU_NET_PSU_SCORERS = { GPU: _scoreGpuParity, NETWORK: _scoreNetworkParity, PSU: _scorePsuParity };
+
+function _scoreGpuNetworkPsuParity(origAttrs, cAttrs) {
+  const scorer = GPU_NET_PSU_SCORERS[origAttrs.componentCategory];
+  return scorer ? scorer(origAttrs, cAttrs) : 0;
 }
 
 function _scoreFcHbaParity(origDesc, candDesc, origAttrs, cAttrs) {
@@ -242,31 +258,31 @@ function _scoreStorageControllerParity(origDesc, candDesc) {
   return score;
 }
 
-function scoreActiveReplacementCandidate(candidate, origAttrs, histPrice = 0, origDesc = '') {
-  const cAttrs = extractDriveOrComponentAttrs(candidate.description, candidate.sku);
-  if (origAttrs.componentCategory !== 'UNKNOWN' && cAttrs.componentCategory !== origAttrs.componentCategory) return -1;
+function _isReplacementCategoryIncompatible(origAttrs, cAttrs) {
+  if (origAttrs.componentCategory === 'CHASSIS' || cAttrs.componentCategory === 'CHASSIS') return true;
+  return origAttrs.componentCategory !== cAttrs.componentCategory;
+}
 
-  let score = 0;
+function _scoreCategorySpecificParity(origAttrs, cAttrs, origDesc, candDesc) {
   if (origAttrs.componentCategory === 'STORAGE_DRIVE' || origAttrs.componentCategory === 'UNKNOWN') {
     if (origAttrs.capacityTb > 0 && cAttrs.capacityTb > 0 && Math.abs(origAttrs.capacityTb - cAttrs.capacityTb) >= 0.01) return -1;
-    score += (origAttrs.capacityTb > 0 && cAttrs.capacityTb > 0) ? 120 : 0;
-    score += _scoreInterfaceAndGenParity(origAttrs, cAttrs);
-    score += _scorePhysicalAndWorkloadParity(origAttrs, cAttrs);
-  } else if (origAttrs.componentCategory === 'FC_HBA') {
-    const hbaScore = _scoreFcHbaParity(origDesc, candidate.description, origAttrs, cAttrs);
-    if (hbaScore < 0) return -1;
-    score += hbaScore;
-  } else if (origAttrs.componentCategory === 'CONTROLLER') {
-    const ctrlScore = _scoreStorageControllerParity(origDesc, candidate.description);
-    if (ctrlScore < 0) return -1;
-    score += ctrlScore;
-  } else {
-    const specialtyScore = origAttrs.componentCategory === 'CPU' || origAttrs.componentCategory === 'MEMORY'
-      ? _scoreCpuAndMemoryParity(origAttrs, cAttrs)
-      : _scoreGpuNetworkPsuParity(origAttrs, cAttrs);
-    if (specialtyScore < 0) return -1;
-    score += specialtyScore;
+    return ((origAttrs.capacityTb > 0 && cAttrs.capacityTb > 0) ? 120 : 0)
+      + _scoreInterfaceAndGenParity(origAttrs, cAttrs)
+      + _scorePhysicalAndWorkloadParity(origAttrs, cAttrs);
   }
+  if (origAttrs.componentCategory === 'FC_HBA') return _scoreFcHbaParity(origDesc, candDesc, origAttrs, cAttrs);
+  if (origAttrs.componentCategory === 'CONTROLLER') return _scoreStorageControllerParity(origDesc, candDesc);
+  return origAttrs.componentCategory === 'CPU' || origAttrs.componentCategory === 'MEMORY'
+    ? _scoreCpuAndMemoryParity(origAttrs, cAttrs)
+    : _scoreGpuNetworkPsuParity(origAttrs, cAttrs);
+}
+
+function scoreActiveReplacementCandidate(candidate, origAttrs, histPrice = 0, origDesc = '') {
+  const cAttrs = extractDriveOrComponentAttrs(candidate.description, candidate.sku);
+  if (_isReplacementCategoryIncompatible(origAttrs, cAttrs)) return -1;
+
+  let score = _scoreCategorySpecificParity(origAttrs, cAttrs, origDesc, candidate.description);
+  if (score < 0) return -1;
 
   if ((candidate.description || '').toLowerCase().includes('multi vendor')) score += 30;
   score += _scoreBudgetProximity(histPrice, candidate.price);
@@ -471,6 +487,7 @@ function findBestAlternativeForDiscontinuedSku(cleanSku, origDesc, catalogData, 
 
   const effectiveDesc = origDesc || audit?.discontinuedInfo?.description || audit?.latestDetails?.description || '';
   const origAttrs = extractDriveOrComponentAttrs(effectiveDesc, cleanSku);
+  if (origAttrs.componentCategory === 'CHASSIS') return null;
   const candidates = _collectActiveReplacementCandidates(catalogData, cleanSku, origAttrs, histPrice);
   if (candidates.length === 0) return null;
 

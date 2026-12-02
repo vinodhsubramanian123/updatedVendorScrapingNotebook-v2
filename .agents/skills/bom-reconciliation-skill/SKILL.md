@@ -76,7 +76,7 @@ graph TD
 ## 📑 Financial & Contractual Compliance Check
 
 1. **Unit List Price & Historical Drift (`INV-33`, `INV-34`)**:
-   - Cross-references quoted unit list prices against certified `catalog.json` and `price_history.json`.
+   - Cross-references quoted unit list prices against certified `*_Catalog.json` and `price_history.json`.
    - Flags quotes rendering unbundled temporary `$0.00` items or artificial markups.
 2. **CTO Container Tree Tagging (`INV-25`)**:
    - Verifies that all internal server components (memory, CPU, drives, controllers) include the `#0D1` / `-F21` FIO suffix.

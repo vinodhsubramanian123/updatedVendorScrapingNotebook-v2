@@ -7,8 +7,10 @@ const authorRoot=path.resolve(__dirname,'../..'),diagnostic=JSON.parse(fs.readFi
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function fixture(t,number=1,mutate=()=>{},options={}){
  const observed=diagnostic.records[number-1],root=fs.mkdtempSync(path.join(os.tmpdir(),'ledger-projection-test-'));
- t.after(()=>{const resolved=fs.realpathSync(root),temp=fs.realpathSync(os.tmpdir());assert.ok(resolved.startsWith(temp+path.sep));assert.match(path.basename(resolved),/^ledger-projection-test-/);fs.rmSync(root,{recursive:true,force:true});});
+ t.after(()=>{const resolved=fs.realpathSync(root),temp=fs.realpathSync(os.tmpdir());assert.ok(resolved.startsWith(temp+path.sep));assert.match(path.basename(resolved),/^ledger-projection-test-/);const nm=path.join(root,'node_modules');try{if(fs.lstatSync(nm).isSymbolicLink())fs.unlinkSync(nm);}catch{}fs.rmSync(root,{recursive:true,force:true});});
+ fs.symlinkSync(path.join(authorRoot,'node_modules'),path.join(root,'node_modules'),'junction');
  for(const name of ['evidence_ledger','pipeline_logger','trace_context','fs_compat']){const target=path.join(root,'scripts/lib/system',name+'.js');fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(authorRoot,'scripts/lib/system',name+'.js'),target);}
+ const wcTarget=path.join(root,'scripts/lib/contracts/workflow_contract.js');fs.mkdirSync(path.dirname(wcTarget),{recursive:true});fs.copyFileSync(path.join(authorRoot,'scripts/lib/contracts/workflow_contract.js'),wcTarget);
  const ledgerArtifact=observed.artifactSemantics.find(item=>item.state==='PARSED_JSON'),ledger=structuredClone(ledgerArtifact.content);mutate(ledger);
  const ledgerPath=options.ledgerPath||ledgerArtifact.path,summaryPath=options.summaryPath||ledgerArtifact.path.replace('evidence_log_','evidence_summary_').replace(/\.json$/,'.md');
  const {EvidenceLedger}=require(path.join(root,'scripts/lib/system/evidence_ledger.js'));

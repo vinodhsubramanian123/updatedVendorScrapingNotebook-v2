@@ -7,12 +7,55 @@ const { cleanBaseSKU } = require('../catalog/sku');
 const { resolveProductIdentity } = require('../catalog/product_scope');
 const notebooks = require('../../config/notebooks.json');
 
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])]));
-  return value;
+function _hashCanonicalObject(hash, obj) {
+  const keys = Object.keys(obj).sort();
+  hash.update('{');
+  let written = 0;
+  for (const key of keys) {
+    let entry = obj[key];
+    if (entry && typeof entry === 'object' && typeof entry.toJSON === 'function') entry = entry.toJSON(key);
+    if (entry === undefined || typeof entry === 'function' || typeof entry === 'symbol') continue;
+    if (written > 0) hash.update(',');
+    written++;
+    hash.update(`${JSON.stringify(key)}:`);
+    _updateCanonicalHash(hash, entry);
+  }
+  hash.update('}');
 }
-const digest = value => crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
+
+function _hashCanonicalArray(hash, arr) {
+  hash.update('[');
+  for (let i = 0; i < arr.length; i++) {
+    if (i > 0) hash.update(',');
+    let entry = arr[i];
+    if (entry && typeof entry === 'object' && typeof entry.toJSON === 'function') entry = entry.toJSON(String(i));
+    if (entry === undefined || typeof entry === 'function' || typeof entry === 'symbol') {
+      hash.update('null');
+    } else {
+      _updateCanonicalHash(hash, entry);
+    }
+  }
+  hash.update(']');
+}
+
+function _updateCanonicalHash(hash, value) {
+  if (value && typeof value === 'object' && typeof value.toJSON === 'function') value = value.toJSON('');
+  if (Array.isArray(value)) {
+    _hashCanonicalArray(hash, value);
+    return;
+  }
+  if (value && typeof value === 'object') {
+    _hashCanonicalObject(hash, value);
+    return;
+  }
+  hash.update(JSON.stringify(value) ?? 'null');
+}
+
+function digest(value) {
+  const hash = crypto.createHash('sha256');
+  _updateCanonicalHash(hash, value);
+  return hash.digest('hex');
+}
 const skuOf = row => String(row.sku || row['Product #'] || '').trim().toUpperCase();
 
 function loadEvidence(targetDir) {

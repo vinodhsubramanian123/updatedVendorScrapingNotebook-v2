@@ -250,7 +250,7 @@
           "family": "ProLiant",
           "gen": "Gen11",
           "description": "HPE ProLiant DL385 Gen11 8SFF Configure-to-order Server",
-          "listPrice": 2450,
+          "listPrice": 4403,
           "optionType": "CTO"
         }
       }
@@ -454,7 +454,7 @@
           "family": "ProLiant",
           "gen": "Gen12",
           "description": "HPE ProLiant Compute DL580 Gen12 SFF Configure-to-order Server",
-          "listPrice": 9950,
+          "listPrice": 13674,
           "optionType": "CTO"
         }
       }
@@ -726,7 +726,7 @@
       "family": "ProLiant",
       "gen": "Gen11",
       "description": "HPE ProLiant DL385 Gen11 8SFF Configure-to-order Server",
-      "listPrice": 2450,
+      "listPrice": 4403,
       "optionType": "CTO"
     },
     "R0Q35A": {
@@ -843,7 +843,7 @@
       "family": "ProLiant",
       "gen": "Gen12",
       "description": "HPE ProLiant Compute DL580 Gen12 SFF Configure-to-order Server",
-      "listPrice": 9950,
+      "listPrice": 13674,
       "optionType": "CTO"
     },
     "Q6Q62C": {
@@ -1684,8 +1684,8 @@
         "name": "HPE ProLiant DL380 Gen11 High Performance Fan Kit"
       },
       "highPerfHeatsink": {
-        "sku": "P74792-B21",
-        "name": "HPE ProLiant Performance Heat Sink Kit"
+        "sku": "P48818-B21",
+        "name": "HPE ProLiant DL380/DL560 Gen11 High Performance 2U Heat Sink Kit"
       },
       "noDriveFioKit": {
         "sku": "873763-B21",
@@ -1764,12 +1764,8 @@
         "qtyPerServer": 1
       },
       "highPerfHeatsink": {
-        "sku": "P48818-B21",
-        "alternateSkus": [
-          "P74792-B21"
-        ],
-        "canonicalGen12Sku": "P74792-B21",
-        "name": "HPE ProLiant DL380 Gen12 High Performance Heatsink",
+        "sku": "P74792-B21",
+        "name": "HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit",
         "packagingModality": "PER_SOCKET_KIT",
         "qtyPerCpu": 1,
         "maxQtyPerServer": 2,
@@ -1954,8 +1950,8 @@
         "name": "HPE ProLiant Compute DL380a Gen12 Front Chassis Fan Module Kit"
       },
       "highPerfHeatsink": {
-        "sku": "P48818-B21",
-        "name": "HPE ProLiant DL380a Gen12 High Performance Heatsink"
+        "sku": "P74792-B21",
+        "name": "HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit"
       },
       "noDriveFioKit": {
         "sku": "873763-B21",
@@ -1996,12 +1992,12 @@
     },
     "ProLiant_DL145_Gen11": {
       "highPerfFanKit": {
-        "sku": "P71965-B21",
-        "name": "HPE ProLiant DL145 Gen11 High Performance Fan Kit"
+        "sku": "P72581-B21",
+        "name": "HPE ProLiant DL145 Gen11 2U Performance Fan Kit"
       },
       "highPerfHeatsink": {
-        "sku": "P71966-B21",
-        "name": "HPE ProLiant DL145 Gen11 Performance Heatsink"
+        "sku": "P72580-B21",
+        "name": "HPE ProLiant DL145 Gen11 1U Heat Sink Kit"
       },
       "noDriveFioKit": {
         "sku": "873763-B21",
@@ -2022,12 +2018,12 @@
     },
     "ProLiant_DL360_Gen11": {
       "highPerfFanKit": {
-        "sku": "P48821-B21",
-        "name": "HPE ProLiant DL360 High Performance Fan Kit"
+        "sku": "P48908-B21",
+        "name": "HPE ProLiant DL3X0 Gen11 1U High Performance Fan Kit"
       },
       "highPerfHeatsink": {
-        "sku": "P48822-B21",
-        "name": "HPE ProLiant DL360 Performance Heat Sink Kit"
+        "sku": "P48905-B21",
+        "name": "HPE ProLiant DL3XX/560 Gen11 High Performance Heat Sink Kit"
       },
       "noDriveFioKit": {
         "sku": "873763-B21",
