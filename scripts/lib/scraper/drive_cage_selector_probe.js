@@ -94,10 +94,13 @@ function _buildSetQtyClickExpr(rowId) {
     if (!qtyEl?.getClientRects().length || row.closest('table.UavailableTable')) return false;
     if (row.matches('tr.editing')) return true;
     qtyEl.scrollIntoView({ block: 'center' });
-    const rect = qtyEl.getBoundingClientRect();
-    qtyEl.dispatchEvent(new MouseEvent('click', {
-      bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2
-    }));
+    setTimeout(() => {
+      if (!qtyEl.isConnected || row.closest('table.UavailableTable') || row.matches('tr.editing')) return;
+      const rect = qtyEl.getBoundingClientRect();
+      qtyEl.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2
+      }));
+    }, 0);
     return true;
   })()`;
 }
@@ -147,29 +150,70 @@ function _isQuantity(state, quantity) {
   return state?.present === true && state.qtyText === String(quantity);
 }
 
-async function _setSelectorRowQty(ws, sendCommand, rowId, targetQty, sleepFn) {
-  const read = () => _evaluate(ws, sendCommand, _buildReadRowQtyExpr(rowId));
-  const before = await read();
-  if (_isQuantity(before, targetQty) || !before?.present) return before;
-  if (!await _evaluate(ws, sendCommand, _buildSetQtyClickExpr(rowId), true)) return read();
+async function _waitForOcaIdle(ws, sendCommand, sleepFn, maxWaitMs = 20000) {
+  const maxPolls = Math.max(1, Math.ceil(maxWaitMs / 500));
+  const expr = `(() => Array.from(document.querySelectorAll('.loading_div, .maui-loading-div, .toolbar_loading, [class*="loading-div"], .blockUI, .blockMsg')).some(el => el.offsetWidth > 0 && el.offsetHeight > 0))()`;
+  for (let i = 0; i < maxPolls; i++) {
+    let busy = true;
+    try {
+      busy = Boolean(await _evaluate(ws, sendCommand, expr, false, 8000));
+    } catch {
+      busy = true;
+    }
+    if (!busy) return true;
+    if (i < maxPolls - 1) await sleepFn(500);
+  }
+  return false;
+}
+
+async function _safeReadRowQty(ws, sendCommand, rowId) {
+  try {
+    return await _evaluate(ws, sendCommand, _buildReadRowQtyExpr(rowId), false, 15000);
+  } catch (err) {
+    if (/timeout|closed/i.test(String(err?.message || ''))) return null;
+    throw err;
+  }
+}
+
+async function _selectQtyFromPopup(ws, sendCommand, rowId, targetQty, sleepFn) {
   const choose = _buildPopupOptionClickExpr(rowId, targetQty);
   let directToggleCount = 0;
   for (let attempt = 0; attempt < 20; attempt++) {
     await sleepFn(500);
-    const res = await _evaluate(ws, sendCommand, choose, true);
+    let res = null;
+    try {
+      res = await _evaluate(ws, sendCommand, choose, true, 10000);
+    } catch {
+      res = null;
+    }
     if (res === true || res?.status === 'CLICKED_POPUP' || res?.status === 'ALREADY_TARGET') break;
     if (res?.status === 'NOT_EDITING') {
       directToggleCount++;
       if (directToggleCount >= 2) break; // Binary 0<->1 toggle row: click already fired AJAX without popup menu
     }
   }
-  let state;
+}
+
+async function _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn) {
+  let state = null;
   for (let attempt = 0; attempt < 30; attempt++) {
-    state = await read();
+    await _waitForOcaIdle(ws, sendCommand, sleepFn, 10000);
+    const next = await _safeReadRowQty(ws, sendCommand, rowId);
+    if (next) state = next;
     if (_isQuantity(state, targetQty)) break;
     await sleepFn(1000);
   }
   return state;
+}
+
+async function _setSelectorRowQty(ws, sendCommand, rowId, targetQty, sleepFn) {
+  await _waitForOcaIdle(ws, sendCommand, sleepFn, 15000);
+  const before = await _safeReadRowQty(ws, sendCommand, rowId);
+  if (_isQuantity(before, targetQty) || (before && !before.present)) return before;
+  const clicked = await _evaluate(ws, sendCommand, _buildSetQtyClickExpr(rowId), true, 15000);
+  if (!clicked) return _safeReadRowQty(ws, sendCommand, rowId);
+  await _selectQtyFromPopup(ws, sendCommand, rowId, targetQty, sleepFn);
+  return _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn);
 }
 
 function _buildColMap(headers, cells) {
@@ -247,60 +291,66 @@ function _rankBackplaneCandidates(candidates) {
 }
 
 async function _ensureMenuAndRowVisible(ws, sendCommand, rowId, sleepFn) {
-  const state = await _evaluate(ws, sendCommand, _buildReadRowQtyExpr(rowId));
+  const state = await _safeReadRowQty(ws, sendCommand, rowId);
   if (state?.present) return state;
   await _evaluate(ws, sendCommand, `(() => {
-    const active = document.querySelector('li.ui-tabs-active a')?.getAttribute('href') || '';
-    if (active && active !== '#extended_overview_menu') {
-      document.querySelector('a[href="#extended_overview_menu"]')?.click();
-    }
-    const ea = document.getElementById('expand_all');
-    if (ea && ea.getClientRects().length) ea.click();
+    setTimeout(() => {
+      const active = document.querySelector('li.ui-tabs-active a')?.getAttribute('href') || '';
+      if (active && active !== '#extended_overview_menu') {
+        document.querySelector('a[href="#extended_overview_menu"]')?.click();
+      }
+      const ea = document.getElementById('expand_all');
+      if (ea && ea.getClientRects().length) ea.click();
+    }, 0);
     return true;
-  })()`);
+  })()`, false, 15000);
+  await _waitForOcaIdle(ws, sendCommand, sleepFn, 15000);
   for (let i = 0; i < 8; i++) {
     await sleepFn(600);
-    const next = await _evaluate(ws, sendCommand, _buildReadRowQtyExpr(rowId));
+    const next = await _safeReadRowQty(ws, sendCommand, rowId);
     if (next?.present) return next;
   }
-  return _evaluate(ws, sendCommand, _buildReadRowQtyExpr(rowId));
+  return _safeReadRowQty(ws, sendCommand, rowId);
 }
 
 async function _restoreBackplane(ws, sendCommand, cand, triggerSku, sleepFn) {
-  try {
-    let state = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
+  let state = null;
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await _waitForOcaIdle(ws, sendCommand, sleepFn, 20000);
       await _ensureMenuAndRowVisible(ws, sendCommand, cand.id, sleepFn);
       state = await _setSelectorRowQty(ws, sendCommand, cand.id, 0, sleepFn);
       if (_isQuantity(state, 0)) return state;
-      await sleepFn(800);
+    } catch (err) {
+      lastErr = err;
     }
-    const detail = state?.present && state.qtyText ? `remained at qty=${state.qtyText}` : 'quantity readback unavailable';
-    throw new Error(detail);
-  } catch (err) {
-    throw new Error(`BACKPLANE_SELECTOR_RESTORE_FAILED: ${triggerSku} ${err.message}`, { cause: err });
+    if (attempt < 2) await sleepFn(1500 * (attempt + 1));
   }
+  const detail = state?.present && state.qtyText
+    ? `remained at qty=${state.qtyText}`
+    : (lastErr?.message || 'quantity readback unavailable');
+  throw new Error(`BACKPLANE_SELECTOR_RESTORE_FAILED: ${triggerSku} ${detail}`, { cause: lastErr || undefined });
 }
 
 async function _expandDriveSectionsOnly(ws, sendCommand, sleepFn) {
   await _evaluate(ws, sendCommand, `(() => {
     const driveShowmore = Array.from(document.querySelectorAll('input[type="checkbox"][id*="showmore"], input[id*="showmore"]'))
-      .filter(el => !el.checked && /storage|drive|ssd|hdd|hotplug|edsff|nvme/i.test(el.id || ''));
-    for (const el of driveShowmore) {
-      el.click();
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    if (typeof jQuery !== 'undefined' && driveShowmore.length) {
-      try { jQuery(driveShowmore).prop('checked', true).trigger('change'); } catch (_) {}
-    }
+      .filter(el => !el.checked && el.offsetWidth > 0 && el.offsetHeight > 0 && !/readonly/i.test(el.id || '') && /storage|drive|ssd|hdd|hotplug|edsff|nvme/i.test(el.id || ''));
+    driveShowmore.forEach((el, idx) => {
+      setTimeout(() => {
+        if (el.isConnected && !el.checked) el.click();
+      }, idx * 50);
+    });
     return driveShowmore.length;
-  })()`);
-  await sleepFn(2000);
+  })()`, false, 15000);
+  await sleepFn(1000);
+  await _waitForOcaIdle(ws, sendCommand, sleepFn, 20000);
 }
 
 async function _probeSingleBackplaneCandidate(ws, sendCommand, cand, { baselineSkus, sleepFn }) {
   const triggerSku = cleanBaseSKU(cand.sku);
-  const initial = await _evaluate(ws, sendCommand, _buildReadRowQtyExpr(cand.id));
+  const initial = await _safeReadRowQty(ws, sendCommand, cand.id);
   if (!_isQuantity(initial, 0)) return null;
   const revealed = [];
   const seenSkus = new Set();
@@ -308,10 +358,11 @@ async function _probeSingleBackplaneCandidate(ws, sendCommand, cand, { baselineS
   try {
     const selRes = await _setSelectorRowQty(ws, sendCommand, cand.id, 1, sleepFn);
     if (!_isQuantity(selRes, 1)) return null;
-    await sleepFn(2500);
+    await sleepFn(1500);
+    await _waitForOcaIdle(ws, sendCommand, sleepFn, 20000);
     await _expandDriveSectionsOnly(ws, sendCommand, sleepFn);
     const rows = await _evaluate(ws, sendCommand, EXTRACT_VISIBLE_DRIVE_ROWS_EXPR);
-    const selectedState = await _evaluate(ws, sendCommand, _buildReadRowQtyExpr(cand.id));
+    const selectedState = await _safeReadRowQty(ws, sendCommand, cand.id);
     if (!_isQuantity(selectedState, 1) || !Array.isArray(rows)) return null;
     for (const row of rows) {
       const obs = _parseRevealedDriveRow(row, seenSkus, baselineSkus, triggerSku, cand.description);
@@ -357,6 +408,9 @@ async function probeBackplaneSelectorSkus(ws, sendCommand, options = {}) {
   const conditionalSkus = [];
   const observedSelectors = [];
 
+  try { await sendCommand(ws, 'Page.bringToFront', {}, 8000); } catch (_) {}
+  try { await sendCommand(ws, 'Emulation.setFocusEmulationEnabled', { enabled: true }, 8000); } catch (_) {}
+
   for (const cand of ordered) {
     const out = await _probeSingleBackplaneCandidate(ws, sendCommand, cand, {
       expandSections: options.expandSections,
@@ -384,6 +438,10 @@ async function inspectExpandedBackplanes(ws, sendCommand, expandSections, pause)
 
 module.exports = {
   probeBackplaneSelectorSkus,
+  _waitForOcaIdle,
+  _restoreBackplane,
+  _expandDriveSectionsOnly,
+  _buildSetQtyClickExpr,
   _parseRevealedDriveRow,
   _rankBackplaneCandidates
 };

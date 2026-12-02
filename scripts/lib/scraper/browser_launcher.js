@@ -366,6 +366,22 @@ async function _waitForOpenedPageTarget(port, timeoutMs = 4000) {
   return [];
 }
 
+function buildChromeLaunchArgs(port, url, useHeadless = false) {
+  return [
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${PROFILE_DIR}`,
+    '--remote-allow-origins=*',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-background-timer-throttling',
+    '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding',
+    '--disable-features=CalculateNativeWinOcclusion,IntensiveWakeUpThrottling',
+    ...(useHeadless ? ['--headless=new', '--window-size=1920,1080'] : []),
+    url
+  ];
+}
+
 async function openNewCdpTab(port, targetUrl, options = {}) {
   const url = String(targetUrl || 'about:blank');
   const putRes = await _requestHttpJson(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`, 'PUT', 2500);
@@ -378,15 +394,7 @@ async function openNewCdpTab(port, targetUrl, options = {}) {
   const useHeadless = Boolean(options.headless || process.env.OCA_HEADLESS_MODE === '1');
   if (!fs.existsSync(PROFILE_DIR)) fs.mkdirSync(PROFILE_DIR, { recursive: true });
   const chromeBin = findChromeExecutable();
-  _spawnDetachedChromeProcess(chromeBin, [
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${PROFILE_DIR}`,
-    '--remote-allow-origins=*',
-    '--no-first-run',
-    '--no-default-browser-check',
-    ...(useHeadless ? ['--headless=new', '--window-size=1920,1080'] : []),
-    url
-  ], useHeadless);
+  _spawnDetachedChromeProcess(chromeBin, buildChromeLaunchArgs(port, url, useHeadless), useHeadless);
   const pages = await _waitForOpenedPageTarget(port, 4000);
   return { opened: pages.length > 0, method: 'chrome_window_spawn', openPageCount: pages.length };
 }
@@ -434,15 +442,7 @@ async function ensureChromeBrowserRunning(port = DEFAULT_CDP_PORT, initialUrl = 
   }
 
   const chromeBin = findChromeExecutable();
-  const chromeArgs = [
-    `--remote-debugging-port=${launchPort}`,
-    `--user-data-dir=${PROFILE_DIR}`,
-    '--remote-allow-origins=*',
-    '--no-first-run',
-    '--no-default-browser-check',
-    ...(useHeadless ? ['--headless=new', '--window-size=1920,1080'] : []),
-    initialUrl
-  ];
+  const chromeArgs = buildChromeLaunchArgs(launchPort, initialUrl, useHeadless);
 
   try {
     _spawnDetachedChromeProcess(chromeBin, chromeArgs, useHeadless);
@@ -537,6 +537,7 @@ module.exports = {
   resolveAvailableFallbackCdpPort,
   findPlaywrightChromiumExecutable,
   findChromeExecutable,
+  buildChromeLaunchArgs,
   listCdpPageTargets,
   openNewCdpTab,
   ensureChromeBrowserRunning,

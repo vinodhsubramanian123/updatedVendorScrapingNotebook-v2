@@ -88,3 +88,48 @@ test('_rankBackplaneCandidates prioritizes U.3 Tri-Mode SFF cages cleanly', () =
   ]);
   assert.equal(ranked[0].sku, 'P48895-B21');
 });
+
+test('_restoreBackplane retries past a transient CDP timeout inside the retry loop and succeeds cleanly', async () => {
+  const { _restoreBackplane } = require('../../scripts/lib/scraper/drive_cage_selector_probe.js');
+  let attemptZeroRead = 0;
+  let qtyState = '1';
+  const sendCommandMock = async (_ws, method, params) => {
+    const expr = params?.expression || '';
+    if (expr.includes('loading_div')) return { result: { value: false } };
+    if (expr.includes('scrollIntoView')) return { result: { value: true } };
+    if (expr.includes('popup-menu-body')) return { result: { value: { status: 'CLICKED_POPUP' } } };
+    if (expr.includes('selectedQty_')) {
+      attemptZeroRead++;
+      if (attemptZeroRead === 2) throw new Error('CDP timeout (90000 ms) waiting for: Runtime.evaluate');
+      if (attemptZeroRead >= 4) qtyState = '0';
+      return { result: { value: { present: true, qtyText: qtyState, hotPlugCount: 0 } } };
+    }
+    return { result: { value: true } };
+  };
+  const restored = await _restoreBackplane({}, sendCommandMock, { id: 'item_tr_P74743-B21_smartChassis' }, 'P74743-B21', async () => {});
+  assert.equal(restored.qtyText, '0');
+  assert.ok(attemptZeroRead >= 4);
+});
+
+test('_expandDriveSectionsOnly ignores ReadOnly/hidden checkboxes and avoids synchronous triple event firing', async () => {
+  const { _expandDriveSectionsOnly } = require('../../scripts/lib/scraper/drive_cage_selector_probe.js');
+  const expressions = [];
+  await _expandDriveSectionsOnly({}, async (_ws, _m, p) => {
+    expressions.push(p?.expression || '');
+    return { result: { value: false } };
+  }, async () => {});
+  assert.ok(expressions.length >= 1);
+  const expandExpr = expressions[0];
+  assert.ok(expandExpr.includes('!el.checked && el.offsetWidth > 0 && el.offsetHeight > 0'));
+  assert.ok(expandExpr.includes('readonly'));
+  assert.ok(expandExpr.includes('setTimeout'));
+  assert.equal(expandExpr.includes('jQuery(driveShowmore)'), false);
+  assert.equal(expandExpr.includes("dispatchEvent(new Event('change'"), false);
+});
+
+test('_buildSetQtyClickExpr uses deferred setTimeout click rather than blocking Runtime.evaluate', () => {
+  const { _buildSetQtyClickExpr } = require('../../scripts/lib/scraper/drive_cage_selector_probe.js');
+  const expr = _buildSetQtyClickExpr('item_tr_P74743-B21_smartChassis_smartChassisDriveCage');
+  assert.ok(expr.includes('setTimeout'));
+  assert.ok(expr.includes('dispatchEvent(new MouseEvent(\'click\''));
+});

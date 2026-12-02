@@ -19,6 +19,7 @@ const { safeWriteJsonAtomic } = require('../system/fs_compat.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 const REFLECTIONS_DIR = path.join(PROJECT_ROOT, 'outputs', 'history', 'scraping_reflections');
+const SCRAPING_FAILURE_LEDGER_PATH = path.join(PROJECT_ROOT, 'outputs', 'history', 'scraping_failure_ledger.json');
 
 class AtomicStepAnomalyError extends Error {
   constructor(stepNum, stage, assertionId, message, diagnosticContext = {}) {
@@ -258,27 +259,54 @@ function verifyScrapingStep(stepNum, context = {}) {
  * @param {object} sessionMetrics
  * @returns {object} Reflection record
  */
+function _buildReflectionRecord(sessionMetrics, id, timestamp) {
+  const defaults = {
+    product: 'UNKNOWN_PRODUCT',
+    family: 'UNKNOWN_FAMILY',
+    generation: 'UNKNOWN_GEN',
+    status: 'SUCCESS',
+    runId: null,
+    errorMessage: null,
+    durationMs: 0,
+    totalSkusScraped: 0,
+    hwSkuCount: 0,
+    serviceSkuCount: 0,
+    conditionalSkusCount: 0,
+    networkRulesCaptured: 0,
+    diffStatus: 'NORMAL',
+    cloudSyncState: 'UNKNOWN',
+    anomalies: [],
+    remediations: [],
+    stepTelemetry: {}
+  };
+  const m = { ...defaults, ...sessionMetrics };
+  return {
+    reflectionId: `REFL-${id}`,
+    product: m.product,
+    family: m.family,
+    generation: m.generation,
+    status: m.status,
+    runId: m.runId,
+    errorMessage: m.errorMessage,
+    timestamp,
+    durationMs: m.durationMs,
+    totalSkusScraped: m.totalSkusScraped,
+    hwSkuCount: m.hwSkuCount,
+    serviceSkuCount: m.serviceSkuCount,
+    conditionalSkusCount: m.conditionalSkusCount,
+    networkRulesCaptured: m.networkRulesCaptured,
+    diffStatus: m.diffStatus,
+    cloudSyncState: m.cloudSyncState,
+    anomaliesEncountered: m.anomalies,
+    remediationsApplied: m.remediations,
+    stepTelemetrySummary: m.stepTelemetry
+  };
+}
+
 function selfReflectOnScrapingSession(sessionMetrics = {}) {
   const timestamp = new Date().toISOString();
   const id = `${Date.now()}-${sessionMetrics.product || 'session'}`;
-  const reflection = {
-    reflectionId: `REFL-${id}`,
-    product: sessionMetrics.product || 'UNKNOWN_PRODUCT',
-    family: sessionMetrics.family || 'UNKNOWN_FAMILY',
-    generation: sessionMetrics.generation || 'UNKNOWN_GEN',
-    timestamp,
-    durationMs: sessionMetrics.durationMs || 0,
-    totalSkusScraped: sessionMetrics.totalSkusScraped || 0,
-    hwSkuCount: sessionMetrics.hwSkuCount || 0,
-    serviceSkuCount: sessionMetrics.serviceSkuCount || 0,
-    conditionalSkusCount: sessionMetrics.conditionalSkusCount || 0,
-    networkRulesCaptured: sessionMetrics.networkRulesCaptured || 0,
-    diffStatus: sessionMetrics.diffStatus || 'NORMAL',
-    cloudSyncState: sessionMetrics.cloudSyncState || 'UNKNOWN',
-    anomaliesEncountered: sessionMetrics.anomalies || [],
-    remediationsApplied: sessionMetrics.remediations || [],
-    stepTelemetrySummary: sessionMetrics.stepTelemetry || {}
-  };
+  const reflection = _buildReflectionRecord(sessionMetrics, id, timestamp);
 
   try {
     if (!fs.existsSync(REFLECTIONS_DIR)) {
@@ -294,9 +322,82 @@ function selfReflectOnScrapingSession(sessionMetrics = {}) {
   return reflection;
 }
 
+function _loadFailureLedger(ledgerPath = SCRAPING_FAILURE_LEDGER_PATH) {
+  if (fs.existsSync(ledgerPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+      if (parsed && Array.isArray(parsed.entries)) return parsed;
+    } catch (_) {}
+  }
+  return { schemaVersion: 1, updatedAt: null, openCount: 0, resolvedCount: 0, totalRecorded: 0, entries: [] };
+}
+
+function _summarizeFailureLedger(ledger, now) {
+  const entries = (ledger.entries || []).slice(-100);
+  return {
+    schemaVersion: 1,
+    updatedAt: now,
+    openCount: entries.filter(e => e.status === 'OPEN').length,
+    resolvedCount: entries.filter(e => e.status === 'RESOLVED').length,
+    totalRecorded: entries.length,
+    entries
+  };
+}
+
+function recordScrapingFailureLedger(fault = {}) {
+  const ledgerPath = fault.ledgerPath || SCRAPING_FAILURE_LEDGER_PATH;
+  const now = new Date().toISOString();
+  const ledger = _loadFailureLedger(ledgerPath);
+  const product = String(fault.product || 'UNKNOWN_PRODUCT').trim();
+  const runId = fault.runId || null;
+  const nextEntry = {
+    faultId: `FAULT-${Date.now()}-${product}`,
+    runId,
+    product,
+    stage: fault.stage || 'SCRAPE_PIPELINE',
+    errorCode: fault.errorCode || 'SCRAPE_PIPELINE_ERROR',
+    errorMessage: String(fault.errorMessage || 'Unknown scraping failure').slice(0, 1200),
+    status: 'OPEN',
+    recordedAt: fault.recordedAt || now,
+    resolvedAt: null,
+    resolvedByRunId: null,
+    stepTelemetrySummary: fault.stepTelemetry || {}
+  };
+  const existingIdx = runId ? ledger.entries.findIndex(e => e.runId === runId && e.product === product) : -1;
+  if (existingIdx >= 0) ledger.entries[existingIdx] = { ...ledger.entries[existingIdx], ...nextEntry };
+  else ledger.entries.push(nextEntry);
+  const updated = _summarizeFailureLedger(ledger, now);
+  fs.mkdirSync(path.dirname(ledgerPath), { recursive: true });
+  safeWriteJsonAtomic(ledgerPath, updated);
+  return updated;
+}
+
+function resolveScrapingFailureLedger(resolution = {}) {
+  const ledgerPath = resolution.ledgerPath || SCRAPING_FAILURE_LEDGER_PATH;
+  if (!fs.existsSync(ledgerPath)) return { schemaVersion: 1, updatedAt: null, openCount: 0, resolvedCount: 0, totalRecorded: 0, entries: [] };
+  const now = resolution.verifiedAt || new Date().toISOString();
+  const ledger = _loadFailureLedger(ledgerPath);
+  const target = String(resolution.product || '').trim().toLowerCase();
+  let changed = false;
+  for (const entry of ledger.entries) {
+    if (entry.status === 'OPEN' && (!target || String(entry.product || '').toLowerCase() === target)) {
+      entry.status = 'RESOLVED';
+      entry.resolvedAt = now;
+      entry.resolvedByRunId = resolution.runId || null;
+      changed = true;
+    }
+  }
+  const updated = changed ? _summarizeFailureLedger(ledger, now) : ledger;
+  if (changed) safeWriteJsonAtomic(ledgerPath, updated);
+  return updated;
+}
+
 module.exports = {
   AtomicStepAnomalyError,
   SCRAPING_VERIFIABILITY_MATRIX,
+  SCRAPING_FAILURE_LEDGER_PATH,
   verifyScrapingStep,
-  selfReflectOnScrapingSession
+  selfReflectOnScrapingSession,
+  recordScrapingFailureLedger,
+  resolveScrapingFailureLedger
 };

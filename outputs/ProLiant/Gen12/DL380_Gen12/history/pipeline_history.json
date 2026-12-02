@@ -1,6 +1,100 @@
 [
   {
     "summary": {
+      "runId": "run_DL380_Gen12_1796213386697",
+      "sessionName": "DL380_Gen12",
+      "startTime": "2026-12-02T12:09:46.690Z",
+      "endTime": "2026-12-02T12:09:55.167Z",
+      "durationMs": 8477,
+      "durationSec": "8.48",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 1652,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 781,
+      "validationStats": {
+        "totalEntries": 184,
+        "totalSKUs": 1652,
+        "validSKUs": 1652,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 5,
+        "zeroPriceSKUs": 107,
+        "priceErrors": 0,
+        "ruleCount": 519,
+        "categoryCount": 13
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-02T12:09:46.698Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_DL380_Gen12_1796213385332/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_DL380_Gen12_1796213385332/DL380_Gen12_Catalog.json",
+          "chassisLabel": "DL380 Gen12"
+        }
+      },
+      {
+        "timestamp": "2026-12-02T12:09:54.115Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 70,
+          "totalUniqueSKUs": 781,
+          "incrementalStats": {
+            "totalScrapedSkus": 781,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 781,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-02T12:09:54.175Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 184,
+            "totalSKUs": 1652,
+            "validSKUs": 1652,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 5,
+            "zeroPriceSKUs": 107,
+            "priceErrors": 0,
+            "ruleCount": 519,
+            "categoryCount": 13
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-02T12:09:55.167Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_DL380_Gen12_1796213385332/DL380_Gen12_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 1652,
+      "classified": 1652,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
       "runId": "run_DL380_Gen12_1795964628067",
       "sessionName": "DL380_Gen12",
       "startTime": "2026-11-29T15:03:48.051Z",
@@ -4661,99 +4755,6 @@
       },
       {
         "timestamp": "2026-08-19T13:01:00.968Z",
-        "stepName": "Step 6: Atomic Save Output JSON",
-        "status": "SUCCESS",
-        "details": {
-          "path": "/home/vinodh/vendorNotebookSolution/outputs/ProLiant/Gen12/DL380_Gen12_SFF/DL380_Gen12_SFF_Catalog.json"
-        }
-      }
-    ],
-    "warnings": [],
-    "errors": [],
-    "skuSummary": {
-      "total": 261,
-      "classified": 261,
-      "ambiguous": 0,
-      "failed": 0
-    }
-  },
-  {
-    "summary": {
-      "runId": "run_DL380_Gen12_SFF_1787143112974",
-      "sessionName": "DL380_Gen12_SFF",
-      "startTime": "2026-08-19T12:38:32.974Z",
-      "endTime": "2026-08-19T12:38:33.388Z",
-      "durationMs": 414,
-      "durationSec": "0.41",
-      "overallStatus": "COMPLETED",
-      "totalSteps": 4,
-      "totalSKUsProcessed": 261,
-      "warningCount": 0,
-      "errorCount": 0,
-      "totalUniqueSKUs": 261,
-      "validationStats": {
-        "totalEntries": 66,
-        "totalSKUs": 261,
-        "validSKUs": 261,
-        "invalidSKUs": 0,
-        "baseVariantsCount": 6,
-        "zeroPriceSKUs": 7,
-        "priceErrors": 0,
-        "ruleCount": 28,
-        "categoryCount": 13
-      }
-    },
-    "steps": [
-      {
-        "timestamp": "2026-08-19T12:38:32.975Z",
-        "stepName": "Initialize Classification Engine",
-        "status": "SUCCESS",
-        "details": {
-          "rawInputPath": "/home/vinodh/vendorNotebookSolution/outputs/ProLiant/Gen12/DL380_Gen12_SFF/raw_data/oca_raw_data_full.json",
-          "jsonOutputPath": "/home/vinodh/vendorNotebookSolution/outputs/ProLiant/Gen12/DL380_Gen12_SFF/DL380_Gen12_SFF_Catalog.json"
-        }
-      },
-      {
-        "timestamp": "2026-08-19T12:38:33.294Z",
-        "stepName": "Step 5: Catalog Diff Engine",
-        "status": "SUCCESS",
-        "details": {
-          "totalSubcategories": 2,
-          "totalUniqueSKUs": 261,
-          "incrementalStats": {
-            "totalScrapedSkus": 261,
-            "unchangedSkusCount": 261,
-            "modifiedSkusCount": 0,
-            "addedSkusCount": 0,
-            "removedSkusCount": 0,
-            "estimatedTokensSaved": 39150,
-            "estimatedProcessingTimeSavedMs": 52200
-          }
-        }
-      },
-      {
-        "timestamp": "2026-08-19T12:38:33.301Z",
-        "stepName": "Pre-Commit Data Integrity Validation",
-        "status": "SUCCESS",
-        "details": {
-          "isValid": true,
-          "errorCount": 0,
-          "warningCount": 0,
-          "stats": {
-            "totalEntries": 66,
-            "totalSKUs": 261,
-            "validSKUs": 261,
-            "invalidSKUs": 0,
-            "baseVariantsCount": 6,
-            "zeroPriceSKUs": 7,
-            "priceErrors": 0,
-            "ruleCount": 28,
-            "categoryCount": 13
-          }
-        }
-      },
-      {
-        "timestamp": "2026-08-19T12:38:33.388Z",
         "stepName": "Step 6: Atomic Save Output JSON",
         "status": "SUCCESS",
         "details": {

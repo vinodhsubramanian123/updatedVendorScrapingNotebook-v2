@@ -711,7 +711,7 @@ const metaWS = createStyledSheet(metaData, [{ wch: 30 }, { wch: 80 }]);
 XLSX.utils.book_append_sheet(wb, metaWS, 'Metadata');
 
 // ── Write file ────────────────────────────────────────────────────────────────
-XLSX.writeFile(wb, xlsxPath);
+XLSX.writeFile(wb, xlsxPath, { compression: true });
 try {
   const { reconcileRebuiltCaptureReceipt } = require('../lib/catalog/catalog_capture_receipt.js');
   reconcileRebuiltCaptureReceipt(targetDir, filePrefix);

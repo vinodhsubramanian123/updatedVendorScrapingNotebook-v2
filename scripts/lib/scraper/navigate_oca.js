@@ -9,7 +9,7 @@
 
 const http = require('http');
 const path = require('path');
-const { sendCommand, connectWS, waitForDOMPredicate, sleep, getCdpPort } = require('./cdp.js');
+const { sendCommand, connectWS, waitForDOMPredicate, sleep, getCdpPort, ensureTabUnthrottled } = require('./cdp.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 require('dotenv').config({ path: path.join(PROJECT_ROOT, '.env') });
@@ -913,6 +913,7 @@ async function _verifyConfigWorkspaceReady(activeOca) {
   if (!activeOca) return { deliveryEstimate };
 
   const summaryWs = await connectWS(activeOca.webSocketDebuggerUrl);
+  await ensureTabUnthrottled(summaryWs);
   deliveryEstimate = await _queryOcaLeadTime(summaryWs);
   const ready = await waitForDOMPredicate(summaryWs, CONFIG_WORKSPACE_READY_PREDICATE, 120000, 1000);
 
@@ -937,7 +938,7 @@ async function _verifyConfigWorkspaceReady(activeOca) {
 }
 
 async function searchAndConfigureChassis(ws, query, ocaTarget, options = {}) {
-  await sendCommand(ws, 'Page.bringToFront');
+  await ensureTabUnthrottled(ws);
   console.log(`🔍 At OCA Product Search page. Entering chassis query: "${query}"...`);
   const navExpr = buildDiscoveryExpression(query);
 
@@ -963,6 +964,7 @@ async function searchAndConfigureChassis(ws, query, ocaTarget, options = {}) {
 
   console.log(`🎯 Selected ${/\boem\b/i.test(selected.text || '') ? 'OEM' : 'commercial'} CTO base: ${selected.sku} - "${selected.text}" (Price: ${selected.listPriceUsd > 0 ? '$' + selected.listPriceUsd : 'UNVERIFIED'})`);
 
+  await ensureTabUnthrottled(ws);
   const selectAndClickExpr = buildSelectAndClickExpression(selected);
   const selectionResult = await sendCommand(ws, 'Runtime.evaluate', {
     expression: selectAndClickExpr,
@@ -1307,13 +1309,13 @@ async function _findPortalHomeTarget(currentPages, preferredTarget = null) {
   for (const target of homes) {
     let ws;
     try {
-      ws = await connectWS(target.webSocketDebuggerUrl);
+      ws = await connectWS(target.webSocketDebuggerUrl, 1, 500);
       const probe = await sendCommand(ws, 'Runtime.evaluate', {
         expression: `Array.from(document.querySelectorAll('a[href*="eServiceId=187402"], #quick-links-807 a')).some(a => a.getClientRects().length)`,
         returnByValue: true
-      });
+      }, 5000);
       if (probe.result?.value) return target;
-    } catch { /* The tab may have navigated while being checked. */ }
+    } catch { /* The tab may be unresponsive or may have navigated while being checked. */ }
     finally { ws?.close(); }
   }
   return homes.find(t => t.id === preferredTarget?.id) || homes[0];
@@ -1663,15 +1665,18 @@ async function _resolvePartnerPortalRecoveryTarget(freshPages, query, options) {
 async function _refreshPartnerPortalHome(partnerTarget) {
   console.log(`🔄 Navigating Tab 1 to Partner Portal main page (/group/prp) to access One Config Advanced Quick Link...`);
   try {
-    const ws = await connectWS(partnerTarget.webSocketDebuggerUrl);
-    await sendCommand(ws, 'Page.navigate', { url: 'https://partner.hpe.com/group/prp' });
+    const ws = await connectWS(partnerTarget.webSocketDebuggerUrl, 1, 1000);
+    await sendCommand(ws, 'Page.navigate', { url: 'https://partner.hpe.com/group/prp' }, 15000);
     await waitForDOMPredicate(ws, `Boolean(
       document.querySelector('#quick-links-807 a, a[href*="eServiceId=187402"], .hpe-quicklinks__item a, a.hpe-quicklinks__link') ||
       Array.from(document.querySelectorAll('a')).some(a =>
         (a.href || '').includes('eServiceId=187402') ||
         (a.innerText || '').toLowerCase().includes('one config advanced')
-      )
-    )`, 20000, 500);
+      ) ||
+      location.pathname.includes('/web/prp') ||
+      document.querySelector('#username, input[type="email"], #onepass-submit-btn') ||
+      /sign\\s*in/i.test(document.title || '')
+    )`, 15000, 500);
     ws.close();
   } catch (reloadErr) {
     console.warn(`⚠️ Warning navigating Partner Portal main page: ${reloadErr.message}`);
@@ -1844,11 +1849,24 @@ if (require.main === module) {
       query: chassisArg, cdpPort: getCdpPort(), ...fields });
     console.log(`Session receipt: ${path.relative(PROJECT_ROOT, receiptPath)}`);
   };
-  const chassisArg = process.argv.slice(2).find(arg => !arg.startsWith('--')) || 'DL380 Gen12';
+  const chassisArg = process.argv.slice(2).find((arg, idx, arr) => !arg.startsWith('--') && arr[idx - 1] !== '--handoff-file') || 'DL380 Gen12';
+  const handoffFlagIdx = process.argv.indexOf('--handoff-file');
+  const handoffFile = handoffFlagIdx !== -1 && process.argv[handoffFlagIdx + 1] ? String(process.argv[handoffFlagIdx + 1]).trim() : null;
   const isRecover = process.argv.includes('--recover') || process.argv.includes('--fresh');
   const runner = isRecover ? recoverAndLaunchFreshOCA(chassisArg) : navigateToOCAChassis(chassisArg);
   runner
     .then(res => {
+      if (handoffFile) {
+        safeWriteJsonAtomic(handoffFile, {
+          schemaVersion: 1,
+          capturedAt: new Date().toISOString(),
+          query: chassisArg,
+          pageId: res.pageId || null,
+          targetUrl: safeNavigationLabel(res.targetUrl),
+          selectedCandidate: res.selectedCandidate || null,
+          chassisDiscovery: res.chassisDiscovery || null
+        });
+      }
       saveReceipt({ status: res.status, pageId: res.pageId || null, targetUrl: safeNavigationLabel(res.targetUrl),
         selectedBaseSku: res.selectedCandidate?.sku || null,
         vendorAcceptance: 'NOT_EVALUATED', cloudSync: 'NOT_EVALUATED' });

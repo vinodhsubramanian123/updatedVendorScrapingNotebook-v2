@@ -37,3 +37,12 @@ test('buildNavigateArgs and buildScrapeArgs avoid duplicate --recover when navig
   assert.equal(withVendor.vendor, 'Dell');
   assert.equal(withVendor.chassis, 'PowerEdge R760');
 });
+
+test('buildNavigateArgs and buildScrapeArgs pass discovery handoff file only when Stage 2 runs', () => {
+  const withHandoff = { chassis: 'DL380_Gen12', recover: false, skipNavigate: false, handoffFile: 'outputs/history/oca_sessions/h1.json' };
+  assert.deepEqual(buildNavigateArgs(withHandoff), ['DL380_Gen12', '--handoff-file', 'outputs/history/oca_sessions/h1.json']);
+  assert.deepEqual(buildScrapeArgs(withHandoff), ['--chassis', 'DL380_Gen12', '--discovery-file', 'outputs/history/oca_sessions/h1.json']);
+
+  const skipWithHandoff = { chassis: 'DL380_Gen12', recover: true, skipNavigate: true, handoffFile: 'outputs/history/oca_sessions/h1.json' };
+  assert.deepEqual(buildScrapeArgs(skipWithHandoff), ['--chassis', 'DL380_Gen12', '--recover']);
+});

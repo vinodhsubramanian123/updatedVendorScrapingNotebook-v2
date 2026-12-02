@@ -627,5 +627,39 @@ test('CDP Navigator Resilience Test Suite', async (t) => {
     assert.strictEqual(nonPortal.noOpenTabs, false);
     assert.strictEqual(nonPortal.activeTabUrl, 'https://example.com/');
   });
+
+  await t.test('Test 12: ensureTabUnthrottled enables focus emulation and buildChromeLaunchArgs disables occlusion throttling', async () => {
+    const { buildChromeLaunchArgs } = require('../../scripts/lib/scraper/browser_launcher.js');
+    const launchArgs = buildChromeLaunchArgs(9222, 'https://partner.hpe.com/web/prp', false);
+    assert.ok(launchArgs.includes('--disable-background-timer-throttling'));
+    assert.ok(launchArgs.includes('--disable-backgrounding-occluded-windows'));
+    assert.ok(launchArgs.includes('--disable-renderer-backgrounding'));
+    assert.ok(launchArgs.some(a => a.includes('CalculateNativeWinOcclusion')));
+
+    const mockServer = http.createServer();
+    await new Promise(r => mockServer.listen(0, '127.0.0.1', r));
+    const port = mockServer.address().port;
+    const { WebSocketServer } = require('ws');
+    const wss = new WebSocketServer({ server: mockServer });
+    const seenMethods = [];
+    wss.on('connection', (serverWs) => {
+      serverWs.on('message', (raw) => {
+        const msg = JSON.parse(raw.toString());
+        seenMethods.push(msg.method);
+        serverWs.send(JSON.stringify({ id: msg.id, result: {} }));
+      });
+    });
+    const clientWs = await cdp.connectWS(`ws://127.0.0.1:${port}`, 1, 500);
+    try {
+      const ok = await cdp.ensureTabUnthrottled(clientWs);
+      assert.strictEqual(ok, true);
+      assert.ok(seenMethods.includes('Page.bringToFront'));
+      assert.ok(seenMethods.includes('Emulation.setFocusEmulationEnabled'));
+    } finally {
+      clientWs.close();
+      wss.close();
+      mockServer.close();
+    }
+  });
 });
 

@@ -100,7 +100,8 @@ function _startOptionalRunningKnowledgeSync(opts) {
 }
 
 function _startOptionalQuickSpecsSync(chassisName, flowType, opts, shouldPersist, autoUpload) {
-  const shouldSync = shouldPersist && (autoUpload || opts.syncQuickSpecs === true) && (flowType === 'SCRAPE' || opts.syncQuickSpecs === true);
+  const isScrapeFlow = flowType === 'SCRAPE' || flowType === 'SCRAPE_E2E';
+  const shouldSync = shouldPersist && (autoUpload || opts.syncQuickSpecs === true) && (isScrapeFlow || opts.syncQuickSpecs === true);
   if (!shouldSync) return null;
   try {
     const { verifyNotebookQuickSpecs } = require('./quickspecs_sync.js');
@@ -113,6 +114,11 @@ function _startOptionalQuickSpecsSync(chassisName, flowType, opts, shouldPersist
     logger.warn('POST_FLOW_SYNC', `QuickSpecs sync advisory: ${qsErr.message}`);
     return null;
   }
+}
+
+function _shouldRetireStaleSources(flowType, opts) {
+  if (opts.confirmSourceRetirement !== undefined) return opts.confirmSourceRetirement === true;
+  return flowType === 'SCRAPE' || flowType === 'SCRAPE_E2E' || process.env.AUTO_RETIRE_STALE_SOURCES === '1';
 }
 
 function triggerPostFlowSync(chassisName = 'Unknown_Chassis', flowType = 'EVALUATION', options = {}) {
@@ -133,9 +139,7 @@ function triggerPostFlowSync(chassisName = 'Unknown_Chassis', flowType = 'EVALUA
 
     // 2. Generate updated sync payload for target chassis
     const autoUpload = opts.autoUploadNLM === undefined ? process.env.AUTO_UPLOAD_NLM === '1' : opts.autoUploadNLM === true;
-    const confirmRetirement = opts.confirmSourceRetirement !== undefined
-      ? opts.confirmSourceRetirement === true
-      : (flowType === 'SCRAPE' || process.env.AUTO_RETIRE_STALE_SOURCES === '1');
+    const confirmRetirement = _shouldRetireStaleSources(flowType, opts);
     const payload = shouldPersist
       ? generateNotebookSyncPayload(chassisName, autoUpload, { confirmSourceRetirement: confirmRetirement, targetDir: opts.targetDir })
       : { success: true, localPayloadPath: null, skipped: true };

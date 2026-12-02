@@ -59,6 +59,7 @@ function _findCatalogJsonForChassis(chassis) {
 function buildNavigateArgs(opts) {
   const args = [opts.chassis];
   if (opts.recover) args.push('--recover');
+  if (opts.handoffFile) args.push('--handoff-file', opts.handoffFile);
   return args;
 }
 
@@ -66,7 +67,57 @@ function buildScrapeArgs(opts) {
   const args = ['--chassis', opts.chassis];
   // Only forward --recover to the scraper when navigation was skipped; otherwise Step 2 already opened a fresh session.
   if (opts.recover && opts.skipNavigate) args.push('--recover');
+  if (opts.handoffFile && !opts.skipNavigate) args.push('--discovery-file', opts.handoffFile);
   return args;
+}
+
+function _buildE2eSyncOptions(productId, targetDir) {
+  let cloudConfigured = false;
+  try {
+    const nbPath = path.join(PROJECT_ROOT, 'scripts', 'config', 'notebooks.json');
+    if (fs.existsSync(nbPath)) {
+      const cfg = JSON.parse(fs.readFileSync(nbPath, 'utf8'));
+      const entry = cfg?.notebooks?.[productId];
+      cloudConfigured = Boolean(typeof entry === 'object' ? entry?.notebookId : entry);
+    }
+  } catch (_) {}
+  return {
+    targetDir,
+    autoUploadNLM: cloudConfigured,
+    syncRunningKnowledge: cloudConfigured,
+    syncQuickSpecs: cloudConfigured,
+    confirmSourceRetirement: true
+  };
+}
+
+function _createHandoffFilePath(productId) {
+  const safeId = String(productId || 'chassis').replace(/[^a-zA-Z0-9_-]+/g, '_');
+  const dir = path.join(PROJECT_ROOT, 'outputs', 'history', 'oca_sessions');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, `handoff_${safeId}_${Date.now()}.json`);
+}
+
+function _cleanupHandoffFile(handoffFile) {
+  if (!handoffFile) return;
+  try {
+    if (fs.existsSync(handoffFile)) fs.unlinkSync(handoffFile);
+  } catch (_) {}
+}
+
+function _runNavAndScrapeStages(opts, productId) {
+  const handoffFile = !opts.skipNavigate ? _createHandoffFilePath(productId) : null;
+  const navOpts = handoffFile ? { ...opts, handoffFile } : opts;
+  try {
+    if (!opts.skipNavigate) {
+      emitProgress(2, 5, 'Navigating HPE Partner Portal & OCA', 'in_progress', `Selecting ${opts.chassis}`, { stage: 'OCA_NAVIGATE', percent: 25 });
+      _runChildNodeScript('scripts/lib/scraper/navigate_oca.js', buildNavigateArgs(navOpts));
+    }
+    emitProgress(3, 5, 'Running Live OCA Scrape & Staging Audit', 'in_progress', `Mode: ${opts.mode}`, { stage: 'OCA_SCRAPE', percent: 50 });
+    const scrapeRel = opts.mode === 'storage' ? 'scripts/scrapers/scrape_oca_storage_solution.js' : 'scripts/scrapers/scrape_oca_solution.js';
+    _runChildNodeScript(scrapeRel, buildScrapeArgs(navOpts));
+  } finally {
+    _cleanupHandoffFile(handoffFile);
+  }
 }
 
 async function runDashboardE2EScrape(opts) {
@@ -92,14 +143,7 @@ async function runDashboardE2EScrape(opts) {
     throw new Error(`VENDOR_SCRAPER_NOT_IMPLEMENTED: Portal opened for ${vendor} (${launchUrl || 'custom URL'}), but automated DOM extraction is currently only implemented for HPE OCA.`);
   }
 
-  if (!opts.skipNavigate) {
-    emitProgress(2, 5, 'Navigating HPE Partner Portal & OCA', 'in_progress', `Selecting ${opts.chassis}`, { stage: 'OCA_NAVIGATE', percent: 25 });
-    _runChildNodeScript('scripts/lib/scraper/navigate_oca.js', buildNavigateArgs(opts));
-  }
-
-  emitProgress(3, 5, 'Running Live OCA Scrape & Staging Audit', 'in_progress', `Mode: ${opts.mode}`, { stage: 'OCA_SCRAPE', percent: 50 });
-  const scrapeRel = opts.mode === 'storage' ? 'scripts/scrapers/scrape_oca_storage_solution.js' : 'scripts/scrapers/scrape_oca_solution.js';
-  _runChildNodeScript(scrapeRel, buildScrapeArgs(opts));
+  _runNavAndScrapeStages(opts, productId);
 
   emitProgress(4, 5, 'Onboarding Declarative Product Manifest', 'in_progress', `Inferring ${productId}.json`, { stage: 'ONBOARD_MANIFEST', percent: 85 });
   const located = _findCatalogJsonForChassis(opts.chassis);
@@ -112,7 +156,7 @@ async function runDashboardE2EScrape(opts) {
   if (opts.syncKnowledge) {
     emitProgress(5, 5, 'Syncing Knowledge Deltas', 'in_progress', 'Updating local RAG / NotebookLM queue', { stage: 'KNOWLEDGE_SYNC', percent: 95 });
     const { triggerPostFlowSyncAsync } = require('../sync/post_flow_sync.js');
-    const receipt = await triggerPostFlowSyncAsync(located.productId, 'SCRAPE_E2E', { targetDir: located.dir });
+    const receipt = await triggerPostFlowSyncAsync(located.productId, 'SCRAPE_E2E', _buildE2eSyncOptions(located.productId, located.dir));
     if (!receipt.success) throw new Error(receipt.error || 'Knowledge sync failed: ' + receipt.syncStatus);
     syncStatus = receipt.syncStatus;
   }
@@ -122,9 +166,21 @@ async function runDashboardE2EScrape(opts) {
 }
 
 if (require.main === module) {
-  runDashboardE2EScrape(parsePipelineArgs())
+  const cliOpts = parsePipelineArgs();
+  runDashboardE2EScrape(cliOpts)
     .then(res => console.log(JSON.stringify(res, null, 2)))
     .catch(err => {
+      try {
+        const { recordScrapingFailureLedger } = require('./scraping_verifiability.js');
+        const product = (cliOpts.chassis || 'UNKNOWN_PRODUCT').replace(/\s+/g, '_');
+        recordScrapingFailureLedger({
+          runId: process.env.DASHBOARD_RUN_ID || null,
+          product,
+          stage: 'SCRAPE_E2E',
+          errorCode: err.code || 'SCRAPE_E2E_FAILED',
+          errorMessage: err.message || String(err)
+        });
+      } catch (_) {}
       console.error(`SCRAPE_E2E_FAILED: ${err.message}`);
       process.exit(1);
     });

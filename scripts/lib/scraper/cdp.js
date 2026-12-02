@@ -378,11 +378,23 @@ async function connectWS(debuggerUrl, retries = 3, backoffMs = 1500) {
 /**
  * Automatically handle JS alert/confirm dialogs, permission requests, and DOM modal popups (WebLogic / legacy UI).
  */
+async function ensureTabUnthrottled(ws) {
+  if (!ws || ws.readyState !== 1) return false;
+  try { await sendCommand(ws, 'Page.bringToFront', {}, 8000); } catch (_) {}
+  try {
+    await sendCommand(ws, 'Emulation.setFocusEmulationEnabled', { enabled: true }, 8000);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 async function setupDialogAutoHandler(ws) {
   if (ws._dialogHandlerAttached) return;
   ws._dialogHandlerAttached = true;
 
   try {
+    await ensureTabUnthrottled(ws);
     await sendCommand(ws, 'Page.enable');
     // Enable download behavior with clean naming to prevent GUID/numbered file naming and blocks
     try {
@@ -896,6 +908,7 @@ module.exports = {
   getOCATarget,
   getAnyPageTarget,
   connectWS,
+  ensureTabUnthrottled,
   setupDialogAutoHandler,
   setupNetworkSniffer,
   dismissDOMModals,

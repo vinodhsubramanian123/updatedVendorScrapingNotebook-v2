@@ -1021,9 +1021,46 @@ function _loadUnavailableRules(targetDir) {
   return [];
 }
 
+function _loadProductManifestJson(chassisName) {
+  const candidates = [chassisName, String(chassisName || '').replace(/_(SFF|LFF|EDSFF)$/i, '')];
+  for (const name of candidates) {
+    const manifestPath = path.join(PROJECT_ROOT, 'scripts', 'config', 'products', `${name}.json`);
+    if (!fs.existsSync(manifestPath)) continue;
+    try {
+      return JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch (_) {}
+  }
+  return null;
+}
+
+function _renderProductCapabilityManifestSection(chassisName) {
+  const manifest = _loadProductManifestJson(chassisName);
+  if (!manifest) return '';
+  const mem = manifest.memoryArchitecture;
+  const sup = manifest.defaultSupportPolicy;
+  const storage = manifest.storageBays || {};
+  const rows = [
+    ['**Platform & Form Factor**', `\`${manifest.vendor} ${manifest.family} ${manifest.generation}\` (${manifest.formFactor})`],
+    ['**Compute & Expansion**', `Max Sockets: \`${manifest.maxSockets}\` | OCP Slots: \`${manifest.ocpSlots}\` | Base PCIe Slots: \`${manifest.basePcieSlots}\` | Max PSU Bays: \`${manifest.maxPsuBays}\``]
+  ];
+  if (mem) {
+    const balanced = Array.isArray(mem.validBalancedCountsPerSocket) ? mem.validBalancedCountsPerSocket.join(', ') : 'N/A';
+    rows.push(['**Memory Architecture**', `\`${mem.generation}\` | ${mem.channelsPerSocket} ch/socket (${mem.dimmsPerChannel} DPC) | Max ${mem.maxDimmsPerSocket}/socket (${mem.maxDimmsPerChassis} chassis) | Valid/socket: \`[${balanced}]\``]);
+  }
+  if (Object.keys(storage).length > 0) {
+    rows.push(['**Storage Bays**', Object.entries(storage).map(([k, v]) => `${k}=${v}`).join(', ')]);
+  }
+  if (sup) {
+    rows.push(['**Default Support Policy**', `\`${sup.tier}\` (${sup.durationYears}Y) — SKU \`${sup.hardwareSupportSku}\``]);
+  }
+  const tableRows = rows.map(([k, v]) => `| ${k} | ${v} |`).join('\n');
+  return `## 🧱 Product Capability Manifest & Physical Envelope (${manifest.productId})\n\n| Attribute | Certified Specification |\n|---|---|\n${tableRows}\n\n`;
+}
+
 function _assembleMarkdownDocument(targetDir, chassisName, ctx) {
   let md = _buildHeaderAndSummarySection(ctx.targetIdentity, chassisName, ctx.totalActiveHwSKUs, ctx.totalActiveSrvSKUs, ctx.totalRules, ctx.hwDiff, ctx.srvDiff);
   md += _renderOwnedComponentScope(targetDir);
+  md += _renderProductCapabilityManifestSection(chassisName);
   md += _renderSelectorConditionalSection(targetDir, ctx.catalogData);
   md += _buildUniversalAndFamilyRulesSection(ctx.targetIdentity, ctx.scopedRegistry.universalRules, ctx.scopedRegistry.familyGenRules);
   md += _buildChassisSpecificRulesSection(chassisName, ctx.scopedRegistry.chassisSpecificRules, ctx.targetIdentity, ctx.cfg);

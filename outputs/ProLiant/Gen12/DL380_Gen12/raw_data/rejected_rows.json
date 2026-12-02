@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "product": "DL380_Gen12",
-  "generatedAt": "2026-11-29T15:03:57.409Z",
+  "generatedAt": "2026-12-02T12:09:54.799Z",
   "rejectedCount": 19,
   "rows": [
     {
@@ -65,7 +65,7 @@
       "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
-        "USD46,095.00",
+        "USD47,483.00",
         "Support",
         "USD19,306.00"
       ]

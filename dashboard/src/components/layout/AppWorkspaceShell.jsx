@@ -40,7 +40,7 @@ function MainWorkspaceBody({
         visible={isEvalWorkspaceTab} uploaderOpen={activeModal === 'boqUploader'}
         evalResults={evalResults} evaluatedProduct={evaluatedProduct} onReEvaluate={handleReEvaluate}
       />
-      <ErrorBoundary fallbackTitle="View Rendering Error">
+      <ErrorBoundary fallbackTitle="View Rendering Error" resetKey={activeTab}>
         <div hidden={activeTab !== 'orchestrator'}>
           <AgenticExecutionTimeline onCancel={handleTriggerKillTask} />
           <WorkspaceEvaluationProgress uploaderOpen={activeModal === 'boqUploader'} progress={activeProgress} logStream={logStream} />

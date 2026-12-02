@@ -242,3 +242,35 @@ test('selfReflectOnScrapingSession writes structured reflection to disk', () => 
 test('Missing affirmative evidence cannot pass a stage', () => {
   for (const step of [3, 7, 8, 9, 10]) assert.equal(verifyScrapingStep(step, {}).valid, false);
 });
+
+test('recordScrapingFailureLedger and resolveScrapingFailureLedger isolate and resolve faults by runId and product', () => {
+  const os = require('os');
+  const { recordScrapingFailureLedger, resolveScrapingFailureLedger } = require('../../scripts/lib/scraper/scraping_verifiability.js');
+  const tmpLedger = path.join(os.tmpdir(), `scrape-ledger-${Date.now()}.json`);
+  try {
+    const recorded = recordScrapingFailureLedger({
+      ledgerPath: tmpLedger,
+      runId: 'run_fail_123',
+      product: 'DL380_Gen12',
+      stage: 'SCRAPE_E2E',
+      errorCode: 'BACKPLANE_SELECTOR_RESTORE_FAILED',
+      errorMessage: 'P74743-B21 CDP timeout'
+    });
+    assert.equal(recorded.openCount, 1);
+    assert.equal(recorded.resolvedCount, 0);
+    assert.equal(recorded.entries[0].status, 'OPEN');
+    assert.equal(recorded.entries[0].runId, 'run_fail_123');
+
+    const resolved = resolveScrapingFailureLedger({
+      ledgerPath: tmpLedger,
+      product: 'DL380_Gen12',
+      runId: 'run_pass_456'
+    });
+    assert.equal(resolved.openCount, 0);
+    assert.equal(resolved.resolvedCount, 1);
+    assert.equal(resolved.entries[0].status, 'RESOLVED');
+    assert.equal(resolved.entries[0].resolvedByRunId, 'run_pass_456');
+  } finally {
+    try { fs.unlinkSync(tmpLedger); } catch (_) {}
+  }
+});

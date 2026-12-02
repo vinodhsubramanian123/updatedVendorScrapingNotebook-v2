@@ -2,12 +2,37 @@ import React from 'react';
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import CommandOmnibox from '../CommandOmnibox.jsx';
+import ErrorBoundary from '../ErrorBoundary.jsx';
 import { useRagPoller } from '../../hooks/useRagPoller.js';
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.useRealTimers();
+});
+
+it('resets ErrorBoundary automatically when resetKey changes on tab switch', () => {
+  const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  function CrashOnce({ crash }) {
+    if (crash) throw new Error('Simulated tab crash');
+    return <div>Healthy Catalog Tab</div>;
+  }
+  const { rerender } = render(
+    <ErrorBoundary fallbackTitle="View Rendering Error" resetKey="telemetry">
+      <CrashOnce crash={true} />
+    </ErrorBoundary>
+  );
+  expect(screen.getByText('View Rendering Error')).toBeVisible();
+  expect(screen.getByText('Simulated tab crash')).toBeVisible();
+
+  rerender(
+    <ErrorBoundary fallbackTitle="View Rendering Error" resetKey="catalog">
+      <CrashOnce crash={false} />
+    </ErrorBoundary>
+  );
+  expect(screen.queryByText('View Rendering Error')).toBeNull();
+  expect(screen.getByText('Healthy Catalog Tab')).toBeVisible();
+  errSpy.mockRestore();
 });
 
 it('recovers when a NotebookLM status request times out', async () => {

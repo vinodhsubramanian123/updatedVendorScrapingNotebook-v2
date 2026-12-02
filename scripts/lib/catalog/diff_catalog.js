@@ -21,6 +21,7 @@ const fs   = require('fs');
 const path = require('path');
 const { safeWriteJsonAtomic } = require('../system/fs_compat.js');
 const { parseStrictPrice, isSuspectedDateParseInteger } = require('./field_parsers.js');
+const { formatEntryTableRuleNote } = require('./catalog_formatter.js');
 
 function parsePriceWithState(val, row = null, options = {}) {
   const parsed = parseStrictPrice(val, { row, ...options });
@@ -166,39 +167,60 @@ function sanitizePriceTrail(trail, options = {}) {
   return events;
 }
 
+function _capCompactDelta(d, maxDeltaLen = 220) {
+  const s = String(d || '');
+  return s.length <= maxDeltaLen ? s : `${s.slice(0, maxDeltaLen - 3)}...`;
+}
+
+function _formatTrailArrow(h, lastNonZeroPrice) {
+  const status = String(h.status || '');
+  if (h.quarantined) return ' (⚠ ANOMALY)';
+  if (status === 'REMOVED') return ' (✕ REMOVED)';
+  if (status === 'REINSTATED') return ' (↩ REINSTATED)';
+  if (status === 'CATEGORY_MIGRATED') return ' (⇋ MIGRATED)';
+  if (status.includes('PRICE') && lastNonZeroPrice !== null && h.price > 0) {
+    return h.price > lastNonZeroPrice ? ' (▲)' : ' (▼)';
+  }
+  return '';
+}
+
+function _joinCappedTrail(parts, maxLen = 6000) {
+  const full = parts.join(' → ');
+  if (full.length <= maxLen || parts.length <= 2) return full.slice(0, maxLen);
+  const head = `${parts[0]} → ... (older events in price_history.json) ...`;
+  const kept = [];
+  let len = head.length;
+  for (let i = parts.length - 1; i >= 1; i--) {
+    const seg = ` → ${parts[i]}`;
+    if (len + seg.length > maxLen && kept.length > 0) break;
+    kept.unshift(parts[i]);
+    len += seg.length;
+  }
+  return `${head} → ${kept.join(' → ')}`;
+}
+
 /**
  * Build a human-readable price trail string.
  * Uses last non-zero, non-quarantined price for arrow direction to avoid noise.
  */
-function buildTrailString(trail) {
+function buildTrailString(trail, maxLen = 6000) {
   if (!trail || trail.length === 0) return '';
   let lastNonZeroPrice = null;
-  return trail.map((h) => {
+  const parts = trail.map((h) => {
     const status = String(h.status || '');
-    let arrow = '';
-    if (status.includes('PRICE') && lastNonZeroPrice !== null && h.price > 0 && !h.quarantined) {
-      arrow = h.price > lastNonZeroPrice ? ' (▲)' : ' (▼)';
-    }
-    if (h.quarantined) {
-      arrow = ' (⚠ ANOMALY)';
-    } else if (status === 'REMOVED') {
-      arrow = ' (✕ REMOVED)';
-    } else if (status === 'REINSTATED') {
-      arrow = ' (↩ REINSTATED)';
-    } else if (status === 'CATEGORY_MIGRATED') {
-      arrow = ' (⇋ MIGRATED)';
-    }
+    const arrow = _formatTrailArrow(h, lastNonZeroPrice);
     let attrNote = '';
     if (status === 'ATTRIBUTE_CHANGED' || status === 'PRICE_AND_ATTRIBUTE_CHANGED') {
       const deltas = Array.isArray(h.attributeDeltas) && h.attributeDeltas.length > 0
-        ? h.attributeDeltas.join('; ')
+        ? h.attributeDeltas.map(d => _capCompactDelta(d)).join('; ')
         : '';
       attrNote = deltas ? ` [Δ Attr: ${deltas}]` : ' [Δ Attr]';
     }
     if (h.price > 0 && !h.quarantined) lastNonZeroPrice = h.price;
     const priceStr = h.price > 0 ? `$${h.price.toFixed(2)}` : '(no price)';
     return `${h.date}: ${priceStr}${arrow}${attrNote}`;
-  }).join(' → ');
+  });
+  return _joinCappedTrail(parts, maxLen);
 }
 
 function attributeEventKey(event) {
@@ -330,7 +352,7 @@ function _normalizeComparisonSku(sku, entry = {}) {
   const constraint = entry.constraint ?? out.constraint;
   const rawMaxQty = entry.maxQty ?? out.maxQty;
   const rulesText = Array.isArray(entry.rules)
-    ? entry.rules.join(' | ')
+    ? formatEntryTableRuleNote(entry, out, 2000)
     : (typeof out.rules === 'string' ? out.rules : '');
   _fillMissingLabels(out, [
     ['Main Category', parentCat], ['Sub-Category', subCat], ['Constraint Text', constraint],
@@ -486,6 +508,14 @@ function _applyDiffStatusAndTrail({ sku, pn, currPrice, prevPrice, priceHasChang
   }
 }
 
+function _formatAttributeDeltasCell(attributeDeltas, maxLen = 3500) {
+  if (!Array.isArray(attributeDeltas) || attributeDeltas.length === 0) return 'None';
+  const raw = attributeDeltas.map(d => `${d.field}: "${d.oldValue}" → "${d.newValue}"`).join(' | ');
+  if (raw.length <= maxLen) return raw;
+  const suffix = ` ... (+${raw.length} total; see attribute_history.json)`;
+  return raw.slice(0, maxLen - suffix.length) + suffix;
+}
+
 function _diffExistingSku(sku, pn, currPrice, prevSku, entry, catalogData, scrapeDate, priceHistory, attributeHistory, diffSummary) {
   const currParsed = parsePriceWithState(sku['Unit Price (USD)'] ?? sku['List Price (USD)'] ?? sku['Price (USD)'] ?? sku['Price'] ?? sku.price, sku);
   const prevParsed = parsePriceWithState(prevSku['Unit Price (USD)'] ?? prevSku['List Price (USD)'] ?? prevSku['Price (USD)'] ?? prevSku['Price'] ?? prevSku.price, prevSku);
@@ -505,7 +535,7 @@ function _diffExistingSku(sku, pn, currPrice, prevSku, entry, catalogData, scrap
     || currParsed.priceState === 'UNPRICED' || prevParsed.priceState === 'UNPRICED';
   const priceHasChanged = !incomparablePrice && Math.abs(currPrice - prevPrice) > 0.001;
   const attrsHaveChanged = attributeDeltas.length > 0;
-  sku['Attribute Deltas'] = attrsHaveChanged ? attributeDeltas.map(d => `${d.field}: "${d.oldValue}" → "${d.newValue}"`).join(' | ') : 'None';
+  sku['Attribute Deltas'] = _formatAttributeDeltasCell(attributeDeltas);
   const formattedTrailDeltas = attrsHaveChanged ? attributeDeltas.map(d => `${d.field}: "${d.oldValue}" -> "${d.newValue}"`) : [];
 
   _applyDiffStatusAndTrail({ sku, pn, currPrice, prevPrice, priceHasChanged, attrsHaveChanged, formattedTrailDeltas, scrapeDate, priceHistory, diffSummary });

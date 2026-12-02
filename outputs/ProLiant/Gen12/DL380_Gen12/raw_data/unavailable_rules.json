@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T15:03:46.844Z",
+  "timestamp": "2026-12-02T12:09:45.468Z",
   "chassisName": "DL380_Gen12",
   "totalUnavailableRules": 37,
   "totalUnavailableSkus": 121,
@@ -1502,7 +1502,7 @@
     },
     {
       "sku": "P74383-B21",
-      "rawSku": "P74383-B21\n\n    PVT",
+      "rawSku": "90   \n\t\tP74383-B21\n\n    PVT",
       "isPrivateSku": true,
       "description": "Nvidia B3220L 200Gb 2p QSFP 112 Spl DPU",
       "listPrice": 15334,
@@ -1511,8 +1511,8 @@
       "section": "Networking",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Private Product is not valid for current customer account",
-      "supplyBadge": "",
-      "supplyTitle": "",
+      "supplyBadge": "90",
+      "supplyTitle": "Product Lifecycle ends within 90 days",
       "isSelectable": false,
       "status": "PORTAL_CONDITIONAL"
     },

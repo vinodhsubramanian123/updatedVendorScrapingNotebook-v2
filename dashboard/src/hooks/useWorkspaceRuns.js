@@ -225,7 +225,7 @@ export function usePipelineTriggers({ selectedChassis, setActionError, setActive
     },
     handleTriggerScrapeE2E: (mode, explicitTarget, opts = {}) => {
       const target = _pickPipelineTarget(explicitTarget, selectedChassis);
-      return target && postScraperEndpoint('/api/scrape-e2e', { mode, chassis: target, ...opts });
+      return target && postScraperEndpoint('/api/scrape-e2e', { mode, chassis: target, syncKnowledge: true, ...opts });
     },
     handleTriggerOnboard: async (explicitTarget) => {
       const target = _pickPipelineTarget(explicitTarget, selectedChassis);

@@ -324,5 +324,6 @@ function generateSummarySheet(entries, subcatList = []) {
 module.exports = {
   generateMainSheet,
   generateRulesSheet,
-  generateSummarySheet
+  generateSummarySheet,
+  formatEntryTableRuleNote: _formatEntryTableRuleNote
 };

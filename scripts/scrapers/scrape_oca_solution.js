@@ -164,6 +164,10 @@ function reportPipelineCompletion({
   liveCatalogXlsx, actualPdfPath, totalSkuCount, hwSkuCount, serviceSkuCount, finalConditionalSkusCount,
   vendor = 'HPE', portalUrl = null
 }) {
+  try {
+    const { resolveScrapingFailureLedger } = require('../lib/scraper/scraping_verifiability.js');
+    resolveScrapingFailureLedger({ product: meta.cleanName, runId: process.env.DASHBOARD_RUN_ID || null });
+  } catch (_) {}
   const pipelineStatus = nlmSyncPending ? 'PARTIAL_SUCCESS' : 'SUCCESS';
   const completionLabel = nlmSyncPending
     ? `Scrape Pipeline Complete (NLM Sync Pending)`
@@ -402,7 +406,36 @@ function resolveBaseSkuForProduct(meta, chassisDiscovery, profile) {
   return baseSku;
 }
 
-async function resolvePageTargetAndChassis({ navQuery, targetChassisQuery, isRecoverMode }) {
+function _loadFreshNavigationHandoff(discoveryFilePath, pageTarget) {
+  if (!discoveryFilePath || !fs.existsSync(discoveryFilePath)) return null;
+  try {
+    const handoff = JSON.parse(fs.readFileSync(discoveryFilePath, 'utf8'));
+    const capturedMs = handoff?.capturedAt ? Date.parse(handoff.capturedAt) : 0;
+    const isFresh = Number.isFinite(capturedMs) && (Date.now() - capturedMs) <= 10 * 60 * 1000;
+    const samePage = !handoff?.pageId || !pageTarget?.id || handoff.pageId === pageTarget.id;
+    if (isFresh && samePage && handoff?.chassisDiscovery) {
+      console.log(`♻️ Reusing fresh Stage 2 chassis discovery handoff for active OCA tab [${pageTarget?.id || 'unknown'}].`);
+      return handoff.chassisDiscovery;
+    }
+  } catch (_) {}
+  return null;
+}
+
+async function _resolveMissingChassisDiscovery({ discoveryFile, pageTarget, chassisDiscovery, targetChassisQuery, navOptions }) {
+  if (chassisDiscovery) return { pageTarget, chassisDiscovery };
+  const effectiveDiscoveryFile = discoveryFile || _readCliFlagValue(process.argv, '--discovery-file');
+  const fromHandoff = effectiveDiscoveryFile ? _loadFreshNavigationHandoff(effectiveDiscoveryFile, pageTarget) : null;
+  if (fromHandoff) return { pageTarget, chassisDiscovery: fromHandoff };
+  if (!targetChassisQuery) return { pageTarget, chassisDiscovery: null };
+  const { navigateToOCAChassis } = require('../lib/scraper/navigate_oca.js');
+  const navigation = await navigateToOCAChassis(targetChassisQuery, navOptions);
+  return {
+    pageTarget: await getOCATarget(),
+    chassisDiscovery: navigation.chassisDiscovery || null
+  };
+}
+
+async function resolvePageTargetAndChassis({ navQuery, targetChassisQuery, isRecoverMode, discoveryFile }) {
   const componentFlag = process.argv.indexOf('--active-component-sku');
   if (componentFlag !== -1) {
     if (isRecoverMode) throw new Error('ACTIVE_COMPONENT_REQUIRES_EXISTING_PARENT_SESSION');
@@ -452,12 +485,9 @@ async function resolvePageTargetAndChassis({ navQuery, targetChassisQuery, isRec
     }
   }
 
-  if (targetChassisQuery && !chassisDiscovery) {
-    const { navigateToOCAChassis } = require('../lib/scraper/navigate_oca.js');
-    const navigation = await navigateToOCAChassis(targetChassisQuery, navOptions);
-    chassisDiscovery = navigation.chassisDiscovery || null;
-    pageTarget = await getOCATarget();
-  }
+  ({ pageTarget, chassisDiscovery } = await _resolveMissingChassisDiscovery({
+    discoveryFile, pageTarget, chassisDiscovery, targetChassisQuery, navOptions
+  }));
 
   if (navOptions.targetSku && chassisDiscovery?.selectedSku !== navOptions.targetSku) {
     throw new Error(`Expected exact OCA base ${navOptions.targetSku}; observed ${chassisDiscovery?.selectedSku || 'none'}.`);
@@ -1519,12 +1549,37 @@ async function main() {
   });
 }
 
+function _recordCliScrapeFailure(err) {
+  try {
+    const cli = _parseCliArgs();
+    const failedProduct = (cli.navQuery || cli.targetChassisQuery || 'UNKNOWN_PRODUCT').replace(/\s+/g, '_');
+    const message = err?.message || String(err);
+    const codeMatch = message.match(/\b[A-Z][A-Z0-9_]{4,}\b/);
+    const { selfReflectOnScrapingSession, recordScrapingFailureLedger } = require('../lib/scraper/scraping_verifiability.js');
+    selfReflectOnScrapingSession({
+      product: failedProduct,
+      status: 'FAILED',
+      runId: process.env.DASHBOARD_RUN_ID || null,
+      errorMessage: message,
+      anomalies: [message]
+    });
+    recordScrapingFailureLedger({
+      runId: process.env.DASHBOARD_RUN_ID || null,
+      product: failedProduct,
+      stage: err?.stage || 'SCRAPE_PIPELINE',
+      errorCode: err?.code || codeMatch?.[0] || 'SCRAPE_PIPELINE_ERROR',
+      errorMessage: message
+    });
+  } catch (_) {}
+}
+
 if (require.main === module) {
   let releasePortalLease;
   Promise.resolve().then(() => {
     releasePortalLease = require('../lib/system/workflow_lease.js').acquireWorkflowLease('hpe-oca-scrape');
     return main();
   }).finally(() => releasePortalLease?.()).catch(err => {
+    _recordCliScrapeFailure(err);
     // Emit SSE error event so UI receives immediate notification and diagnostics
     try {
       emitProgress(1, 10, 'Scrape Pipeline Aborted', 'error', err.message || String(err), {

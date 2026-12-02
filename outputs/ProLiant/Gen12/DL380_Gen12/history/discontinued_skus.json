@@ -8049,7 +8049,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-20",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-02",
+    "daysActive": 12,
+    "lastKnownPrice": "8629.00",
+    "fullPriceTrail": "2026-11-20: $8629.00 → 2026-11-29: $8629.00 [Δ Attr: Rule/Note: \"P40497-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CON...] → 2026-12-02: $8629.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P40503-B21": {
     "productNumber": "P40503-B21",
@@ -8337,7 +8348,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-20",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-02",
+    "daysActive": 12,
+    "lastKnownPrice": "21909.00",
+    "fullPriceTrail": "2026-11-20: $21909.00 → 2026-11-29: $21909.00 [Δ Attr: Rule/Note: \"P40497-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CON...] → 2026-12-02: $21909.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P40557-B21": {
     "productNumber": "P40557-B21",
@@ -8380,7 +8402,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-20",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-02",
+    "daysActive": 12,
+    "lastKnownPrice": "49155.00",
+    "fullPriceTrail": "2026-11-20: $49155.00 → 2026-11-29: $49155.00 [Δ Attr: Rule/Note: \"P40497-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CON...] → 2026-12-02: $49155.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P53562-B21": {
     "productNumber": "P53562-B21",
@@ -8396,7 +8429,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-20",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-02",
+    "daysActive": 12,
+    "lastKnownPrice": "8935.00",
+    "fullPriceTrail": "2026-11-20: $8935.00 → 2026-11-29: $8935.00 [Δ Attr: Rule/Note: \"P40497-B21 conditional visibility: portal selector activation required (Revealed when P74743-B21 (HPE ProLiant Compute DL3XX Gen12 Rear 2SFF U.3 HDD Stacking Drive Cage Kit) = 1; restored to 0); PORTAL_CON...] → 2026-12-02: $8935.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P61019-B21": {
     "productNumber": "P61019-B21",

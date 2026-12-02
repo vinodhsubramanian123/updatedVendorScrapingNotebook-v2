@@ -293,22 +293,26 @@ const SUBCATEGORY_SYNTHESIS_RULES = [
   // 5. PCIe Risers & Retimers
   { name: 'Primary PCIe Risers', match: t => t.includes('primary riser') || t.includes('pri riser') },
   { name: 'Secondary PCIe Risers', match: t => t.includes('secondary riser') || t.includes('sec riser') },
-  { name: 'Tertiary PCIe Risers', match: t => t.includes('tertiary riser') || t.includes('tertiary') || t.includes('tert riser') },
+  {
+    name: 'Tertiary PCIe Risers',
+    match: t => (t.includes('tertiary riser') || t.includes('tert riser') || (t.includes('tertiary') && t.includes('riser')))
+      && !t.includes('drive cage') && !t.includes('sff') && !t.includes('lff') && !t.includes('direct attach') && !t.includes('media bay')
+  },
   { name: 'PCIe Riser Kits', match: t => t.includes('riser') },
 
   // 5b. Graphics & GPU Accelerators
   { name: 'GPU Accelerators', match: t => !_isSoftwareOrServiceText(t) && /\b(?:accelerator|gpu|nvidia|rtx|h100|h200|b100|b200|gb200|l40s?|a100|mi\d{3}[a-z]?|instinct|gaudi)\b/i.test(t) },
 
   // 6. Cables & Enablement
-  { name: 'Storage Controller Cable Kits', match: t => t.includes('box 1/2') || t.includes('box 1') || t.includes('box 2') || t.includes('cage cable') || t.includes('controller cable') || (t.includes('direct attach') && !t.includes('copper') && !t.includes('sfp') && !t.includes('qsfp') && !/\bcage\b/.test(t)) },
+  { name: 'Storage Controller Cable Kits', match: t => t.includes('box 1/2') || t.includes('box 1') || t.includes('box 2') || t.includes('cage cable') || t.includes('controller cable') || (t.includes('direct attach') && !t.includes('copper') && !t.includes('sfp') && !t.includes('qsfp') && (t.includes('cable') || !/\b(?:cage|media\s*bay|fio\s*bundle|bundle\s*kit|\d*(?:sff|lff|edsff))\b/i.test(t))) },
   { name: 'Drive Blank & FIO Enablement Kits', match: t => t.includes('no drive') || t.includes('drive blank') },
 
   // 7. Drive Enclosures & Storage Media
   { name: 'LTO Tape Drives', match: t => /\b(?:lto[-\s]?[3-9]|ultrium)\b/i.test(t) && /\bdrive\b/i.test(t) && !/\bcartridge\b/i.test(t) },
   { name: 'LTO Tape Media & Cartridges', match: t => /\b(?:lto[-\s]?[3-9]|ultrium)\b/i.test(t) && /\b(?:cartridge|worm|cleaning|bar\s*code|media)\b/i.test(t) },
-  { name: 'SFF Drive Cages & Enablement', match: t => t.includes('sff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive')) },
-  { name: 'LFF Drive Cages & Enablement', match: t => t.includes('lff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive')) },
-  { name: 'EDSFF Drive Cages & Enablement', match: t => t.includes('edsff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive')) },
+  { name: 'SFF Drive Cages & Enablement', match: t => t.includes('sff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive') || (t.includes('direct attach') && !t.includes('copper') && !t.includes('cable'))) },
+  { name: 'LFF Drive Cages & Enablement', match: t => t.includes('lff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive') || (t.includes('direct attach') && !t.includes('copper') && !t.includes('cable'))) },
+  { name: 'EDSFF Drive Cages & Enablement', match: t => t.includes('edsff') && (t.includes('cage') || t.includes('bay') || t.includes('enclosure') || t.includes('drive') || (t.includes('direct attach') && !t.includes('copper') && !t.includes('cable'))) },
   { name: 'Solid State Drives (NVMe/SAS/SATA)', match: t => t.includes('ssd') || t.includes('nvme') || t.includes('read intensive') || t.includes('mixed use') || t.includes('write intensive') },
   { name: 'Hard Disk Drives (SAS/SATA)', match: t => t.includes('hdd') || t.includes('hard drive') || /\b(?:10k|7\.2k|15k)\b/.test(t) },
 

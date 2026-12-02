@@ -55,6 +55,16 @@ function extractRowSkuAndLifecycle(row, obj) {
   return { pn: rawPN.toUpperCase(), lifecycleStatus, lifecycleBadge };
 }
 
+function _stripTrailingInlineFootnote(descText, obj) {
+  if (!/\s{4,}/.test(descText)) return descText;
+  const parts = descText.split(/\s{4,}/).map(s => s.trim()).filter(Boolean);
+  if (!parts[0] || parts[0].length < 5) return descText;
+  if (parts.length > 1 && obj && !obj['Table Rule/Note']) {
+    obj['Table Rule/Note'] = parts.slice(1).join(' | ');
+  }
+  return parts[0];
+}
+
 function extractRowDescription(row, obj, pn) {
   let descText = obj['Description'] || '';
   if (!descText || descText === pn) {
@@ -66,9 +76,13 @@ function extractRowDescription(row, obj, pn) {
     const firstLine = descText.split('\n')[0].trim();
     descText = firstLine.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^["\s]+|["\s]+$/g, '');
   }
+  descText = _stripTrailingInlineFootnote(descText, obj);
   descText = descText.replace(/(?:Product is obsolete:\s*[A-Z0-9-]+\s*)+/gi, '').trim().replace(/^(?:OB|DS|90|EOL)\s+/i, '').trim();
   if (!descText || descText.length < 5 || descText === pn) {
     descText = `HPE Hardware Option (${pn})`;
+  }
+  if (obj && typeof obj === 'object') {
+    obj.Description = descText;
   }
   return descText;
 }
@@ -144,7 +158,7 @@ function populateNumericAndPriceAttrs(obj, row, headers, pn, historyPriceMap, di
 const CANONICAL_ROW_KEYS = new Set([
   'Product #', 'Description', 'Current Qty', 'Unit Price (USD)', 'List Price (USD)', 'Cost (USD)', 'Price (USD)', 'Price',
   'Price Delta (USD)', 'Extended Price (USD)', 'Price per GB (USD)',
-  'Option Type', 'CLIC Status', 'Lifecycle Status', 'Start Date', 'Discontinued Date',
+  'Option Type', 'CLIC Status', 'Lifecycle Status', 'Start Date', 'Discontinued Date', 'Table Rule/Note',
   'Availability', 'Lead Time', 'Lead Time Days', 'Speed Tier', 'Lead Time Source', 'HPE Recommended',
   'sku', 'lifecycleStatus', 'lifecycleBadge', 'clicStatus', 'costPrice', 'leadTimeDays',
   'vendorRecommended', 'qtyDriveCages', 'qtyBays', 'qtyPciSlots', 'controllers'
@@ -694,6 +708,7 @@ function extractSolutionManifest(tables) {
 module.exports = {
   expandTableSections,
   normalizeHeaderName,
+  extractRowDescription,
   parseSingleTableRow,
   matchSubcategoryForTable,
   resolveTableTaxonomyAndRole,
