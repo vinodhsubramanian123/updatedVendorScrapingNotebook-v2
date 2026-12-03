@@ -191,6 +191,31 @@ items = [
 result = evalStorageTriMode(items, null, {}, 1);
 assert(result.hasCageLaneOverflow === false, 'Direct Attach 3x P75741-B21 without HW RAID controller has no controller lane overflow');
 
+// 6. Controller x8 port math: 2x MR416i-p (4 ports / 32 lanes) vs 1x MR932i-p (4 ports / 32 lanes)
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 1 },
+  { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 3 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 2 }
+];
+result = evalStorageTriMode(items, null, {}, 1);
+assert(result.controllerX8PortCount === 4, '2x MR416i-p provides 4 internal x8 ports (32 lanes)');
+assert(result.minControllerX8PortsRequired === 6, '3x P75741-B21 4-plug x4 cages demand minimum 6 controller x8 ports in x2 mode');
+
+items = [
+  { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 1 },
+  { sku: 'P75740-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit', quantity: 3 },
+  { sku: 'P75697-B21', description: 'HPE MR932i-p x32 Lanes PCIe Gen5 SPDM Plug-in Storage Controller', quantity: 1 },
+  { sku: 'P84481-B21', description: 'HPE ProLiant Compute DL380 Gen12 MR932i-p 8SFF x1 Cable Kit', quantity: 3 }
+];
+result = evalStorageTriMode(items, null, {}, 1);
+assert(result.controllerX8PortCount === 4, '1x MR932i-p provides 4 internal x8 ports (32 lanes) on one Gen5 card');
+assert(result.minControllerX8PortsRequired === 3, '3x P75740-B21 1-plug x1 cages require 3 controller x8 ports');
+assert(result.hasCageLaneOverflow === false, '1x MR932i-p + 3x P75740-B21 + 3x P84481-B21 fits cleanly (3 <= 4 ports)');
+
+items[1] = { sku: 'P75741-B21', description: 'HPE ProLiant Compute DL3XX Gen12 8SFF x4 U.3 Tri-Mode Drive Cage Kit', quantity: 3 };
+result = evalStorageTriMode(items, null, {}, 1);
+assert(result.hasCageLaneOverflow === true, '1x MR932i-p (4 ports) still overflows with 3x P75741-B21 (6 > 4 ports)');
+
 console.log(`\n================================================================`);
 console.log(`📊 FINAL TEST SUMMARY: ${totalPasses} PASSED | ${totalFails} FAILED`);
 console.log(`================================================================\n`);

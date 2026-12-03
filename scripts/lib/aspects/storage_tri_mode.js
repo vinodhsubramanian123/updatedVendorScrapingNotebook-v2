@@ -166,19 +166,24 @@ function _isHardwareStorageController(desc, sku, tally, roleSets = getStorageRol
     !desc.includes('ethernet controller'));
 }
 
+function _resolveControllerLaneAndPorts(desc) {
+  if (desc.includes('932i') || desc.includes('32-port') || desc.includes('32 port') || desc.includes('x32 lanes')) {
+    return { lanes: 32, x8Ports: 4, is16Plus: true };
+  }
+  if (desc.includes('416i') || desc.includes('216i') || desc.includes('16-port') || desc.includes('16 port') || desc.includes('x16 lanes')) {
+    return { lanes: 16, x8Ports: 2, is16Plus: true };
+  }
+  return { lanes: 8, x8Ports: 1, is16Plus: false };
+}
+
 function _tallyHardwareStorageController(tally, desc, sku, roleSets = getStorageRoleSets(), qty = 1) {
   if (!_isHardwareStorageController(desc, sku, tally, roleSets)) return;
 
   tally.hasStorageController = true;
-  if (desc.includes('932i') || desc.includes('32-port') || desc.includes('32 port')) {
-    tally.has16PortController = true;
-    tally.controllerPortCapacity = (tally.controllerPortCapacity || 0) + (32 * qty);
-  } else if (desc.includes('416i') || desc.includes('216i') || desc.includes('16-port') || desc.includes('16 port')) {
-    tally.has16PortController = true;
-    tally.controllerPortCapacity = (tally.controllerPortCapacity || 0) + (16 * qty);
-  } else {
-    tally.controllerPortCapacity = (tally.controllerPortCapacity || 0) + (8 * qty);
-  }
+  const spec = _resolveControllerLaneAndPorts(desc);
+  if (spec.is16Plus) tally.has16PortController = true;
+  tally.controllerPortCapacity = (tally.controllerPortCapacity || 0) + (spec.lanes * qty);
+  tally.controllerX8PortCount = (tally.controllerX8PortCount || 0) + (spec.x8Ports * qty);
   if (desc.includes('-o') || desc.includes('ocp') || /\b(mr|sr)\d{3}i-o\b/i.test(desc)) {
     tally.hasOcpController = true;
   }
@@ -367,6 +372,7 @@ function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandat
     hasControllerRoutedCage: false,
     x4CageBayCount: 0,
     x1CageBayCount: 0,
+    controllerX8PortCount: 0,
     hasSasOrSataDrive: false,
     hasNvmeDrive: false
   };
@@ -481,19 +487,25 @@ function _computeCablingRequirements(t, isServerChassis, perNodeDrives, controll
 
 function _evaluateCageControllerLaneFit(t, isServerChassis, nodes) {
   const minCageLanesRequired = ((t.x4CageBayCount || 0) * 2) + (t.x1CageBayCount || 0);
+  const minControllerX8PortsRequired = ((t.x4CageBayCount || 0) / 4) + ((t.x1CageBayCount || 0) / 8);
   const hasCageLaneOverflow = Boolean(
     isServerChassis && t.hasStorageController && !t.hasDirectConnectCage &&
     !t.hasSasExpander && !t.hasTriModeSwitch && (t.x4CageBayCount || 0) > 0 &&
     (t.controllerPortCapacity || 0) > 0 && minCageLanesRequired > t.controllerPortCapacity
   );
-  if (!hasCageLaneOverflow) return { hasCageLaneOverflow: false, minCageLanesRequired, cageLaneOverflowReason: null };
+  if (!hasCageLaneOverflow) {
+    return { hasCageLaneOverflow: false, minCageLanesRequired, minControllerX8PortsRequired, cageLaneOverflowReason: null };
+  }
   const x4BaysPerNode = (t.x4CageBayCount || 0) / nodes;
   const minLanesPerNode = minCageLanesRequired / nodes;
   const ctrlLanesPerNode = (t.controllerPortCapacity || 0) / nodes;
+  const minPortsPerNode = minControllerX8PortsRequired / nodes;
+  const ctrlPortsPerNode = (t.controllerX8PortCount || 0) / nodes;
   return {
     hasCageLaneOverflow: true,
     minCageLanesRequired,
-    cageLaneOverflowReason: `CLIC Rule 81393466 Lane Overflow: x4 drive cages (${x4BaysPerNode} bays/node) require at least ${minLanesPerNode} PCIe lanes/node in x2 mode, exceeding ${ctrlLanesPerNode} total controller lanes/node. Valid fixes: (1) swap x4 cages to x1 U.3 cages (e.g. P75740-B21 + P76453-B21) to keep all 24 bays and controllers, (2) reduce x4 cages to fit controller lanes (e.g. 2x P75741-B21 + 2x P76456-B21 for 16 bays at x2), or (3) pivot to 24SFF x2 Direct Attach NVMe (P77961-B21, no HW RAID).`
+    minControllerX8PortsRequired,
+    cageLaneOverflowReason: `CLIC Rule 81393466 Port/Lane Overflow: 4-plug x4 cages (${x4BaysPerNode} bays/node) require 2-to-4 Y-cables (min x2 = ${minPortsPerNode} controller x8 ports / ${minLanesPerNode} lanes/node; no 1-to-4 x1 cable exists), exceeding ${ctrlPortsPerNode} controller x8 ports (${ctrlLanesPerNode} lanes)/node. Fixes: (1) swap x4 cages to 1-plug x1 cages (P75740-B21 + P76453-B21 = ${x4BaysPerNode / 8} x8 ports) to keep 24 bays & controllers, (2) reduce x4 cages to fit (2x P75741-B21 + 2x P76456-B21), or (3) pivot to 24SFF x2 Direct Attach (P77961-B21, no HW RAID, only if riser x16 MCIO triggers are free).`
   };
 }
 
@@ -567,10 +579,9 @@ function _buildStorageEvalResult(t, alletra, storeEver, cabling, compat) {
     hasBackplanePcieSignalCable: t.hasBackplanePcieSignalCable,
     hasStackingOrBackplaneKit: t.hasStackingOrBackplaneKit,
     hasCageLaneOverflow: cabling.hasCageLaneOverflow,
-    x4CageBayCount: t.x4CageBayCount,
-    x1CageBayCount: t.x1CageBayCount,
-    minCageLanesRequired: cabling.minCageLanesRequired,
-    cageLaneOverflowReason: cabling.cageLaneOverflowReason,
+    x4CageBayCount: t.x4CageBayCount, x1CageBayCount: t.x1CageBayCount,
+    controllerX8PortCount: t.controllerX8PortCount || 0, minControllerX8PortsRequired: cabling.minControllerX8PortsRequired,
+    minCageLanesRequired: cabling.minCageLanesRequired, cageLaneOverflowReason: cabling.cageLaneOverflowReason,
     isBackplaneCapacityExceeded: cabling.isBackplaneCapacityExceeded,
     backplaneCapacity: cabling.backplaneCapacity,
     controllerDirectCapacity: cabling.controllerDirectCapacity,

@@ -96,6 +96,25 @@ function isEvidencedGpuPowerCable(sku, desc, role, isDl380a, mandatorySkus = {})
   return false;
 }
 
+function _isRiserFioTriggerDesc(desc) {
+  return desc.includes('fio bundle') || /\briser\s+x\d+\s+fio\b/i.test(desc);
+}
+
+function _tallyGen12McioRiserAndDaTriggers(tally, desc) {
+  if (desc.includes('primary') && _isRiserFioTriggerDesc(desc) && !desc.includes('direct attach')) {
+    tally.hasPrimaryCableKit = true;
+    tally.hasRiserX16FioTrigger = true;
+  }
+  if (desc.includes('secondary') && _isRiserFioTriggerDesc(desc) && !desc.includes('direct attach')) {
+    tally.hasSecondaryCableKit = true;
+    tally.hasRiserX16FioTrigger = true;
+  }
+  if (/\b(24sff|16sff|12edsff|36edsff)\b/.test(desc) && desc.includes('fio bundle') &&
+      (desc.includes('direct attach') || desc.includes('ocp balanced') || desc.includes('retimer'))) {
+    tally.hasDirectAttachMcioTrigger = true;
+  }
+}
+
 function tallyPcieCablesAndGpus(tally, desc, sku, qty, role, mandatorySkus = {}) {
   const isPrimaryCable = (desc.includes('primary') && (desc.includes('cable kit') || desc.includes('prim cbl') || desc.includes('riser cable'))) ||
                          desc.includes('riser 1/6') ||
@@ -166,6 +185,7 @@ function tallyPcieCardDemand(tally, desc, qty, role, isDl380a = false) {
 }
 
 function isRiserCableOrAccessory(role, desc, sku) {
+  if (_isRiserFioTriggerDesc(desc)) return true;
   if (role === 'Cable Kit' || role === 'PCIe Riser Cable') return true;
   if (desc.includes('cable') || desc.includes('cbl') || desc.includes('cord')) return true;
   if (sku === 'P56073-B21' || sku === 'P56074-B21') return true;
@@ -211,6 +231,8 @@ function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
     tertiaryRiserCount: 0,
     hasPrimaryCableKit: false,
     hasSecondaryCableKit: false,
+    hasRiserX16FioTrigger: false,
+    hasDirectAttachMcioTrigger: false,
     gpuPowerCableKitCount: 0,
     hasGpuPowerCableKit: false,
     riserEvidence: [],
@@ -244,6 +266,7 @@ function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
     }
 
     tallyPcieCablesAndGpus(tally, desc, sku, qty, role, mandatorySkus);
+    _tallyGen12McioRiserAndDaTriggers(tally, desc);
     tallyPcieCardDemand(tally, desc, qty, role, isDl380a);
     tallyRiserCards(tally, desc, sku, qty, role);
   }
@@ -342,6 +365,9 @@ function evalPcieRiserSlots(items, catalogData = null, mandatorySkus = {}, serve
     needsSecondaryCableKit: s.needsSecondaryCableKit,
     isExceedingActiveSlots: s.isExceedingActiveSlots,
     isExceedingTotalSlots: s.isExceedingTotalSlots,
+    hasRiserX16FioTrigger: t.hasRiserX16FioTrigger,
+    hasDirectAttachMcioTrigger: t.hasDirectAttachMcioTrigger,
+    hasMcioDirectAttachConflict: Boolean(t.hasRiserX16FioTrigger && t.hasDirectAttachMcioTrigger),
     needsPrimaryRiser: s.needsPrimaryRiser,
     needsSecondaryRiser: s.needsSecondaryRiser,
     needsTertiaryRiser: s.needsTertiaryRiser,

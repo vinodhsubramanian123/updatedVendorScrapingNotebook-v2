@@ -127,7 +127,7 @@ const DEFAULT_ROLE_MAPPINGS = [
   { role: 'Processor', keywords: ['processor', 'xeon', 'epyc'] },
   { role: 'Memory', keywords: ['memory', 'rdimm', 'ddr5', 'ddr4', 'dimm blank', 'mrdimm', 'lrdimm'] },
   { role: 'GPU / Accelerator', keywords: ['gpu', 'accelerator', 'nvidia', 'tesla', 'quadro', 'radeon', 'rtx', 'h100', 'h200', 'b200', 'l40s', 'mi300', 'instinct', 'gaudi'] },
-  { role: 'Storage Controller', keywords: ['storage controller', 'controller', 'raid', 'mr416i', 'sr932i', 'smart array', 'vroc', 'megaraid', 'smartraid', 'tri-mode controller'] },
+  { role: 'Storage Controller', keywords: ['storage controller', 'controller', 'raid', 'mr416i', 'mr932i', 'sr932i', 'smart array', 'vroc', 'megaraid', 'smartraid', 'tri-mode controller'] },
   { role: 'Boot Device', keywords: ['boot device', 'ns204i-u', 'ns204i-p', 'boot optimized', 'boss-s', 'm.2 boot'] },
   { role: 'Drive Cage / Drive', keywords: ['drive', 'cage', 'hdd', 'ssd', 'nvme', 'media bay', 'drive blank', 'no drive', 'drive enclosure', 'edsff'] },
   { role: 'Fibre Channel HBA', keywords: ['fibre channel', 'host bus adapter', 'hba', 'qlogic', 'emulex'] },

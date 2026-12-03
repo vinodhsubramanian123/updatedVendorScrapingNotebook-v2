@@ -141,6 +141,33 @@ result = evalPcieRiserSlots(items);
 assert(result.hasGpuPowerCableKit === true, `P52411-B21 recognized as valid GPU power cable kit`);
 assert(result.needsGpuPowerCableKit === true, `Deficit flagged when 2 GPUs have only 1 cable kit`);
 
+console.log(`\n🔹 Test Group 6: Gen12 Riser x16 FIO Triggers & Motherboard MCIO Direct-Attach Mutual Exclusion`);
+items = [
+  { sku: 'P48803-B21', description: 'HPE ProLiant DL380 2U x16/x16/x16 Primary Riser Kit', quantity: 1 },
+  { sku: 'P51083-B21', description: 'HPE ProLiant DL380 2U x16/x16/x16 Secondary Riser Kit', quantity: 1 },
+  { sku: 'P78117-B21', description: 'HPE ProLiant Compute DL380 Gen12 Primary Riser x16 FIO Bundle Kit', quantity: 1 },
+  { sku: 'P78120-B21', description: 'HPE ProLiant Compute DL380 Gen12 Secondary Riser x16 FIO Bundle Kit', quantity: 1 },
+  { sku: 'P76471-B21', description: 'HPE ProLiant Compute DL380 Gen12 x8 Riser Enablement Cable Kit', quantity: 4 },
+  { sku: 'P26262-B21', description: 'Broadcom BCM57414 Ethernet 10/25Gb 2-port SFP28 Adapter for HPE', quantity: 2 },
+  { sku: 'R7N87A', description: 'HPE SN1700Q 64Gb 2-port Fibre Channel Host Bus Adapter', quantity: 2 },
+  { sku: 'P47777-B21', description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller', quantity: 2 }
+];
+result = evalPcieRiserSlots(items, null, {}, 1);
+assert(result.primaryRiserCount === 1, 'FIO trigger bundle P78117-B21 not miscounted as physical primary riser');
+assert(result.secondaryRiserCount === 1, 'FIO trigger bundle P78120-B21 not miscounted as physical secondary riser');
+assert(result.activeSlotsAvailable === 6, 'Primary + Secondary x16 Riser FIO triggers activate all 6 PCIe slots');
+assert(result.isExceedingActiveSlots === false, '6 PCIe cards fit in 6 active slots');
+assert(result.hasRiserX16FioTrigger === true, 'Detected Gen12 Riser x16 FIO triggers');
+assert(result.hasMcioDirectAttachConflict === false, 'No MCIO DA conflict without Direct Attach trigger');
+
+items = [
+  ...items,
+  { sku: 'P77961-B21', description: 'HPE ProLiant Compute DL380 Gen12 24SFF x2 Direct Attach x16/x16/x16 OCP FIO Bundle Kit', quantity: 1 }
+];
+result = evalPcieRiserSlots(items, null, {}, 1);
+assert(result.hasDirectAttachMcioTrigger === true, 'Detected Direct Attach NVMe FIO bundle trigger');
+assert(result.hasMcioDirectAttachConflict === true, 'Flagged motherboard CPU MCIO conflict between Riser x16 triggers and DA trigger');
+
 console.log(`\n================================================================`);
 console.log(`📊 FINAL TEST SUMMARY: ${totalPasses} PASSED | ${totalFails} FAILED`);
 console.log(`================================================================\n`);

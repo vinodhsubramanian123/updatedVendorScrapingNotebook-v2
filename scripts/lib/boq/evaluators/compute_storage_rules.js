@@ -141,6 +141,11 @@ function validatePCIeRules(ctx) {
     errors.push(reason);
     mathDeductions.push(reason);
   }
+  if (pcie.hasMcioDirectAttachConflict) {
+    const reason = 'Motherboard CPU MCIO Contention (CLIC 81393466 / QuickSpecs): Riser x16 FIO Bundle Kits (P78117-B21/P78120-B21 + P76471-B21) and Direct-Attach NVMe FIO Bundle Triggers (P77961-B21/P77937-B21) compete for the same CPU MCIO connectors and cannot be combined.';
+    errors.push(reason);
+    mathDeductions.push(reason);
+  }
 }
 
 function _validateStorageThermalAirflow(ctx, fanQtyPerServer) {

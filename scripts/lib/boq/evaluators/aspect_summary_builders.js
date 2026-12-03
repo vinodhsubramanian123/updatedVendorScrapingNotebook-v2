@@ -115,16 +115,24 @@ function _buildAspect3Storage(ctx, _storagePresent) {
   };
 }
 
-function _buildAspect4Pcie(ctx, _pciePresent) {
+function _resolvePcieAspectDetail(ctx, _pciePresent) {
   const { pcie, power, mandatorySkus, serverCount, isExceedingActivePcie, isExceedingPcie, cpusPerServer, activePcieSlotsClusterMax, pcieSlotsClusterMax } = ctx;
-  const status = !_pciePresent ? 'UNKNOWN' : isExceedingActivePcie || isExceedingPcie || ((pcie.secondaryRiserCount > 0 || pcie.tertiaryRiserCount > 0) && cpusPerServer < 2) ? 'FAIL' : 'PASS';
-  const detail = !_pciePresent
-    ? 'INV-105: PCIe subsystem data absent — cannot evaluate slot/riser configuration.'
-    : isExceedingActivePcie
-    ? `PCIe Active Slot Math Failed (CLIC Rule 81016755): ${pcie.requiredPcieCards} required cards exceeds ${activePcieSlotsClusterMax} electrically cabled active slots. Slot 1 and/or Slot 4 require Riser Cable Kits (${mandatorySkus?.PRIMARY_CABLE_KIT?.sku || 'PRIMARY_CABLE_KIT'} / ${mandatorySkus?.SECONDARY_CABLE_KIT?.sku || 'SECONDARY_CABLE_KIT'}).`
-    : isExceedingPcie ? `PCIe Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} slots.`
-    : (pcie.secondaryRiserCount > 0 || pcie.tertiaryRiserCount > 0) && cpusPerServer < 2 ? 'Compute/PCIe Math Failed: Secondary/Tertiary Risers require 2nd CPU socket.'
-    : `Verified ${pcie.requiredPcieCards} PCIe cards fit within ${activePcieSlotsClusterMax} active cabled slots (${Math.ceil(pcie.requiredPcieCards / serverCount)} cards/node)${pcie.gpuCount > 0 && power.isDl380aGpuChassis ? ` plus ${pcie.gpuCount} front-bay accelerator(s) seated on high-speed switchboards` : ''}.`;
+  if (!_pciePresent) return { status: 'UNKNOWN', detail: 'INV-105: PCIe subsystem data absent — cannot evaluate slot/riser configuration.' };
+  if (pcie.hasMcioDirectAttachConflict) {
+    return { status: 'FAIL', detail: 'Motherboard CPU MCIO Contention: Riser x16 FIO triggers (P78117-B21/P78120-B21) cannot coexist with Direct-Attach NVMe FIO triggers (P77961-B21/P77937-B21).' };
+  }
+  if (isExceedingActivePcie) {
+    return { status: 'FAIL', detail: `PCIe Active Slot Math Failed (CLIC Rule 81016755): ${pcie.requiredPcieCards} required cards exceeds ${activePcieSlotsClusterMax} electrically cabled active slots. Slot 1 and/or Slot 4 require Riser Cable Kits (${mandatorySkus?.PRIMARY_CABLE_KIT?.sku || 'PRIMARY_CABLE_KIT'} / ${mandatorySkus?.SECONDARY_CABLE_KIT?.sku || 'SECONDARY_CABLE_KIT'}).` };
+  }
+  if (isExceedingPcie) return { status: 'FAIL', detail: `PCIe Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} slots.` };
+  if ((pcie.secondaryRiserCount > 0 || pcie.tertiaryRiserCount > 0) && cpusPerServer < 2) return { status: 'FAIL', detail: 'Compute/PCIe Math Failed: Secondary/Tertiary Risers require 2nd CPU socket.' };
+  const gpuNote = pcie.gpuCount > 0 && power.isDl380aGpuChassis ? ` plus ${pcie.gpuCount} front-bay accelerator(s) seated on high-speed switchboards` : '';
+  return { status: 'PASS', detail: `Verified ${pcie.requiredPcieCards} PCIe cards fit within ${activePcieSlotsClusterMax} active cabled slots (${Math.ceil(pcie.requiredPcieCards / serverCount)} cards/node)${gpuNote}.` };
+}
+
+function _buildAspect4Pcie(ctx, _pciePresent) {
+  const { pcie, activePcieSlotsClusterMax, pcieSlotsClusterMax } = ctx;
+  const { status, detail } = _resolvePcieAspectDetail(ctx, _pciePresent);
   return {
     id: 4, name: 'PCIe Riser & Slot Expansion Math', iconType: 'Layers',
     defaultRule: 'PCIe slot capacity, active riser cabling & slot expansion rules (CLIC Rules 81016755 & 81354683)', status,

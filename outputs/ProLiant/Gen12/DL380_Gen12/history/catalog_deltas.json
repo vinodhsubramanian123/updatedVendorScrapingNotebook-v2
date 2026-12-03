@@ -1378,8 +1378,8 @@
     "evidenceType": "CLIC_WEBLOGIC_VALIDATION",
     "hardwareCompatibilityCertified": true,
     "source": "CLIC_Advice_5158793440-01.xlsx, 3_CUL-24SRV_5158793440-01 (1).xlsx & (2).xlsx (UCID 5158793440-01)",
-    "rawMessage": "Live CLIC Rule 81393466 on DL380 Gen12 (P73282-B21): Combining 3x P75741-B21 (8SFF x4 U.3 = 24 bays, requiring >= 48 lanes in x2 mode) with 2x MR416i-p (P47777-B21, 32 lanes total) is UNBUILDABLE due to lane overflow and missing cable routing for 3x x4 cages. Proven live OCA fixes on UCID 5158793440-01: (1) Recommended 24SFF x1 HW RAID ((2).xlsx): Swap 3x P75741-B21 ($355) -> 3x P75740-B21 (8SFF x1 U.3, $260, 14d LT) + 3x P76453-B21 Smart Chassis cables ($96, 3d LT) to wire all 24 front bays (Box 1/2/3) to 2x MR416i-p with 0 Unbuildables / 0 Errors (superseding stale QuickSpecs Box 1/2 wording on P76453-B21; SAS/SATA 100% speed, U.3 NVMe at x1, +$3/node net storage delta). (2) 16SFF x2 HW RAID ((1).xlsx): Reduce 3x -> 2x P75741-B21 (16 front bays, Box 1/2); OCA auto-injects 2x P76456-B21 ($215, 3d LT) keeping x2 NVMe width. (3) If 3x P75741-B21 at x2 is mandatory without HW RAID, remove 2x MR416i-p and use P77961-B21 + 3x P77486-B21 (NVMe-only DA); P77937-B21 (x4 DA) conflicts when 2x NIC + 2x FC occupy 4 PCIe slots.",
-    "ruleUpdate": "Live OCA Rule 81393466 (DL380 Gen12): 3x P75741-B21 (48 min lanes) overflows 2x MR416i-p (32 lanes). Fix: 3x P75740-B21 + 3x P76453-B21 (live OCA 24SFF x1 across Box 1-3, 0 Errors) OR 2x P75741-B21 + 2x P76456-B21 (16SFF x2) OR P77961-B21 (24SFF x2 DA, NVMe-only).",
+    "rawMessage": "Live CLIC Rule 81393466 on DL380 Gen12 (P73282-B21): Two-domain conflict — (Domain 1 CPU MCIO): 6/6 PCIe slots filled with P48803-B21/P51083-B21 + P78117-B21/P78120-B21 + 4x P76471-B21 + OCP x16 P72201-B21/P72207-B21 consumes 132 CPU Gen5 lanes and locks motherboard MCIO ports out of Direct Attach triggers (P77961-B21/P77937-B21). (Domain 2 Backplane PCB & Controller Ports): P75741-B21 (8SFF x4) has 4 isolated MCIO x8 plugs (2 bays/plug, no internal mux). P76456-B21 is a 2-to-4 Y-breakout cable (2 controller x8 ports -> 4 cage plugs = 16 lanes/x2 per bay), allowing 2x P75741-B21 on 2x MR416i-p (4 x8 ports / 32 lanes total), while no 1-to-4 x1 cable exists (a 1-to-1 x1 cable leaves 6/8 bays dead), so 3x P75741-B21 requires 6 controller x8 ports (48 lanes > 32) and fails. Proven live OCA fixes on UCID 5158793440-01: (1) 24SFF x1 HW RAID ((2).xlsx): Swap 3x P75741-B21 -> 3x P75740-B21 (1 single x8 plug for all 8 bays) + 3x P76453-B21 (1-to-1 cable, 3/4 controller x8 ports = 24 lanes, 0 Errors, +$3/node); (2) 16SFF x2 HW RAID ((1).xlsx): 2x P75741-B21 + auto-injected 2x P76456-B21; (3) P77961-B21 DA (only if CPU MCIO riser triggers are freed, NVMe-only).",
+    "ruleUpdate": "Live OCA Rule 81393466 (DL380 Gen12): P75741-B21 (4-plug PCB) needs 2-to-4 Y-cable min (2 x8 ports/cage -> 6 ports for 3 cages > 4 ports on 2x MR416i-p), and Riser x16 MCIO triggers block CPU DA. Swap to 3x P75740-B21 (1-plug PCB) + 3x P76453-B21 (3/4 ports = 24 lanes, 0 Errors).",
     "timestamp": "2026-12-02T17:20:33.000Z"
   },
   {
@@ -1444,5 +1444,26 @@
     "rawMessage": "Live CLIC Rule 91001655 (KB 2.0.0 8713) on UCID 5158806651-01 (AdHoc - Accessory Container): Standalone BTO DDR5 memory SKUs P43331-B21 (64GB DDR5-4800) and P69727-B21 (32GB DDR5-6400) trigger Quote/Order Process Control errors due to global memory supply constraints (in addition to 128GB P69730-B21 under Rule 91001659). Dropping standalone DDR5 memory and P40508-B21 (91001695; SAS 24G drop-in P49035-B21) yielded 0 Unbuildables / 0 Errors / 0 Warnings across UCID 5158806651-01 (14 SKUs, ,575 incl. standalone S3U30C @ 322d LT and P40511-B21 @ 3d LT) and UCID 5158806751-02 (8 SKUs, ,934).",
     "ruleUpdate": "Live CLIC Rule 91001655: Standalone -B21 DDR5 memory (P43331-B21, P69727-B21, P69730-B21) is blocked in Ad-Hoc #1; standalone S3U30C GPU, P40511-B21 SSD, mixed PSUs, HBAs, NICs, and controllers pass cleanly (UCID 5158806651-01 & 5158806751-02).",
     "timestamp": "2026-12-02T18:22:29.000Z"
+  },
+  {
+    "deltaId": "DELTA_QUICKSPECS_DL380_G12_MCIO_AND_MR932_PORT_MATH_20261203",
+    "ruleType": "ARCHITECTURE_TOPOLOGY_DIAGNOSTIC",
+    "affectedSku": "P75697-B21",
+    "requiredDependencySku": null,
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "ProLiant",
+    "generation": "Gen12",
+    "productId": "DL380_Gen12",
+    "chassis": "DL380_Gen12",
+    "solutionType": "DL380_Gen12 CTO Server",
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "governanceStatus": "ACTIVE",
+    "evidenceType": "QUICKSPECS_AND_CLIC_ANALYSIS",
+    "hardwareCompatibilityCertified": true,
+    "source": "DL380 Gen12 QuickSpecs (a00073551enw), Catalog & UCID 5158793440-01",
+    "rawMessage": "DL380 Gen12 Controller & MCIO Architecture: (1) MR416i-p (P47777-B21, $7,649) takes 1x PCIe Gen4 x16 slot -> 2 internal x8 ports (16 lanes, 1:1) and requires P01366-B21 + P48918-B21. (2) MR932i-p (P75697-B21, $12,999) takes 1x PCIe Gen5 x16 slot -> 4 internal x8 MCIO ports (32 lanes via Gen5-to-Gen4/SAS switch) with integrated FBWC/no P01366-B21/no P48918-B21, using P83800-B21 (1x x4 cage), P83801-B21 (2x x2 cages), or P84481-B21 (3x x1 cages across Box 1-3). Merging 2x MR416i-p -> 1x MR932i-p keeps the exact same 4-port / 32-lane downstream ceiling while freeing 1 PCIe slot and saving ~$2.3k/node, still requiring 3x P75740-B21 (x1) for 24 front bays; 2x MR932i-p ($25,998/node) gives 8 ports/64 lanes, still insufficient for 3x P75741-B21 @ x4 (12 ports/96 lanes) and blocked by 3-cable catalog limit for Box 3 x2.",
+    "ruleUpdate": "MR932i-p (P75697-B21) provides 4 x8 ports (32 lanes) on 1 Gen5 x16 slot (= 2x MR416i-p port ceiling, freeing 1 slot, no P01366/P48918); 24 front HW-RAID bays still require 3x P75740-B21 (x1) + 3x P84481-B21.",
+    "timestamp": "2026-12-03T05:35:00.000Z"
   }
 ]
