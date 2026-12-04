@@ -196,4 +196,25 @@ describe('Wave 4 Intelligence Elevation & Closed-Loop Reflection (INV-279, INV-2
     assert.ok(traps.some(x => x.trapId === 'TRAP-B10K-TOPOLOGY'));
     assert.equal(collectScopedIntakeTrapAdvisories('UNKNOWN_PRODUCT').length, 0);
   });
+
+  it('5) tradeoff_explainer omits undefined percentage when zero-dollar baseline has positive candidate delta and preserves array metadata', () => {
+    const input = [
+      { strategyId: 'STRATEGY_CLOSEST_INTENT', estimatedCostUsd: 0, skuPartsList: [{ sku: 'A' }] },
+      { strategyId: 'STRATEGY_UPGRADE', estimatedCostUsd: 500, skuPartsList: [{ sku: 'A' }, { sku: 'B' }] }
+    ];
+    Object.defineProperty(input, 'paretoFrontier', {
+      value: ['STRATEGY_CLOSEST_INTENT', 'STRATEGY_UPGRADE'],
+      enumerable: false,
+      configurable: true
+    });
+    const compared = computeCandidateRunwayAndTradeOffs(input);
+    assert.equal(compared[1].tradeOffVsBaseline.capExDeltaUsd, 500);
+    assert.equal(compared[1].tradeOffVsBaseline.capExDeltaPct, null);
+    assert.ok(!compared[1].tradeOffVsBaseline.summary.includes('null%'));
+    assert.ok(compared[1].tradeOffVsBaseline.summary.startsWith('+$500'));
+    assert.equal(compared[1].tradeOffVsBaseline.summary, '+$500; gains: B');
+    assert.deepEqual(compared.paretoFrontier, ['STRATEGY_CLOSEST_INTENT', 'STRATEGY_UPGRADE']);
+    const desc = Object.getOwnPropertyDescriptor(compared, 'paretoFrontier');
+    assert.equal(desc.enumerable, false);
+  });
 });

@@ -69,78 +69,103 @@ function _extractSkuSet(cand = {}) {
   return set;
 }
 
+function _formatCapExDeltaText(capExDeltaUsd, capExDeltaPct) {
+  if (capExDeltaUsd === null) return 'Pricing incomplete — CapEx delta unmeasured (null)';
+  const sign = capExDeltaUsd >= 0 ? '+' : '-';
+  const usdText = `${sign}$${Math.abs(capExDeltaUsd).toLocaleString()}`;
+  if (typeof capExDeltaPct !== 'number' || !Number.isFinite(capExDeltaPct)) return usdText;
+  return `${usdText} (${capExDeltaPct >= 0 ? '+' : ''}${capExDeltaPct}%)`;
+}
+
 function _buildTradeOffSummary(isBaseline, capExDeltaUsd, capExDeltaPct, addedCapabilities, sacrificedCapabilities) {
   if (isBaseline) return 'Baseline customer intent reference.';
-  const costText = capExDeltaUsd === null
-    ? 'Pricing incomplete — CapEx delta unmeasured (null)'
-    : `${capExDeltaUsd >= 0 ? '+' : '-'}$${Math.abs(capExDeltaUsd).toLocaleString()} (${capExDeltaPct >= 0 ? '+' : ''}${capExDeltaPct}%)`;
-  const parts = [costText];
+  const parts = [_formatCapExDeltaText(capExDeltaUsd, capExDeltaPct)];
   if (addedCapabilities.length > 0) parts.push(`gains: ${addedCapabilities.slice(0, 3).join(', ')}`);
   if (sacrificedCapabilities.length > 0) parts.push(`trades off: ${sacrificedCapabilities.slice(0, 3).join(', ')}`);
   return parts.join('; ');
 }
 
-function computeCandidateRunwayAndTradeOffs(candidates = [], context = {}) {
-  if (!Array.isArray(candidates) || candidates.length === 0) return [];
-  const baseline = candidates.find(c =>
-    c?.strategyId === 'STRATEGY_CLOSEST_INTENT' ||
-    c?.strategyIdentity === 'STRATEGY_CLOSEST_INTENT' ||
-    (context.baselineId && (c?.candidateId === context.baselineId || c?.platform === context.baselineId)) ||
-    c?.rank === 1
-  ) || candidates[0];
+function _resolveCandidateLabel(candidate) {
+  return [candidate?.strategyId, candidate?.candidateId, candidate?.platform, candidate?.name]
+    .find(Boolean) || 'BASELINE';
+}
 
-  const baselineId = baseline.strategyId || baseline.candidateId || baseline.platform || baseline.name || 'BASELINE';
-  const baseCost = _extractComparableCostUsd(baseline);
-  const baseLead = _extractLeadTimeDays(baseline);
-  const baseSkus = _extractSkuSet(baseline);
+function _isPreferredBaselineCandidate(candidate, baselineId) {
+  if (!candidate) return false;
+  if (candidate.strategyId === 'STRATEGY_CLOSEST_INTENT') return true;
+  if (candidate.strategyIdentity === 'STRATEGY_CLOSEST_INTENT') return true;
+  if (baselineId && (candidate.candidateId === baselineId || candidate.platform === baselineId)) return true;
+  return candidate.rank === 1;
+}
 
-  const enriched = candidates.map(cand => {
-    const isBaseline = cand === baseline;
-    const day2Runway = cand.day2Runway || computeDay2Runway(cand, context);
-    const candCost = _extractComparableCostUsd(cand);
-    const candLead = _extractLeadTimeDays(cand);
+function _selectBaselineCandidate(candidates, context = {}) {
+  const baseline = candidates.find(c => _isPreferredBaselineCandidate(c, context.baselineId)) || candidates[0];
+  return {
+    baseline,
+    baselineId: _resolveCandidateLabel(baseline),
+    baseCost: _extractComparableCostUsd(baseline),
+    baseLead: _extractLeadTimeDays(baseline),
+    baseSkus: _extractSkuSet(baseline)
+  };
+}
 
-    let capExDeltaUsd = null;
-    let capExDeltaPct = null;
-    if (isBaseline && baseCost !== null) {
-      capExDeltaUsd = 0;
-      capExDeltaPct = 0;
-    } else if (!isBaseline && baseCost !== null && candCost !== null) {
-      capExDeltaUsd = Number((candCost - baseCost).toFixed(2));
-      capExDeltaPct = baseCost > 0 ? Number(((capExDeltaUsd / baseCost) * 100).toFixed(1)) : null;
-    }
+function _computeCapExDelta(isBaseline, baseCost, candCost) {
+  if (baseCost === null) return { capExDeltaUsd: null, capExDeltaPct: null };
+  if (isBaseline) return { capExDeltaUsd: 0, capExDeltaPct: 0 };
+  if (candCost === null) return { capExDeltaUsd: null, capExDeltaPct: null };
+  const capExDeltaUsd = Number((candCost - baseCost).toFixed(2));
+  const capExDeltaPct = baseCost > 0 ? Number(((capExDeltaUsd / baseCost) * 100).toFixed(1)) : null;
+  return { capExDeltaUsd, capExDeltaPct };
+}
 
-    const leadTimeDeltaDays = (baseLead !== null && candLead !== null) ? Number((candLead - baseLead).toFixed(1)) : null;
-    const candSkus = _extractSkuSet(cand);
-    const addedCapabilities = [...candSkus].filter(s => !baseSkus.has(s));
-    const sacrificedCapabilities = [...baseSkus].filter(s => !candSkus.has(s));
+function _buildCandidateTradeOff(cand, baselineState, context) {
+  const isBaseline = cand === baselineState.baseline;
+  const day2Runway = cand.day2Runway || computeDay2Runway(cand, context);
+  const candCost = _extractComparableCostUsd(cand);
+  const candLead = _extractLeadTimeDays(cand);
+  const { capExDeltaUsd, capExDeltaPct } = _computeCapExDelta(isBaseline, baselineState.baseCost, candCost);
 
-    if (leadTimeDeltaDays !== null && leadTimeDeltaDays < 0) addedCapabilities.push(`${Math.abs(leadTimeDeltaDays)}d faster delivery`);
-    if (cand.hasDowngradedComponents) sacrificedCapabilities.push('Down-tiered performance/redundancy envelope');
+  const hasLeadTimes = baselineState.baseLead !== null && candLead !== null;
+  const leadTimeDeltaDays = hasLeadTimes ? Number((candLead - baselineState.baseLead).toFixed(1)) : null;
+  const candSkus = _extractSkuSet(cand);
+  const addedCapabilities = [...candSkus].filter(s => !baselineState.baseSkus.has(s));
+  const sacrificedCapabilities = [...baselineState.baseSkus].filter(s => !candSkus.has(s));
 
-    const tradeOffVsBaseline = {
-      baselineId,
+  if (leadTimeDeltaDays !== null && leadTimeDeltaDays < 0) {
+    addedCapabilities.push(`${Math.abs(leadTimeDeltaDays)}d faster delivery`);
+  }
+  if (cand.hasDowngradedComponents) {
+    sacrificedCapabilities.push('Down-tiered performance/redundancy envelope');
+  }
+
+  return {
+    ...cand,
+    day2Runway,
+    tradeOffVsBaseline: {
+      baselineId: baselineState.baselineId,
       capExDeltaUsd,
       capExDeltaPct,
       leadTimeDeltaDays,
       addedCapabilities,
       sacrificedCapabilities,
       summary: _buildTradeOffSummary(isBaseline, capExDeltaUsd, capExDeltaPct, addedCapabilities, sacrificedCapabilities)
-    };
+    }
+  };
+}
 
-    return {
-      ...cand,
-      day2Runway,
-      tradeOffVsBaseline
-    };
-  });
-
-  // Preserve custom array metadata properties (e.g. paretoFrontier, evaluatedCandidateSet)
-  for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(candidates))) {
+function _preserveArrayMetadata(source, target) {
+  for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(source))) {
     if (key === 'length' || /^\d+$/.test(key)) continue;
-    Object.defineProperty(enriched, key, descriptor);
+    Object.defineProperty(target, key, descriptor);
   }
-  return enriched;
+  return target;
+}
+
+function computeCandidateRunwayAndTradeOffs(candidates = [], context = {}) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return [];
+  const baselineState = _selectBaselineCandidate(candidates, context);
+  const enriched = candidates.map(cand => _buildCandidateTradeOff(cand, baselineState, context));
+  return _preserveArrayMetadata(candidates, enriched);
 }
 
 module.exports = {
