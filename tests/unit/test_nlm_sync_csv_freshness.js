@@ -78,5 +78,11 @@ test('compute rules retain a registered parent by exact SKU and reject a mismatc
   const valid = build('P51174-B21');
   assert.match(valid, /parent configuration P51174-B21/);
   assert.equal(assertPayloadProductIsolation(valid, product, cfg), true);
-  assert.throws(() => assertPayloadProductIsolation(build('P00000-B21'), product, cfg), /Product isolation rejected/);
+  const filteredOut = build('P00000-B21');
+  assert.doesNotMatch(filteredOut, /DELTA_PARENT_SCOPE|P00000-B21/);
+  assert.equal(assertPayloadProductIsolation(filteredOut, product, cfg), true);
+  assert.throws(
+    () => assertPayloadProductIsolation('Use the HPE Synergy 12000 Frame (P00000-B21) for this scoped rule.', product, cfg),
+    /Product isolation rejected/
+  );
 });

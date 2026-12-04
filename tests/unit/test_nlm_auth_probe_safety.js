@@ -95,3 +95,92 @@ test('invalid check without autoHeal returns remediationCommand', () => {
   assert.equal(res.status, 'INVALID');
   assert.equal(res.remediationCommand, 'npm run auth:nlm:heal');
 });
+
+test('transient ETIMEDOUT on nlm login --check retries once and succeeds without spawning heal', () => {
+  const calls = [];
+  const api = loadMaintenance('check_nlm_auth.js', {
+    fs: { existsSync: () => false },
+    child_process: { execFileSync: (file, args, options) => {
+      calls.push({ file, args: Array.from(args), timeout: options?.timeout });
+      if (calls.length === 1) throw new Error('spawnSync nlm ETIMEDOUT');
+      return 'Authentication valid\nNotebooks found: 50\nAccount: example@example.com';
+    } }
+  });
+  const res = api.checkAuthHealth({ autoHeal: true });
+  assert.equal(res.valid, true);
+  assert.equal(res.status, 'VALID');
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].file, 'nlm');
+  assert.equal(calls[1].file, 'nlm');
+  assert.ok(calls[0].timeout >= 75000);
+});
+
+test('failed autoHeal preserves JSON healStatus and healError diagnostics instead of swallowing', () => {
+  let calls = 0;
+  const api = loadMaintenance('check_nlm_auth.js', {
+    fs: { existsSync: () => false },
+    child_process: { execFileSync: () => {
+      calls++;
+      if (calls === 1) return 'Authentication expired';
+      const err = new Error('Command failed with exit code 1');
+      err.stdout = JSON.stringify({
+        ok: false,
+        status: 'CHROME_LAUNCH_FAILED',
+        error: 'Timed out waiting for Chrome CDP on port 18801'
+      });
+      throw err;
+    } }
+  });
+  const res = api.checkAuthHealth({ autoHeal: true });
+  assert.equal(res.valid, false);
+  assert.equal(res.healStatus, 'CHROME_LAUNCH_FAILED');
+  assert.match(res.healError, /18801/);
+});
+
+test('_ensureNotebookLmPageNavigated unsticks phantom about:blank CDP tabs to NotebookLM URL', async () => {
+  const http = require('http');
+  const { WebSocketServer } = require('ws');
+  const sentMethods = [];
+  let hrefReads = 0;
+  let wss;
+  const server = http.createServer((req, res) => {
+    if (req.url === '/json/list') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify([{
+        id: 'tab-blank',
+        type: 'page',
+        url: 'https://notebooklm.google.com/',
+        webSocketDebuggerUrl: `ws://127.0.0.1:${server.address().port}/devtools/page/tab-blank`
+      }]));
+      return;
+    }
+    res.writeHead(404).end();
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+  wss = new WebSocketServer({ server });
+  wss.on('connection', (sock) => {
+    sock.on('message', (raw) => {
+      const cmd = JSON.parse(raw.toString());
+      sentMethods.push(cmd.method);
+      if (cmd.method === 'Runtime.evaluate') {
+        hrefReads++;
+        const href = hrefReads === 1 ? 'about:blank' : 'https://notebooklm.google.com/';
+        sock.send(JSON.stringify({ id: cmd.id, result: { result: { value: href } } }));
+      } else {
+        sock.send(JSON.stringify({ id: cmd.id, result: {} }));
+      }
+    });
+  });
+
+  const nlmInteractive = require('../../scripts/maintenance/nlm_interactive_auth.js');
+  try {
+    const ok = await nlmInteractive._ensureNotebookLmPageNavigated(port);
+    assert.equal(ok, true);
+    assert.ok(sentMethods.includes('Page.bringToFront'));
+    assert.ok(sentMethods.includes('Page.navigate'));
+  } finally {
+    wss.close();
+    server.close();
+  }
+});

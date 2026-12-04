@@ -19,6 +19,9 @@ function _buildSyncConfirmationFields(uploadResult, drift, payloadPath, syncStat
   const cloudSynced = Boolean(syncStatus === 'CLOUD_VERIFIED' && uploadResult?.success === true);
   return {
     cloudSynced,
+    ...(syncStatus === 'CLOUD_FAILED' ? {
+      error: uploadResult?.error || uploadResult?.message || 'NotebookLM verification failed'
+    } : {}),
     notebookId: uploadResult?.notebookId || drift?.notebookId || null,
     verifiedSourceId: uploadResult?.newSourceId || null,
     verifiedSourceName: uploadResult?.newSourceName || uploadResult?.canonicalSourceName || null,

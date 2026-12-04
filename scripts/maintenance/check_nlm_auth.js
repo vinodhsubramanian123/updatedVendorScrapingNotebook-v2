@@ -60,6 +60,90 @@ function cleanStaleNlmChromeAndLocks(customProfileDir) {
   }
 }
 
+function _isTransientCheckFailure(err) {
+  const combined = `${err?.message || ''}\n${err?.stderr || ''}\n${err?.stdout || ''}`;
+  return /ETIMEDOUT|timed out|network_error|Could not verify NotebookLM credentials|ECONNRESET|EAI_AGAIN|ENOTFOUND/i.test(combined);
+}
+
+function _runNlmStatusCheck(profile, extendedPath) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return execFileSync('nlm', ['login', '--profile', profile, '--check'], {
+        encoding: 'utf-8',
+        timeout: 75000,
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, PATH: extendedPath }
+      });
+    } catch (err) {
+      if (attempt === 0 && _isTransientCheckFailure(err)) {
+        console.warn(`[NLM_AUTH_CHECK] Transient NotebookLM check failure (${String(err.message || '').split('\n')[0]}); retrying once...`);
+        continue;
+      }
+      throw err;
+    }
+  }
+  return '';
+}
+
+function _parseHealFailurePayload(healErr) {
+  const rawOut = String(healErr?.stdout || '').trim();
+  let parsed = null;
+  if (rawOut.startsWith('{')) {
+    try { parsed = JSON.parse(rawOut); } catch (_) {}
+  }
+  const detail = [
+    parsed?.error,
+    parsed?.hint,
+    !parsed ? String(healErr?.stderr || healErr?.message || '').trim() : null
+  ].filter(Boolean).join(' — ');
+  return {
+    healStatus: parsed?.status || 'HEAL_FAILED',
+    healError: detail || String(healErr?.message || 'Unknown interactive heal failure').trim()
+  };
+}
+
+function _runInteractiveAutoHeal(profile, extendedPath, metadata, triggerError) {
+  const interactiveScript = path.join(__dirname, 'nlm_interactive_auth.js');
+  const healArgs = [interactiveScript, '--json'];
+  if (profile !== 'default') {
+    healArgs.push('--profile', profile);
+  }
+  try {
+    const healStdout = execFileSync(process.execPath, healArgs, {
+      encoding: 'utf-8',
+      timeout: 180000,
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, PATH: extendedPath }
+    });
+    const parsed = JSON.parse(healStdout);
+    const isValid = Boolean(parsed.ok || parsed.valid);
+    return {
+      status: isValid ? 'HEALED' : 'EXPIRED',
+      valid: isValid,
+      healed: isValid,
+      account: parsed.account || (metadata?.email || 'unknown'),
+      notebooksFound: parsed.notebooksFound ?? null,
+      lastValidated: new Date().toISOString(),
+      rawOutput: (parsed.rawOutput || '').trim(),
+      ...(isValid ? {} : { healStatus: parsed.status || 'EXPIRED', healError: parsed.error || parsed.hint || null })
+    };
+  } catch (healErr) {
+    const failureInfo = _parseHealFailurePayload(healErr);
+    console.warn(`[NLM_AUTH_HEAL_FAILED] Trigger=(${String(triggerError?.message || '').trim()}) | ${failureInfo.healStatus}: ${failureInfo.healError}`);
+    return {
+      status: 'EXPIRED',
+      valid: false,
+      account: metadata?.email || 'unknown',
+      error: triggerError.message.trim(),
+      healStatus: failureInfo.healStatus,
+      healError: failureInfo.healError,
+      remediationCommand: 'npm run auth:nlm:heal'
+    };
+  }
+}
+
 function checkAuthHealth(options = {}) {
   const autoHeal = options.autoHeal === true;
   const profile = options.profile || 'default';
@@ -77,12 +161,7 @@ function checkAuthHealth(options = {}) {
   const extendedPath = [homeBin, envPath].filter(Boolean).join(path.delimiter);
 
   try {
-    const stdout = execFileSync('nlm', ['login', '--profile', profile, '--check'], {
-      encoding: 'utf-8',
-      timeout: 45000,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, PATH: extendedPath }
-    });
+    const stdout = _runNlmStatusCheck(profile, extendedPath);
 
     const isValid = stdout.includes('Authentication valid');
     if (!isValid && autoHeal) throw new Error('NotebookLM authentication check returned INVALID');
@@ -100,34 +179,7 @@ function checkAuthHealth(options = {}) {
     };
   } catch (error) {
     if (autoHeal) {
-      try {
-        const interactiveScript = path.join(__dirname, 'nlm_interactive_auth.js');
-        const healArgs = [interactiveScript, '--json'];
-        if (profile !== 'default') {
-          healArgs.push('--profile', profile);
-        }
-        const healStdout = execFileSync(process.execPath, healArgs, {
-          encoding: 'utf-8',
-          timeout: 120000,
-          stdio: ['ignore', 'pipe', 'pipe'],
-          env: { ...process.env, PATH: extendedPath }
-        });
-
-        const parsed = JSON.parse(healStdout);
-        const isValid = Boolean(parsed.ok || parsed.valid);
-
-        return {
-          status: isValid ? 'HEALED' : 'EXPIRED',
-          valid: isValid,
-          healed: isValid,
-          account: parsed.account || (metadata?.email || 'unknown'),
-          notebooksFound: parsed.notebooksFound ?? null,
-          lastValidated: new Date().toISOString(),
-          rawOutput: (parsed.rawOutput || '').trim()
-        };
-      } catch {
-        // Fall through to error response
-      }
+      return _runInteractiveAutoHeal(profile, extendedPath, metadata, error);
     }
 
     return {

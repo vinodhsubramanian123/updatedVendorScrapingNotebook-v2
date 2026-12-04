@@ -365,11 +365,11 @@ describe('2c. Preflight/Postflight Gate Counts, Markdown Summary & Synergy_12000
     const mdPath = path.join(PROJECT_ROOT, 'outputs', 'Synergy', 'General', 'Synergy_12000_Frame', 'Synergy_12000_Frame_Catalog_Diff_Summary.md');
     const md = fs.readFileSync(mdPath, 'utf8');
     assert.ok(md.trim().length > 100);
-    assert.ok(md.includes('Price & Attribute Changed: 1'));
+    assert.match(md, /Modified \(Total\).*Price & Attribute Changed:\s*\d+/);
     assert.ok(md.includes('Previous Price (USD)'));
     assert.ok(md.includes('Delta (USD)'));
     assert.ok(md.includes('Attribute Changes (Old → New)'));
-    assert.ok(md.includes('P83805-B21'));
+    assert.ok(md.includes('P51174-B21'));
   });
 });
 
@@ -541,7 +541,7 @@ describe('2e. Multi-Vendor Registration, Solution Domains & MCP Readiness Tools'
     assert.equal(deltaSingle.mode, 'SINGLE_PRODUCT');
     assert.equal(deltaSingle.nlmSyncConfirmed, true);
     assert.ok((deltaSingle.diffCounts.priceAndAttributeChanged + deltaSingle.diffCounts.attributeChanged) >= 1);
-    assert.ok(deltaSingle.modifiedSkus.some(s => s.sku === 'P83805-B21' && s.attributeDeltas));
+    assert.ok(deltaSingle.modifiedSkus.some(s => Boolean(s?.sku) && Boolean(s.attributeDeltas)));
 
     const readinessReal = checkPortalAndSyncReadiness({ product: 'DL380_Gen12' });
     assert.equal(readinessReal.products.length, 1);

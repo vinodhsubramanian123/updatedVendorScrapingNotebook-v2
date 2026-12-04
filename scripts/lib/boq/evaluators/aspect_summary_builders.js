@@ -94,8 +94,11 @@ function _resolveStorageBlockingDetail(isServer, hasBaseChassis, storage, hasDri
 
 function _resolveStorageAspectDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, _storagePresent, chassisInfo, mandatorySkus, serverCount) {
   if (!isServer) return `Domain profile verified (${chassisInfo?.family || 'Appliance'} ${chassisInfo?.model || ''}); storage/media evaluated.`;
-  if (!_storagePresent) return 'INV-105: Storage subsystem data absent — cannot evaluate controller/drive configuration.';
   const blocking = _resolveStorageBlockingDetail(isServer, hasBaseChassis, storage, hasDriveCageKit, mandatorySkus);
+  if (isServer && (storage.hasCageLaneOverflow || (hasBaseChassis && storage.driveCount === 0 && !storage.hasNoDriveKit))) {
+    return blocking;
+  }
+  if (!_storagePresent) return 'INV-105: Storage subsystem data absent — cannot evaluate controller/drive configuration.';
   if (blocking) return blocking;
   if (storage.hasStorageController && !storage.hasSmartBattery) return 'Storage Math Failed: Storage controller requires Smart Storage Battery / Capacitor Kit.';
   return `Verified ${storage.driveCount} drives (${storage.driveCount / serverCount}/node) and controller configuration.`;

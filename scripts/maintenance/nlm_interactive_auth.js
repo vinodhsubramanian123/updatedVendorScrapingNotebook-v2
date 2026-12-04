@@ -241,11 +241,108 @@ function spawnChromeDetached(chromeBin, chromeArgs) {
   });
 }
 
+function _isTransientNlmError(err) {
+  const combined = `${err?.message || ''}\n${err?.stderr || ''}\n${err?.stdout || ''}`;
+  return /ETIMEDOUT|timed out|network_error|Could not verify NotebookLM credentials|ECONNRESET|EAI_AGAIN|ENOTFOUND/i.test(combined);
+}
+
+function _readHttpJson(url, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = (val) => {
+      if (!settled) { settled = true; resolve(val); }
+    };
+    try {
+      const req = http.get(url, (res) => {
+        let body = '';
+        if (typeof res.on !== 'function') return done(null);
+        res.on('data', chunk => { body += chunk; });
+        res.on('end', () => {
+          try { done(JSON.parse(body)); } catch (_) { done(null); }
+        });
+      });
+      if (req && typeof req.on === 'function') req.on('error', () => done(null));
+      if (req && typeof req.setTimeout === 'function') req.setTimeout(timeoutMs, () => { req.destroy?.(); done(null); });
+    } catch (_) {
+      done(null);
+    }
+  });
+}
+
+function _sendCdpCmd(ws, id, method, params = {}, timeoutMs = 2500) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      ws.removeListener('message', onMsg);
+      reject(new Error(`CDP ${method} timeout`));
+    }, timeoutMs);
+    const onMsg = (raw) => {
+      try {
+        const msg = JSON.parse(raw.toString());
+        if (msg.id !== id) return;
+        clearTimeout(timer);
+        done = true;
+        ws.removeListener('message', onMsg);
+        resolve(msg.result);
+      } catch (_) {}
+    };
+    ws.on('message', onMsg);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+async function _ensurePageTabActiveUrl(wsUrl, targetUrl = NLM_URL) {
+  let WebSocket;
+  try { WebSocket = require('ws'); } catch (_) { return false; }
+  const ws = await new Promise((resolve, reject) => {
+    const sock = new WebSocket(wsUrl);
+    const timer = setTimeout(() => reject(new Error('WS connect timeout')), 2500);
+    sock.once('open', () => { clearTimeout(timer); resolve(sock); });
+    sock.once('error', (e) => { clearTimeout(timer); reject(e); });
+  });
+  let msgId = 1;
+  try {
+    const hrefRes = await _sendCdpCmd(ws, msgId++, 'Runtime.evaluate', { expression: 'location.href', returnByValue: true });
+    const currentHref = String(hrefRes?.result?.value || '');
+    if (currentHref && currentHref !== 'about:blank' && /notebook(?:lm)?\.google\.com|accounts\.google\.com/i.test(currentHref)) {
+      return true;
+    }
+    await _sendCdpCmd(ws, msgId++, 'Page.enable', {});
+    await _sendCdpCmd(ws, msgId++, 'Page.bringToFront', {});
+    await _sendCdpCmd(ws, msgId++, 'Page.navigate', { url: targetUrl });
+    for (let i = 0; i < 10; i++) {
+      await new Promise(r => setTimeout(r, 400));
+      const check = await _sendCdpCmd(ws, msgId++, 'Runtime.evaluate', { expression: 'location.href', returnByValue: true });
+      const href = String(check?.result?.value || '');
+      if (href && href !== 'about:blank') return true;
+    }
+    return false;
+  } finally {
+    try { ws.close(); } catch (_) {}
+  }
+}
+
+async function _ensureNotebookLmPageNavigated(port = NLM_CDP_PORT) {
+  try {
+    const targets = await _readHttpJson(`http://127.0.0.1:${port}/json/list`, 1500);
+    if (!Array.isArray(targets)) return false;
+    const pages = targets.filter(t => t && t.type === 'page' && t.webSocketDebuggerUrl);
+    const target = pages.find(t => /notebook(?:lm)?\.google\.com/i.test(t.url || '')) || pages[0];
+    if (!target) return false;
+    return await _ensurePageTabActiveUrl(target.webSocketDebuggerUrl, NLM_URL);
+  } catch (_) {
+    return false;
+  }
+}
+
 async function ensureNlmChromeRunning(options = {}) {
   const port = options.port || NLM_CDP_PORT;
   const profile = options.profile || 'default';
   if (await isCdpAlive(port)) {
     registerPortMapEntry(port, profile);
+    if (options.verifyPageNavigation !== false) await _ensureNotebookLmPageNavigated(port);
     return { ok: true, alreadyRunning: true, port };
   }
 
@@ -264,6 +361,10 @@ async function ensureNlmChromeRunning(options = {}) {
     '--remote-allow-origins=*',
     '--no-first-run',
     '--no-default-browser-check',
+    '--disable-background-timer-throttling',
+    '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding',
+    '--disable-features=CalculateNativeWinOcclusion',
     '--new-window',
     NLM_URL
   ];
@@ -277,7 +378,7 @@ async function ensureNlmChromeRunning(options = {}) {
     proc.unref();
 
     const start = Date.now();
-    const timeoutMs = options.timeoutMs || 20000;
+    const timeoutMs = options.timeoutMs || 45000;
     while (Date.now() - start < timeoutMs) {
       await new Promise(r => setTimeout(r, 600));
       if (launchError) return { ok: false, error: launchError.message, port };
@@ -286,6 +387,7 @@ async function ensureNlmChromeRunning(options = {}) {
       }
       if (await isCdpAlive(port)) {
         registerPortMapEntry(port, profile);
+        if (options.verifyPageNavigation !== false) await _ensureNotebookLmPageNavigated(port);
         return { ok: true, launched: true, port };
       }
     }
@@ -310,17 +412,41 @@ function parseCheckOutput(stdout) {
 }
 
 function verifyNlmCheck(extendedPath, profile = 'default') {
-  try {
-    const checkStdout = execFileSync('nlm', ['login', '--profile', profile, '--check'], {
-      encoding: 'utf-8',
-      timeout: 25000,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, PATH: extendedPath }
-    });
-    return parseCheckOutput(checkStdout);
-  } catch (err) {
-    return { valid: false, status: 'CHECK_FAILED', error: err.message.trim() };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const checkStdout = execFileSync('nlm', ['login', '--profile', profile, '--check'], {
+        encoding: 'utf-8',
+        timeout: 65000,
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, PATH: extendedPath }
+      });
+      return parseCheckOutput(checkStdout);
+    } catch (err) {
+      if (attempt === 0 && _isTransientNlmError(err)) continue;
+      const detail = String(err.stderr || err.stdout || err.message || '').trim();
+      return { valid: false, status: 'CHECK_FAILED', error: detail };
+    }
   }
+  return { valid: false, status: 'CHECK_FAILED', error: 'Exceeded NLM check attempts' };
+}
+
+function _execOpenClawLogin(profile, port, extendedPath, includeStorageFlag) {
+  const loginArgs = [
+    'login',
+    '--profile', profile,
+    '--provider', 'openclaw',
+    '--cdp-url', `http://127.0.0.1:${port}`,
+    ...(includeStorageFlag ? ['--storage', 'file'] : []),
+    '--force'
+  ];
+  return execFileSync('nlm', loginArgs, {
+    encoding: 'utf-8',
+    timeout: 120000,
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, PATH: extendedPath }
+  });
 }
 
 async function loginViaOpenClaw(options = {}) {
@@ -339,27 +465,23 @@ async function loginViaOpenClaw(options = {}) {
   registerPortMapEntry(port, profile);
 
   try {
-    const loginArgs = [
-      'login',
-      '--profile', profile,
-      '--provider', 'openclaw',
-      '--cdp-url', `http://127.0.0.1:${port}`,
-      '--storage', 'file',
-      '--force'
-    ];
-
-    execFileSync('nlm', loginArgs, {
-      encoding: 'utf-8',
-      timeout: 45000,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, PATH: extendedPath }
-    });
+    try {
+      _execOpenClawLogin(profile, port, extendedPath, true);
+    } catch (firstErr) {
+      const msg = `${firstErr.stderr || ''}\n${firstErr.stdout || ''}\n${firstErr.message || ''}`;
+      if (/--storage only applies to new profiles/i.test(msg)) {
+        _execOpenClawLogin(profile, port, extendedPath, false);
+      } else {
+        throw firstErr;
+      }
+    }
   } catch (err) {
+    const detail = String(err.stderr || err.stdout || err.message || '').trim();
     return {
       ok: false,
       status: 'LOGIN_EXTRACTION_FAILED',
-      error: err.message.trim(),
-      hint: 'Ensure you are signed into Google NotebookLM in the Chrome window.'
+      error: detail,
+      hint: 'Ensure you are signed into Google NotebookLM in the Chrome window on port 18801.'
     };
   }
 
@@ -455,5 +577,8 @@ module.exports = {
   cleanStaleProfileLocks,
   ensureNlmChromeRunning,
   loginViaOpenClaw,
-  healNlmAuth
+  healNlmAuth,
+  verifyNlmCheck,
+  _ensureNotebookLmPageNavigated,
+  _isTransientNlmError
 };

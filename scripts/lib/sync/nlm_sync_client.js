@@ -319,7 +319,9 @@ function syncToNotebookLM(notebookId, payloadPath, chassisName = 'Unknown_Chassi
   let release;
   try {
     release = require('../system/workflow_lease.js').acquireWorkflowLease('notebook-catalog-sync', options.locksRoot);
-    return syncToNotebookLMWithinLease(notebookId, payloadPath, chassisName, totalRulesCount, options);
+    const result = syncToNotebookLMWithinLease(notebookId, payloadPath, chassisName, totalRulesCount, options);
+    _reconcileVerifiedCapturePublication(payloadPath, chassisName, result);
+    return result;
   } catch (error) {
     return { success: false, cloudVerified: false, mode: 'SYNC_BLOCKED', message: error.message };
   } finally { release?.(); }
@@ -796,24 +798,26 @@ function _runSyncPreflightValidations({ options, execFileSync, extendedPath, pay
     try {
       const authCheck = execFileSync('nlm', ['login', '--check'], {
         encoding: 'utf-8',
-        timeout: 45000,
+        timeout: 75000,
+        windowsHide: true,
         env: require('../notebook/nlm_transport.js').nlmEnvironment(extendedPath)
       });
       if (!authCheck.includes('Authentication valid')) {
         throw new Error('nlm login --check returned invalid authentication');
       }
     } catch (authErr) {
-      let healedOk = false;
+      let healed = null;
       try {
         const { checkAuthHealth } = require('../../maintenance/check_nlm_auth.js');
-        const healed = checkAuthHealth({ autoHeal: true });
-        healedOk = Boolean(healed && healed.valid);
-      } catch {
-        healedOk = false;
+        healed = checkAuthHealth({ autoHeal: true });
+      } catch (healCallErr) {
+        healed = { valid: false, healError: healCallErr.message };
       }
-      if (!healedOk) {
+      if (!healed || !healed.valid) {
+        const healDiag = [healed?.healStatus, healed?.healError || healed?.error].filter(Boolean).join(': ');
         throw new Error(
-          `NotebookLM credentials are stale or expired (${authErr.message.trim()}). ` +
+          `NotebookLM credentials are stale or expired (${authErr.message.trim()}` +
+          `${healDiag ? `; heal=${healDiag}` : ''}). ` +
           `Please re-authenticate proactively by running in PowerShell: npm run auth:nlm:heal`
         );
       }
@@ -1299,6 +1303,15 @@ function syncToNotebookLMWithinLease(notebookId, payloadPath, chassisName = 'Unk
   }
 
   return result;
+}
+
+function _reconcileVerifiedCapturePublication(payloadPath, chassisName, result) {
+  if (!result?.success || !result.payloadSha256) return;
+  try {
+    require('../catalog/catalog_capture_receipt.js').reconcileCapturePublication(path.dirname(payloadPath), chassisName, result);
+  } catch (error) {
+    console.warn(`Capture publication receipt could not be updated for ${chassisName}: ${error.message}`);
+  }
 }
 
 module.exports = {

@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const logger = require('../system/pipeline_logger.js');
-const { syncToNotebookLM } = require('./nlm_sync_client.js');
+const { syncToNotebookLM, assertPayloadProductIsolation } = require('./nlm_sync_client.js');
 const { buildKnowledgeWorkbookDatasets } = require('./google_sheets_writer.js');
 const { baseProductId, normalize, isVerifiedSharedAccessoryRule, scopeRegistryForProduct } = require('../catalog/product_scope.js');
 
@@ -138,6 +138,25 @@ function formatOwnedParentReference(text, chassisName, cfg) {
   const parentName = parentId.split('_').map(escape).join('[ _]+');
   const namedParent = new RegExp(`\\b${parentName}s?\\s*\\(${escape(parentSku)}\\)`, 'gi');
   return String(text || '').replace(namedParent, `parent configuration ${parentSku}`);
+}
+
+function isolateLearnedRulesForPayload(registry, chassisName, cfg) {
+  const isolated = { ...registry, totalLearnedRules: 0 };
+  for (const group of ['universalRules', 'familyGenRules', 'chassisSpecificRules']) {
+    isolated[group] = registry[group].filter(rule => {
+      if (isVerifiedSharedAccessoryRule(rule, registry.target)) return true;
+      const body = rule.ruleUpdate || rule.rawMessage || rule.rule || rule.description || '';
+      try {
+        assertPayloadProductIsolation(formatOwnedParentReference(body, chassisName, cfg), chassisName, cfg);
+        return true;
+      } catch (error) {
+        logger.warn('KNOWLEDGE_SYNC', `Omitting learned rule ${rule.deltaId || '(unnamed)'} from ${chassisName} payload: ${error.message}`);
+        return false;
+      }
+    });
+    isolated.totalLearnedRules += isolated[group].length;
+  }
+  return isolated;
 }
 
 function _buildChassisSpecificRulesSection(chassisName, chassisSpecificRules = [], targetIdentity, cfg) {
@@ -962,7 +981,7 @@ function generateNotebookSyncPayload(chassisName = 'Unknown_Chassis', autoUpload
     }
   }
 
-  const scopedRegistry = scopeRegistryForProduct(registry, chassisName, cfg);
+  const scopedRegistry = isolateLearnedRulesForPayload(scopeRegistryForProduct(registry, chassisName, cfg), chassisName, cfg);
   if (!scopedRegistry.target && !isTestChassis) {
     throw new Error(`SyncPayloadBuilderError: Product ${chassisName} is not registered with an exact vendor/family/generation identity.`);
   }
@@ -1094,6 +1113,7 @@ function _extractContentFingerprints(targetDir, chassisName, payloadPath) {
 }
 
 module.exports = {
+  isolateLearnedRulesForPayload,
   generateNotebookSyncPayload,
   loadNotebookConfig,
   _buildHeaderAndSummarySection,
