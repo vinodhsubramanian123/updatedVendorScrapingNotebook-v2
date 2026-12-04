@@ -116,6 +116,41 @@ function _summarizeSolutionMatches(matches) {
   };
 }
 
+function _buildSolutionMatch(cat, item, rawSku, baseSku, exactMatch) {
+  const { skuRow } = item;
+  const { priceUsd, priceStatus, priceState } = _parseNullablePrice(skuRow);
+  const leadTime = parseLeadTimeOrEta(skuRow['Lead Time'] || skuRow.leadTime, skuRow.leadTimeDays, skuRow['Speed Tier']);
+  const availabilityContract = buildAvailabilityContract({ skuRow });
+  const rowType = classifyRowType(skuRow, { isBase: /base\s*chassis/i.test(item.parentCategory) });
+  const genMatch = String(cat.gen || cat.id || '').match(/\b(Gen\s*\d+)\b/i);
+  return {
+    product: cat.id,
+    ownerProduct: skuRow.ownerProduct || cat.id,
+    chassis: cat.chassis || cat.id,
+    gen: cat.gen || (genMatch ? genMatch[1].replace(/\s+/g, '') : null),
+    sku: rawSku,
+    baseSku,
+    exactMatch,
+    rowType,
+    optionType: skuRow['Option Type'] || skuRow.optionType || (item.sourceKind === 'SERVICES' ? 'Service' : 'Hardware'),
+    parentCategory: item.parentCategory,
+    subCategory: item.subCategory,
+    description: _resolveRowDescription(skuRow),
+    listPriceUsd: priceUsd,
+    priceStatus,
+    priceState,
+    lifecycleStatus: normalizeLifecycleLabel(skuRow['Lifecycle Status'] || skuRow.lifecycleStatus || 'Active'),
+    visibility: availabilityContract.visibility,
+    availability: availabilityContract.availability,
+    compatibility: availabilityContract.compatibility,
+    clicStatus: skuRow['CLIC Status'] || 'Unpublished',
+    leadTimeDays: leadTime.days,
+    leadTimeText: skuRow['Lead Time'] || null,
+    leadTime,
+    scrapeDate: item.scrapeDate
+  };
+}
+
 function compareSkuAcrossSolutions(skuQuery, options = {}) {
   if (!skuQuery || !String(skuQuery).trim()) {
     throw new Error('SKU query is required for cross-solution comparison.');
@@ -128,39 +163,10 @@ function compareSkuAcrossSolutions(skuQuery, options = {}) {
     const rows = _loadCatalogAndServices(cat);
     for (const item of rows) {
       const rawSku = String(item.skuRow['Product #'] || item.skuRow.sku || '').trim();
-      const exactMatch = cleanBaseSKU(rawSku) === targetClean;
+      const baseSku = cleanBaseSKU(rawSku);
+      const exactMatch = baseSku === targetClean;
       if (!exactMatch && !(options.includeRelatedVariants && _matchesTargetSku(rawSku, targetClean))) continue;
-      const { priceUsd, priceStatus, priceState } = _parseNullablePrice(item.skuRow);
-      const leadTime = parseLeadTimeOrEta(item.skuRow['Lead Time'] || item.skuRow.leadTime, item.skuRow.leadTimeDays, item.skuRow['Speed Tier']);
-      const availabilityContract = buildAvailabilityContract({ skuRow: item.skuRow });
-      const rowType = classifyRowType(item.skuRow, { isBase: /base\s*chassis/i.test(item.parentCategory) });
-      const genMatch = String(cat.gen || cat.id || '').match(/\b(Gen\s*\d+)\b/i);
-      matches.push({
-        product: cat.id,
-        ownerProduct: item.skuRow.ownerProduct || cat.id,
-        chassis: cat.chassis || cat.id,
-        gen: cat.gen || (genMatch ? genMatch[1].replace(/\s+/g, '') : null),
-        sku: rawSku,
-        baseSku: cleanBaseSKU(rawSku),
-        exactMatch,
-        rowType,
-        optionType: item.skuRow['Option Type'] || item.skuRow.optionType || (item.sourceKind === 'SERVICES' ? 'Service' : 'Hardware'),
-        parentCategory: item.parentCategory,
-        subCategory: item.subCategory,
-        description: _resolveRowDescription(item.skuRow),
-        listPriceUsd: priceUsd,
-        priceStatus,
-        priceState,
-        lifecycleStatus: normalizeLifecycleLabel(item.skuRow['Lifecycle Status'] || item.skuRow.lifecycleStatus || 'Active'),
-        visibility: availabilityContract.visibility,
-        availability: availabilityContract.availability,
-        compatibility: availabilityContract.compatibility,
-        clicStatus: item.skuRow['CLIC Status'] || 'Unpublished',
-        leadTimeDays: leadTime.days,
-        leadTimeText: item.skuRow['Lead Time'] || null,
-        leadTime,
-        scrapeDate: item.scrapeDate
-      });
+      matches.push(_buildSolutionMatch(cat, item, rawSku, baseSku, exactMatch));
     }
   }
 

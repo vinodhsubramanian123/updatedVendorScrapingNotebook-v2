@@ -871,6 +871,96 @@ function recordVersionSnapshot(catalogData, historyDir) {
   return { snapshotPath, checksum, scrapeDate };
 }
 
+const DISCONTINUED_STATUSES = new Set(['90-Day Warning', 'EOL', 'OBSOLETE', 'DISCONTINUED']);
+
+function _evaluateDiscontinuationAdvisory(sku, history) {
+  if (!history.discontinuedInfo && !DISCONTINUED_STATUSES.has(history.currentStatus)) return null;
+  const fallbackDate = history.currentStatus === '90-Day Warning' ? 'within 90 days' : history.currentStatus;
+  const discDate = history.discontinuedInfo?.discontinuedAt || fallbackDate;
+  const subst = history.discontinuedInfo?.replacementSku
+    ? ` (Recommended replacement: ${history.discontinuedInfo.replacementSku})`
+    : '';
+  return {
+    sku,
+    type: 'EOL_DISCONTINUATION_RISK',
+    severity: 'HIGH',
+    lifecycleStatus: history.currentStatus,
+    discontinuationDate: discDate,
+    message: `SKU ${sku} has lifecycle risk (${history.currentStatus}, ${discDate}).${subst} Advance migration recommended.`
+  };
+}
+
+function _evaluateSupplyConstraintAdvisory(sku, rawSku, item, history) {
+  const statusInput = item.lifecycleStatus || item['Lifecycle Status'] || item.vendorSupplyStatus;
+  const inputLifecycle = classifyLifecycleState(statusInput, item.diffStatus, rawSku, item.description);
+  const isConstrained = history.currentStatus === 'CONSTRAINED_SUPPLY'
+    || inputLifecycle.isConstrainedSupply
+    || item.vendorSupplyStatus === 'CONSTRAINED_SUPPLY'
+    || item.isSupplyConstrained;
+  if (!isConstrained) return null;
+  return {
+    sku,
+    type: 'SUPPLY_CONSTRAINT_RISK',
+    severity: 'HIGH',
+    lifecycleStatus: 'Constrained Supply (CS)',
+    message: `SKU ${sku} is marked with vendor status [CS] (Constrained Supply: currently unavailable based on supply constraints). Recommend selecting an available equivalent alternative.`
+  };
+}
+
+function _evaluatePriceTrendAdvisory(sku, history) {
+  const timeline = history.priceTimeline;
+  if (!Array.isArray(timeline) || timeline.length < 2) return null;
+
+  const validTimeline = timeline
+    .filter(Boolean)
+    .map(e => {
+      const p = parseStrictPrice(e.price);
+      return { date: e.date || e.snapshotDate, price: p.priceUsd !== null ? p.priceUsd : 0 };
+    })
+    .filter(e => e.price > 0)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  if (validTimeline.length < 2) return null;
+  const latest = validTimeline[validTimeline.length - 1];
+  const previous = validTimeline[validTimeline.length - 2];
+  if (latest.price <= previous.price) return null;
+
+  const deltaUsd = latest.price - previous.price;
+  const percentIncrease = (deltaUsd / previous.price) * 100;
+  if (percentIncrease < 3.0) return null;
+
+  return {
+    sku,
+    type: 'PRICE_INCREASE_TREND',
+    severity: 'MEDIUM',
+    previousPrice: previous.price,
+    latestPrice: latest.price,
+    percentIncrease: parseFloat(percentIncrease.toFixed(1)),
+    message: `SKU ${sku} experienced a +${percentIncrease.toFixed(1)}% price increase from $${previous.price} to $${latest.price} (+$${deltaUsd.toFixed(2)}).`
+  };
+}
+
+function _collectAdvisoriesForItem(item, chassisDir, seenSkus) {
+  const advisories = [];
+  let skuLabel = 'UNKNOWN';
+  try {
+    const rawSku = item?.sku || item?.['Product #'] || '';
+    const sku = cleanBaseSKU(rawSku);
+    if (sku) skuLabel = sku;
+    if (!sku || seenSkus.has(sku)) return [];
+    seenSkus.add(sku);
+
+    const history = getSkuAuditHistory(sku, chassisDir);
+    advisories.push(_evaluateDiscontinuationAdvisory(sku, history));
+    advisories.push(_evaluateSupplyConstraintAdvisory(sku, rawSku, item, history));
+    advisories.push(_evaluatePriceTrendAdvisory(sku, history));
+  } catch (err) {
+    // Non-blocking per-SKU audit
+    console.warn(`[sku_versioning] Advisory evaluation skipped for SKU ${skuLabel}: ${err?.message || err}`);
+  }
+  return advisories.filter(Boolean);
+}
+
 /**
  * Proactive Presales Lifecycle & Price Trend Advisories (G-EVD-02)
  * Audits BOM line items against historical price trends and lifecycle milestones.
@@ -881,83 +971,8 @@ function recordVersionSnapshot(catalogData, historyDir) {
  */
 function generatePresalesLifecycleAdvisories(items = [], chassisDir = '') {
   if (!Array.isArray(items) || items.length === 0 || !chassisDir) return [];
-  const advisories = [];
   const seenSkus = new Set();
-
-  for (const item of items) {
-    const rawSku = item.sku || item['Product #'] || '';
-    const sku = cleanBaseSKU(rawSku);
-    if (!sku || seenSkus.has(sku)) continue;
-    seenSkus.add(sku);
-
-    try {
-      const history = getSkuAuditHistory(sku, chassisDir);
-
-      // 1. EOL / Announced Discontinuation Risk
-      if (history.discontinuedInfo || ['90-Day Warning', 'EOL', 'OBSOLETE', 'DISCONTINUED'].includes(history.currentStatus)) {
-        const discDate = history.discontinuedInfo?.discontinuedAt || (history.currentStatus === '90-Day Warning' ? 'within 90 days' : history.currentStatus);
-        const subst = history.discontinuedInfo?.replacementSku ? ` (Recommended replacement: ${history.discontinuedInfo.replacementSku})` : '';
-        advisories.push({
-          sku,
-          type: 'EOL_DISCONTINUATION_RISK',
-          severity: 'HIGH',
-          lifecycleStatus: history.currentStatus,
-          discontinuationDate: discDate,
-          message: `SKU ${sku} has lifecycle risk (${history.currentStatus}, ${discDate}).${subst} Advance migration recommended.`
-        });
-      }
-
-      // 1B. Supply Constraint Risk (CS Badge)
-      const inputLifecycle = classifyLifecycleState(item.lifecycleStatus || item['Lifecycle Status'] || item.vendorSupplyStatus,
-        item.diffStatus, rawSku, item.description);
-      if (history.currentStatus === 'CONSTRAINED_SUPPLY' || inputLifecycle.isConstrainedSupply ||
-          item.vendorSupplyStatus === 'CONSTRAINED_SUPPLY' || item.isSupplyConstrained) {
-        advisories.push({
-          sku,
-          type: 'SUPPLY_CONSTRAINT_RISK',
-          severity: 'HIGH',
-          lifecycleStatus: 'Constrained Supply (CS)',
-          message: `SKU ${sku} is marked with vendor status [CS] (Constrained Supply: currently unavailable based on supply constraints). Recommend selecting an available equivalent alternative.`
-        });
-      }
-
-      // 2. Price Spike / Upward Trend Warning (>= 3% increase)
-      const timeline = history.priceTimeline || [];
-      if (timeline.length >= 2) {
-        const validTimeline = timeline
-          .map(e => {
-            const p = parseStrictPrice(e.price);
-            return { date: e.date || e.snapshotDate, price: p.priceUsd !== null ? p.priceUsd : 0 };
-          })
-          .filter(e => e.price > 0)
-          .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-        if (validTimeline.length >= 2) {
-          const latest = validTimeline[validTimeline.length - 1];
-          const previous = validTimeline[validTimeline.length - 2];
-          if (latest.price > previous.price) {
-            const deltaUsd = latest.price - previous.price;
-            const percentIncrease = ((deltaUsd / previous.price) * 100);
-            if (percentIncrease >= 3.0) {
-              advisories.push({
-                sku,
-                type: 'PRICE_INCREASE_TREND',
-                severity: 'MEDIUM',
-                previousPrice: previous.price,
-                latestPrice: latest.price,
-                percentIncrease: parseFloat(percentIncrease.toFixed(1)),
-                message: `SKU ${sku} experienced a +${percentIncrease.toFixed(1)}% price increase from $${previous.price} to $${latest.price} (+$${deltaUsd.toFixed(2)}).`
-              });
-            }
-          }
-        }
-      }
-    } catch (_err) {
-      // Non-blocking per-SKU audit
-    }
-  }
-
-  return advisories;
+  return items.flatMap(item => _collectAdvisoriesForItem(item, chassisDir, seenSkus));
 }
 
 module.exports = {

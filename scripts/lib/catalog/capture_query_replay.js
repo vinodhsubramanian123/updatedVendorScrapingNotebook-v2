@@ -37,34 +37,42 @@ function _inspectHeadersQuality(entries, blockers) {
   }
 }
 
+function _inspectRowPrice(row, sku, label, blockers) {
+  if (row.priceState === 'PARSE_FAILED' || row.priceState === 'CONFLICTING_EVIDENCE' || row.priceStatus === 'SHIFTED_COLUMN_REJECTED') {
+    blockers.push(`${label} has invalid priceState=${row.priceState || row.priceStatus}.`);
+    return false;
+  }
+  const rawPrice = row['List Price (USD)'] ?? row['Unit Price (USD)'] ?? row['Price (USD)'] ?? row.listPrice;
+  const parsed = parseStrictPrice(rawPrice, { row, sku });
+  if (parsed.priceState === 'PARSE_FAILED') {
+    blockers.push(`${label} contains malformed/shifted/date price "${String(rawPrice)}".`);
+  } else if (parsed.priceUsd !== null && isSuspectedDateParseInteger(Math.round(parsed.priceUsd))) {
+    blockers.push(`${label} price ${parsed.priceUsd} matches suspected date-parse corruption.`);
+  }
+  return true;
+}
+
+function _inspectRowLeadTime(row, label, blockers) {
+  const rawLt = String(row['Lead Time'] || row.leadTime || '').trim();
+  if (!rawLt || /^(?:unpublished|not published|standard|n\/?a|)$/i.test(rawLt) || row.leadTimeDays == null) return;
+
+  const reparsed = parseLeadTimeOrEta(rawLt, null, null);
+  if (reparsed.unit === 'WEEKS' && Number(row.leadTimeDays) < reparsed.minDays) {
+    blockers.push(`${label} leadTimeDays=${row.leadTimeDays} dropped weeks multiplier for "${rawLt}".`);
+  }
+  if (reparsed.rawType === 'ETA_DATE') {
+    blockers.push(`${label} converted ETA date "${rawLt}" into leadTimeDays=${row.leadTimeDays}.`);
+  }
+}
+
 function _inspectRowPricingAndLeadTime(entries, sourceLabel, blockers) {
   let inspectedRows = 0;
   for (const entry of entries || []) {
     for (const row of entry.skus || []) {
       inspectedRows++;
       const sku = cleanBaseSKU(row['Product #'] || row.sku) || String(row.sku || row['Product #'] || 'UNKNOWN');
-      if (row.priceState === 'PARSE_FAILED' || row.priceState === 'CONFLICTING_EVIDENCE' || row.priceStatus === 'SHIFTED_COLUMN_REJECTED') {
-        blockers.push(`${sourceLabel} SKU ${sku} has invalid priceState=${row.priceState || row.priceStatus}.`);
-        continue;
-      }
-      const rawPrice = row['List Price (USD)'] ?? row['Unit Price (USD)'] ?? row['Price (USD)'] ?? row.listPrice;
-      const parsed = parseStrictPrice(rawPrice, { row, sku });
-      if (parsed.priceState === 'PARSE_FAILED') {
-        blockers.push(`${sourceLabel} SKU ${sku} contains malformed/shifted/date price "${String(rawPrice)}".`);
-      } else if (parsed.priceUsd !== null && isSuspectedDateParseInteger(Math.round(parsed.priceUsd))) {
-        blockers.push(`${sourceLabel} SKU ${sku} price ${parsed.priceUsd} matches suspected date-parse corruption.`);
-      }
-
-      const rawLt = String(row['Lead Time'] || row.leadTime || '').trim();
-      if (rawLt && !/^(?:unpublished|not published|standard|n\/?a|)$/i.test(rawLt) && row.leadTimeDays != null) {
-        const reparsed = parseLeadTimeOrEta(rawLt, null, null);
-        if (reparsed.unit === 'WEEKS' && Number(row.leadTimeDays) < reparsed.minDays) {
-          blockers.push(`${sourceLabel} SKU ${sku} leadTimeDays=${row.leadTimeDays} dropped weeks multiplier for "${rawLt}".`);
-        }
-        if (reparsed.rawType === 'ETA_DATE' && row.leadTimeDays !== null) {
-          blockers.push(`${sourceLabel} SKU ${sku} converted ETA date "${rawLt}" into leadTimeDays=${row.leadTimeDays}.`);
-        }
-      }
+      const label = `${sourceLabel} SKU ${sku}`;
+      if (_inspectRowPrice(row, sku, label, blockers)) _inspectRowLeadTime(row, label, blockers);
     }
   }
   return inspectedRows;

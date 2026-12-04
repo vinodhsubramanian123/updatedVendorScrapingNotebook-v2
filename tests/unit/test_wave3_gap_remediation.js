@@ -111,3 +111,72 @@ test('G-EVD-02: generatePresalesLifecycleAdvisories detects price spike trends a
     }
   }
 });
+
+test('G-EVD-02B: generatePresalesLifecycleAdvisories enforces SKU deduplication, advisory order, 3% threshold, and error continuation', () => {
+  const mockChassisDir = path.resolve(__dirname, '../../outputs/temp/mock_advisory_boundaries');
+  const mockHistoryDir = path.join(mockChassisDir, 'history');
+  fs.mkdirSync(mockHistoryDir, { recursive: true });
+
+  fs.writeFileSync(path.join(mockHistoryDir, 'price_history.json'), JSON.stringify({
+    'P10001-B21': [
+      { date: '2026-09-01', price: 1000 },
+      { date: '2026-10-01', price: 1030 } // exactly +3.0%
+    ],
+    'P10002-B21': [
+      { date: '2026-09-01', price: 1000 },
+      { date: '2026-10-01', price: 1029 } // +2.9% (below 3% threshold)
+    ],
+    'P10003-B21': [
+      null,
+      { date: '2026-10-01', price: 1100 }
+    ]
+  }, null, 2), 'utf8');
+
+  fs.writeFileSync(path.join(mockHistoryDir, 'discontinued_skus.json'), JSON.stringify([
+    {
+      sku: 'P10001-B21',
+      status: 'DISCONTINUED',
+      discontinuedAt: '2026-12-31',
+      replacementSku: 'P10099-B21'
+    },
+    { sku: 'P10003-B21', status: 'DISCONTINUED', discontinuedAt: '2026-12-31' }
+  ], null, 2), 'utf8');
+
+  try {
+    const throwingItem = {
+      sku: 'P99998-B21',
+      get lifecycleStatus() {
+        throw new Error('Simulated per-SKU property access failure');
+      }
+    };
+    const items = [
+      throwingItem,
+      { sku: 'P10003-B21', vendorSupplyStatus: 'CONSTRAINED_SUPPLY' },
+      { sku: 'P10001-B21', vendorSupplyStatus: 'CONSTRAINED_SUPPLY', description: 'Combined risk SKU' },
+      { 'Product #': 'P10001-B21', vendorSupplyStatus: 'CONSTRAINED_SUPPLY', description: 'Duplicate SKU' },
+      { sku: 'P10002-B21', description: 'Below 3% threshold SKU' }
+    ];
+
+    const advisories = generatePresalesLifecycleAdvisories(items, mockChassisDir);
+    assert.deepEqual(advisories.slice(0, 2).map(a => [a.sku, a.type]), [
+      ['P10003-B21', 'EOL_DISCONTINUATION_RISK'],
+      ['P10003-B21', 'SUPPLY_CONSTRAINT_RISK']
+    ]);
+    const regularAdvisories = advisories.slice(2);
+    assert.deepEqual(
+      regularAdvisories.map(a => [a.sku, a.type]),
+      [
+        ['P10001-B21', 'EOL_DISCONTINUATION_RISK'],
+        ['P10001-B21', 'SUPPLY_CONSTRAINT_RISK'],
+        ['P10001-B21', 'PRICE_INCREASE_TREND']
+      ]
+    );
+    assert.equal(regularAdvisories[0].discontinuationDate, '2026-12-31');
+    assert.ok(regularAdvisories[0].message.includes('P10099-B21'));
+    assert.equal(regularAdvisories[2].percentIncrease, 3.0);
+  } finally {
+    if (fs.existsSync(mockChassisDir)) {
+      fs.rmSync(mockChassisDir, { recursive: true, force: true });
+    }
+  }
+});

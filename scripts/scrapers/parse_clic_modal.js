@@ -11,55 +11,41 @@ const xlsx = require('xlsx-js-style');
 const { getOCATarget, getAnyPageTarget, connectWS, sendCommand } = require('../lib/scraper/cdp.js');
 const { processPortalFeedback } = require('../lib/feedback/feedback_loop.js');
 
-function classifyClicRowSeverity(severity = '', adviceText = '') {
-  const sev = String(severity || '').trim().toLowerCase();
-  const text = String(adviceText || '').trim();
-  const lowerAdvice = text.toLowerCase();
+const UNBUILDABLE_ADVICE_MARKERS = [
+  'unbuildable', 'is not buildable', 'must include', 'requires', 'cannot be selected', 'not allowed'
+];
 
-  const isProcessControl =
-    sev === 'p+' ||
+function _resolveClicSeverityTier(sev, text) {
+  const lowerAdvice = text.toLowerCase();
+  if (sev === 'p+' ||
     sev.includes('process control') ||
     sev.includes('process-control') ||
     lowerAdvice.includes('process control') ||
-    lowerAdvice.includes('base warranty service icon');
-
-  const unbuildableMarkers = ['unbuildable', 'is not buildable', 'must include', 'requires', 'cannot be selected', 'not allowed'];
-  const isUnbuildable = !isProcessControl && (
-    sev === 'u' ||
+    lowerAdvice.includes('base warranty service icon')) return 'PROCESS_CONTROL';
+  if (sev === 'u' ||
     sev.includes('unbuildable') ||
-    ((!sev || sev === 'u') && unbuildableMarkers.some(m => lowerAdvice.includes(m)))
-  );
-
-  const isError = !isProcessControl && !isUnbuildable && (
-    sev === 'e' ||
-    sev.includes('error')
-  );
-
-  const isWarning = !isProcessControl && !isUnbuildable && !isError && (
-    sev === 'w' ||
+    (!sev && UNBUILDABLE_ADVICE_MARKERS.some(marker => lowerAdvice.includes(marker)))) return 'UNBUILDABLE';
+  if (sev === 'e' || sev.includes('error')) return 'ERROR';
+  if (sev === 'w' ||
     sev.includes('warning') ||
     sev.includes('advisory') ||
-    (!sev && (/^warning\b/i.test(text) || lowerAdvice.includes('recommend')))
-  );
+    (!sev && (/^warning\b/i.test(text) || lowerAdvice.includes('recommend')))) return 'WARNING';
+  return 'INFO';
+}
 
+function classifyClicRowSeverity(severity = '', adviceText = '') {
+  const sev = String(severity || '').trim().toLowerCase();
+  const text = String(adviceText || '').trim();
+  const severityTier = _resolveClicSeverityTier(sev, text);
+  const isWarning = severityTier === 'WARNING';
   const isPhysicalDeploymentWarning = isWarning &&
     /\b(?:c13|c19|c20|jumper|pdu|power\s+cord|high-line|licensing\s+symmetry|redundant\s+vc|bay\s*\d+)\b/i.test(text);
 
-  const severityTier = isUnbuildable
-    ? 'UNBUILDABLE'
-    : isProcessControl
-      ? 'PROCESS_CONTROL'
-      : isError
-        ? 'ERROR'
-        : isWarning
-          ? 'WARNING'
-          : 'INFO';
-
   return {
     severityTier,
-    isUnbuildable,
-    isProcessControl,
-    isError,
+    isUnbuildable: severityTier === 'UNBUILDABLE',
+    isProcessControl: severityTier === 'PROCESS_CONTROL',
+    isError: severityTier === 'ERROR',
     isWarning,
     isPhysicalDeploymentWarning
   };

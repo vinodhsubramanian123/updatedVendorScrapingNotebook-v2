@@ -164,49 +164,55 @@ const CANONICAL_ROW_KEYS = new Set([
   'vendorRecommended', 'qtyDriveCages', 'qtyBays', 'qtyPciSlots', 'controllers'
 ]);
 
-function parseSingleTableRow(row, headers, offset, historyPriceMap) {
+const PRICE_COLUMN_HEADERS = new Set(['Unit Price (USD)', 'Cost (USD)', 'List Price (USD)']);
+
+function _readTableRowCells(row, headers, offset) {
   const obj = {};
-  const priceHeaders = new Set(['Unit Price (USD)', 'Cost (USD)', 'List Price (USD)']);
   for (let hi = 0; hi < headers.length; hi++) {
     const cellIdx = hi + offset;
-    if (headers[hi] && cellIdx < row.length) {
-      const header = normalizeHeaderName(headers[hi]);
-      let val = row[cellIdx].replace(/\n/g, ' ').trim();
-      if (priceHeaders.has(header)) {
-        val = val.replace(/[$,]/g, '').trim();
-      }
-      obj[header] = val;
-    }
+    if (!headers[hi] || cellIdx >= row.length) continue;
+    const header = normalizeHeaderName(headers[hi]);
+    const value = row[cellIdx].replace(/\n/g, ' ').trim();
+    obj[header] = PRICE_COLUMN_HEADERS.has(header) ? value.replace(/[$,]/g, '').trim() : value;
   }
+  return obj;
+}
 
-  const skuInfo = extractRowSkuAndLifecycle(row, obj);
-  if (!skuInfo) return null;
+function _applySupplyConstraint(row, obj, skuInfo) {
   const { pn, lifecycleStatus, lifecycleBadge } = skuInfo;
-
   const isCsBadge = lifecycleBadge === 'CS' || row.some(value => {
     const text = String(value || '').trim();
     return /\[CS\]/i.test(text) && (cleanBaseSKU(text).toUpperCase() === pn || /^\[CS\]$/i.test(text));
   });
-  const effectiveLifecycleStatus = (isCsBadge && lifecycleBadge !== 'OB') ? 'Constrained Supply (CS)' : lifecycleStatus;
-  const effectiveLifecycleBadge = (isCsBadge && lifecycleBadge !== 'OB') ? 'CS' : lifecycleBadge;
-  if (isCsBadge) {
-    obj['Vendor Status Badge'] = 'CS';
-    obj.isSupplyConstrained = true;
-    obj.Availability = 'Constrained Supply (CS)';
-    obj.vendorSupplyStatus = 'CONSTRAINED_SUPPLY';
-    obj.supplyConstraintDetails = 'This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.';
-  }
+  if (!isCsBadge) return { lifecycleStatus, lifecycleBadge };
+
+  obj['Vendor Status Badge'] = 'CS';
+  obj.isSupplyConstrained = true;
+  obj.Availability = 'Constrained Supply (CS)';
+  obj.vendorSupplyStatus = 'CONSTRAINED_SUPPLY';
+  obj.supplyConstraintDetails = 'This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.';
+  if (lifecycleBadge === 'OB') return { lifecycleStatus, lifecycleBadge };
+  return { lifecycleStatus: 'Constrained Supply (CS)', lifecycleBadge: 'CS' };
+}
+
+function parseSingleTableRow(row, headers, offset, historyPriceMap) {
+  const obj = _readTableRowCells(row, headers, offset);
+  const skuInfo = extractRowSkuAndLifecycle(row, obj);
+  if (!skuInfo) return null;
+  const { pn } = skuInfo;
+  const { lifecycleStatus, lifecycleBadge } = _applySupplyConstraint(row, obj, skuInfo);
 
   obj['Product #'] = pn;
   obj.sku = pn;
-  obj['Option Type'] = isClearlyPhysicalSkuRow(obj) && classifyOptionType(pn) === 'Service' ? 'Standard' : classifyOptionType(pn);
+  const optionType = classifyOptionType(pn);
+  obj['Option Type'] = optionType === 'Service' && isClearlyPhysicalSkuRow(obj) ? 'Standard' : optionType;
 
   obj['CLIC Status'] = obj['CLIC Status'] || 'Unpublished';
   obj.clicStatus = obj['CLIC Status'];
-  obj['Lifecycle Status'] = effectiveLifecycleStatus;
-  obj.lifecycleStatus = effectiveLifecycleStatus;
-  obj.lifecycleBadge = effectiveLifecycleBadge;
-  obj.Availability = String(obj.Availability || '').trim() || (effectiveLifecycleStatus === 'Active' ? 'Not published by OCA' : effectiveLifecycleStatus);
+  obj['Lifecycle Status'] = lifecycleStatus;
+  obj.lifecycleStatus = lifecycleStatus;
+  obj.lifecycleBadge = lifecycleBadge;
+  obj.Availability = String(obj.Availability || '').trim() || (lifecycleStatus === 'Active' ? 'Not published by OCA' : lifecycleStatus);
 
   populateLeadTimeAndSpeedTier(obj);
 
@@ -219,7 +225,7 @@ function parseSingleTableRow(row, headers, offset, historyPriceMap) {
   obj['HPE Recommended'] = hpeRecommended;
   obj.vendorRecommended = (hpeRecommended === 'Yes');
 
-  const lcNorm = normalizeLifecycleCanonical(effectiveLifecycleStatus, false);
+  const lcNorm = normalizeLifecycleCanonical(lifecycleStatus, false);
   obj.lifecycleCanonical = lcNorm.lifecycleCanonical;
   populateNumericAndPriceAttrs(obj, row, headers, pn, historyPriceMap);
   obj.rowType = classifyRowType(obj);
