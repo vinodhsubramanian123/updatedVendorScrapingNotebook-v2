@@ -34818,5 +34818,1075 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"listPrice\":0,\"Product Number\":\"S1J77A\"}",
     "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D22AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D23AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W20AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W19AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W22AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W21AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U19AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U21AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U20AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U22AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D25AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4F94AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE",
+    "newValue": "VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4F94AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4F94AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4G00AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE",
+    "newValue": "VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4G00AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4G00AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2A01AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2A02AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P41AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P42AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2Z52AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2Z53AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":653,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":688,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P35AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P38AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P36AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P39AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2Z46AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9728,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2Z47AAE",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15403,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16214,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HA124A1#V0F",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HA124A1#V0F",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HA124A1#V0F",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JT2A1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JT2A1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JT2A1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BRA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BRA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BRA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BSA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BSA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H29BSA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NLA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NLA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NLA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NMA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NMA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NMA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NNA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NNA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NNA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NPA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NPA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NPA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA1",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA3",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA3",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H36NQA3",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HU0R5A5#Y39",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HU0R5A5#Y39",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "HU0R5A5#Y39",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFM",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFM",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#WFM",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y65",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y65",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y65",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y6B",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y6B",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1#Y6B",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1008E",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1008E",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A1008E",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A10BK5",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A10BK5",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A10BK5",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFH",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "System Options"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Constraint",
+    "oldValue": "no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H0JD4A3#WFK",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H54SBA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H54SBA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA3#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA3#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA4#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA4#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DJA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA3#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA3#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA4#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA4#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DKA5#Y35",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA3#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA3#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA4#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA4#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA5#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Sub-Category",
+    "oldValue": "Reseller Option Kit",
+    "newValue": "HPE Virtualization"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "H39DLA5#Y36",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Support Services",
+    "subCategory": "HPE Virtualization",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Reseller Option Kit: no max",
+    "newValue": "Selection constraint for HPE Virtualization: no max"
   }
 ]

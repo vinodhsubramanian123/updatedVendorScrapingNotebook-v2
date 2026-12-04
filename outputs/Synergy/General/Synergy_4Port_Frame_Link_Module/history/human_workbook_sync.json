@@ -1,7 +1,7 @@
 {
   "success": true,
   "spreadsheetId": "1eUD72j0GX55M3yz9qx1okH6l3bYk2kZQSgcuOk-gJRs",
-  "backupFile": "outputs/history/drive_backups/drive_backup_96d5d164-67e9-4bda-9b6d-667c37ecb416.json",
+  "backupFile": "outputs/history/drive_backups/drive_backup_26854daf-6994-4ba4-b6d6-d2105c39a7ce.json",
   "tabsWritten": [
     {
       "title": "Certified Catalog",
@@ -9,11 +9,11 @@
     },
     {
       "title": "Verified Learnings",
-      "rows": 189
+      "rows": 251
     },
     {
       "title": "Change Log",
-      "rows": 68
+      "rows": 101
     },
     {
       "title": "Sync Metadata",
@@ -44,6 +44,10 @@
       "rows": 3
     },
     {
+      "title": "Catalog Diffs",
+      "rows": 9
+    },
+    {
       "title": "Price History Timeline",
       "rows": 63
     },
@@ -70,29 +74,30 @@
   ],
   "readbackVerified": true,
   "readbackFingerprints": {
-    "Certified Catalog": "b8444aefc71c15f2f39bbb57855d822a58f1f341005ca66a56efcd09d063d8dd",
-    "Verified Learnings": "4c04b653ff25db25a912101c6f419e8b2ed8495e196f6b594b78881dc0edb15a",
-    "Change Log": "33cd177265eee20ce002c9e50d9cd9e024f5ef3199e312abb7b9df5fba70a0b4",
-    "Sync Metadata": "851957871ce0c487369d655d11e570afc7391bc3a6ac0235ef0be3857a348bc0",
+    "Certified Catalog": "dd615461c9de2e6c4f1d60c79208a6484922d1a42d55384421044e6aa7433c65",
+    "Verified Learnings": "efe974269359c09237533d9ff26a2bf07e099daf76d99f680102f2b89c5f6149",
+    "Change Log": "b60c4b20c82145ef66b7f1ef1e474b5e3445ea6bca775d9e09448854decb33f1",
+    "Sync Metadata": "0f6a2bbdbefaf91dda778c527cfd68fbfc26cede17d1413f1b9738d61df219ba",
     "Category Summary": "42689c51f9f653daafb21462839967af0314276f5569a340c4a1515f2fddd586",
-    "All SKUs": "95ba34dbfe6465342756058dcd43a21b4df253684efc68d4e1785ff8a9857e95",
-    "Chassis Variants": "95127ffab8b79b4ed2b095b12d80ec5e067b02c024d8c92167d5374994ffc3ac",
-    "Chassis Options Matrix": "d390ad4ed95eba4556ee911aa925f192b40b8110d2245347170f00c98141df28",
+    "All SKUs": "f9527e572683c950377dd9602df47eb42be4d5362a99f82f35d2b0d34bee4dba",
+    "Chassis Variants": "14db28f344b216f256050ae66f88aa2021edd5b92992b5b091b55fc93a351ce4",
+    "Chassis Options Matrix": "7b6df5fe8f5b74a65efd41ab38960a7d64183932cd411bf4d2b45ce50ee694ca",
     "Rules & Constraints": "fd6cd621d69ef0784f213e614a461647de3b19226be31081c5b967b7dfabe4c4",
     "Unavailable Rules & Gates": "cd284069fcce84a747e249b901b272421dcfb5810473181a423a1b399fff5c47",
-    "Price History Timeline": "53df9d00b4f23ff4aa77238fcc1ea7265f5ad738685571b2190f208ac5cdf6dc",
-    "Networking": "ad125ea2656f84907df3ba107d818ee70d24880e123176f43ab99877316b9e1b",
-    "Chassis": "34acb56c796dd9316408f5b4baf165f1b7e2b9ecd9850fbf614c66945f790f6b",
-    "Cables & Enablement Kits": "934acc532ecc363d7983a56c6911b3244c2c8bd427e58febf62744735b99d672",
-    "Supply Chain & Lead Times": "a98ec888c2fa88f7dcc816bb351a1159d480d0d32bd9b1a48b8117b883b089f5",
-    "Metadata": "c8d679c3d1f41595e5bcd23c428f484ecc2953344c20b4287cba8907ce52e815"
+    "Catalog Diffs": "e968ff2b3078f25cbce1d19e4c879b3ab0d7b31e51ec51e3eab2c64f09a83270",
+    "Price History Timeline": "0a8651d99dfe14e2faf0099f9f21a637674bf7a8673ab9a4a59240d2da17b786",
+    "Networking": "056375ad5d48b0ce7933c47ccd6c55efee3a58f34162e47bfb4a4c893eb02878",
+    "Chassis": "b373497fe8da0755e3edad1b34cbe359404ec9de103d266a31feeaabbabc96eb",
+    "Cables & Enablement Kits": "a204b8d1a9593d739a3bc2138fcdcb90e9bdb8bd3cb4ba474af981aa3a01abe1",
+    "Supply Chain & Lead Times": "e83435993d42f8e65bca7b97ed0b9528acdf008a3db90497e1c090bd4a9bb52f",
+    "Metadata": "4e944882109391788d4f12d7e6732d28a49a3a192f8f2681e5b046f2a7da8474"
   },
-  "verifiedAt": "2026-11-25T08:20:07.121Z",
+  "verifiedAt": "2026-12-04T05:26:30.542Z",
   "fingerprints": {
-    "catalog": "b8444aefc71c15f2f39bbb57855d822a58f1f341005ca66a56efcd09d063d8dd",
-    "learnings": "b8b52528a5fc2800cbf558249d18eecf830f8812c5d081c111d59e6066868d44",
-    "changes": "33cd177265eee20ce002c9e50d9cd9e024f5ef3199e312abb7b9df5fba70a0b4",
-    "workbook": "3ae51053a2648b9b572ffa1e47a6ea3b5a317024de5281a17dd0bed6c77ee15a",
-    "combined": "04b8208b47dcb58cdcf5112ab346359fc691d91474419c8faa022c06441ecdb4"
+    "catalog": "dd615461c9de2e6c4f1d60c79208a6484922d1a42d55384421044e6aa7433c65",
+    "learnings": "9f9030d3f215d7dff8c969d01e1ddb63167de74c576f0eb07211ca596545af39",
+    "changes": "b60c4b20c82145ef66b7f1ef1e474b5e3445ea6bca775d9e09448854decb33f1",
+    "workbook": "3324e752c86a3ebc725cbb3901c694feb401d079180641ea13ab8d95f153ada1",
+    "combined": "f57decfb479dcbdbdc6f370c7856bb3be5d4f1ebcaae29d1ae33a2a50204771c"
   }
 }

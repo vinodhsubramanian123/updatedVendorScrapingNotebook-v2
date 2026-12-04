@@ -1,6 +1,100 @@
 [
   {
     "summary": {
+      "runId": "run_DL385_Gen11_1796370175693",
+      "sessionName": "DL385_Gen11",
+      "startTime": "2026-12-04T07:42:55.691Z",
+      "endTime": "2026-12-04T07:43:03.187Z",
+      "durationMs": 7496,
+      "durationSec": "7.50",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 835,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 835,
+      "validationStats": {
+        "totalEntries": 106,
+        "totalSKUs": 835,
+        "validSKUs": 835,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 5,
+        "zeroPriceSKUs": 30,
+        "priceErrors": 0,
+        "ruleCount": 261,
+        "categoryCount": 15
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-04T07:42:55.693Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_DL385_Gen11_1796370174672/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_DL385_Gen11_1796370174672/DL385_Gen11_Catalog.json",
+          "chassisLabel": "DL385 Gen11"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T07:43:02.437Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 73,
+          "totalUniqueSKUs": 835,
+          "incrementalStats": {
+            "totalScrapedSkus": 835,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 835,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-04T07:43:02.468Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 106,
+            "totalSKUs": 835,
+            "validSKUs": 835,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 5,
+            "zeroPriceSKUs": 30,
+            "priceErrors": 0,
+            "ruleCount": 261,
+            "categoryCount": 15
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-04T07:43:03.187Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_DL385_Gen11_1796370174672/DL385_Gen11_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 835,
+      "classified": 835,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
       "runId": "run_DL385_Gen11_1795336044640",
       "sessionName": "DL385_Gen11",
       "startTime": "2026-11-22T08:27:24.629Z",

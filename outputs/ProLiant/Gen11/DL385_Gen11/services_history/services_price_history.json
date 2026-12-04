@@ -538,6 +538,15 @@
         "Vendor Attributes: \"{\"listPrice\":478}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":478,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 478,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Firewall Term Add-on per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F93AAEProduct is obsolete: S4F93AAE\" -> \"VMware Firewall Term Add-on per Core 3-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4F93AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4F93AAEProduct is obsolete: S4F93AAE\""
+      ]
     }
   ],
   "S4F95AAE": [
@@ -558,6 +567,15 @@
         "Vendor Attributes: \"{\"listPrice\":1568}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1568,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1568,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Live Recovery Protected VM per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F95AAEProduct is obsolete: S4F95AAE\" -> \"VMware Live Recovery Protected VM per Core 3-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4F95AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4F95AAEProduct is obsolete: S4F95AAE\""
+      ]
     }
   ],
   "S4F99AAE": [
@@ -578,6 +596,15 @@
         "Vendor Attributes: \"{\"listPrice\":799}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":799,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 799,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Firewall Term Add-on per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F99AAEProduct is obsolete: S4F99AAE\" -> \"VMware Firewall Term Add-on per Core 5-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4F99AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4F99AAEProduct is obsolete: S4F99AAE\""
+      ]
     }
   ],
   "S4G01AAE": [
@@ -598,6 +625,15 @@
         "Vendor Attributes: \"{\"listPrice\":2637}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2637,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Live Recovery Protected VM per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4G01AAEProduct is obsolete: S4G01AAE\" -> \"VMware Live Recovery Protected VM per Core 5-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4G01AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4G01AAEProduct is obsolete: S4G01AAE\""
+      ]
     }
   ],
   "S4R66AAE": [
@@ -681,6 +717,15 @@
         "Vendor Attributes: \"{\"listPrice\":265}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":265,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 265,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R69AAEProduct is obsolete: S4R69AAE\" -> \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 1-year 24x7 E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4R69AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4R69AAEProduct is obsolete: S4R69AAE\""
+      ]
     }
   ],
   "S4R70AAE": [
@@ -701,6 +746,15 @@
         "Vendor Attributes: \"{\"listPrice\":790}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":790,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 790,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 3-year 24x7 E-RTU                       Product is obsolete: S4R70AAEProduct is obsolete: S4R70AAE\" -> \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 3-year 24x7 E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4R70AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4R70AAEProduct is obsolete: S4R70AAE\""
+      ]
     }
   ],
   "S4R71AAE": [
@@ -721,6 +775,15 @@
         "Vendor Attributes: \"{\"listPrice\":1325}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1325,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1325,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 5-year 24x7 E-RTU                       Product is obsolete: S4R71AAEProduct is obsolete: S4R71AAE\" -> \"VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 5-year 24x7 E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4R71AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4R71AAEProduct is obsolete: S4R71AAE\""
+      ]
     }
   ],
   "S4R75AAE": [
@@ -741,6 +804,15 @@
         "Vendor Attributes: \"{\"listPrice\":164}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":164,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 164,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware vDefend Firewall Term Add-on per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R75AAEProduct is obsolete: S4R75AAE\" -> \"VMware vDefend Firewall Term Add-on per Core 1-year 24x7 E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4R75AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4R75AAEProduct is obsolete: S4R75AAE\""
+      ]
     }
   ],
   "S4R77AAE": [
@@ -761,6 +833,15 @@
         "Vendor Attributes: \"{\"listPrice\":519}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":519,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 519,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Live Recovery Protected VM per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R77AAEProduct is obsolete: S4R77AAE\" -> \"VMware Live Recovery Protected VM per Core 1-year 24x7 E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4R77AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4R77AAEProduct is obsolete: S4R77AAE\""
+      ]
     }
   ],
   "S5Q81AAE": [
@@ -1206,6 +1287,15 @@
         "Vendor Attributes: \"{\"listPrice\":1568}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1568,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1568,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE\" -> \"VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4F94AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE\""
+      ]
     }
   ],
   "S4G00AAE": [
@@ -1226,6 +1316,15 @@
         "Vendor Attributes: \"{\"listPrice\":2637}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2637,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Description: \"VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE\" -> \"VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU\"",
+        "Rule/Note: \"Private Product is not valid for current customer account | S4G00AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)\" -> \"Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE\""
+      ]
     }
   ],
   "S2D18AAE": [
@@ -3361,6 +3460,15 @@
         "Vendor Attributes: \"{\"listPrice\":278}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 465,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 392,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":465,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "S4F96AAE": [
@@ -3382,6 +3490,15 @@
         "Vendor Attributes: \"{\"listPrice\":829}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1179,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1402,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1179,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1179,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1402,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "S4G02AAE": [
@@ -3403,6 +3520,15 @@
         "Vendor Attributes: \"{\"listPrice\":1390}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1981,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2357,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1981,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1981,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2357,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "S4R79AAE": [
@@ -4242,7 +4368,8 @@
       "status": "ATTRIBUTE_CHANGED",
       "attributeDeltas": [
         "Portal Visibility: \"(None)\" -> \"PORTAL_CONDITIONAL\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R7A12AAE": [
@@ -4290,7 +4417,8 @@
       "status": "ATTRIBUTE_CHANGED",
       "attributeDeltas": [
         "Portal Visibility: \"(None)\" -> \"PORTAL_CONDITIONAL\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S5E59AAE": [
@@ -4318,7 +4446,8 @@
       "status": "ATTRIBUTE_CHANGED",
       "attributeDeltas": [
         "Portal Visibility: \"(None)\" -> \"PORTAL_CONDITIONAL\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S5E60AAE": [
@@ -4346,7 +4475,8 @@
       "status": "ATTRIBUTE_CHANGED",
       "attributeDeltas": [
         "Portal Visibility: \"(None)\" -> \"PORTAL_CONDITIONAL\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S5E61AAE": [
@@ -4374,7 +4504,8 @@
       "status": "ATTRIBUTE_CHANGED",
       "attributeDeltas": [
         "Portal Visibility: \"(None)\" -> \"PORTAL_CONDITIONAL\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6X85AAE": [
@@ -5072,6 +5203,15 @@
         "Vendor Attributes: \"{\"listPrice\":2505}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2637,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2505,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q5W20AAE": [
@@ -5092,6 +5232,15 @@
         "Vendor Attributes: \"{\"listPrice\":4072}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4287,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4072,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q5W21AAE": [
@@ -5112,6 +5261,15 @@
         "Vendor Attributes: \"{\"listPrice\":4175}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4395,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4175,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q5W22AAE": [
@@ -5132,6 +5290,15 @@
         "Vendor Attributes: \"{\"listPrice\":6787}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7145,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6787,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q5W23AAE": [
@@ -5312,6 +5479,15 @@
         "Vendor Attributes: \"{\"listPrice\":6737}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7092,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6737,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q8U20AAE": [
@@ -5332,6 +5508,15 @@
         "Vendor Attributes: \"{\"listPrice\":11229}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 11820,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 11229,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q8U21AAE": [
@@ -5352,6 +5537,15 @@
         "Vendor Attributes: \"{\"listPrice\":5483}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 5772,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 5483,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q8U22AAE": [
@@ -5372,6 +5566,15 @@
         "Vendor Attributes: \"{\"listPrice\":9139}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 9620,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 9139,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q0D18AAE": [
@@ -5439,6 +5642,15 @@
         "Vendor Attributes: \"{\"listPrice\":10183}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 10720,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 10183,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q0D23AAE": [
@@ -5460,6 +5672,15 @@
         "Vendor Attributes: \"{\"listPrice\":6264}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 6595,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6264,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q0D25AAE": [
@@ -5481,6 +5702,15 @@
         "Vendor Attributes: \"{\"listPrice\":2085}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2195,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2085,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q0D26AAE": [
@@ -9159,6 +9389,15 @@
         "Vendor Attributes: \"{\"listPrice\":1097}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1155,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1097,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R2A02AAE": [
@@ -9182,6 +9421,15 @@
         "Vendor Attributes: \"{\"listPrice\":1828}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1925,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1828,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "S0S28AAE": [
@@ -13484,6 +13732,15 @@
         "Vendor Attributes: \"{\"listPrice\":248}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 261,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 248,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R1P42AAE": [
@@ -13504,6 +13761,15 @@
         "Vendor Attributes: \"{\"listPrice\":413}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 435,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 413,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R2Z51AAE": [
@@ -13544,6 +13810,15 @@
         "Vendor Attributes: \"{\"listPrice\":392}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 413,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 392,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R2Z53AAE": [
@@ -13564,6 +13839,15 @@
         "Vendor Attributes: \"{\"listPrice\":653}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":653,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 688,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 653,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":653,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":688,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R1P34AAE": [
@@ -13628,6 +13912,15 @@
         "Vendor Attributes: \"{\"listPrice\":8145}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 8573,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 8145,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R1P38AAE": [
@@ -13650,6 +13943,15 @@
         "Vendor Attributes: \"{\"listPrice\":5010}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 5273,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 5010,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R1P36AAE": [
@@ -13672,6 +13974,15 @@
         "Vendor Attributes: \"{\"listPrice\":13575}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 14289,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 13575,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R1P39AAE": [
@@ -13694,6 +14005,15 @@
         "Vendor Attributes: \"{\"listPrice\":8350}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 8789,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 8350,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R2Z45AAE": [
@@ -13738,6 +14058,15 @@
         "Vendor Attributes: \"{\"listPrice\":9242}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 9728,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 9242,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9728,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "R2Z47AAE": [
@@ -13760,6 +14089,15 @@
         "Vendor Attributes: \"{\"listPrice\":15403}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15403,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
       ],
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 16214,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 15403,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15403,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16214,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
+      ]
     }
   ],
   "Q9S73AAE": [

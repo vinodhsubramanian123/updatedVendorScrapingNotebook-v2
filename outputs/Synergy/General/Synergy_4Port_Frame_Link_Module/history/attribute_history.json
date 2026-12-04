@@ -1,1 +1,252 @@
-[]
+[
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "",
+    "newValue": "09/03/2019"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "",
+    "newValue": "09/30/2032"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time",
+    "oldValue": "",
+    "newValue": "3 days"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Source",
+    "oldValue": "Not published by OCA",
+    "newValue": "OCA candidate estimate"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "876852-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "OCA Estimate"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "813874-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Networking",
+    "subCategory": "SFP Transceivers",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "813874-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Networking",
+    "subCategory": "SFP Transceivers",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "813874-B21",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Networking",
+    "subCategory": "SFP Transceivers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R6B12A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Networking",
+    "subCategory": "SFP Transceivers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2691,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2960,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R6B13A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Networking",
+    "subCategory": "SFP Transceivers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8838,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9722,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 Fibre Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Lead Time",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Lead Time Days",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy 4Port Frame Link Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM4 Fibre Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  }
+]

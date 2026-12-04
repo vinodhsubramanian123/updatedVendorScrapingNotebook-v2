@@ -1,16 +1,17 @@
 {
-  "timestamp": "2026-11-20T11:03:40.283Z",
+  "timestamp": "2026-12-03T13:20:24.227Z",
   "chassisName": "DL380a_Gen12",
-  "totalUnavailableRules": 13,
-  "totalUnavailableSkus": 28,
+  "totalUnavailableRules": 16,
+  "totalUnavailableSkus": 41,
   "rules": [
     {
       "ruleId": "RULE_1",
       "ruleType": "BTO_DISALLOWED",
       "section": "Memory",
       "reason": "BTO Memories are not allowed in CTO Base Model.",
-      "affectedSkusCount": 6,
+      "affectedSkusCount": 7,
       "affectedSkus": [
+        "P69726-B21",
         "P69727-B21",
         "P69728-B21",
         "P69729-B21",
@@ -24,11 +25,12 @@
       "ruleType": "MEMORY_MIXING",
       "section": "Memory",
       "reason": "Mixing of memory is not allowed.",
-      "affectedSkusCount": 7,
+      "affectedSkusCount": 8,
       "affectedSkus": [
         "P69727-F21",
         "P69729-F21",
         "P69730-F21",
+        "P73447-B21",
         "P73447-F21",
         "P83865-F21",
         "P83867-F21",
@@ -49,6 +51,21 @@
       "ruleId": "RULE_4",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Storage Devices",
+      "reason": "Max 1",
+      "affectedSkusCount": 6,
+      "affectedSkus": [
+        "P74706-B21",
+        "P79347-B21",
+        "P74704-B21",
+        "P74708-B21",
+        "P74716-B21",
+        "P78956-B21"
+      ]
+    },
+    {
+      "ruleId": "RULE_5",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "section": "Storage Devices",
       "reason": "This Cable (P76700-B21) can be selected only if MR416i-p controller is selected.",
       "affectedSkusCount": 1,
       "affectedSkus": [
@@ -56,7 +73,7 @@
       ]
     },
     {
-      "ruleId": "RULE_5",
+      "ruleId": "RULE_6",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Storage Devices",
       "reason": "This Cable (P76702-B21) can be selected only if MR416i-o controller is selected.",
@@ -66,7 +83,7 @@
       ]
     },
     {
-      "ruleId": "RULE_6",
+      "ruleId": "RULE_7",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Networking",
       "reason": "If 4NVMe Direct Attach Cable (P74702-B21) is selected, then HPE DL380a Gen12 OCPB Cbl Kit (P74696-B21) cannot be selected.",
@@ -76,7 +93,7 @@
       ]
     },
     {
-      "ruleId": "RULE_7",
+      "ruleId": "RULE_8",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Power and Cooling",
       "reason": "Mixing of Power Supply is not allowed.",
@@ -87,7 +104,7 @@
       ]
     },
     {
-      "ruleId": "RULE_8",
+      "ruleId": "RULE_9",
       "ruleType": "BTO_DISALLOWED",
       "section": "Power and Cooling",
       "reason": "BTO products are not allowed in CTO Base Model.",
@@ -97,7 +114,7 @@
       ]
     },
     {
-      "ruleId": "RULE_9",
+      "ruleId": "RULE_10",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Power and Cooling",
       "reason": "Supports C19/ C19-C20 Power Cords only.",
@@ -108,7 +125,7 @@
       ]
     },
     {
-      "ruleId": "RULE_10",
+      "ruleId": "RULE_11",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Accessories",
       "reason": "Cannot be selected with HPE DL380a Gen12 8DW/16SW CTO Svr (P76706-B21).",
@@ -118,7 +135,7 @@
       ]
     },
     {
-      "ruleId": "RULE_11",
+      "ruleId": "RULE_12",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "OS Boot Device",
       "reason": "Private Product is not valid for current customer account",
@@ -128,7 +145,7 @@
       ]
     },
     {
-      "ruleId": "RULE_12",
+      "ruleId": "RULE_13",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Manufacturing Services",
       "reason": "Power cord cannot be selected if HPE Remove Standard Power Cords (469774-409) is in the configuration.",
@@ -138,7 +155,30 @@
       ]
     },
     {
-      "ruleId": "RULE_13",
+      "ruleId": "RULE_14",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "section": "HPE Compute Ops Management",
+      "reason": "Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "affectedSkusCount": 2,
+      "affectedSkus": [
+        "R7A11AAE",
+        "S2E10AAE"
+      ]
+    },
+    {
+      "ruleId": "RULE_15",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "section": "HPE Compute Ops Management",
+      "reason": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
+      "affectedSkusCount": 3,
+      "affectedSkus": [
+        "S5E59AAE",
+        "S5E60AAE",
+        "S5E61AAE"
+      ]
+    },
+    {
+      "ruleId": "RULE_16",
       "ruleType": "MUTUAL_EXCLUSION",
       "section": "Virtualization",
       "reason": "Private Product is not valid for current customer account",
@@ -151,6 +191,22 @@
     }
   ],
   "skus": [
+    {
+      "sku": "P69726-B21",
+      "rawSku": "P69726-B21",
+      "isPrivateSku": false,
+      "description": "HPE 16GB (1x16GB) Single Rank x8 DDR5-6400 CAS-52-52-52 EC8 Registered Smart Memory Kit",
+      "listPrice": 7439,
+      "startDate": "02/24/2025",
+      "discontinuedDate": "11/30/2027",
+      "section": "Memory",
+      "ruleType": "BTO_DISALLOWED",
+      "ineligibilityReason": "BTO Memories are not allowed in CTO Base Model.",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
     {
       "sku": "P69727-B21",
       "rawSku": "P69727-B21",
@@ -296,6 +352,22 @@
       "status": "PORTAL_CONDITIONAL"
     },
     {
+      "sku": "P73447-B21",
+      "rawSku": "P73447-B21",
+      "isPrivateSku": false,
+      "description": "HPE 256GB (1x256GB) Quad Rank x4 DDR5-6400 CAS-60-52-52 EC8 Registered 3DS Smart Memory Kit",
+      "listPrice": 133186,
+      "startDate": "02/24/2025",
+      "discontinuedDate": "06/30/2030",
+      "section": "Memory",
+      "ruleType": "MEMORY_MIXING",
+      "ineligibilityReason": "Mixing of memory is not allowed.",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
       "sku": "P73447-F21",
       "rawSku": "P73447-F21",
       "isPrivateSku": false,
@@ -370,6 +442,102 @@
       "section": "Storage Devices",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Mixing of Drive Cage not allowed.",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P74706-B21",
+      "rawSku": "P74706-B21",
+      "isPrivateSku": false,
+      "description": "HPE ProLiant Compute DL380a Gen12 8NVMe Front Direct Attach Cable Kit\n        \n             Current selection.",
+      "listPrice": 312,
+      "startDate": "03/03/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P79347-B21",
+      "rawSku": "P79347-B21",
+      "isPrivateSku": false,
+      "description": "HPE ProLiant Compute DL380a Gen12 16EDSFF x2 Direct Attach Cable Kit\n        \n             Current selection.",
+      "listPrice": 769,
+      "startDate": "03/03/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P74704-B21",
+      "rawSku": "P74704-B21",
+      "isPrivateSku": false,
+      "description": "HPE ProLiant Compute DL380a Gen12 4EDSFF Direct Attach Cable Kit\n        \n             Current selection.",
+      "listPrice": 272,
+      "startDate": "11/04/2024",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P74708-B21",
+      "rawSku": "P74708-B21",
+      "isPrivateSku": false,
+      "description": "HPE ProLiant Compute DL380a Gen12 8NVMe Rear Direct Attach Cable Kit\n        \n             Current selection.",
+      "listPrice": 537,
+      "startDate": "11/04/2024",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P74716-B21",
+      "rawSku": "P74716-B21",
+      "isPrivateSku": false,
+      "description": "HPE ProLiant Compute DL380a Gen12 4EDSFF Direct Attach Cable for NVIDIA\n        \n             Current selection.",
+      "listPrice": 1009,
+      "startDate": "11/04/2024",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "P78956-B21",
+      "rawSku": "P78956-B21",
+      "isPrivateSku": false,
+      "description": "HPE DL380a G12 EDSFF DA PCIe4 Cable Kit\n        \n             Current selection.",
+      "listPrice": 1152,
+      "startDate": "02/03/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "Storage Devices",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1",
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
@@ -546,6 +714,86 @@
       "section": "Manufacturing Services",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Power cord cannot be selected if HPE Remove Standard Power Cords (469774-409) is in the configuration.",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "R7A11AAE",
+      "rawSku": "R7A11AAE",
+      "isPrivateSku": false,
+      "description": "HPE Compute Ops Management Standard 3-year Upfront ProLiant SaaS\n        \n             Current selection.",
+      "listPrice": 450,
+      "startDate": "06/06/2022",
+      "discontinuedDate": "02/29/2028",
+      "section": "HPE Compute Ops Management",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "S2E10AAE",
+      "rawSku": "S2E10AAE",
+      "isPrivateSku": false,
+      "description": "HPE Compute Ops Management Standard 7-year Upfront ProLiant SaaS\n        \n             Current selection.",
+      "listPrice": 1050,
+      "startDate": "09/03/2024",
+      "discontinuedDate": "02/29/2028",
+      "section": "HPE Compute Ops Management",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "S5E59AAE",
+      "rawSku": "S5E59AAE",
+      "isPrivateSku": false,
+      "description": "HPE Compute Ops Management Advanced 3-year Upfront ProLiant SaaS\n        \n             Current selection.",
+      "listPrice": 919.08,
+      "startDate": "04/07/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "HPE Compute Ops Management",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "S5E60AAE",
+      "rawSku": "S5E60AAE",
+      "isPrivateSku": false,
+      "description": "HPE Compute Ops Management Advanced 5-year Upfront ProLiant SaaS\n        \n             Current selection.",
+      "listPrice": 1531.8,
+      "startDate": "04/07/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "HPE Compute Ops Management",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
+      "supplyBadge": "",
+      "supplyTitle": "",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "S5E61AAE",
+      "rawSku": "S5E61AAE",
+      "isPrivateSku": false,
+      "description": "HPE Compute Ops Management Advanced 7-year Upfront ProLiant SaaS\n        \n             Current selection.",
+      "listPrice": 2144.52,
+      "startDate": "04/07/2025",
+      "discontinuedDate": "02/29/2028",
+      "section": "HPE Compute Ops Management",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,

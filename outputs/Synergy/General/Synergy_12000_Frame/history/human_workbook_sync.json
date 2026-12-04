@@ -1,19 +1,19 @@
 {
   "success": true,
   "spreadsheetId": "1doBW-ZROwmEUoSnW3xYMklPEdM5xGp6C3vW72XAo5xI",
-  "backupFile": "outputs/history/drive_backups/drive_backup_99971095-346b-430c-a900-d650cb8890c5.json",
+  "backupFile": "outputs/history/drive_backups/drive_backup_2cada3f5-2004-45de-ab0c-79514e1b203b.json",
   "tabsWritten": [
     {
       "title": "Certified Catalog",
-      "rows": 259
+      "rows": 258
     },
     {
       "title": "Verified Learnings",
-      "rows": 379
+      "rows": 333
     },
     {
       "title": "Change Log",
-      "rows": 2193
+      "rows": 2313
     },
     {
       "title": "Sync Metadata",
@@ -21,11 +21,11 @@
     },
     {
       "title": "Category Summary",
-      "rows": 52
+      "rows": 48
     },
     {
       "title": "All SKUs",
-      "rows": 259
+      "rows": 258
     },
     {
       "title": "Chassis Variants",
@@ -37,7 +37,7 @@
     },
     {
       "title": "Rules & Constraints",
-      "rows": 136
+      "rows": 133
     },
     {
       "title": "Unavailable Rules & Gates",
@@ -48,20 +48,16 @@
       "rows": 102
     },
     {
-      "title": "Support Services",
-      "rows": 127
-    },
-    {
       "title": "Catalog Diffs",
-      "rows": 448
+      "rows": 26
     },
     {
       "title": "Price History Timeline",
-      "rows": 449
+      "rows": 322
     },
     {
       "title": "Networking",
-      "rows": 43
+      "rows": 42
     },
     {
       "title": "Power Supplies",
@@ -105,7 +101,7 @@
     },
     {
       "title": "Supply Chain & Lead Times",
-      "rows": 449
+      "rows": 322
     },
     {
       "title": "Metadata",
@@ -114,40 +110,39 @@
   ],
   "readbackVerified": true,
   "readbackFingerprints": {
-    "Certified Catalog": "ce10c891ed5e9891ec3f1b48144254f9825854a5e3a0b393a2a8413de3f0470c",
-    "Verified Learnings": "305b722cd1976ccbc67a776a9eb6f5a5ede222e3f27abb5037ae210f24bf2801",
-    "Change Log": "ce20a5d016bc57ed030f73aaaeee0f1066f0ab75f20c579c6c4d070b357fb09e",
-    "Sync Metadata": "c9df6fbc10e559da8d39174d0f65218679cd841ae8aa9705bd2a9b9b39b0a06f",
-    "Category Summary": "e9e7784a0ae4d4ee5b5fffb6e5f120babc12cc3dc3dbadcb5b74214f178eef8f",
-    "All SKUs": "2c6b6ffc02dcb7f69c3383a5209c39a032ab363ff2f6d03779122e8fdf11c47b",
-    "Chassis Variants": "88838bf7391987419fdad7aa58524ea425e9b7ef347035a78ef4edd769eb7c77",
-    "Chassis Options Matrix": "2f632532f1855ba0389d5b457bc58c865b90c0fd0cc890081fd20aae13c62558",
-    "Rules & Constraints": "a3a9974e440e75ed5c5f753021b22e886dd7db2e077d2db6c10af9a82eefa50c",
-    "Unavailable Rules & Gates": "bfe792a14003dcd1d8abc79ddc5772b099fe23e87267033b5da2573561d35331",
-    "Software & Licenses": "ae0151652c100b4764bbabf3a8a418619786b73c4fd15fa925809db19b29d0ce",
-    "Support Services": "16613f0c0ba719fe8365e5a6aca30503aa06f3612063e6feed10e89f1addb475",
-    "Catalog Diffs": "0571baf7ba71c9b99d98378bca5cb60af0f69c61009c7d3202d38042b8388511",
-    "Price History Timeline": "06d3724c5f608e407335f4007880fbdc486d4dd4043f331134f38ae0177e9bae",
-    "Networking": "f1c26cc792cc508de15fd9421d7eace13c41bb363978f23f69978f2fc6df8176",
-    "Power Supplies": "5100d1d0db1c1672245848aeaebabb4eb162b93ba6a083a9f027d800ff42eb9f",
-    "Chassis": "df10369c858bb7cc980bfad98ee01387eaac2ea2ae8ea9a15f41fac3d37349b1",
-    "Frame Options": "b1849123eb5f2ca2ab406fc2995adedf9b1f1a40286a5593bec35c24d34eaa37",
-    "Accessories & Infrastructure": "e4915fb87b525e5236eb2f29002f8a239528d544404e1d627c25118fb823ff1c",
-    "Drive Enclosures  Drives": "6e10f79e8bc878ab5bd1fa554e855102e8a1ff61563927fb76feb07460fdb299",
-    "Management Hardware": "ffa933e5960327e7b2695af1286b1952ee071d1fe7ac50108bb12bd00b62ad2f",
-    "Cables & Enablement Kits": "a15adb8c1850ec07c16d27fff30cfe8bc06f440febe5029a9962f99a84cd037b",
-    "Tape Drives": "775692babc471898a29327b661c5d4de5bafb44686b6f4394aeed1b32e382d60",
-    "Cooling  Thermal": "4de24b2a056f45ee529a135caf0ef9703e263a44b88afe4a6f807f51baf93b6e",
+    "Certified Catalog": "9f0e606ebbd378726259d7454167871df57705822f99962477aa18fed9341344",
+    "Verified Learnings": "fd8fe7bacc2fe2a26b008bbbe9e44ec25e831c1602721c9722b76ee67dd9ae53",
+    "Change Log": "b7c4b515d978b3aff66635f7fa512b9e001395dab5f74de8fe09503b680585e7",
+    "Sync Metadata": "229f59f5e572ce4e89fe92b401ce9de61e41f32f5cdbcc09b81d7312608e9a42",
+    "Category Summary": "dcdce0eda757ce791abb665308242b739b5c335300525d4c3e8adc605f3bf443",
+    "All SKUs": "7f2564ae8b334b16230c494c55ccbdbe8ec279fff2391b229b3fafc9893da67e",
+    "Chassis Variants": "e382c0c322c3304a30c0e2dede0d8b014b5c56eaa6b4db3b4aad024499fa1fae",
+    "Chassis Options Matrix": "64d6f603ec8176be7d039d223867e11867593bada0eda4a7c8720de18485ad03",
+    "Rules & Constraints": "615c421ac6d1e1e95a1e8c157c4ccd1e1f0ad73a4e060b7e1164402b74956f72",
+    "Unavailable Rules & Gates": "cc87f4da56738905e76c0d38dd9423b50d8729054fd921246449ae979c381e72",
+    "Software & Licenses": "d7b00c02309f95f6aa208f25cf9535cdf773828f4ec93e21703fd0184824715e",
+    "Catalog Diffs": "c5af4b9822ec3951c096d535c03a4b17ad556209dd9e43a8c38af3d87f2e7766",
+    "Price History Timeline": "0ba83b96fcfb3dd2793717582eaf6bcd20b3fe7bb34c1ac31f7d6a7cb30b91e6",
+    "Networking": "8d4a33853567d878b2d8346f0fc13212f25432f5b430da2a5c1866384296164d",
+    "Power Supplies": "02a9b0a35d1a38f2415ac1a6fd43e709c6a7f2495a0dad7301d4fe19ddb8e4aa",
+    "Chassis": "d36ca962ccd90654f80e52c9e97c2639f186c482ef84e1ea1568cbf6193619d6",
+    "Frame Options": "cc1171ed73183390e5590ec89dacb6d63c2fcfc0b72ad7a8de2d4b7d264d934b",
+    "Accessories & Infrastructure": "f778fc96cd4963af2f9e8e607bce17b10a4f5d09e576c3dfd898e74549daaca0",
+    "Drive Enclosures  Drives": "9114b9f6a8107b121e5df1b73c94ab59dda6c1810b830f5939fc02f1364cc501",
+    "Management Hardware": "12990b8e552c529683c0e0eb47ee138815e54c67f52db9f93f53277d902eb6db",
+    "Cables & Enablement Kits": "722f4fe94cb819df39fbbfdcc14722b49972a29b18c35da604f6966171e98099",
+    "Tape Drives": "6219faeba58c7f3252a732c83c69cf76077908e9ba00f6e87c40f191097c50bd",
+    "Cooling  Thermal": "4ef794d5c5036008647ecc791f9636c7a1d50de3fd39e8a2f48f80e563125906",
     "Discontinued SKUs": "a166ad9b5868bb7b6d0286413fcd50bf525252411f6410574ab2752bf550a4c5",
-    "Supply Chain & Lead Times": "aade7abd99e6d0834f51f9eaa737db795e4116bbf86007275fd13ace3e63b131",
-    "Metadata": "8ba47d832b033b845718cc7d0a3f0e18fbea1a9a3d9682d986ba594c21567bdf"
+    "Supply Chain & Lead Times": "773ba9c11860ee47352af242728dcf56dd53ba3da48b2aaf25fea248e73a3cff",
+    "Metadata": "9890dc39fa60cfb942b65e45e8fbd4441e6d8df22e89c355315a29f2b3714077"
   },
-  "verifiedAt": "2026-11-25T08:16:15.608Z",
+  "verifiedAt": "2026-12-03T13:33:41.757Z",
   "fingerprints": {
-    "catalog": "ce10c891ed5e9891ec3f1b48144254f9825854a5e3a0b393a2a8413de3f0470c",
-    "learnings": "6d418d3b434b2d673dc211dbfdd10c95a51fde7036f3d463c01febc5eb37cc0d",
-    "changes": "ce20a5d016bc57ed030f73aaaeee0f1066f0ab75f20c579c6c4d070b357fb09e",
-    "workbook": "99c583b62b00c05a4a9629f3480c86201c079ca719d079e5b34bf28872afae38",
-    "combined": "f815957a446bc65f6865968f79857f8109d64993209e49089535bb08a3f0ac03"
+    "catalog": "9f0e606ebbd378726259d7454167871df57705822f99962477aa18fed9341344",
+    "learnings": "b0485012d9ecbc8826e4c6690b37a92c7a30e056c44fdeac95631ac522171459",
+    "changes": "b7c4b515d978b3aff66635f7fa512b9e001395dab5f74de8fe09503b680585e7",
+    "workbook": "351d53ed69d0a80732cc52d37926737260418bf856391401ead84cad78c1d2e8",
+    "combined": "e01f0faeb3a06db3d7de1f1f37450c76b8f3445c84142c6002f95a7e45fa4e76"
   }
 }

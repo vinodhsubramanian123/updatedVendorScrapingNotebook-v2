@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:18:03.540Z",
-    "builtAt": "2026-11-22T02:58:37.469Z",
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:25:39.318Z",
+    "builtAt": "2026-12-04T05:25:47.408Z",
     "totalSubcategories": 7,
     "totalUniqueSKUs": 62,
     "totalTables": 9,
@@ -17,15 +17,15 @@
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
-      "priceAndAttributeChanged": 0,
-      "unchanged": 62,
+      "attributeChanged": 6,
+      "priceAndAttributeChanged": 2,
+      "unchanged": 54,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -43,14 +43,14 @@
         },
         "Networking": {
           "totalSKUs": 39,
-          "totalPrice": 177829,
+          "totalPrice": 178982,
           "minPrice": 185,
           "maxPrice": 50526,
           "subcategories": {
             "SFP Transceivers": {
               "totalSKUs": 37,
-              "totalPrice": 176976,
-              "avgPrice": 4783.135135135135
+              "totalPrice": 178129,
+              "avgPrice": 4814.2972972972975
             },
             "1Gb Transceivers for Management Ports Only": {
               "totalSKUs": 2,
@@ -58,7 +58,7 @@
               "avgPrice": 426.5
             }
           },
-          "avgPrice": 4559.717948717948
+          "avgPrice": 4589.282051282052
         },
         "Cables & Enablement Kits": {
           "totalSKUs": 21,
@@ -91,16 +91,7 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 62,
-      "unchangedSkusCount": 61,
-      "modifiedSkusCount": 1,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "20fbbe98785a031fa081bf1f3234041a2e598bb5684214325d7109dcc191afdc"
+    "snapshotFingerprint": "a2e2796a72e549cba44a3c51b467dc57296b6cc0bb510ebcb1bc0180fc7a66bd"
   },
   "subcategories": [],
   "entries": [
@@ -136,20 +127,20 @@
           "Cost (USD)": "",
           "costPrice": null,
           "listPrice": 2210,
-          "priceProvenance": "CHASSIS_MAP_FALLBACK",
+          "priceProvenance": "OCA_CANDIDATE",
           "CLIC Status": "Not evaluated",
           "clicStatus": "Not evaluated",
           "Lifecycle Status": "Active",
           "lifecycleStatus": "Active",
           "HPE Recommended": "No",
           "Availability": "Available in OCA product catalog",
-          "Lead Time": "",
-          "Lead Time Days": "",
-          "leadTimeDays": null,
-          "Speed Tier": "Unpublished",
-          "Lead Time Source": "Not published by OCA",
-          "Start Date": "",
-          "Discontinued Date": "",
+          "Lead Time": "3 days",
+          "Lead Time Days": "3",
+          "leadTimeDays": 3,
+          "Speed Tier": "OCA Estimate",
+          "Lead Time Source": "OCA candidate estimate",
+          "Start Date": "09/03/2019",
+          "Discontinued Date": "09/30/2032",
           "provenance": "Authenticated OCA owned component menu",
           "ownerProduct": "Synergy_4Port_Frame_Link_Module",
           "subCategory": "Variants",
@@ -160,12 +151,12 @@
             "category": "Synergy Enclosure"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "2210.00",
+          "Attribute Deltas": "Start Date: \"(None)\" → \"09/03/2019\" | Discontinued Date: \"(None)\" → \"09/30/2032\" | Lead Time: \"(None)\" → \"3 days\" | Lead Time Source: \"Not published by OCA\" → \"OCA candidate estimate\" | Lead Time Days: \"(None)\" → \"3\" | Speed Tier: \"Unpublished\" → \"OCA Estimate\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $2210.00"
+          "Price History Trail": "2026-11-12: $2210.00 → 2026-12-04: $2210.00 [Δ Attr: Start Date: \"(None)\" -> \"09/03/2019\"; Discontinued Date: \"(None)\" -> \"09/30/2032\"; Lead Time: \"(None)\" -> \"3 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"3\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
         }
       ]
     },
@@ -252,11 +243,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1751.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1751.00"
         },
         {
@@ -266,7 +257,7 @@
           "Unit Price (USD)": "1173.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "3",
+          "Lead Time": "4",
           "Start Date": "05/06/2016",
           "Discontinued Date": "08/30/2027",
           "sku": "813874-B21",
@@ -277,9 +268,9 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "3",
-          "leadTimeDays": 3,
-          "Lead Time Days": "3",
+          "leadTime": "4",
+          "leadTimeDays": 4,
+          "Lead Time Days": "4",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
@@ -294,7 +285,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "3",
+            "leadTime": "4",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 1173,
@@ -314,12 +305,12 @@
             "opticsIncluded": false
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1173.00",
+          "Attribute Deltas": "Lead Time: \"3\" → \"4\" | Lead Time Days: \"3\" → \"4\" | Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $1173.00"
+          "Price History Trail": "2026-11-12: $1173.00 → 2026-12-04: $1173.00 [Δ Attr: Lead Time: \"3\" -> \"4\"; Lead Time Days: \"3\" -> \"4\"; Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "455883-B21",
@@ -380,11 +371,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "842.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $842.00"
         },
         {
@@ -446,11 +437,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "840.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $840.00"
         },
         {
@@ -512,11 +503,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "2043.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $2043.00"
         },
         {
@@ -579,11 +570,11 @@
             "wavelengthNm": 1550
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "10394.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $10394.00"
         }
       ]
@@ -718,11 +709,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "417.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $417.00"
         },
         {
@@ -801,11 +792,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1946.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1946.00"
         },
         {
@@ -883,11 +874,11 @@
             "reachDistance": "3m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1250.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1250.00"
         },
         {
@@ -965,11 +956,11 @@
             "reachDistance": "5m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1251.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1251.00"
         },
         {
@@ -1047,11 +1038,11 @@
             "reachDistance": "7m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1251.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1251.00"
         },
         {
@@ -1129,11 +1120,11 @@
             "reachDistance": "10m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1250.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1250.00"
         },
         {
@@ -1211,11 +1202,11 @@
             "reachDistance": "12m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1272.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1272.00"
         },
         {
@@ -1293,11 +1284,11 @@
             "reachDistance": "15m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1364.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1364.00"
         },
         {
@@ -1375,11 +1366,11 @@
             "reachDistance": "20m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1364.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1364.00"
         },
         {
@@ -1457,11 +1448,11 @@
             "reachDistance": "30m"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1575.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1575.00"
         },
         {
@@ -1540,11 +1531,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "263.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $263.00"
         },
         {
@@ -1623,11 +1614,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "247.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $247.00"
         },
         {
@@ -1706,11 +1697,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "273.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $273.00"
         },
         {
@@ -1789,11 +1780,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "287.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $287.00"
         },
         {
@@ -1872,11 +1863,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "335.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $335.00"
         },
         {
@@ -1956,11 +1947,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "185.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $185.00"
         },
         {
@@ -2041,11 +2032,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1700.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1700.00"
         },
         {
@@ -2125,11 +2116,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "2428.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $2428.00"
         },
         {
@@ -2210,11 +2201,11 @@
             "wavelengthNm": 1550
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "6379.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $6379.00"
         },
         {
@@ -2295,11 +2286,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "7071.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $7071.00"
         },
         {
@@ -2376,11 +2367,11 @@
             "opticsIncluded": false
           },
           "Price State": "UNPRICED",
-          "Diff Status": "BASELINE",
           "Previous List Price (USD)": "N/A",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: (no price)"
         },
         {
@@ -2460,11 +2451,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "6100.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $6100.00"
         },
         {
@@ -2544,11 +2535,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "2199.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $2199.00"
         },
         {
@@ -2628,11 +2619,11 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "19530.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $19530.00"
         },
         {
@@ -2713,11 +2704,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "50526.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $50526.00"
         },
         {
@@ -2798,11 +2789,11 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "3400.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $3400.00"
         },
         {
@@ -2883,18 +2874,18 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "6614.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $6614.00"
         },
         {
           "Product #": "R6B12A",
           "Description": "HPE B-series 32Gb SFP28 Short Wave 1-pack Secure Transceiver",
           "Current Qty": "0",
-          "Unit Price (USD)": "2691.00",
+          "Unit Price (USD)": "2960.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
           "Lead Time": "4",
@@ -2917,8 +2908,8 @@
           "Speed Tier": "Fast-Ship Certified (<=7d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
-          "List Price (USD)": "2691.00",
-          "listPrice": 2691,
+          "List Price (USD)": "2960.00",
+          "listPrice": 2960,
           "priceState": "PRICED",
           "priceStatus": "PRICED",
           "Cost (USD)": "",
@@ -2928,7 +2919,7 @@
             "leadTime": "4",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
-            "listPrice": 2691,
+            "listPrice": 2960,
             "priceState": "PRICED",
             "priceStatus": "PRICED",
             "rowType": "HARDWARE_OPTION"
@@ -2966,18 +2957,18 @@
             "wavelengthNm": 850
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
-          "Price Change (USD)": "$0.00",
-          "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $2691.00"
+          "Previous List Price (USD)": "2691.00",
+          "Attribute Deltas": "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2691,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2960,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "PRICE_AND_ATTRIBUTE_CHANGED",
+          "Price Change (USD)": "+$269.00",
+          "Price Change (%)": "+10.00%",
+          "Price History Trail": "2026-11-12: $2691.00 → 2026-12-04: $2960.00 (▲) [Δ Attr: Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2691,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "R6B13A",
           "Description": "HPE B-series 32Gb SFP28 Long Wave 10km 1-pack Secure Transceiver",
           "Current Qty": "0",
-          "Unit Price (USD)": "8838.00",
+          "Unit Price (USD)": "9722.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
           "Lead Time": "4",
@@ -3000,8 +2991,8 @@
           "Speed Tier": "Fast-Ship Certified (<=7d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
-          "List Price (USD)": "8838.00",
-          "listPrice": 8838,
+          "List Price (USD)": "9722.00",
+          "listPrice": 9722,
           "priceState": "PRICED",
           "priceStatus": "PRICED",
           "Cost (USD)": "",
@@ -3011,7 +3002,7 @@
             "leadTime": "4",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
-            "listPrice": 8838,
+            "listPrice": 9722,
             "priceState": "PRICED",
             "priceStatus": "PRICED",
             "rowType": "HARDWARE_OPTION"
@@ -3050,12 +3041,12 @@
             "wavelengthNm": 1310
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
-          "Price Change (USD)": "$0.00",
-          "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $8838.00"
+          "Previous List Price (USD)": "8838.00",
+          "Attribute Deltas": "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8838,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9722,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "PRICE_AND_ATTRIBUTE_CHANGED",
+          "Price Change (USD)": "+$884.00",
+          "Price Change (%)": "+10.00%",
+          "Price History Trail": "2026-11-12: $8838.00 → 2026-12-04: $9722.00 (▲) [Δ Attr: Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8838,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "R6B21A",
@@ -3135,11 +3126,11 @@
             "wavelengthNm": 1550
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "27508.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $27508.00"
         }
       ]
@@ -3227,11 +3218,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "285.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $285.00"
         },
         {
@@ -3293,11 +3284,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "327.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $327.00"
         },
         {
@@ -3359,11 +3350,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "430.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $430.00"
         },
         {
@@ -3425,11 +3416,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "314.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $314.00"
         },
         {
@@ -3491,11 +3482,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "346.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $346.00"
         }
       ]
@@ -3602,11 +3593,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "199.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $199.00"
         },
         {
@@ -3685,11 +3676,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "220.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $220.00"
         }
       ]
@@ -3770,11 +3761,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "65.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $65.00"
         },
         {
@@ -3829,12 +3820,71 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "115.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $115.00"
+        },
+        {
+          "Product #": "AJ837A",
+          "Description": "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
+          "Current Qty": "0",
+          "Unit Price (USD)": "162.00",
+          "Extended Price (USD)": "NA",
+          "HPE Recommended": "No",
+          "Lead Time": "3",
+          "Start Date": "05/06/2016",
+          "Discontinued Date": "12/31/2028",
+          "sku": "AJ837A",
+          "Option Type": "Standard",
+          "CLIC Status": "Unpublished",
+          "clicStatus": "Unpublished",
+          "Lifecycle Status": "Active",
+          "lifecycleStatus": "Active",
+          "lifecycleBadge": "",
+          "Availability": "Available",
+          "leadTime": "3",
+          "leadTimeDays": 3,
+          "Lead Time Days": "3",
+          "leadTimeUnit": "DAYS",
+          "etaDate": null,
+          "Lead Time Source": "OCA row attribute",
+          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "vendorRecommended": false,
+          "lifecycleCanonical": "Active",
+          "List Price (USD)": "162.00",
+          "listPrice": 162,
+          "priceState": "PRICED",
+          "priceStatus": "PRICED",
+          "Cost (USD)": "",
+          "costPrice": null,
+          "rowType": "HARDWARE_OPTION",
+          "vendorAttributes": {
+            "leadTime": "3",
+            "leadTimeUnit": "DAYS",
+            "lifecycleCanonical": "Active",
+            "listPrice": 162,
+            "priceState": "PRICED",
+            "priceStatus": "PRICED",
+            "rowType": "HARDWARE_OPTION"
+          },
+          "Component Role": "Cable Kit",
+          "rawSubCategory": "OM3 Fibre Cables",
+          "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+          "subCategory": "OM3 Fibre Cables",
+          "canonicalSpecs": {
+            "vendor": "HPE",
+            "category": "Other / Accessory"
+          },
+          "Price State": "PRICED",
+          "Previous List Price (USD)": "162.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
+          "Price Change (USD)": "$0.00",
+          "Price Change (%)": "0.00%",
+          "Price History Trail": "2026-11-12: $162.00 → 2026-12-04: $162.00 [Δ Attr: Lead Time: \"4\" -> \"3\"; Lead Time Days: \"4\" -> \"3\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DA...]"
         },
         {
           "Product #": "AJ838A",
@@ -3888,11 +3938,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "208.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $208.00"
         },
         {
@@ -3947,11 +3997,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "253.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $253.00"
         },
         {
@@ -4006,11 +4056,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "70.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $70.00"
         },
         {
@@ -4020,7 +4070,7 @@
           "Unit Price (USD)": "95.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "4",
+          "Lead Time": "14",
           "Start Date": "05/06/2016",
           "Discontinued Date": "12/31/2028",
           "sku": "AJ835A",
@@ -4031,13 +4081,13 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "Speed Tier": "Standard Delivery (8-30d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "95.00",
@@ -4048,7 +4098,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "4",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 95,
@@ -4065,71 +4115,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "95.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $95.00"
-        },
-        {
-          "Product #": "AJ837A",
-          "Description": "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
-          "Current Qty": "0",
-          "Unit Price (USD)": "162.00",
-          "Extended Price (USD)": "NA",
-          "HPE Recommended": "No",
-          "Lead Time": "4",
-          "Start Date": "05/06/2016",
-          "Discontinued Date": "12/31/2028",
-          "sku": "AJ837A",
-          "Option Type": "Standard",
-          "CLIC Status": "Unpublished",
-          "clicStatus": "Unpublished",
-          "Lifecycle Status": "Active",
-          "lifecycleStatus": "Active",
-          "lifecycleBadge": "",
-          "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
-          "leadTimeUnit": "DAYS",
-          "etaDate": null,
-          "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
-          "vendorRecommended": false,
-          "lifecycleCanonical": "Active",
-          "List Price (USD)": "162.00",
-          "listPrice": 162,
-          "priceState": "PRICED",
-          "priceStatus": "PRICED",
-          "Cost (USD)": "",
-          "costPrice": null,
-          "rowType": "HARDWARE_OPTION",
-          "vendorAttributes": {
-            "leadTime": "4",
-            "leadTimeUnit": "DAYS",
-            "lifecycleCanonical": "Active",
-            "listPrice": 162,
-            "priceState": "PRICED",
-            "priceStatus": "PRICED",
-            "rowType": "HARDWARE_OPTION"
-          },
-          "Component Role": "Cable Kit",
-          "rawSubCategory": "OM3 Fibre Cables",
-          "ownerProduct": "Synergy_4Port_Frame_Link_Module",
-          "subCategory": "OM3 Fibre Cables",
-          "canonicalSpecs": {
-            "vendor": "HPE",
-            "category": "Other / Accessory"
-          },
-          "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
-          "Price Change (USD)": "$0.00",
-          "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $162.00"
+          "Price History Trail": "2026-11-12: $95.00 → 2026-12-04: $95.00 [Δ Attr: Lead Time: \"4\" -> \"14\"; Lead Time Days: \"4\" -> \"14\"; Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DA...]"
         }
       ]
     },
@@ -4209,11 +4200,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "115.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $115.00"
         },
         {
@@ -4268,11 +4259,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "415.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $415.00"
         },
         {
@@ -4282,7 +4273,7 @@
           "Unit Price (USD)": "130.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "4",
+          "Lead Time": "14",
           "Start Date": "05/06/2016",
           "Discontinued Date": "12/31/2028",
           "sku": "QK733A",
@@ -4293,13 +4284,13 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "Speed Tier": "Standard Delivery (8-30d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "130.00",
@@ -4310,7 +4301,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "4",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 130,
@@ -4327,12 +4318,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "130.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $130.00"
+          "Price History Trail": "2026-11-12: $130.00 → 2026-12-04: $130.00 [Δ Attr: Lead Time: \"4\" -> \"14\"; Lead Time Days: \"4\" -> \"14\"; Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "QK734A",
@@ -4386,11 +4377,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "147.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $147.00"
         },
         {
@@ -4400,7 +4391,7 @@
           "Unit Price (USD)": "195.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "8",
+          "Lead Time": "14",
           "Start Date": "05/06/2016",
           "Discontinued Date": "12/31/2028",
           "sku": "QK735A",
@@ -4411,9 +4402,9 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "8",
-          "leadTimeDays": 8,
-          "Lead Time Days": "8",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
@@ -4428,7 +4419,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "8",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 195,
@@ -4445,12 +4436,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "195.00",
+          "Attribute Deltas": "Lead Time: \"8\" → \"14\" | Lead Time Days: \"8\" → \"14\" | Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $195.00"
+          "Price History Trail": "2026-11-12: $195.00 → 2026-12-04: $195.00 [Δ Attr: Lead Time: \"8\" -> \"14\"; Lead Time Days: \"8\" -> \"14\"; Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "QK736A",
@@ -4504,11 +4495,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "239.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $239.00"
         }
       ]
@@ -4588,11 +4579,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "65.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $65.00"
         },
         {
@@ -4647,11 +4638,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "113.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $113.00"
         },
         {
@@ -4705,11 +4696,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "113.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $113.00"
         }
       ]
@@ -4730,6 +4721,7 @@
         "Quantity",
         "Price (USD)",
         "Extended Price (USD)",
+        "HPE Recommended",
         "Est. Lead Time",
         "Start",
         "Discontinued",
@@ -4743,6 +4735,7 @@
           "Current Qty": "0",
           "Unit Price (USD)": "427.00",
           "Extended Price (USD)": "NA",
+          "HPE Recommended": "No",
           "Lead Time": "8",
           "Start Date": "05/06/2016",
           "Discontinued Date": "08/30/2027",
@@ -4761,7 +4754,6 @@
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
           "Speed Tier": "Standard Delivery (8-30d)",
-          "HPE Recommended": "No",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "427.00",
@@ -4792,11 +4784,11 @@
             "opticsIncluded": false
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "427.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $427.00"
         },
         {
@@ -4805,6 +4797,7 @@
           "Current Qty": "0",
           "Unit Price (USD)": "426.00",
           "Extended Price (USD)": "NA",
+          "HPE Recommended": "No",
           "Lead Time": "8",
           "Start Date": "05/06/2016",
           "Discontinued Date": "08/30/2027",
@@ -4823,7 +4816,6 @@
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
           "Speed Tier": "Standard Delivery (8-30d)",
-          "HPE Recommended": "No",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "426.00",
@@ -4855,11 +4847,11 @@
             "fiberMode": "Copper"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "426.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $426.00"
         }
       ]

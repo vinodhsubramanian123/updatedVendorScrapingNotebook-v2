@@ -2,16 +2,35 @@
   "query": "SY100Gb_F32_Module",
   "selectedSku": "867796-B21",
   "source": "Authenticated OCA owned component menu",
-  "capturedAt": "2026-11-11T18:48:51.228Z",
+  "capturedAt": "2026-12-03T13:46:36.568Z",
   "ownerConfiguration": "100Gb Virtual #1",
   "parentConfiguration": "Synergy 12000 Frame #1",
+  "scopePath": [
+    {
+      "productId": "Synergy_12000_Frame",
+      "baseSku": "P51174-B21",
+      "ownerConfiguration": "Synergy 12000 Frame #1"
+    },
+    {
+      "productId": "SY100Gb_F32_Module",
+      "baseSku": "867796-B21",
+      "ownerConfiguration": "100Gb Virtual #1"
+    }
+  ],
+  "parentBaseSku": "P51174-B21",
   "candidates": [
     {
       "sku": "867796-B21",
       "text": "HPE Virtual Connect SE 100Gb F32 Module for Synergy [867796-B21]",
-      "visited": true
+      "visited": true,
+      "listPriceUsd": 23527,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTime": "3 days",
+      "leadTimeDays": 3,
+      "startDate": "07/01/2019",
+      "discontinuedDate": "11/30/2027"
     }
   ],
-  "excludedCandidates": [],
-  "parentBaseSku": "P51174-B21"
+  "excludedCandidates": []
 }

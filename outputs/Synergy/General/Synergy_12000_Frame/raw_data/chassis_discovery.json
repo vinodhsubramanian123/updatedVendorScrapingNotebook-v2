@@ -2,7 +2,7 @@
   "query": "Synergy 12000",
   "selectedSku": "P51174-B21",
   "source": "HPE OCA Product Search via authenticated CDP session",
-  "capturedAt": "2026-11-12T11:02:03.428Z",
+  "capturedAt": "2026-12-03T13:32:42.443Z",
   "deliveryEstimate": "",
   "candidates": [
     {
@@ -11,14 +11,20 @@
       "optionValue": "P51174-B21",
       "text": "P51174-B21 - HPE Synergy 12000 Configure-to-order Frame",
       "sku": "P51174-B21",
-      "listPriceUsd": 0,
+      "listPriceUsd": 6130,
       "availability": "Available in OCA product catalog",
-      "leadTime": "",
+      "leadTime": "14 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "03/06/2023",
+      "discontinuedDate": "09/30/2032"
     }
   ],
   "excludedCandidates": [
@@ -35,7 +41,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -50,7 +57,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -65,7 +73,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -80,7 +89,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     }
   ]
 }

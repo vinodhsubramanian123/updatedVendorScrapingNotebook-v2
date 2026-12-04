@@ -6,26 +6,26 @@
     "generation": "General",
     "pillar": "COMPOSITE",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T11:02:23.642Z",
-    "builtAt": "2026-11-22T07:27:53.629Z",
+    "scrapeDate": "2026-12-03",
+    "scrapeTimestamp": "2026-12-03T13:33:12.171Z",
+    "builtAt": "2026-12-03T13:33:16.416Z",
     "totalSubcategories": 23,
-    "totalUniqueSKUs": 257,
+    "totalUniqueSKUs": 256,
     "totalTables": 35,
     "diffSummary": {
-      "added": 29,
+      "added": 0,
       "removed": 0,
-      "categoryMigrated": 1,
+      "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 228,
+      "attributeChanged": 25,
       "priceAndAttributeChanged": 0,
-      "unchanged": 1,
+      "unchanged": 232,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-03.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-03",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -138,15 +138,15 @@
           "avgPrice": 5777
         },
         "Networking": {
-          "totalSKUs": 36,
-          "totalPrice": 682957,
+          "totalSKUs": 35,
+          "totalPrice": 644245,
           "minPrice": 65,
           "maxPrice": 63999,
           "subcategories": {
             "Optical Transceivers & DAC Cables": {
-              "totalSKUs": 19,
-              "totalPrice": 421750,
-              "avgPrice": 22197.36842105263
+              "totalSKUs": 18,
+              "totalPrice": 383038,
+              "avgPrice": 21279.88888888889
             },
             "System Options": {
               "totalSKUs": 1,
@@ -164,7 +164,7 @@
               "avgPrice": 97
             }
           },
-          "avgPrice": 18971.027777777777
+          "avgPrice": 18407
         },
         "Cables & Enablement Kits": {
           "totalSKUs": 54,
@@ -258,18 +258,9 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 257,
-      "unchangedSkusCount": 255,
-      "modifiedSkusCount": 2,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "14d29b645a449588b285ebcbe2f2caf3a76c0d0b6d96f7b3d6c55b66531989d4",
+    "snapshotFingerprint": "f1a6bac7c9ccfa6043f6c8f941facba27108e3f0ba58d5e4f0919da73946985b",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T07:27:55.380Z"
+    "rulesGeneratedAt": "2026-12-03T13:33:17.033Z"
   },
   "chassisVariants": [
     {
@@ -281,12 +272,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "03/06/2023",
+      "discontinuedDate": "09/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-11-11: (no price)"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-11: (no price) → 2026-12-03: $6130.00 [Δ Attr: Start Date: \"(None)\" -> \"03/06/2023\"; Discontinued Date: \"(None)\" -> \"09/30/2032\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -299,62 +290,16 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "03/06/2023",
+      "discontinuedDate": "09/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-11-11: (no price)"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-11: (no price) → 2026-12-03: $6130.00 [Δ Attr: Start Date: \"(None)\" -> \"03/06/2023\"; Discontinued Date: \"(None)\" -> \"09/30/2032\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   },
   "smartChassisCombinations": [],
-  "solutionManifest": {
-    "commercialBreakdown": null,
-    "deliveryAndSupport": {
-      "iconId": "I158326811-01",
-      "edt": "24 - 30 days",
-      "configName": "OCA Config 2",
-      "attachedServices": [
-        {
-          "deviceTarget": "Synergy 12000 Frame #1\nP51174-B21CTO",
-          "reactiveSupport": "HU4D5A5#WJN HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        },
-        {
-          "deviceTarget": "HPE Virtual Connect SE 100Gb F32 Module for Synergy",
-          "reactiveSupport": "HU4D5A5#Z1R HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        },
-        {
-          "deviceTarget": "HPE Virtual Connect SE 100Gb F32 Module for Synergy",
-          "reactiveSupport": "HU4D5A5#Z1R HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        },
-        {
-          "deviceTarget": "HPE Synergy Composer2 Management Appliance",
-          "reactiveSupport": "HU4D5A5#Z1Q HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        },
-        {
-          "deviceTarget": "HPE Synergy 12000 High Capacity Fan Kit",
-          "reactiveSupport": "HU4D5A5#699 HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        },
-        {
-          "deviceTarget": "HPE 1800W-2200W Flex Slot Titanium Hot Plug Power Supply Kit",
-          "reactiveSupport": "HU4D5A5#699 HPE 5Y Complete Care Addon Essential Service",
-          "installation": "N/A",
-          "deviceSpecific": ""
-        }
-      ]
-    },
-    "baselineHierarchy": []
-  },
+  "solutionManifest": null,
   "subcategories": [
     {
       "parentCategory": "Management Hardware",
@@ -1004,21 +949,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "867796-B22"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "867796-B22 conditional visibility: portal selector activation required (Non-TAA Model cannot support TAA products.); PORTAL_CONDITIONAL",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "779215-B22"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -1057,6 +987,21 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "799330-B22 conditional visibility: portal selector activation required (Non-TAA Model cannot support TAA products.); PORTAL_CONDITIONAL",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "867796-B22"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "867796-B22 conditional visibility: portal selector activation required (Non-TAA Model cannot support TAA products.); PORTAL_CONDITIONAL",
       "constraint": "",
       "maxQty": ""
     },
@@ -1877,10 +1822,10 @@
       "observedTemperatureC": null,
       "affectedSkus": [
         "867793-B22",
-        "867796-B22",
         "779215-B22",
         "779218-B22",
-        "799330-B22"
+        "799330-B22",
+        "30 867796-B22"
       ],
       "ineligibilityReason": "Non-TAA Model cannot support TAA products.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
@@ -2392,27 +2337,6 @@
       "constraint": "max 1",
       "maxQty": 1,
       "rule": "Selection constraint for Server Management & Operating System Licenses: max 1"
-    },
-    {
-      "parentCategory": "Support Services",
-      "subCategory": "Manufacturing Services",
-      "constraint": "max 1",
-      "maxQty": 1,
-      "rule": "Selection constraint for Manufacturing Services: max 1"
-    },
-    {
-      "parentCategory": "Support Services",
-      "subCategory": "Support & Deployment Services",
-      "constraint": "max 8",
-      "maxQty": 8,
-      "rule": "Selection constraint for OCP3 Networking Adapters: max 8"
-    },
-    {
-      "parentCategory": "Support Services",
-      "subCategory": "Compute",
-      "constraint": "max 12",
-      "maxQty": 12,
-      "rule": "Selection constraint for Compute: max 12"
     }
   ]
 }

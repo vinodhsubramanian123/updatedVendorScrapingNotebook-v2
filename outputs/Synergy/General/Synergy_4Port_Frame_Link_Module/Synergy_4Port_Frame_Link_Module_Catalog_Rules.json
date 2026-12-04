@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:18:03.540Z",
-    "builtAt": "2026-11-22T02:58:37.469Z",
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:25:39.318Z",
+    "builtAt": "2026-12-04T05:25:47.408Z",
     "totalSubcategories": 7,
     "totalUniqueSKUs": 62,
     "totalTables": 9,
@@ -17,15 +17,15 @@
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
-      "priceAndAttributeChanged": 0,
-      "unchanged": 62,
+      "attributeChanged": 6,
+      "priceAndAttributeChanged": 2,
+      "unchanged": 54,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -43,14 +43,14 @@
         },
         "Networking": {
           "totalSKUs": 39,
-          "totalPrice": 177829,
+          "totalPrice": 178982,
           "minPrice": 185,
           "maxPrice": 50526,
           "subcategories": {
             "SFP Transceivers": {
               "totalSKUs": 37,
-              "totalPrice": 176976,
-              "avgPrice": 4783.135135135135
+              "totalPrice": 178129,
+              "avgPrice": 4814.2972972972975
             },
             "1Gb Transceivers for Management Ports Only": {
               "totalSKUs": 2,
@@ -58,7 +58,7 @@
               "avgPrice": 426.5
             }
           },
-          "avgPrice": 4559.717948717948
+          "avgPrice": 4589.282051282052
         },
         "Cables & Enablement Kits": {
           "totalSKUs": 21,
@@ -91,18 +91,9 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 62,
-      "unchangedSkusCount": 61,
-      "modifiedSkusCount": 1,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "20fbbe98785a031fa081bf1f3234041a2e598bb5684214325d7109dcc191afdc",
+    "snapshotFingerprint": "a2e2796a72e549cba44a3c51b467dc57296b6cc0bb510ebcb1bc0180fc7a66bd",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T02:58:38.046Z"
+    "rulesGeneratedAt": "2026-12-04T05:25:47.811Z"
   },
   "chassisVariants": [
     {
@@ -114,12 +105,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "09/03/2019",
+      "discontinuedDate": "09/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "BASELINE",
-      "priceHistoryTrail": "2026-11-12: $2210.00"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-12: $2210.00 → 2026-12-04: $2210.00 [Δ Attr: Start Date: \"(None)\" -> \"09/03/2019\"; Discontinued Date: \"(None)\" -> \"09/30/2032\"; Lead Time: \"(None)\" -> \"3 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"3\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -132,12 +123,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "09/03/2019",
+      "discontinuedDate": "09/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "BASELINE",
-      "priceHistoryTrail": "2026-11-12: $2210.00"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-12: $2210.00 → 2026-12-04: $2210.00 [Δ Attr: Start Date: \"(None)\" -> \"09/03/2019\"; Discontinued Date: \"(None)\" -> \"09/30/2032\"; Lead Time: \"(None)\" -> \"3 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"3\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   },
   "smartChassisCombinations": [],

@@ -10318,5 +10318,435 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"listPrice\":1999}",
     "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "",
+    "newValue": "07/01/2019"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "",
+    "newValue": "11/30/2027"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time",
+    "oldValue": "",
+    "newValue": "3 days"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Source",
+    "oldValue": "Not published by OCA",
+    "newValue": "OCA candidate estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "867796-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "OCA Estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "813874-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "813874-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "813874-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845416-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Discontinued Date",
+    "oldValue": "08/31/2027",
+    "newValue": "08/31/2028"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK729A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK729A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK729A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ835A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ835A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ835A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ835A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "K2Q46A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "K2Q46A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "K2Q46A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "K2Q46A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK733A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK733A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK733A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK733A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK735A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK735A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Lead Time Days",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "QK735A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "C7536A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "C7536A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "C7536A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "C7536A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":21,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":21,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AP784A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "SFP Options",
+    "field": "Description",
+    "oldValue": "HP C-Series SFP+ to SFP+ Copper 3.0m Direct Attach Cable                       Product is obsolete: AP784A ($c)",
+    "newValue": "HP C-Series SFP+ to SFP+ Copper 3.0m Direct Attach Cable"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AP784A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "SFP Options",
+    "field": "Rule/Note",
+    "oldValue": "Product is obsolete | AP784A conditional visibility: portal selector activation required (Product is obsolete); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: AP784A ($c)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AP785A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "SFP Options",
+    "field": "Description",
+    "oldValue": "HP C-Series SFP+ to SFP+ Copper 5.0m Direct Attach Cable                       Product is obsolete: AP785A ($c)",
+    "newValue": "HP C-Series SFP+ to SFP+ Copper 5.0m Direct Attach Cable"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AP785A",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "SFP Options",
+    "field": "Rule/Note",
+    "oldValue": "Product is obsolete | AP785A conditional visibility: portal selector activation required (Product is obsolete); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: AP785A ($c)"
   }
 ]

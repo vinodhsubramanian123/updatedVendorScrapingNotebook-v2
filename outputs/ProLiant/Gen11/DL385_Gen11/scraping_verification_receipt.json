@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-24T13:41:39.962Z",
+  "verifiedAt": "2026-12-04T07:47:37.805Z",
   "productId": "DL385_Gen11",
   "family": "ProLiant",
   "generation": "Gen11",
   "preflight": {
-    "recordedAt": "2026-11-22T08:20:57.379Z",
+    "recordedAt": "2026-12-04T07:30:33.752Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -42,31 +42,30 @@
     "status": "VERIFIED",
     "qualityAuditPassed": true,
     "diffSummaryError": null,
-    "hwSkuCount": 794,
+    "hwSkuCount": 835,
     "serviceSkuCount": 671,
-    "totalSkuCount": 1465,
-    "conditionalSkusCount": 145,
+    "totalSkuCount": 1506,
+    "conditionalSkusCount": 183,
     "unavailableRulesCount": 37,
     "diffSummaryPresent": true,
     "diffCounts": {
-      "ADDED": 45,
-      "MODIFIED": 40,
-      "PRICE_CHANGED": 0,
-      "ATTRIBUTE_CHANGED": 24,
-      "PRICE_AND_ATTRIBUTE_CHANGED": 16,
+      "ADDED": 41,
+      "MODIFIED": 178,
+      "PRICE_CHANGED": 4,
+      "ATTRIBUTE_CHANGED": 107,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 67,
       "REINSTATED": 0,
-      "REMOVED": 0,
+      "REMOVED": 1,
       "DISCONTINUED": 0,
-      "UNCHANGED": 1380
+      "UNCHANGED": 1286
     },
     "cloudSyncState": "CLOUD_VERIFIED",
     "notebookId": "52364fcf-acc3-442f-b4ff-f911053d45d2",
-    "verifiedSourceId": "b586884d-0afe-46f3-96f7-54e8a9465b83",
-    "verifiedSourceName": "DL385_Gen11_OCA_Catalog_2026-11-22",
-    "payloadSha256": "c568393f252368b04969b6eb82729a29c496e6c9b4f2e344e82cabaa80ae3c13",
-    "cloudVerifiedAt": "2026-11-24T13:41:39.962Z",
+    "verifiedSourceId": "d1a74001-b49a-40a6-8739-4d81846ec9d5",
+    "verifiedSourceName": "DL385_Gen11_OCA_Catalog_2026-12-04",
+    "payloadSha256": "fc241ca171ae1e945fab51df4e3c66ab2eddc27deb84d4b9986899830414c224",
+    "cloudVerifiedAt": "2026-12-04T07:47:37.805Z",
     "readbackVerified": true,
     "canaryVerified": true
-  },
-  "overallPass": true
+  }
 }

@@ -1,1 +1,232 @@
-[]
+[
+  {
+    "date": "2026-12-04",
+    "productNumber": "P77653-B21",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "",
+    "newValue": "02/02/2026"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P77653-B21",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "",
+    "newValue": "11/30/2032"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ837A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "AJ835A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "OM3 LC-LC type connectors cable",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK733A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Lead Time",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Lead Time Days",
+    "oldValue": "8",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK735A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Premier Flex OM4 LC-LC",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "K2Q46A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "QSFP to 4xLC Breakout",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "K2Q46A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "QSFP to 4xLC Breakout",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "K2Q46A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "QSFP to 4xLC Breakout",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "K2Q46A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "QSFP to 4xLC Breakout",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK729A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "MPO/MPO Multi-mode",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK729A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "MPO/MPO Multi-mode",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "QK729A",
+    "chassis": "Synergy Brocade 64Gb FC Module",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "MPO/MPO Multi-mode",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  }
+]

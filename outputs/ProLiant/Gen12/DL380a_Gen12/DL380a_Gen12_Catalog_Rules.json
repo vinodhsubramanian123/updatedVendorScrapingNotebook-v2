@@ -6,26 +6,26 @@
     "generation": "Gen12",
     "pillar": "SERVER",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-20",
-    "scrapeTimestamp": "2026-11-20T11:03:40.238Z",
-    "builtAt": "2026-11-22T02:56:28.800Z",
+    "scrapeDate": "2026-12-03",
+    "scrapeTimestamp": "2026-12-03T13:20:24.159Z",
+    "builtAt": "2026-12-03T13:20:29.490Z",
     "totalSubcategories": 45,
     "totalUniqueSKUs": 531,
     "totalTables": 65,
     "diffSummary": {
-      "added": 80,
-      "removed": 0,
+      "added": 0,
+      "removed": 2,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 432,
-      "priceAndAttributeChanged": 18,
-      "unchanged": 1,
+      "attributeChanged": 71,
+      "priceAndAttributeChanged": 55,
+      "unchanged": 403,
       "reinstated": 0,
-      "discontinuedTotal": 14
+      "discontinuedTotal": 16
     },
-    "historySnapshot": "catalog_2026-11-20.json",
+    "historySnapshot": "catalog_2026-12-03.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-20",
+      "scrapeDate": "2026-12-03",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -43,17 +43,17 @@
         },
         "Processor": {
           "totalSKUs": 32,
-          "totalPrice": 480617,
-          "minPrice": 1756,
-          "maxPrice": 58094,
+          "totalPrice": 536728,
+          "minPrice": 2106,
+          "maxPrice": 68877,
           "subcategories": {
             "Processor": {
               "totalSKUs": 32,
-              "totalPrice": 480617,
-              "avgPrice": 15019.28125
+              "totalPrice": 536728,
+              "avgPrice": 16772.75
             }
           },
-          "avgPrice": 15019.28125
+          "avgPrice": 16772.75
         },
         "Cooling / Thermal": {
           "totalSKUs": 10,
@@ -172,7 +172,7 @@
         },
         "Software & Licenses": {
           "totalSKUs": 260,
-          "totalPrice": 2726811,
+          "totalPrice": 2734902,
           "minPrice": 1,
           "maxPrice": 99999,
           "subcategories": {
@@ -188,8 +188,8 @@
             },
             "Partner Software - Operating System": {
               "totalSKUs": 9,
-              "totalPrice": 40444,
-              "avgPrice": 4493.777777777777
+              "totalPrice": 42323,
+              "avgPrice": 4702.555555555556
             },
             "Compute Ops Management SKUs": {
               "totalSKUs": 1,
@@ -198,13 +198,13 @@
             },
             "OEM Software": {
               "totalSKUs": 4,
-              "totalPrice": 83780,
-              "avgPrice": 20945
+              "totalPrice": 84726,
+              "avgPrice": 21181.5
             },
             "Red Hat (add-ons)": {
               "totalSKUs": 12,
-              "totalPrice": 27881,
-              "avgPrice": 2323.4166666666665
+              "totalPrice": 28102,
+              "avgPrice": 2341.8333333333335
             },
             "iLO": {
               "totalSKUs": 6,
@@ -218,8 +218,8 @@
             },
             "Supported Operating System": {
               "totalSKUs": 28,
-              "totalPrice": 400059,
-              "avgPrice": 14287.82142857143
+              "totalPrice": 403678,
+              "avgPrice": 14417.07142857143
             },
             "MS Windows Server": {
               "totalSKUs": 26,
@@ -228,8 +228,8 @@
             },
             "MS Windows Server - Essentials": {
               "totalSKUs": 29,
-              "totalPrice": 201031,
-              "avgPrice": 6932.103448275862
+              "totalPrice": 201015,
+              "avgPrice": 6931.551724137931
             },
             "SUSE Linux Enterprise Server": {
               "totalSKUs": 8,
@@ -238,16 +238,16 @@
             },
             "Microsoft Windows CAL Packs": {
               "totalSKUs": 27,
-              "totalPrice": 341336,
-              "avgPrice": 12642.074074074075
+              "totalPrice": 341333,
+              "avgPrice": 12641.962962962964
             },
             "Red Hat Enterprise Linux Server-Virtualization": {
               "totalSKUs": 18,
-              "totalPrice": 106251,
-              "avgPrice": 5902.833333333333
+              "totalPrice": 107696,
+              "avgPrice": 5983.111111111111
             }
           },
-          "avgPrice": 10487.734615384616
+          "avgPrice": 10518.853846153846
         },
         "PCIe Risers": {
           "totalSKUs": 5,
@@ -385,18 +385,9 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 531,
-      "unchangedSkusCount": 531,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "75482f0b19142e6bf4aaccb62bb2941bd0f2ca605f65dc66bdfef2fee938a02c",
+    "snapshotFingerprint": "acd8d97c908f1301d00aa42b7f8cd1a0b26c08891b44ea06e65b280b51bcfecf",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T02:56:32.532Z"
+    "rulesGeneratedAt": "2026-12-03T13:20:31.451Z"
   },
   "chassisVariants": [
     {
@@ -409,11 +400,11 @@
       "hpeRecommended": "No",
       "HPE Recommended": "No",
       "startDate": "03/03/2025",
-      "discontinuedDate": "2026-09-09",
+      "discontinuedDate": "02/29/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-09-06: $21407.00 → 2026-09-09: $21407.00 (✕ REMOVED) → 2026-09-10: $21407.00 [Δ Attr] → 2026-09-30: $21407.00 [Δ Attr] → 2026-10-17: $21407.00 [Δ Attr] → 2026-10-29: $21407.00 [Δ Attr]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-09-06: $21407.00 → 2026-09-09: $21407.00 (✕ REMOVED) → 2026-09-10: $21407.00 [Δ Attr] → 2026-09-30: $21407.00 [Δ Attr] → 2026-10-17: $21407.00 [Δ Attr] → 2026-10-29: $21407.00 [Δ Attr] → 2026-12-03: $21407.00 [Δ Attr: Discontinued Date: \"2026-09-09\" -> \"02/29/2028\"; Lead Time: \"(None)\" -> \"56 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"56\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -427,29 +418,29 @@
       "hpeRecommended": "No",
       "HPE Recommended": "No",
       "startDate": "03/03/2025",
-      "discontinuedDate": "2026-09-09",
+      "discontinuedDate": "02/29/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-09-06: $21407.00 → 2026-09-09: $21407.00 (✕ REMOVED) → 2026-09-10: $21407.00 [Δ Attr] → 2026-09-30: $21407.00 [Δ Attr] → 2026-10-17: $21407.00 [Δ Attr] → 2026-10-29: $21407.00 [Δ Attr]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-09-06: $21407.00 → 2026-09-09: $21407.00 (✕ REMOVED) → 2026-09-10: $21407.00 [Δ Attr] → 2026-09-30: $21407.00 [Δ Attr] → 2026-10-17: $21407.00 [Δ Attr] → 2026-10-29: $21407.00 [Δ Attr] → 2026-12-03: $21407.00 [Δ Attr: Discontinued Date: \"2026-09-09\" -> \"02/29/2028\"; Lead Time: \"(None)\" -> \"56 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"56\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   },
   "smartChassisCombinations": [],
   "solutionManifest": {
     "commercialBreakdown": {
-      "hardware": 159340,
+      "hardware": 160728,
       "support": 34658,
       "services": 507,
       "software": 1220,
-      "total": 195725
+      "total": 197113
     },
     "deliveryAndSupport": {
-      "iconId": "I158524038-01",
+      "iconId": "I158833779-01",
       "edt": "66 - 83 days",
-      "configName": "OCA Config 2",
+      "configName": "OCA Config 2Icon ID: I158833779-01EDT: 66 - 83 days",
       "attachedServices": [
         {
-          "deviceTarget": "DL380a Gen12 #1\nP76706-B21CTO",
+          "deviceTarget": "DL380a Gen12 #1P76706-B21CTO",
           "reactiveSupport": "HU4A6A50C4W HPE 5Y Tech Care Essential Service",
           "installation": "HA113A1#5A6 HPE Installation Service",
           "deviceSpecific": ""
@@ -536,8 +527,8 @@
         "quantity": 2,
         "description": "Intel Xeon 6520P 2.4GHz 24-core 210W Processor for HPE",
         "configName": "DL380a Gen12 #1",
-        "unitPrice": 4242,
-        "extPrice": 8484,
+        "unitPrice": 4936,
+        "extPrice": 9872,
         "startDate": "02/24/2025",
         "discDate": "06/30/2029"
       },
@@ -902,6 +893,23 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P69726-B21"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "P69726-B21 conditional visibility: portal selector activation required (BTO Memories are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
+      "parentCategory": "Memory",
+      "subCategory": "Memory",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P69727-B21"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -1046,6 +1054,23 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "P69730-F21 conditional visibility: portal selector activation required (Mixing of memory is not allowed.); PORTAL_CONDITIONAL",
+      "parentCategory": "Memory",
+      "subCategory": "Memory",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P73447-B21"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "P73447-B21 conditional visibility: portal selector activation required (Mixing of memory is not allowed.); PORTAL_CONDITIONAL",
       "parentCategory": "Memory",
       "subCategory": "Memory",
       "constraint": "",
@@ -1386,25 +1411,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S0K89C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Graphics & GPU",
-      "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "S2D86C"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "gpuModeSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P75008-B21+P74685-B21",
-      "portalVerificationRequired": true,
-      "rule": "S2D86C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S0K89C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1422,7 +1429,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S2L70C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S2L70C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1440,7 +1447,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S3U30C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S3U30C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1458,7 +1465,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S6A73C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S6A73C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1476,7 +1483,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S6W21C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S6W21C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1494,7 +1501,7 @@
       "thresholdValue": null,
       "selectorTriggerSku": "P75008-B21+P74685-B21",
       "portalVerificationRequired": true,
-      "rule": "S8A40C conditional visibility: portal selector activation required (Revealed when P75008-B21 (8DW/16SW FIO Config) = 1 and P74685-B21 (2DW Captive Riser FIO Kit) = 1; both restored to 0); PORTAL_CONDITIONAL",
+      "rule": "S8A40C conditional visibility: portal selector activation required (Revealed with GPU Mode P75008-B21 and captive riser P74685-B21 at quantity 1.); PORTAL_CONDITIONAL",
       "parentCategory": "Graphics & GPU",
       "subCategory": "GPU Accelerators (GPU Mode + Captive Riser Selector)",
       "constraint": "",
@@ -1514,6 +1521,7 @@
       "thresholdValue": null,
       "observedTemperatureC": null,
       "affectedSkus": [
+        "P69726-B21",
         "P69727-B21",
         "P69728-B21",
         "P69729-B21",
@@ -1542,6 +1550,7 @@
         "P69727-F21",
         "P69729-F21",
         "P69730-F21",
+        "P73447-B21",
         "P73447-F21",
         "P83865-F21",
         "P83867-F21",
@@ -1568,6 +1577,31 @@
         "P74712-B21"
       ],
       "ineligibilityReason": "Mixing of Drive Cage not allowed.",
+      "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
+      "portalVerificationRequired": true
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "vendorRuleClassification": "MUTUAL_EXCLUSION",
+      "parentCategory": "Storage Devices",
+      "subCategory": "Configuration Rules",
+      "constraint": "Max 1",
+      "maxQty": "",
+      "rule": "[MUTUAL_EXCLUSION] Max 1",
+      "conditionKey": "portalSelection",
+      "conditionOperator": "unknown",
+      "thresholdValue": null,
+      "observedTemperatureC": null,
+      "affectedSkus": [
+        "P74706-B21",
+        "P79347-B21",
+        "P74704-B21",
+        "P74708-B21",
+        "P74716-B21",
+        "P78956-B21"
+      ],
+      "ineligibilityReason": "Max 1",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },
@@ -1750,6 +1784,49 @@
         "469774-409"
       ],
       "ineligibilityReason": "Power cord cannot be selected if HPE Remove Standard Power Cords (469774-409) is in the configuration.",
+      "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
+      "portalVerificationRequired": true
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "vendorRuleClassification": "MUTUAL_EXCLUSION",
+      "parentCategory": "HPE Compute Ops Management",
+      "subCategory": "Configuration Rules",
+      "constraint": "Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "maxQty": "",
+      "rule": "[MUTUAL_EXCLUSION] Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "conditionKey": "portalSelection",
+      "conditionOperator": "unknown",
+      "thresholdValue": null,
+      "observedTemperatureC": null,
+      "affectedSkus": [
+        "R7A11AAE",
+        "S2E10AAE"
+      ],
+      "ineligibilityReason": "Max 1 per server (This is applicable for both 3year and 5 year license in TOTAL) Total number of licenses within an order cannot exceed the number of servers",
+      "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
+      "portalVerificationRequired": true
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "vendorRuleClassification": "MUTUAL_EXCLUSION",
+      "parentCategory": "HPE Compute Ops Management",
+      "subCategory": "Configuration Rules",
+      "constraint": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
+      "maxQty": "",
+      "rule": "[MUTUAL_EXCLUSION] For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
+      "conditionKey": "portalSelection",
+      "conditionOperator": "unknown",
+      "thresholdValue": null,
+      "observedTemperatureC": null,
+      "affectedSkus": [
+        "S5E59AAE",
+        "S5E60AAE",
+        "S5E61AAE"
+      ],
+      "ineligibilityReason": "For Gen11/Gen12 servers ONLY Min 1/Max 1 per server. Total number of licenses within an order cannot exceed the number of servers",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
       "portalVerificationRequired": true
     },

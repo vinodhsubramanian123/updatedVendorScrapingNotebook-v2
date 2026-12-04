@@ -1,7 +1,7 @@
 Main Category	Sub-Category	Constraint	Min Qty	Max Qty	Total SKUs	Has Rules	Rule Count
 Processor	Processor	max 2	0	2	32	Yes	1
 Processor	Heatsink Kit	max 1	0	1	0	No	0
-Memory	Memory	max 32	0	32	18	Yes	16
+Memory	Memory	max 32	0	32	18	Yes	18
 Memory	GPU Mode	max 1	0	1	0	No	0
 Storage Devices	SAS Controller	max 2	0	2	0	No	0
 Storage Devices	Drive Cage	max 4	0	4	0	No	0
@@ -86,10 +86,10 @@ Software & Licenses	MS Windows Server - Essentials	no max	0	Unlimited	33	Yes	2
 Software & Licenses	SUSE Linux Enterprise Server	no max	0	Unlimited	22	Yes	2
 Software & Licenses	Microsoft Windows CAL Packs	no max	0	Unlimited	30	Yes	1
 Software & Licenses	Red Hat Enterprise Linux Server-Virtualization	no max	0	Unlimited	36	Yes	2
-Graphics & GPU	GPU Accelerators (GPU Mode + Captive Riser Selector)	Requires selector P75008-B21+P74685-B21	0	Unlimited	7	Yes	7
+Graphics & GPU	GPU Accelerators (GPU Mode + Captive Riser Selector)	Requires selector P75008-B21+P74685-B21	0	Unlimited	7	Yes	6
 Software & Licenses	HPC Software Products	no max	0	Unlimited	1	Yes	1
 Software & Licenses	Compute Ops Management Enablement SKUs	max 1	0	1	2	Yes	1
-Software & Licenses	Red Hat OpenShift Platform Container	no max	0	Unlimited	13	Yes	1
+Software & Licenses	Red Hat OpenShift Platform Container	no max	0	Unlimited	9	Yes	1
 Support Services	System Options		0	Unlimited	82	No	0
 Support Services	Rack Options	max 2	0	2	10	Yes	1
 Support Services	Management Hardware	max 2	0	2	10	Yes	1

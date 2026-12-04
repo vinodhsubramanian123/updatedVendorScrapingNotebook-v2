@@ -2,16 +2,35 @@
   "query": "Synergy_4Port_Frame_Link_Module",
   "selectedSku": "876852-B21",
   "source": "Authenticated OCA owned component menu",
-  "capturedAt": "2026-11-12T03:17:50.161Z",
+  "capturedAt": "2026-12-04T05:24:30.998Z",
   "ownerConfiguration": "4-port Frame Link Module #1",
   "parentConfiguration": "Synergy 12000 Frame #1",
+  "scopePath": [
+    {
+      "productId": "Synergy_12000_Frame",
+      "baseSku": "P51174-B21",
+      "ownerConfiguration": "Synergy 12000 Frame #1"
+    },
+    {
+      "productId": "Synergy_4Port_Frame_Link_Module",
+      "baseSku": "876852-B21",
+      "ownerConfiguration": "4-port Frame Link Module #1"
+    }
+  ],
+  "parentBaseSku": "P51174-B21",
   "candidates": [
     {
       "sku": "876852-B21",
       "text": "HPE Synergy 4-port Frame Link Module [876852-B21]",
-      "visited": true
+      "visited": true,
+      "listPriceUsd": 2210,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTime": "3 days",
+      "leadTimeDays": 3,
+      "startDate": "09/03/2019",
+      "discontinuedDate": "09/30/2032"
     }
   ],
-  "excludedCandidates": [],
-  "parentBaseSku": "P51174-B21"
+  "excludedCandidates": []
 }

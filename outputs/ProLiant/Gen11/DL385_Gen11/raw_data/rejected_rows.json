@@ -1,54 +1,54 @@
 {
   "schemaVersion": "1.0.0",
   "product": "DL385_Gen11",
-  "generatedAt": "2026-11-22T08:27:30.719Z",
+  "generatedAt": "2026-12-04T07:43:02.868Z",
   "rejectedCount": 8,
   "rows": [
     {
       "tableIndex": 2,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Memory Blank Kit"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Graphics Accessories"
       ]
     },
     {
       "tableIndex": 8,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Accessories"
       ]
     },
     {
       "tableIndex": 14,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Virtualization"
       ]
     },
     {
       "tableIndex": 17,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Security Compliance Software"
       ]
     },
     {
       "tableIndex": 19,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
       ]
     },
     {
       "tableIndex": 134,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD68,812.00",

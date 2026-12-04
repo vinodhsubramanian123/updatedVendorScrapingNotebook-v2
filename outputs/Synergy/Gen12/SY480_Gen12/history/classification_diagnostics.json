@@ -1,20 +1,20 @@
 {
   "version": "1.0.0",
   "chassis": "SY480_Gen12",
-  "generatedAt": "2026-11-22T02:57:59.984Z",
-  "executionDurationMs": 6173,
+  "generatedAt": "2026-12-04T05:42:32.617Z",
+  "executionDurationMs": 5578,
   "summary": {
-    "totalRawTables": 62,
-    "validProductTables": 55,
-    "skippedTablesCount": 20,
-    "rejectedRowsCount": 9,
+    "totalRawTables": 60,
+    "validProductTables": 54,
+    "skippedTablesCount": 19,
+    "rejectedRowsCount": 8,
     "parseFailedPriceCount": 0,
-    "unmeasuredLeadTimeCount": 264,
+    "unmeasuredLeadTimeCount": 286,
     "selfHealedTablesCount": 0,
     "selfHealedSkusCount": 0,
-    "totalExtractedSKUs": 313,
-    "totalUniqueSKUs": 313,
-    "totalRulesExtracted": 54,
+    "totalExtractedSKUs": 364,
+    "totalUniqueSKUs": 364,
+    "totalRulesExtracted": 104,
     "chassisVariantsCount": 1
   },
   "skippedTables": [
@@ -25,7 +25,7 @@
     },
     {
       "tableIndex": 1,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "tableIndex": 3,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -45,12 +45,12 @@
     },
     {
       "tableIndex": 5,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
       "tableIndex": 6,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -65,12 +65,12 @@
     },
     {
       "tableIndex": 9,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
       "tableIndex": 10,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -90,92 +90,76 @@
     },
     {
       "tableIndex": 55,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
-      "tableIndex": 63,
+      "tableIndex": 56,
       "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     },
     {
-      "tableIndex": 72,
-      "reason": "No valid SKU or headers detected",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 73,
-      "reason": "Table rows < 2 or empty",
-      "sampleSnippet": null
-    },
-    {
-      "tableIndex": 74,
+      "tableIndex": 57,
       "reason": "Solution hierarchy BOM summary table",
       "sampleSnippet": null
     },
     {
-      "tableIndex": 75,
-      "reason": "No valid SKU or headers detected",
+      "tableIndex": 58,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 66,
+      "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
     }
   ],
   "rejectedRows": [
     {
       "tableIndex": 1,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Heatsink and Accessories"
       ]
     },
     {
       "tableIndex": 3,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hard Drives\n                         \n                         SFF\n\n\t0\n\t\n\t\t\n\t\t\n\t\t\n\t\t\t0\n\t\t\n\t\n\t0"
       ]
     },
     {
       "tableIndex": 5,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "vSAN Tracking SKUs"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Controllers"
       ]
     },
     {
       "tableIndex": 9,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HP StoreVirtual Software"
       ]
     },
     {
       "tableIndex": 10,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Compute Ops Management"
       ]
     },
     {
       "tableIndex": 55,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "",
-        "Qty",
-        "Reactive support",
-        "Install",
-        "Device specific services"
-      ]
-    },
-    {
-      "tableIndex": 72,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD6,624.00",
@@ -184,8 +168,8 @@
       ]
     },
     {
-      "tableIndex": 75,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "tableIndex": 58,
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "",
         "Qty",
@@ -718,7 +702,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 56,
+      "tableIndex": 59,
       "subCategory": "System Options",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -731,7 +715,7 @@
       "rulesCount": 0
     },
     {
-      "tableIndex": 57,
+      "tableIndex": 60,
       "subCategory": "High Availability Computing - Cluster Software",
       "parentCategory": "Software & Licenses",
       "matchedVia": "direct_taxonomy_keyword",
@@ -744,7 +728,7 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 58,
+      "tableIndex": 61,
       "subCategory": "Energy Star",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -754,45 +738,6 @@
       "maxQty": 1,
       "maxQtySemantics": "BOUNDED",
       "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 59,
-      "subCategory": "Reseller Option Kit",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 60,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 61,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
-      "detectedRole": "Service & Support",
-      "constraint": "no max",
-      "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 3,
       "rulesCount": 1
     },
     {
@@ -809,20 +754,7 @@
       "rulesCount": 0
     },
     {
-      "tableIndex": 64,
-      "subCategory": "OCP3 Networking Adapters",
-      "parentCategory": "Networking",
-      "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Service & Support",
-      "constraint": "max 8",
-      "minQty": 0,
-      "maxQty": 8,
-      "maxQtySemantics": "BOUNDED",
-      "skuCount": 10,
-      "rulesCount": 1
-    },
-    {
-      "tableIndex": 65,
+      "tableIndex": 63,
       "subCategory": "HPE Virtualization",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -835,7 +767,20 @@
       "rulesCount": 1
     },
     {
-      "tableIndex": 66,
+      "tableIndex": 64,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 65,
       "subCategory": "System Options",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
@@ -849,15 +794,15 @@
     },
     {
       "tableIndex": 67,
-      "subCategory": "HPE Virtualization",
-      "parentCategory": "Support Services",
-      "matchedVia": "role_classifier",
+      "subCategory": "OCP3 Networking Adapters",
+      "parentCategory": "Networking",
+      "matchedVia": "direct_taxonomy_keyword",
       "detectedRole": "Service & Support",
-      "constraint": "no max",
+      "constraint": "max 8",
       "minQty": 0,
-      "maxQty": null,
-      "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 1,
+      "maxQty": 8,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
       "rulesCount": 1
     },
     {
@@ -870,25 +815,25 @@
       "minQty": 0,
       "maxQty": null,
       "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 6,
+      "skuCount": 10,
       "rulesCount": 1
     },
     {
       "tableIndex": 69,
-      "subCategory": "Reseller Option Kit",
+      "subCategory": "System Options",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
       "detectedRole": "Service & Support",
-      "constraint": "no max",
+      "constraint": "N/A",
       "minQty": 0,
       "maxQty": null,
       "maxQtySemantics": "UNBOUNDED",
       "skuCount": 10,
-      "rulesCount": 1
+      "rulesCount": 0
     },
     {
       "tableIndex": 70,
-      "subCategory": "Reseller Option Kit",
+      "subCategory": "HPE Virtualization",
       "parentCategory": "Support Services",
       "matchedVia": "role_classifier",
       "detectedRole": "Service & Support",
@@ -896,7 +841,7 @@
       "minQty": 0,
       "maxQty": null,
       "maxQtySemantics": "UNBOUNDED",
-      "skuCount": 10,
+      "skuCount": 1,
       "rulesCount": 1
     },
     {
@@ -911,12 +856,38 @@
       "maxQtySemantics": "UNBOUNDED",
       "skuCount": 6,
       "rulesCount": 1
+    },
+    {
+      "tableIndex": 72,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 73,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
     }
   ],
   "categoryDistribution": {
     "Chassis": 1,
     "PCIe Risers": 1,
-    "Drive Enclosures / Drives": 10,
+    "Drive Enclosures / Drives": 61,
     "Processor": 17,
     "Cooling / Thermal": 2,
     "Memory": 20,
@@ -930,8 +901,8 @@
     "P68217-B21": {
       "description": "HPE Synergy 480 Gen12 Configure-to-order Compute Module",
       "formFactor": "Unknown",
-      "listPrice": 4200,
-      "diffStatus": "UNCHANGED"
+      "listPrice": 4459,
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED"
     }
   },
   "dataAnomalies": {
@@ -941,19 +912,20 @@
     "duplicateSKUs": []
   },
   "attributeFidelity": {
-    "skusWithLeadTime": 49,
+    "skusWithLeadTime": 78,
     "skusWithCost": 0,
     "skusWithPriceDelta": 42,
     "skusWithPricePerGb": 23,
     "clicStatusDistribution": {
       "Valid": 1,
-      "Unpublished": 312
+      "Unpublished": 312,
+      "Selectable under selector gate": 51
     },
     "lifecycleStatusDistribution": {
-      "Active": 185,
+      "Active": 231,
       "Obsolete (OB)": 85,
-      "Constrained Supply (CS)": 7,
-      "EOL Warning (90-Day)": 36
+      "Constrained Supply (CS)": 8,
+      "EOL Warning (90-Day)": 40
     }
   }
 }

@@ -1,20 +1,20 @@
 {
   "version": "1.0.0",
   "chassis": "DL385_Gen11",
-  "generatedAt": "2026-11-22T08:27:24.641Z",
-  "executionDurationMs": 7019,
+  "generatedAt": "2026-12-04T07:42:55.694Z",
+  "executionDurationMs": 7527,
   "summary": {
     "totalRawTables": 128,
     "validProductTables": 122,
     "skippedTablesCount": 31,
     "rejectedRowsCount": 8,
     "parseFailedPriceCount": 0,
-    "unmeasuredLeadTimeCount": 496,
+    "unmeasuredLeadTimeCount": 520,
     "selfHealedTablesCount": 0,
     "selfHealedSkusCount": 0,
-    "totalExtractedSKUs": 794,
-    "totalUniqueSKUs": 794,
-    "totalRulesExtracted": 285,
+    "totalExtractedSKUs": 835,
+    "totalUniqueSKUs": 835,
+    "totalRulesExtracted": 318,
     "chassisVariantsCount": 5
   },
   "skippedTables": [
@@ -30,7 +30,7 @@
     },
     {
       "tableIndex": 2,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "tableIndex": 6,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "tableIndex": 8,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -90,7 +90,7 @@
     },
     {
       "tableIndex": 14,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "tableIndex": 17,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "tableIndex": 19,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -150,7 +150,7 @@
     },
     {
       "tableIndex": 134,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -177,49 +177,49 @@
   "rejectedRows": [
     {
       "tableIndex": 2,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Memory Blank Kit"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Graphics Accessories"
       ]
     },
     {
       "tableIndex": 8,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Accessories"
       ]
     },
     {
       "tableIndex": 14,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Virtualization"
       ]
     },
     {
       "tableIndex": 17,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Security Compliance Software"
       ]
     },
     {
       "tableIndex": 19,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
       ]
     },
     {
       "tableIndex": 134,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD68,812.00",
@@ -264,7 +264,7 @@
       "minQty": 0,
       "maxQty": 2,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 35,
+      "skuCount": 40,
       "rulesCount": 1
     },
     {
@@ -659,7 +659,7 @@
     },
     {
       "tableIndex": 59,
-      "subCategory": "Tertiary PCIe Risers",
+      "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
       "parentCategory": "Cables & Enablement Kits",
       "matchedVia": "role_classifier",
       "detectedRole": "Cable Kit",
@@ -797,7 +797,7 @@
       "minQty": 0,
       "maxQty": 1,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 16,
+      "skuCount": 17,
       "rulesCount": 1
     },
     {
@@ -1831,17 +1831,17 @@
   "categoryDistribution": {
     "Chassis": 5,
     "Accessories & Infrastructure": 31,
-    "Processor": 43,
+    "Processor": 48,
     "Cooling / Thermal": 10,
     "OS Boot Device": 2,
     "Memory": 29,
     "Cables & Enablement Kits": 34,
-    "Drive Enclosures / Drives": 66,
+    "Drive Enclosures / Drives": 101,
     "Software & Licenses": 450,
     "Storage Controllers": 33,
     "Graphics & GPU": 4,
     "PCIe Risers": 7,
-    "Networking": 74,
+    "Networking": 75,
     "Power Supplies": 5,
     "Support Services": 1
   },
@@ -1850,31 +1850,31 @@
       "description": "HPE ProLiant DL385 Gen11 8SFF Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
       "listPrice": 4403,
-      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED"
+      "diffStatus": "ATTRIBUTE_CHANGED"
     },
     "P57844-B21": {
       "description": "HPE ProLiant DL385 Gen11 48SFF Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 2450,
-      "diffStatus": "UNCHANGED"
+      "listPrice": 4403,
+      "diffStatus": "PRICE_CHANGED"
     },
     "P53925-B21": {
       "description": "HPE ProLiant DL385 Gen11 8LFF Configure-to-order Server",
       "formFactor": "Large Form Factor (8-Bay LFF)",
-      "listPrice": 2450,
-      "diffStatus": "UNCHANGED"
+      "listPrice": 4403,
+      "diffStatus": "PRICE_CHANGED"
     },
     "P53929-B21": {
       "description": "HPE ProLiant DL385 Gen11 12EDSFF Configure-to-order Server",
       "formFactor": "eDesign SFF (16-Bay EDSFF)",
-      "listPrice": 2450,
-      "diffStatus": "UNCHANGED"
+      "listPrice": 4403,
+      "diffStatus": "PRICE_CHANGED"
     },
     "P54198-B21": {
       "description": "HPE ProLiant DL385 Gen11 GPU Configure-to-order Server",
       "formFactor": "Unknown",
-      "listPrice": 2450,
-      "diffStatus": "UNCHANGED"
+      "listPrice": 4403,
+      "diffStatus": "PRICE_CHANGED"
     }
   },
   "dataAnomalies": {
@@ -1884,21 +1884,21 @@
     "duplicateSKUs": []
   },
   "attributeFidelity": {
-    "skusWithLeadTime": 298,
+    "skusWithLeadTime": 315,
     "skusWithCost": 0,
-    "skusWithPriceDelta": 68,
-    "skusWithPricePerGb": 29,
+    "skusWithPriceDelta": 74,
+    "skusWithPricePerGb": 30,
     "clicStatusDistribution": {
       "Valid": 5,
-      "Unpublished": 744,
-      "Selectable under selector gate": 45
+      "Unpublished": 751,
+      "Selectable under selector gate": 79
     },
     "lifecycleStatusDistribution": {
-      "Active": 506,
-      "EOL Warning (90-Day)": 44,
-      "Obsolete (OB)": 236,
-      "Constrained Supply (CS)": 6,
-      "Direct Ship (DS)": 2
+      "Active": 537,
+      "EOL Warning (90-Day)": 48,
+      "Direct Ship (DS)": 6,
+      "Obsolete (OB)": 238,
+      "Constrained Supply (CS)": 6
     }
   }
 }

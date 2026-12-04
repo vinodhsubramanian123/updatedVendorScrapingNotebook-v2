@@ -2,7 +2,7 @@
   "query": "Synergy 480 Gen12",
   "selectedSku": "P68217-B21",
   "source": "HPE OCA Product Search via authenticated CDP session",
-  "capturedAt": "2026-11-12T03:27:14.012Z",
+  "capturedAt": "2026-12-04T05:39:17.035Z",
   "deliveryEstimate": "",
   "candidates": [
     {
@@ -11,14 +11,20 @@
       "optionValue": "P68217-B21",
       "text": "P68217-B21 - HPE Synergy 480 Gen12 Configure-to-order Compute Module",
       "sku": "P68217-B21",
-      "listPriceUsd": 0,
+      "listPriceUsd": 4459,
       "availability": "Available in OCA product catalog",
-      "leadTime": "",
+      "leadTime": "4 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 4,
+      "startDate": "05/05/2025",
+      "discontinuedDate": "06/30/2029"
     },
     {
       "type": "dropdown-option",
@@ -33,7 +39,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     }
   ],
   "excludedCandidates": [
@@ -50,7 +57,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -65,7 +73,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -80,7 +89,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -95,7 +105,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -110,7 +121,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -125,7 +137,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -140,7 +153,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -155,7 +169,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -170,7 +185,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     }
   ]
 }

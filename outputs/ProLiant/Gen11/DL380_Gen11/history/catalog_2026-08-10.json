@@ -24,19 +24,30 @@
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 4,
-          "totalPrice": 7850,
-          "minPrice": 1650,
-          "maxPrice": 2250,
+          "totalPrice": null,
+          "minPrice": null,
+          "maxPrice": null,
           "subcategories": {
             "Variants": {
               "totalSKUs": 4,
-              "totalPrice": 7850,
-              "avgPrice": 1962.5
+              "totalPrice": null,
+              "avgPrice": null,
+              "pricedSKUs": 0
             }
           },
-          "avgPrice": 1962.5
+          "avgPrice": null,
+          "pricedSKUs": 0
         }
       }
+    },
+    "captureProvenance": {
+      "kind": "LEGACY_REGISTRY_SEED",
+      "registryDate": "2026-08-10",
+      "priceEvidence": "UNVERIFIED",
+      "reason": "The legacy registry sync used chassis-map seed values and assigned the registry date to the generated snapshot. No dated OCA price evidence was found for these rows.",
+      "historicalGenerator": "90c0ec71:scripts/sync_all_registered_catalogs.js",
+      "historicalChassisMap": "90c0ec71:scripts/config/chassis_map.json",
+      "descriptionEvidence": "2026-12-03 raw_data/chassis_discovery.json for the corrected labels only"
     }
   },
   "subcategories": [
@@ -67,128 +78,156 @@
         [
           "P52534-B21",
           "HPE ProLiant DL380 Gen11 8SFF Configure-to-order Server",
-          "$1,650.00",
+          "",
           "1",
-          "2026-08-10"
+          ""
         ],
         [
           "P52535-B21",
-          "HPE ProLiant DL380 Gen11 12LFF Configure-to-order Server",
-          "$1,900.00",
+          "HPE ProLiant DL380 Gen11 24SFF NC Configure-to-order Server",
+          "",
           "1",
-          "2026-08-10"
+          ""
         ],
         [
           "P52536-B21",
-          "HPE ProLiant DL380 Gen11 24EDSFF Configure-to-order Server",
-          "$2,250.00",
+          "HPE ProLiant DL380 Gen11 12EDSFF NC Configure-to-order Server",
+          "",
           "1",
-          "2026-08-10"
+          ""
         ],
         [
           "P52537-B21",
           "HPE ProLiant DL380 Gen11 8SFF NVMe Configure-to-order Server",
-          "$2,050.00",
+          "",
           "1",
-          "2026-08-10"
+          ""
         ]
       ],
       "skus": [
         {
           "Product #": "P52534-B21",
           "Description": "HPE ProLiant DL380 Gen11 8SFF Configure-to-order Server",
-          "Unit Price (USD)": "1650.00",
-          "Price (USD)": "1650.00",
+          "Unit Price (USD)": "",
+          "Price (USD)": "",
           "Current Qty": "1",
           "Option Type": "CTO",
-          "Start Date": "2026-08-10",
+          "Start Date": "",
           "Discontinued Date": "",
           "Constraint Text": "System Standard (Max 1)",
           "Subcategory Max Qty": "1",
           "Component Role": "Base Chassis",
           "sku": "P52534-B21",
           "description": "HPE ProLiant DL380 Gen11 8SFF Configure-to-order Server",
-          "listPrice": 1650,
-          "listPriceFormatted": "$1,650.00",
+          "listPrice": null,
+          "listPriceFormatted": "",
           "qty": 1,
           "Diff Status": "BASELINE",
           "Previous List Price (USD)": "N/A",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
           "Attribute Deltas": "None",
-          "Price History Trail": "2026-08-10: $1650.00"
+          "Price History Trail": "2026-08-10: (unverified registry seed)",
+          "legacyRegistrySeed": {
+            "description": "HPE ProLiant DL380 Gen11 8SFF Configure-to-order Server",
+            "priceUsd": 1650,
+            "recordedStartDate": "2026-08-10"
+          },
+          "Price State": "UNPRICED",
+          "priceProvenance": "LEGACY_REGISTRY_SEED"
         },
         {
           "Product #": "P52535-B21",
-          "Description": "HPE ProLiant DL380 Gen11 12LFF Configure-to-order Server",
-          "Unit Price (USD)": "1900.00",
-          "Price (USD)": "1900.00",
+          "Description": "HPE ProLiant DL380 Gen11 24SFF NC Configure-to-order Server",
+          "Unit Price (USD)": "",
+          "Price (USD)": "",
           "Current Qty": "1",
           "Option Type": "CTO",
-          "Start Date": "2026-08-10",
+          "Start Date": "",
           "Discontinued Date": "",
           "Constraint Text": "System Standard (Max 1)",
           "Subcategory Max Qty": "1",
           "Component Role": "Base Chassis",
           "sku": "P52535-B21",
-          "description": "HPE ProLiant DL380 Gen11 12LFF Configure-to-order Server",
-          "listPrice": 1900,
-          "listPriceFormatted": "$1,900.00",
+          "description": "HPE ProLiant DL380 Gen11 24SFF NC Configure-to-order Server",
+          "listPrice": null,
+          "listPriceFormatted": "",
           "qty": 1,
           "Diff Status": "BASELINE",
           "Previous List Price (USD)": "N/A",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
           "Attribute Deltas": "None",
-          "Price History Trail": "2026-08-10: $1900.00"
+          "Price History Trail": "2026-08-10: (unverified registry seed)",
+          "legacyRegistrySeed": {
+            "description": "HPE ProLiant DL380 Gen11 12LFF Configure-to-order Server",
+            "priceUsd": 1900,
+            "recordedStartDate": "2026-08-10"
+          },
+          "Price State": "UNPRICED",
+          "priceProvenance": "LEGACY_REGISTRY_SEED"
         },
         {
           "Product #": "P52536-B21",
-          "Description": "HPE ProLiant DL380 Gen11 24EDSFF Configure-to-order Server",
-          "Unit Price (USD)": "2250.00",
-          "Price (USD)": "2250.00",
+          "Description": "HPE ProLiant DL380 Gen11 12EDSFF NC Configure-to-order Server",
+          "Unit Price (USD)": "",
+          "Price (USD)": "",
           "Current Qty": "1",
           "Option Type": "CTO",
-          "Start Date": "2026-08-10",
+          "Start Date": "",
           "Discontinued Date": "",
           "Constraint Text": "System Standard (Max 1)",
           "Subcategory Max Qty": "1",
           "Component Role": "Base Chassis",
           "sku": "P52536-B21",
-          "description": "HPE ProLiant DL380 Gen11 24EDSFF Configure-to-order Server",
-          "listPrice": 2250,
-          "listPriceFormatted": "$2,250.00",
+          "description": "HPE ProLiant DL380 Gen11 12EDSFF NC Configure-to-order Server",
+          "listPrice": null,
+          "listPriceFormatted": "",
           "qty": 1,
           "Diff Status": "BASELINE",
           "Previous List Price (USD)": "N/A",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
           "Attribute Deltas": "None",
-          "Price History Trail": "2026-08-10: $2250.00"
+          "Price History Trail": "2026-08-10: (unverified registry seed)",
+          "legacyRegistrySeed": {
+            "description": "HPE ProLiant DL380 Gen11 24EDSFF Configure-to-order Server",
+            "priceUsd": 2250,
+            "recordedStartDate": "2026-08-10"
+          },
+          "Price State": "UNPRICED",
+          "priceProvenance": "LEGACY_REGISTRY_SEED"
         },
         {
           "Product #": "P52537-B21",
           "Description": "HPE ProLiant DL380 Gen11 8SFF NVMe Configure-to-order Server",
-          "Unit Price (USD)": "2050.00",
-          "Price (USD)": "2050.00",
+          "Unit Price (USD)": "",
+          "Price (USD)": "",
           "Current Qty": "1",
           "Option Type": "CTO",
-          "Start Date": "2026-08-10",
+          "Start Date": "",
           "Discontinued Date": "",
           "Constraint Text": "System Standard (Max 1)",
           "Subcategory Max Qty": "1",
           "Component Role": "Base Chassis",
           "sku": "P52537-B21",
           "description": "HPE ProLiant DL380 Gen11 8SFF NVMe Configure-to-order Server",
-          "listPrice": 2050,
-          "listPriceFormatted": "$2,050.00",
+          "listPrice": null,
+          "listPriceFormatted": "",
           "qty": 1,
           "Diff Status": "BASELINE",
           "Previous List Price (USD)": "N/A",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
           "Attribute Deltas": "None",
-          "Price History Trail": "2026-08-10: $2050.00"
+          "Price History Trail": "2026-08-10: (unverified registry seed)",
+          "legacyRegistrySeed": {
+            "description": "HPE ProLiant DL380 Gen11 8SFF NVMe Configure-to-order Server",
+            "priceUsd": 2050,
+            "recordedStartDate": "2026-08-10"
+          },
+          "Price State": "UNPRICED",
+          "priceProvenance": "LEGACY_REGISTRY_SEED"
         }
       ],
       "skuCount": 4

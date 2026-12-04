@@ -3,168 +3,264 @@
     {
       "date": "2026-11-12",
       "price": 63999,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 63999,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Start Date: \"(None)\" -> \"02/02/2026\"",
+        "Discontinued Date: \"(None)\" -> \"11/30/2032\""
+      ]
     }
   ],
   "AJ833A": [
     {
       "date": "2026-11-12",
       "price": 65,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "AJ836A": [
     {
       "date": "2026-11-12",
       "price": 115,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "AJ838A": [
     {
       "date": "2026-11-12",
       "price": 208,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "AJ839A": [
     {
       "date": "2026-11-12",
       "price": 253,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "AJ834A": [
     {
       "date": "2026-11-12",
       "price": 70,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "AJ835A": [
     {
       "date": "2026-11-12",
       "price": 95,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 95,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"4\" -> \"14\"",
+        "Lead Time Days: \"4\" -> \"14\"",
+        "Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "AJ837A": [
     {
       "date": "2026-11-12",
       "price": 162,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 162,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"4\" -> \"3\"",
+        "Lead Time Days: \"4\" -> \"3\"",
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "QK732A": [
     {
       "date": "2026-11-12",
       "price": 115,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "QK737A": [
     {
       "date": "2026-11-12",
       "price": 415,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "QK733A": [
     {
       "date": "2026-11-12",
       "price": 130,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 130,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"4\" -> \"14\"",
+        "Lead Time Days: \"4\" -> \"14\"",
+        "Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "QK734A": [
     {
       "date": "2026-11-12",
       "price": 147,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "QK735A": [
     {
       "date": "2026-11-12",
       "price": 195,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 195,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"8\" -> \"14\"",
+        "Lead Time Days: \"8\" -> \"14\"",
+        "Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "QK736A": [
     {
       "date": "2026-11-12",
       "price": 239,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "K2Q46A": [
     {
       "date": "2026-11-12",
       "price": 800,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 800,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "K2Q47A": [
     {
       "date": "2026-11-12",
       "price": 1350,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "H6Z30A": [
     {
       "date": "2026-11-12",
       "price": 3422,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "QK731A": [
     {
       "date": "2026-11-12",
       "price": 2000,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "QK729A": [
     {
       "date": "2026-11-12",
       "price": 719,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 719,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"4\" -> \"3\"",
+        "Lead Time Days: \"4\" -> \"3\"",
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ]
     }
   ],
   "Q2E58A": [
     {
       "date": "2026-11-12",
       "price": 8500,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "Q2E60A": [
     {
       "date": "2026-11-12",
       "price": 15220,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "5517AAE": [
     {
       "date": "2026-11-12",
       "price": 5277,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "5527AAE": [
     {
       "date": "2026-11-12",
       "price": 6125,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ],
   "TC464BAE": [
     {
       "date": "2026-11-12",
       "price": 7815,
-      "status": "BASELINE"
+      "status": "BASELINE",
+      "validationState": "VALIDATED"
     }
   ]
 }

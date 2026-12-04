@@ -9,7 +9,7 @@ RULE_7	CONDITIONAL_VISIBILITY	Management Hardware	Max quantity of product limite
 RULE_8	CONDITIONAL_VISIBILITY	Management Hardware	Mixing of Composer 2 and Composer 2 Plus modules is not allowed.	1	P73869-B21
 RULE_9	CONDITIONAL_VISIBILITY	Management Hardware	Either Frame link Module or 4p Frame Link Module can be selected. Mixing is not allowed.	1	804942-B21
 RULE_10	CONDITIONAL_VISIBILITY	Management Hardware	Non-TAA Model cannot support TAA products.	1	804942-B22
-RULE_11	CONDITIONAL_VISIBILITY	Interconnects	Non-TAA Model cannot support TAA products.	5	867793-B22, 867796-B22, 779215-B22, 779218-B22, 799330-B22
+RULE_11	CONDITIONAL_VISIBILITY	Interconnects	Non-TAA Model cannot support TAA products.	5	867793-B22, 779215-B22, 779218-B22, 799330-B22, 30 867796-B22
 RULE_12	CONDITIONAL_VISIBILITY	Interconnects	Product is obsolete	1	489184-B21
 RULE_13	CONDITIONAL_VISIBILITY	Interconnects	Product not supported	14	648312-B21, 658247-B21, 674280-B21, 674281-B21, 674282-B21, 674283-B21, 674284-B21, 829914-B21, 829915-B21, 829916-B21, 843191-B21, 843192-B21, 843193-B21, 846041-B21
 RULE_14	CONDITIONAL_VISIBILITY	Interconnects	Cannot mix together in the same Synergy 12000 Frame	1	794502-B23

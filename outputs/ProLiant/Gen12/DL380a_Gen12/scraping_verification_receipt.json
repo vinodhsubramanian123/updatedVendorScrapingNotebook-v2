@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-22T08:54:37.315Z",
+  "verifiedAt": "2026-12-03T13:26:11.022Z",
   "productId": "DL380a_Gen12",
   "family": "ProLiant",
   "generation": "Gen12",
   "preflight": {
-    "recordedAt": "2026-11-20T11:02:15.648Z",
+    "recordedAt": "2026-12-03T13:17:12.690Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -15,8 +15,8 @@
       "notebookId": "b233ec88-4682-4164-a801-3ee6ca649dc1",
       "canonicalDriveEnabled": false,
       "publishDriveWorkbook": true,
-      "expectedWorkbookSheets": 27,
-      "requiredSheetsCount": 0
+      "expectedWorkbookSheets": null,
+      "requiredSheetsCount": 8
     },
     "notebookLm": {
       "pass": true,
@@ -42,29 +42,29 @@
     "status": "VERIFIED",
     "qualityAuditPassed": true,
     "diffSummaryError": null,
-    "hwSkuCount": 458,
-    "serviceSkuCount": 346,
-    "totalSkuCount": 804,
-    "conditionalSkusCount": 28,
-    "unavailableRulesCount": 13,
+    "hwSkuCount": 531,
+    "serviceSkuCount": 279,
+    "totalSkuCount": 810,
+    "conditionalSkusCount": 36,
+    "unavailableRulesCount": 16,
     "diffSummaryPresent": true,
     "diffCounts": {
-      "ADDED": 32,
-      "MODIFIED": 767,
+      "ADDED": 0,
+      "MODIFIED": 156,
       "PRICE_CHANGED": 0,
-      "ATTRIBUTE_CHANGED": 749,
-      "PRICE_AND_ATTRIBUTE_CHANGED": 18,
+      "ATTRIBUTE_CHANGED": 78,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 78,
       "REINSTATED": 0,
-      "REMOVED": 4,
+      "REMOVED": 2,
       "DISCONTINUED": 0,
-      "UNCHANGED": 1
+      "UNCHANGED": 652
     },
     "cloudSyncState": "CLOUD_VERIFIED",
     "notebookId": "b233ec88-4682-4164-a801-3ee6ca649dc1",
-    "verifiedSourceId": "b75ace82-fecb-42b1-b028-204c6e493e1f",
-    "verifiedSourceName": "DL380a_Gen12_OCA_Catalog_2026-11-20",
-    "payloadSha256": "5b7e94b4adda90108964aafae16c7e0d2fd3171336da28c61c93bd89b72d97b9",
-    "cloudVerifiedAt": "2026-11-22T08:54:37.315Z",
+    "verifiedSourceId": "55f78ee4-4b9a-449a-b414-43ad56570b7a",
+    "verifiedSourceName": "DL380a_Gen12_OCA_Catalog_2026-12-03",
+    "payloadSha256": "2c8216c31ce6b0459ae508e1c2d28653d9608baa3a82d9e7d6b815dae7401377",
+    "cloudVerifiedAt": "2026-12-03T13:26:11.022Z",
     "readbackVerified": true,
     "canaryVerified": true
   },

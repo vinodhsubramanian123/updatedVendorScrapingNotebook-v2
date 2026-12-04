@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
   "chassis": "SY100Gb_F32_Module",
-  "generatedAt": "2026-11-22T02:58:13.411Z",
-  "executionDurationMs": 6323,
+  "generatedAt": "2026-12-03T13:47:14.190Z",
+  "executionDurationMs": 8564,
   "summary": {
     "totalRawTables": 9,
     "validProductTables": 8,
     "skippedTablesCount": 1,
     "rejectedRowsCount": 1,
     "parseFailedPriceCount": 0,
-    "unmeasuredLeadTimeCount": 64,
+    "unmeasuredLeadTimeCount": 62,
     "selfHealedTablesCount": 0,
     "selfHealedSkusCount": 0,
     "totalExtractedSKUs": 141,
@@ -58,7 +58,7 @@
       "minQty": 0,
       "maxQty": 16,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 10,
+      "skuCount": 11,
       "rulesCount": 1
     },
     {
@@ -151,8 +151,8 @@
     "867796-B21": {
       "description": "HPE Virtual Connect SE 100Gb F32 Module for Synergy [867796-B21]",
       "formFactor": "Unknown",
-      "listPrice": 3200,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "listPrice": 23527,
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED"
     }
   },
   "dataAnomalies": {
@@ -162,10 +162,10 @@
     "duplicateSKUs": []
   },
   "attributeFidelity": {
-    "skusWithLeadTime": 77,
+    "skusWithLeadTime": 79,
     "skusWithCost": 0,
-    "skusWithPriceDelta": 1,
-    "skusWithPricePerGb": 1,
+    "skusWithPriceDelta": 0,
+    "skusWithPricePerGb": 0,
     "clicStatusDistribution": {
       "Not evaluated": 1,
       "Unpublished": 140
@@ -173,7 +173,7 @@
     "lifecycleStatusDistribution": {
       "Active": 85,
       "Obsolete (OB)": 55,
-      "EOL Warning (90-Day)": 1
+      "Direct Ship (DS)": 1
     }
   }
 }

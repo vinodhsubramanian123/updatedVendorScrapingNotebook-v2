@@ -4,9 +4,9 @@
 
 **Scope Identity**: `HPE/NETWORKING/Synergy/General/Synergy_Brocade_64Gb_FC_Module`
 
-**Sync Timestamp**: 2026-12-02T18:32:51.408Z
+**Sync Timestamp**: 2026-12-04T07:29:35.082Z
 
-**Total Verified SKUs**: `40` (`24` Hardware + `16` Services)
+**Total Verified SKUs**: `41` (`24` Hardware + `17` Services)
 
 **Total Synced KnowledgeDeltas**: `28`
 
@@ -18,16 +18,23 @@ This source file ensures Gemini NotebookLM RAG reasoning stays 100% synchronized
 
 | Category | Total SKUs | Added (Last Scrape) | Price Changed | Attribute Changed | Price & Attr Changed | Reinstated | Status |
 |----------|------------|---------------------|---------------|-------------------|----------------------|------------|--------|
-| **Hardware Components** | 24 | 0 | 0 | 0 | 0 | 0 | **CERTIFIED** |
-| **Support Services & SLAs** | 16 | 0 | 0 | 0 | 0 | 0 | **CERTIFIED** |
-| **Total Portfolio** | **40** | **0** | **0** | **0** | **0** | **0** | **ACTIVE** |
+| **Hardware Components** | 24 | 0 | 0 | 7 | 0 | 0 | **CERTIFIED** |
+| **Support Services & SLAs** | 17 | 1 | 0 | 0 | 0 | 0 | **CERTIFIED** |
+| **Total Portfolio** | **41** | **1** | **0** | **7** | **0** | **0** | **ACTIVE** |
 
 
 ## Owned component capture scope
 
-Observed 2026-11-12T03:22:14.338Z. Component base SKU: P77653-B21. Owner: Brocade 64Gb Fibre Channel Module for HPE Synergy #1. Parent base SKU: P51174-B21. Coverage is limited to the component menu.
+Observed 2026-12-04T05:50:37.488Z. Component base SKU: P77653-B21. Owner: Brocade 64Gb Fibre Channel Module for HPE Synergy #1. Parent base SKU: P51174-B21. Coverage is limited to the component menu.
+
+The observed ownership path runs through P51174-B21 → P77653-B21.
 
 Service scope: OBSERVED_SELECTED_SERVICES_ONLY. Unexecuted: alternative service types, terms and tiers; parent-level support changes. Missing prices remain unknown.
+
+
+## Configured child menus
+
+OBSERVED_CONFIGURED_CHILD_MENUS.  Other selector states require separate observation.
 
 ## 🧱 Product Capability Manifest & Physical Envelope (Synergy_Brocade_64Gb_FC_Module)
 
@@ -101,13 +108,50 @@ Service scope: OBSERVED_SELECTED_SERVICES_ONLY. Unexecuted: alternative service 
 
 | Category | Total SKUs | Added | Modified | Unchanged | Clearance / Drops | Category Planning Insight |
 |---|---:|---:|---:|---:|---:|---|
-| **Chassis** | 1 | 0 | 0 | 1 | 0 | Stable portfolio |
-| **Cables & Enablement Kits** | 18 | 0 | 0 | 18 | 0 | Stable portfolio |
-| **Software & Licenses** | 5 | 0 | 0 | 5 | 0 | Stable portfolio |
+| **Chassis** | 1 | 0 | 1 | 0 | 0 | 🔄 Attributes/specifications updated (1 SKUs) |
+| **Cables & Enablement Kits** | 18 | 0 | 18 | 0 | 0 | 🔄 Attributes/specifications updated (18 SKUs) |
+| **Software & Licenses** | 5 | 0 | 5 | 0 | 0 | 🔄 Attributes/specifications updated (5 SKUs) |
 
 ## 🔄 5. Recent Attribute & Specification Modifications Log
 
-*No attribute or specification changes recorded across catalog snapshots.*
+| Timestamp | Source | SKU | Attribute | Old Value | New Value | Detail |
+|-----------|--------|-----|-----------|-----------|-----------|--------|
+| 2026-12-04 | Hardware | `P77653-B21` | Start Date | N/A | **02/02/2026** | Start Date: "N/A" → "02/02/2026" |
+| 2026-12-04 | Hardware | `P77653-B21` | Discontinued Date | N/A | **11/30/2032** | Discontinued Date: "N/A" → "11/30/2032" |
+| 2026-12-04 | Hardware | `AJ837A` | Lead Time | 4 | **3** | Lead Time: "4" → "3" |
+| 2026-12-04 | Hardware | `AJ837A` | Lead Time Days | 4 | **3** | Lead Time Days: "4" → "3" |
+| 2026-12-04 | Hardware | `AJ837A` | Vendor Attributes | {"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| 2026-12-04 | Hardware | `AJ835A` | Lead Time | 4 | **14** | Lead Time: "4" → "14" |
+| 2026-12-04 | Hardware | `AJ835A` | Lead Time Days | 4 | **14** | Lead Time Days: "4" → "14" |
+| 2026-12-04 | Hardware | `AJ835A` | Speed Tier | Fast-Ship Certified (<=7d) | **Standard Delivery (8-30d)** | Speed Tier: "Fast-Ship Certified (<=7d)" → "Standard Delivery (8-30d)" |
+| 2026-12-04 | Hardware | `AJ835A` | Vendor Attributes | {"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| 2026-12-04 | Hardware | `QK733A` | Lead Time | 4 | **14** | Lead Time: "4" → "14" |
+| 2026-12-04 | Hardware | `QK733A` | Lead Time Days | 4 | **14** | Lead Time Days: "4" → "14" |
+| 2026-12-04 | Hardware | `QK733A` | Speed Tier | Fast-Ship Certified (<=7d) | **Standard Delivery (8-30d)** | Speed Tier: "Fast-Ship Certified (<=7d)" → "Standard Delivery (8-30d)" |
+| 2026-12-04 | Hardware | `QK733A` | Vendor Attributes | {"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| 2026-12-04 | Hardware | `QK735A` | Lead Time | 8 | **14** | Lead Time: "8" → "14" |
+| 2026-12-04 | Hardware | `QK735A` | Lead Time Days | 8 | **14** | Lead Time Days: "8" → "14" |
+| 2026-12-04 | Hardware | `QK735A` | Vendor Attributes | {"leadTime":"8","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"8","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| 2026-12-04 | Hardware | `K2Q46A` | Lead Time | 14 | **4** | Lead Time: "14" → "4" |
+| 2026-12-04 | Hardware | `K2Q46A` | Lead Time Days | 14 | **4** | Lead Time Days: "14" → "4" |
+| 2026-12-04 | Hardware | `K2Q46A` | Speed Tier | Standard Delivery (8-30d) | **Fast-Ship Certified (<=7d)** | Speed Tier: "Standard Delivery (8-30d)" → "Fast-Ship Certified (<=7d)" |
+| 2026-12-04 | Hardware | `K2Q46A` | Vendor Attributes | {"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| 2026-12-04 | Hardware | `QK729A` | Lead Time | 4 | **3** | Lead Time: "4" → "3" |
+| 2026-12-04 | Hardware | `QK729A` | Lead Time Days | 4 | **3** | Lead Time Days: "4" → "3" |
+| 2026-12-04 | Hardware | `QK729A` | Vendor Attributes | {"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"} | **{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}** | Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+
+### Current Scrape SKU Attribute Deltas
+
+| SKU | Source | Diff Status | Attribute Changes (Old → New) |
+|-----|--------|-------------|-------------------------------|
+| `P77653-B21` | Hardware | ATTRIBUTE_CHANGED | Start Date: "(None)" → "02/02/2026"; Discontinued Date: "(None)" → "11/30/2032" |
+| `AJ837A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "4" → "3"; Lead Time Days: "4" → "3"; Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":162,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `AJ835A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "4" → "14"; Lead Time Days: "4" → "14"; Speed Tier: "Fast-Ship Certified (<=7d)" → "Standard Delivery (8-30d)"; Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":95,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `QK733A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "4" → "14"; Lead Time Days: "4" → "14"; Speed Tier: "Fast-Ship Certified (<=7d)" → "Standard Delivery (8-30d)"; Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":130,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `QK735A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "8" → "14"; Lead Time Days: "8" → "14"; Vendor Attributes: "{"leadTime":"8","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":195,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `K2Q46A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "14" → "4"; Lead Time Days: "14" → "4"; Speed Tier: "Standard Delivery (8-30d)" → "Fast-Ship Certified (<=7d)"; Vendor Attributes: "{"leadTime":"14","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":800,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `QK729A` | Hardware | ATTRIBUTE_CHANGED | Lead Time: "4" → "3"; Lead Time Days: "4" → "3"; Vendor Attributes: "{"leadTime":"4","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" → "{"leadTime":"3","leadTimeUnit":"DAYS","lifecycleCanonical":"Active","listPrice":719,"priceState":"PRICED","priceStatus":"PRICED","rowType":"HARDWARE_OPTION"}" |
+| `HU4D5A50BU5` | Services | ADDED | New SKU introduced |
 
 ## 🧩 6. Same-Product CTO Variant Matrix
 
@@ -117,10 +161,10 @@ Service scope: OBSERVED_SELECTED_SERVICES_ONLY. Unexecuted: alternative service 
 
 ### Structural Field & Evidence Coverage
 
-- **Row Types**: BASE_SYSTEM: 1, HARDWARE_OPTION: 20, SOFTWARE_SUBSCRIPTION: 19
-- **Price States**: PRICED: 40
-- **Lead-Time Measurement**: Numeric Days: 19, ETA Date Only: 0, Unpublished: 21
-- **Visibility Coverage**: VISIBLE: 40
+- **Row Types**: BASE_SYSTEM: 1, HARDWARE_OPTION: 20, SOFTWARE_SUBSCRIPTION: 19, SUPPORT_SERVICE: 1
+- **Price States**: PRICED: 40, UNPRICED: 1
+- **Lead-Time Measurement**: Numeric Days: 19, ETA Date Only: 0, Unpublished: 22
+- **Visibility Coverage**: VISIBLE: 41
 
 ## ⏱️ 10. Supply Chain & Delivery Lead Time Intelligence
 
@@ -131,22 +175,22 @@ Service scope: OBSERVED_SELECTED_SERVICES_ONLY. Unexecuted: alternative service 
 | `P77653-B21` | Brocade 64Gb Fibre Channel Module for HPE Synergy [P77653-B21] | Chassis | 3 days | Available in OCA product catalog |
 | `AJ833A` | HPE LC to LC Multi-mode OM3 2-Fiber 0.5m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 3 | Available |
 | `AJ836A` | HPE LC to LC Multi-mode OM3 2-Fiber 5.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 3 | Available |
+| `AJ837A` | HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 3 | Available |
 | `AJ838A` | HPE LC to LC Multi-mode OM3 2-Fiber 30.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 3 | Available |
 | `AJ839A` | HPE LC to LC Multi-mode OM3 2-Fiber 50.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 3 | Available |
 | `AJ834A` | HPE LC to LC Multi-mode OM3 2-Fiber 1.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 4 | Available |
-| `AJ835A` | HPE LC to LC Multi-mode OM3 2-Fiber 2.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 4 | Available |
-| `AJ837A` | HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 4 | Available |
+| `AJ835A` | HPE LC to LC Multi-mode OM3 2-Fiber 2.0m 1-Pack Fiber Optic Cable | Cables & Enablement Kits | 14 | Available |
 | `QK732A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 1m Cable | Cables & Enablement Kits | 3 | Available |
 | `QK737A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 50m Cable | Cables & Enablement Kits | 3 | Available |
-| `QK733A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 2m Cable | Cables & Enablement Kits | 4 | Available |
+| `QK733A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 2m Cable | Cables & Enablement Kits | 14 | Available |
 | `QK734A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 5m Cable | Cables & Enablement Kits | 14 | Available |
-| `QK735A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 15m Cable | Cables & Enablement Kits | 8 | Available |
+| `QK735A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 15m Cable | Cables & Enablement Kits | 14 | Available |
 | `QK736A` | HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 30m Cable | Cables & Enablement Kits | 4 | Available |
-| `K2Q46A` | HPE Premier Flex MPO8 to 4xLC Multi-mode OM4 5m Fiber Cable | Cables & Enablement Kits | 14 | Available |
+| `K2Q46A` | HPE Premier Flex MPO8 to 4xLC Multi-mode OM4 5m Fiber Cable | Cables & Enablement Kits | 4 | Available |
 | `K2Q47A` | HPE Premier Flex MPO8 to 4xLC Multi-mode OM4 15m Fiber Cable | Cables & Enablement Kits | 4 | Available |
-| `H6Z30A` | HPE Premier Flex MPO12/MPO12 Multi-mode OM4 100m Fiber Cable | Cables & Enablement Kits | 3 | Available |
+| `QK729A` | HPE Premier Flex MPO12/MPO12 Multi-mode OM4 10m Fiber Cable | Cables & Enablement Kits | 3 | Available |
 | `QK731A` | HPE Premier Flex MPO12/MPO12 Multi-mode OM4 50m Fiber Cable | Cables & Enablement Kits | 3 | Available |
-| `QK729A` | HPE Premier Flex MPO12/MPO12 Multi-mode OM4 10m Fiber Cable | Cables & Enablement Kits | 4 | Available |
+| `H6Z30A` | HPE Premier Flex MPO12/MPO12 Multi-mode OM4 100m Fiber Cable | Cables & Enablement Kits | 3 | Available |
 
 ### ⚠️ Supply Chain Verification Advisory (Unpublished Delivery Lead Times)
 

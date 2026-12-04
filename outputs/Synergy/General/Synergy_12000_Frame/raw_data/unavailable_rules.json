@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-12T11:02:23.672Z",
+  "timestamp": "2026-12-03T13:33:12.220Z",
   "chassisName": "Synergy_12000_Frame",
   "totalUnavailableRules": 17,
   "totalUnavailableSkus": 81,
@@ -142,10 +142,10 @@
       "affectedSkusCount": 5,
       "affectedSkus": [
         "867793-B22",
-        "867796-B22",
         "779215-B22",
         "779218-B22",
-        "799330-B22"
+        "799330-B22",
+        "30 867796-B22"
       ]
     },
     {
@@ -818,7 +818,7 @@
     },
     {
       "sku": "P54624-B21",
-      "rawSku": "P54624-B21",
+      "rawSku": "90   \n\t\tP54624-B21",
       "isPrivateSku": false,
       "description": "HPE Synergy Composer2 Management Appliance Kit",
       "listPrice": 10400,
@@ -827,8 +827,8 @@
       "section": "Management Hardware",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Max quantity of product limited by space available.",
-      "supplyBadge": "",
-      "supplyTitle": "",
+      "supplyBadge": "90",
+      "supplyTitle": "Product Lifecycle ends within 90 days",
       "isSelectable": false,
       "status": "PORTAL_CONDITIONAL"
     },
@@ -897,22 +897,6 @@
       "status": "PORTAL_CONDITIONAL"
     },
     {
-      "sku": "867796-B22",
-      "rawSku": "90   \n\t\t867796-B22",
-      "isPrivateSku": false,
-      "description": "HPE Virtual Connect SE 100Gb F32 TAA-compliant Module for Synergy",
-      "listPrice": 23813,
-      "startDate": "12/02/2019",
-      "discontinuedDate": "12/31/2026",
-      "section": "Interconnects",
-      "ruleType": "MUTUAL_EXCLUSION",
-      "ineligibilityReason": "Non-TAA Model cannot support TAA products.",
-      "supplyBadge": "90",
-      "supplyTitle": "Product Lifecycle ends within 90 days",
-      "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
-    },
-    {
       "sku": "779215-B22",
       "rawSku": "OB\n         779215-B22",
       "isPrivateSku": false,
@@ -957,6 +941,22 @@
       "ineligibilityReason": "Non-TAA Model cannot support TAA products.",
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
+      "isSelectable": false,
+      "status": "PORTAL_CONDITIONAL"
+    },
+    {
+      "sku": "30 867796-B22",
+      "rawSku": "30\n\t\t867796-B22",
+      "isPrivateSku": false,
+      "description": "HPE Virtual Connect SE 100Gb F32 TAA-compliant Module for Synergy",
+      "listPrice": 23813,
+      "startDate": "12/02/2019",
+      "discontinuedDate": "12/31/2026",
+      "section": "Interconnects",
+      "ruleType": "MUTUAL_EXCLUSION",
+      "ineligibilityReason": "Non-TAA Model cannot support TAA products.",
+      "supplyBadge": "30",
+      "supplyTitle": "Product Lifecycle ends within 30 days",
       "isSelectable": false,
       "status": "PORTAL_CONDITIONAL"
     },

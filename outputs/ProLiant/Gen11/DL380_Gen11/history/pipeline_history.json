@@ -1,6 +1,288 @@
 [
   {
     "summary": {
+      "runId": "run_DL380_Gen11_1796299030988",
+      "sessionName": "DL380_Gen11",
+      "startTime": "2026-12-03T11:57:10.985Z",
+      "endTime": "2026-12-03T11:57:18.157Z",
+      "durationMs": 7172,
+      "durationSec": "7.17",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 974,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 974,
+      "validationStats": {
+        "totalEntries": 121,
+        "totalSKUs": 974,
+        "validSKUs": 974,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 5,
+        "zeroPriceSKUs": 30,
+        "priceErrors": 0,
+        "ruleCount": 246,
+        "categoryCount": 15
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-03T11:57:10.988Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796299029174/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796299029174/DL380_Gen11_Catalog.json",
+          "chassisLabel": "DL380 Gen11"
+        }
+      },
+      {
+        "timestamp": "2026-12-03T11:57:17.451Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 74,
+          "totalUniqueSKUs": 974,
+          "incrementalStats": {
+            "totalScrapedSkus": 974,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 974,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T11:57:17.491Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 121,
+            "totalSKUs": 974,
+            "validSKUs": 974,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 5,
+            "zeroPriceSKUs": 30,
+            "priceErrors": 0,
+            "ruleCount": 246,
+            "categoryCount": 15
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T11:57:18.157Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_DL380_Gen11_1796299029174/DL380_Gen11_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 974,
+      "classified": 974,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
+      "runId": "run_DL380_Gen11_1796285236723",
+      "sessionName": "DL380_Gen11",
+      "startTime": "2026-12-03T08:07:16.709Z",
+      "endTime": "2026-12-03T08:07:27.963Z",
+      "durationMs": 11254,
+      "durationSec": "11.25",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 974,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 974,
+      "validationStats": {
+        "totalEntries": 121,
+        "totalSKUs": 974,
+        "validSKUs": 974,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 5,
+        "zeroPriceSKUs": 30,
+        "priceErrors": 0,
+        "ruleCount": 246,
+        "categoryCount": 15
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-03T08:07:16.723Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796285234843/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796285234843/DL380_Gen11_Catalog.json",
+          "chassisLabel": "DL380 Gen11"
+        }
+      },
+      {
+        "timestamp": "2026-12-03T08:07:27.045Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 74,
+          "totalUniqueSKUs": 974,
+          "incrementalStats": {
+            "totalScrapedSkus": 974,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 974,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T08:07:27.089Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 121,
+            "totalSKUs": 974,
+            "validSKUs": 974,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 5,
+            "zeroPriceSKUs": 30,
+            "priceErrors": 0,
+            "ruleCount": 246,
+            "categoryCount": 15
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T08:07:27.963Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_DL380_Gen11_1796285234843/DL380_Gen11_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 974,
+      "classified": 974,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
+      "runId": "run_DL380_Gen11_1796282724251",
+      "sessionName": "DL380_Gen11",
+      "startTime": "2026-12-03T07:25:24.233Z",
+      "endTime": "2026-12-03T07:25:34.966Z",
+      "durationMs": 10733,
+      "durationSec": "10.73",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 974,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 974,
+      "validationStats": {
+        "totalEntries": 121,
+        "totalSKUs": 974,
+        "validSKUs": 974,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 5,
+        "zeroPriceSKUs": 30,
+        "priceErrors": 0,
+        "ruleCount": 246,
+        "categoryCount": 15
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-03T07:25:24.252Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796282722066/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_DL380_Gen11_1796282722066/DL380_Gen11_Catalog.json",
+          "chassisLabel": "DL380 Gen11"
+        }
+      },
+      {
+        "timestamp": "2026-12-03T07:25:33.816Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 74,
+          "totalUniqueSKUs": 974,
+          "incrementalStats": {
+            "totalScrapedSkus": 974,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 974,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T07:25:33.870Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 121,
+            "totalSKUs": 974,
+            "validSKUs": 974,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 5,
+            "zeroPriceSKUs": 30,
+            "priceErrors": 0,
+            "ruleCount": 246,
+            "categoryCount": 15
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T07:25:34.966Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_DL380_Gen11_1796282722066/DL380_Gen11_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 974,
+      "classified": 974,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
       "runId": "run_DL380_Gen11_1795316071311",
       "sessionName": "DL380_Gen11",
       "startTime": "2026-11-22T02:54:31.309Z",

@@ -15,7 +15,8 @@
         "Max Qty: \"-1\" -> \"(None)\"",
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Vendor Attributes: \"{\"listPrice\":21544}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":21544,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J29AAE": [
@@ -36,7 +37,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":86513}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":86513,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B00AAE": [
@@ -57,7 +59,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7717}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7717,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B01AAE": [
@@ -78,7 +81,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":21994}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":21994,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B04AAE": [
@@ -99,7 +103,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":771746}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":771746,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B05AAE": [
@@ -120,7 +125,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2199750}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2199750,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B02AAE": [
@@ -141,7 +147,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":385876}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":385876,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B03AAE": [
@@ -162,7 +169,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1099351}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1099351,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A94AAE": [
@@ -183,7 +191,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5512}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5512,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A95AAE": [
@@ -204,7 +213,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":15718}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":15718,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A98AAE": [
@@ -225,7 +235,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":551246}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":551246,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A99AAE": [
@@ -246,7 +257,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1570801}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1570801,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A96AAE": [
@@ -267,7 +279,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":275623}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":275623,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1A97AAE": [
@@ -288,7 +301,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":785400}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":785400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z74AAE": [
@@ -309,7 +323,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7679}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7679,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z80AAE": [
@@ -330,7 +345,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5249}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z75AAE": [
@@ -351,7 +367,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":21884}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":21884,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z81AAE": [
@@ -372,7 +389,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":15639}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":15639,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z78AAE": [
@@ -393,7 +411,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":767887}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":767887,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z84AAE": [
@@ -414,7 +433,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":548490}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":548490,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z79AAE": [
@@ -435,7 +455,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2188751}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2188751,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z85AAE": [
@@ -456,7 +477,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1562947}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1562947,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z76AAE": [
@@ -477,7 +499,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":383947}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":383947,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z82AAE": [
@@ -498,7 +521,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":274245}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":274245,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z77AAE": [
@@ -519,7 +543,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1093854}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1093854,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z83AAE": [
@@ -540,7 +565,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":781473}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":781473,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B10AAE": [
@@ -561,7 +587,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":18399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B11AAE": [
@@ -582,7 +609,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":55019}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":55019,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B08AAE": [
@@ -603,7 +631,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1653751}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1653751,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B09AAE": [
@@ -624,7 +653,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4713450}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4713450,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B06AAE": [
@@ -645,7 +675,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":826875}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":826875,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B07AAE": [
@@ -666,7 +697,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2357248}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2357248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z86AAE": [
@@ -687,7 +719,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":18399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z87AAE": [
@@ -708,7 +741,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":54744}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":54744,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z90AAE": [
@@ -729,7 +763,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1645482}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1645482,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z91AAE": [
@@ -750,7 +785,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4689883}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4689883,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z88AAE": [
@@ -771,7 +807,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":822741}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":822741,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z89AAE": [
@@ -792,7 +829,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2345462}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2345462,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B18AAE": [
@@ -813,7 +851,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":19844}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":19844,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B16AAE": [
@@ -834,7 +873,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":12599}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":12599,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B19AAE": [
@@ -855,7 +895,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":56595}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":56595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B17AAE": [
@@ -876,7 +917,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":37693}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":37693,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z96AAE": [
@@ -897,7 +939,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":19745}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":19745,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z98AAE": [
@@ -918,7 +961,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13163}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":13163,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z97AAE": [
@@ -939,7 +983,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":56312}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":56312,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z99AAE": [
@@ -960,7 +1005,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":37505}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":37505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B15AAE": [
@@ -1021,7 +1067,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":50399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":50399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1B12AAE": [
@@ -1042,7 +1089,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":34016}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":34016,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J33AAE": [
@@ -1061,7 +1109,8 @@
         "Max Qty: \"-1\" -> \"(None)\"",
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Vendor Attributes: \"{\"listPrice\":4475}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4475,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J34AAE": [
@@ -1082,7 +1131,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":26642}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":26642,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J35AAE": [
@@ -1103,7 +1153,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":17987}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":17987,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z92AAE": [
@@ -1124,7 +1175,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":47999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":47999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1Z94AAE": [
@@ -1145,7 +1197,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":32399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":32399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J37AAE": [
@@ -1166,7 +1219,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1949}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1949,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J38AAE": [
@@ -1187,7 +1241,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7699}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7699,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R6J39AAE": [
@@ -1208,7 +1263,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5539}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5539,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5U42AAE": [
@@ -1222,7 +1278,8 @@
       "date": "2026-11-12",
       "price": 62410,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "L4Z37AAE": [
@@ -1249,7 +1306,8 @@
       "date": "2026-11-12",
       "price": 8000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V16AAE": [
@@ -1263,7 +1321,8 @@
       "date": "2026-11-12",
       "price": 7060,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V20AAE": [
@@ -1277,7 +1336,8 @@
       "date": "2026-11-12",
       "price": 26480,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "G7M27AAE": [
@@ -1291,7 +1351,8 @@
       "date": "2026-11-12",
       "price": 2000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "G7M28AAE": [
@@ -1305,7 +1366,8 @@
       "date": "2026-11-12",
       "price": 1600,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9A41AAE": [
@@ -1319,7 +1381,8 @@
       "date": "2026-11-12",
       "price": 7540,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9A42AAE": [
@@ -1333,7 +1396,8 @@
       "date": "2026-11-12",
       "price": 4800,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V13AAE": [
@@ -1347,7 +1411,8 @@
       "date": "2026-11-12",
       "price": 4000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V12AAE": [
@@ -1361,7 +1426,8 @@
       "date": "2026-11-12",
       "price": 3200,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V18AAE": [
@@ -1375,7 +1441,8 @@
       "date": "2026-11-12",
       "price": 12000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "G7M31AAE": [
@@ -1389,7 +1456,8 @@
       "date": "2026-11-12",
       "price": 12820,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "G7M29AAE": [
@@ -1403,7 +1471,8 @@
       "date": "2026-11-12",
       "price": 10000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "G7M30AAE": [
@@ -1417,7 +1486,8 @@
       "date": "2026-11-12",
       "price": 8000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9A45AAE": [
@@ -1431,7 +1501,8 @@
       "date": "2026-11-12",
       "price": 38470,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9A43AAE": [
@@ -1445,7 +1516,8 @@
       "date": "2026-11-12",
       "price": 30000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9A44AAE": [
@@ -1459,7 +1531,8 @@
       "date": "2026-11-12",
       "price": 24000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V15AAE": [
@@ -1473,7 +1546,8 @@
       "date": "2026-11-12",
       "price": 6000,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V14AAE": [
@@ -1487,7 +1561,8 @@
       "date": "2026-11-12",
       "price": 4800,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9V19AAE": [
@@ -1501,7 +1576,8 @@
       "date": "2026-11-12",
       "price": 19860,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "JP408AAE": [
@@ -1515,7 +1591,8 @@
       "date": "2026-11-12",
       "price": 42070,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "Q5U39AAE": [
@@ -1529,7 +1606,8 @@
       "date": "2026-11-12",
       "price": 62410,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "Q5U41AAE": [
@@ -1595,7 +1673,8 @@
       "date": "2026-11-12",
       "price": 12429,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "P9P38AAE": [
@@ -1609,7 +1688,8 @@
       "date": "2026-11-12",
       "price": 530,
       "status": "CATEGORY_MIGRATED",
-      "targetCategory": "Software & Licenses"
+      "targetCategory": "Software & Licenses",
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K91A": [
@@ -1629,7 +1709,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":625}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":625,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K91AAE": [
@@ -1649,7 +1730,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":625}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":625,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K92A": [
@@ -1669,7 +1751,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1875}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1875,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K92AAE": [
@@ -1689,7 +1772,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1875}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1875,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K93A": [
@@ -1709,7 +1793,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":50}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":50,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8K94A": [
@@ -1729,7 +1814,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":50}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":50,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "HA849A1": [

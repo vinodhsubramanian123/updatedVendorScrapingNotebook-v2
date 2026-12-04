@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/ProLiant/Gen12/DL380_Gen12`
 
-**Sync Timestamp**: 2026-12-02T18:32:37.886Z
+**Sync Timestamp**: 2026-12-04T07:28:27.179Z
 
 **Total Verified SKUs**: `1243` (`781` Hardware + `462` Services)
 
@@ -518,25 +518,25 @@ OBSERVED_CONFIGURED_CHILD_MENUS.  Other selector states require separate observa
    - **Rule**: Live CLIC Rules 81392349/81394864/81394865/81395455 on DL380 Gen12: S3U30C mandates P81130-B21 + P74787-B21 + 1:1 P93055-B21 and disallows 3x front 8SFF cages.
    - **Affected SKU**: `S3U30C` | **Required Dependency**: `P81130-B21`
 
-87. **[LEARN_DL380_GEN12_WORKFLOW_MANDATORY_VS_REPLACEABLE_AND_UCID_SPLIT_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
-   - **Rule**: Distinguish Mandatory buildability fixes (UNBUILDABLE rules such as 81016791/81018761/81180802/81394864 — non-negotiable), Replaceable supply-blocked parts (e.g., 91001677 unavailable 120d-LT CPU — present core vs frequency options for approval), and Tweakable/Customer-Ask items (Active, low-lead-time customer SKUs flagged only by vendor demand-steering rules like 91001695 P40508-B21 4d LT or non-blocking warnings like 81322217 — never blindly overwrite customer ask; present justified alternatives with disclaimers). Co-locate software inside owning CTO Set-normalized configs to prevent OCA upload misallocation (81180802). In mixed-platform tenders with disparate lead times (e.g., DL380a Gen12 GPU 120-322d LT vs DL380 Gen12/Gen11), proactively suggest splitting long-lead nodes into a separate UCID for staged delivery. For manager reconciliation notes, keep output crisp: (a) Reconciliation Changes Only (exact SKUs, quantities, dollar bridge, omitting verification mechanics) and (b) Commercial & Delivery Notes (disclaimers + UCID split).
-   - **Affected SKU**: `N/A` | **Required Dependency**: `N/A`
-
-88. **[DELTA_CLIC_81393466_DL380_G12_3X_P75741_2X_MR416_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
-   - **Rule**: Live OCA Rule 81393466 (DL380 Gen12): 3x P75741-B21 (48 min lanes) overflows 2x MR416i-p (32 lanes). Fix: 3x P75740-B21 + 3x P76453-B21 (live OCA 24SFF x1 across Box 1-3, 0 Errors) OR 2x P75741-B21 + 2x P76456-B21 (16SFF x2) OR P77961-B21 (24SFF x2 DA, NVMe-only).
+87. **[DELTA_CLIC_81393466_DL380_G12_3X_P75741_2X_MR416_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
+   - **Rule**: Live OCA Rule 81393466 (DL380 Gen12): P75741-B21 (4-plug PCB) needs 2-to-4 Y-cable min (2 x8 ports/cage -> 6 ports for 3 cages > 4 ports on 2x MR416i-p), and Riser x16 MCIO triggers block CPU DA. Swap to 3x P75740-B21 (1-plug PCB) + 3x P76453-B21 (3/4 ports = 24 lanes, 0 Errors).
    - **Affected SKU**: `P75741-B21` | **Required Dependency**: `N/A`
 
-89. **[DELTA_CLIC_91001659_DL380_G12_P69730_TO_P69728_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
+88. **[DELTA_CLIC_91001659_DL380_G12_P69730_TO_P69728_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
    - **Rule**: Live CLIC Rule 91001659 on DL380 Gen12: P69730-F21 (128GB) is supply-constrained; 2:1 swap to P69728-F21 (64GB, 2DPC 6000 MT/s, 4d LT) clears 91001659 live.
    - **Affected SKU**: `P69730-F21` | **Required Dependency**: `P69728-F21`
 
-90. **[DELTA_CLIC_81322217_81212010_DL380_G12_ONEVIEW_E5Y43A_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
+89. **[DELTA_CLIC_81322217_81212010_DL380_G12_ONEVIEW_E5Y43A_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
    - **Rule**: Live CLIC Rules 81322217/81212010: Replace E5Y36A + BD505A with E5Y43A to clear duplicate iLO Adv and AKA contract warnings (-$619/node).
    - **Affected SKU**: `E5Y36A` | **Required Dependency**: `E5Y43A`
 
-91. **[DELTA_CLIC_91001655_ADHOC_STANDALONE_DDR5_AND_SPARES_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `AdHoc - Accessory Container Standalone Spares`):
+90. **[DELTA_CLIC_91001655_ADHOC_STANDALONE_DDR5_AND_SPARES_20261202] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `AdHoc - Accessory Container Standalone Spares`):
    - **Rule**: Live CLIC Rule 91001655: Standalone -B21 DDR5 memory (P43331-B21, P69727-B21, P69730-B21) is blocked in Ad-Hoc #1; standalone S3U30C GPU, P40511-B21 SSD, mixed PSUs, HBAs, NICs, and controllers pass cleanly (UCID 5158806651-01 & 5158806751-02).
    - **Affected SKU**: `P69727-B21` | **Required Dependency**: `N/A`
+
+91. **[DELTA_QUICKSPECS_DL380_G12_MCIO_AND_MR932_PORT_MATH_20261203] DL380_Gen12** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen12 CTO Server`):
+   - **Rule**: MR932i-p (P75697-B21) provides 4 x8 ports (32 lanes) on 1 Gen5 x16 slot (= 2x MR416i-p port ceiling, freeing 1 slot, no P01366/P48918); 24 front HW-RAID bays still require 3x P75740-B21 (x1) + 3x P84481-B21.
+   - **Affected SKU**: `P75697-B21` | **Required Dependency**: `N/A`
 
 
 ## 🔒 3b. Physical & Architectural Gating Rules (DOM Unavailable Tables)

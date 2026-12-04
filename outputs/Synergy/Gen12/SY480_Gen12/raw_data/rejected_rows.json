@@ -1,65 +1,54 @@
 {
   "schemaVersion": "1.0.0",
   "product": "SY480_Gen12",
-  "generatedAt": "2026-11-22T02:58:03.484Z",
-  "rejectedCount": 9,
+  "generatedAt": "2026-12-04T05:42:37.973Z",
+  "rejectedCount": 8,
   "rows": [
     {
       "tableIndex": 1,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Heatsink and Accessories"
       ]
     },
     {
       "tableIndex": 3,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hard Drives\n                         \n                         SFF\n\n\t0\n\t\n\t\t\n\t\t\n\t\t\n\t\t\t0\n\t\t\n\t\n\t0"
       ]
     },
     {
       "tableIndex": 5,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "vSAN Tracking SKUs"
       ]
     },
     {
       "tableIndex": 6,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Controllers"
       ]
     },
     {
       "tableIndex": 9,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HP StoreVirtual Software"
       ]
     },
     {
       "tableIndex": 10,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Compute Ops Management"
       ]
     },
     {
       "tableIndex": 55,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "",
-        "Qty",
-        "Reactive support",
-        "Install",
-        "Device specific services"
-      ]
-    },
-    {
-      "tableIndex": 72,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
         "USD6,624.00",
@@ -68,8 +57,8 @@
       ]
     },
     {
-      "tableIndex": 75,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "tableIndex": 58,
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "",
         "Qty",

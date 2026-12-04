@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-21T05:35:16.165Z",
+  "verifiedAt": "2026-12-04T05:54:35.349Z",
   "productId": "Synergy_Brocade_64Gb_FC_Module",
   "family": "Synergy",
   "generation": "General",
   "preflight": {
-    "recordedAt": "2026-11-12T03:21:16.552Z",
+    "recordedAt": "2026-12-04T05:47:38.225Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -20,11 +20,14 @@
     },
     "notebookLm": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_HEALTHY"
     },
     "googleWorkspace": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_SCOPES",
+      "account": "authenticated",
+      "hasSheetsScope": true,
+      "hasDriveScope": true
     },
     "vendorPolicy": {
       "vendor": "HPE",
@@ -36,28 +39,33 @@
   },
   "postflight": {
     "pass": true,
-    "status": "PASS",
+    "status": "VERIFIED",
+    "qualityAuditPassed": true,
     "diffSummaryError": null,
     "hwSkuCount": 24,
-    "serviceSkuCount": 16,
-    "totalSkuCount": 40,
-    "conditionalSkusCount": 7,
+    "serviceSkuCount": 17,
+    "totalSkuCount": 41,
+    "conditionalSkusCount": 0,
     "unavailableRulesCount": 0,
     "diffSummaryPresent": true,
     "diffCounts": {
-      "ADDED": 0,
-      "MODIFIED": 0,
+      "ADDED": 1,
+      "MODIFIED": 7,
+      "PRICE_CHANGED": 0,
+      "ATTRIBUTE_CHANGED": 7,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 0,
+      "REINSTATED": 0,
       "REMOVED": 0,
       "DISCONTINUED": 0,
-      "UNCHANGED": 24
+      "UNCHANGED": 33
     },
     "cloudSyncState": "CLOUD_VERIFIED",
-    "verifiedSourceId": "c93e538c-a2cf-4850-a31c-79fddd3581d4",
-    "cloudVerifiedAt": "2026-11-25T08:21:54.511Z",
-    "readbackVerified": true,
-    "canaryVerified": true,
     "notebookId": "7b65f53f-ad1c-449d-b37f-9a5e7962e2af",
-    "verifiedSourceName": "Synergy_Brocade_64Gb_FC_Module_OCA_Catalog_2026-11-12",
-    "payloadSha256": "29f66ff4df0c4644f3db71bff69ccf294c2f27ec1ec650039a992f992819b735"
+    "verifiedSourceId": "3edfd3a2-cd92-4613-a12f-e5fe0823de3d",
+    "verifiedSourceName": "Synergy_Brocade_64Gb_FC_Module_OCA_Catalog_2026-12-04",
+    "payloadSha256": "0fed8efaa3530b02dadeed93622a50de6e5c6dd5f9dbcaff58626bc592b0157d",
+    "cloudVerifiedAt": "2026-12-04T05:54:35.349Z",
+    "readbackVerified": true,
+    "canaryVerified": true
   }
 }

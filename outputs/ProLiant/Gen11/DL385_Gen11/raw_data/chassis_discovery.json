@@ -2,7 +2,7 @@
   "query": "DL385 Gen11",
   "selectedSku": "P53921-B21",
   "source": "HPE OCA Product Search via authenticated CDP session",
-  "capturedAt": "2026-11-22T08:21:43.610Z",
+  "capturedAt": "2026-12-04T07:30:25.147Z",
   "deliveryEstimate": "",
   "candidates": [
     {
@@ -13,7 +13,7 @@
       "sku": "P53921-B21",
       "listPriceUsd": 4403,
       "availability": "Available in OCA product catalog",
-      "leadTime": "14 days",
+      "leadTime": "9 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
@@ -22,7 +22,7 @@
       "isWizard": false,
       "priceVerified": true,
       "priceSource": "OCA_BOM_TAB",
-      "leadTimeDays": 14,
+      "leadTimeDays": 9,
       "startDate": "11/10/2022",
       "discontinuedDate": "06/30/2028"
     },
@@ -146,7 +146,7 @@
       "sku": "P53921-B21",
       "listPriceUsd": 4403,
       "availability": "Available in OCA product catalog",
-      "leadTime": "14 days",
+      "leadTime": "9 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
@@ -155,7 +155,7 @@
       "isWizard": false,
       "priceVerified": true,
       "priceSource": "OCA_BOM_TAB",
-      "leadTimeDays": 14,
+      "leadTimeDays": 9,
       "startDate": "11/10/2022",
       "discontinuedDate": "06/30/2028"
     },
@@ -167,7 +167,7 @@
       "sku": "P53921-B21",
       "listPriceUsd": 4403,
       "availability": "Available in OCA product catalog",
-      "leadTime": "14 days",
+      "leadTime": "9 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
@@ -176,7 +176,7 @@
       "isWizard": false,
       "priceVerified": true,
       "priceSource": "OCA_BOM_TAB",
-      "leadTimeDays": 14,
+      "leadTimeDays": 9,
       "startDate": "11/10/2022",
       "discontinuedDate": "06/30/2028"
     },
@@ -188,7 +188,7 @@
       "sku": "P53921-B21",
       "listPriceUsd": 4403,
       "availability": "Available in OCA product catalog",
-      "leadTime": "14 days",
+      "leadTime": "9 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
@@ -197,7 +197,7 @@
       "isWizard": false,
       "priceVerified": true,
       "priceSource": "OCA_BOM_TAB",
-      "leadTimeDays": 14,
+      "leadTimeDays": 9,
       "startDate": "11/10/2022",
       "discontinuedDate": "06/30/2028"
     },
@@ -273,7 +273,7 @@
       "sku": "P53921-B21",
       "listPriceUsd": 4403,
       "availability": "Available in OCA product catalog",
-      "leadTime": "14 days",
+      "leadTime": "9 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
@@ -282,7 +282,7 @@
       "isWizard": false,
       "priceVerified": true,
       "priceSource": "OCA_BOM_TAB",
-      "leadTimeDays": 14,
+      "leadTimeDays": 9,
       "startDate": "11/10/2022",
       "discontinuedDate": "06/30/2028"
     }

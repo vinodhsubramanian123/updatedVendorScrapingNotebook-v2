@@ -1,19 +1,19 @@
 {
   "success": true,
   "spreadsheetId": "1ukT4-pUQukZ9FUnzl5KJI-BVSk5zPye_1yvvS4nK3iY",
-  "backupFile": "outputs/history/drive_backups/drive_backup_ee90e590-0222-454a-a758-a4e0f7ef9f52.json",
+  "backupFile": "outputs/history/drive_backups/drive_backup_6719670a-066a-4a16-b522-132967055c6c.json",
   "tabsWritten": [
     {
       "title": "Certified Catalog",
-      "rows": 314
+      "rows": 365
     },
     {
       "title": "Verified Learnings",
-      "rows": 444
+      "rows": 550
     },
     {
       "title": "Change Log",
-      "rows": 5683
+      "rows": 5963
     },
     {
       "title": "Sync Metadata",
@@ -25,7 +25,7 @@
     },
     {
       "title": "All SKUs",
-      "rows": 314
+      "rows": 365
     },
     {
       "title": "Chassis Variants",
@@ -37,7 +37,7 @@
     },
     {
       "title": "Rules & Constraints",
-      "rows": 87
+      "rows": 137
     },
     {
       "title": "Unavailable Rules & Gates",
@@ -49,15 +49,15 @@
     },
     {
       "title": "Support Services",
-      "rows": 123
+      "rows": 117
     },
     {
       "title": "Catalog Diffs",
-      "rows": 604
+      "rows": 159
     },
     {
       "title": "Price History Timeline",
-      "rows": 605
+      "rows": 650
     },
     {
       "title": "Processor",
@@ -81,7 +81,7 @@
     },
     {
       "title": "Drive Enclosures  Drives",
-      "rows": 11
+      "rows": 62
     },
     {
       "title": "Cooling  Thermal",
@@ -101,11 +101,11 @@
     },
     {
       "title": "Discontinued SKUs",
-      "rows": 98
+      "rows": 149
     },
     {
       "title": "Supply Chain & Lead Times",
-      "rows": 605
+      "rows": 650
     },
     {
       "title": "Metadata",
@@ -114,40 +114,40 @@
   ],
   "readbackVerified": true,
   "readbackFingerprints": {
-    "Certified Catalog": "d69dff5077b55bdc00ffb1c14229496b9c15c9e0a56cf2fbe087e9da6a61e4ab",
-    "Verified Learnings": "122cb3be80bca79a92a288db92c0f0b84bd68c9db1020d07038c5f4792adf1ab",
-    "Change Log": "df00b74884a35ff61acb8b9c6f6a0910a7ea3d0c15a1a9e10668c348e17c451d",
-    "Sync Metadata": "40adc47b672ea1f1b8487ddeae266f8f73cddde5a33ba96c064cfbddffe09920",
-    "Category Summary": "e33489cf1e53cb7b429636d958eacde6dfbacbee61f020e72b878c61365021a0",
-    "All SKUs": "5a75d0c152f0a18be837f0f6c5fc072f8c454f9188d5a36bfb2a373f99e39a1f",
-    "Chassis Variants": "4c8f36bcee703e8b947252a59f5b67e89e97e5c5ccf3b1d4c8ffc1169ba69034",
-    "Chassis Options Matrix": "d42875aa56993b698b6616e7031e5c1ee3b4fff4c19dfd1ad9fbcee31d8d88a0",
-    "Rules & Constraints": "bf094d38cba076da533e0ee94a745cdd7765600d08f758d373359879afa96ef7",
+    "Certified Catalog": "3b1f470923129e5c5b76fb0dbdfee0199f994f9efb6601fc7109c27747623547",
+    "Verified Learnings": "0907d4266b9f8150708c82b0c4acee038dfc0f323bb3961f0a92748361561cf2",
+    "Change Log": "0b1022fb37e3983d2b3b81d7e45289dac075e3473d751d0a72af287ee1a378e9",
+    "Sync Metadata": "4b644bf60613d29491ddf155a4ba0a51eb5f47eec16201b9e46900c0ed967f35",
+    "Category Summary": "e4863d91bab4281b9458c72de4b311cda162761750382c507aac41455e267763",
+    "All SKUs": "b71046c180b4fcf6772a9109d27d69609939037640a06a67523663df9f5e4436",
+    "Chassis Variants": "2c284ca93650d6191a17ace771d0c5c6f4d27d2375836f0e08152fe68fe43151",
+    "Chassis Options Matrix": "e62c18bd91dbf9992f465afd771ef2ae99e30727b85c761ed5795cc745fb860a",
+    "Rules & Constraints": "7291965d5d3ee8076ad0aee59702c44a86e73ce8fa508fa636dbf9c7e7450529",
     "Unavailable Rules & Gates": "1988df0e8faec670e676688b6abf0a23988f87b31e294eb6ebb98d8119b3a65c",
-    "Software & Licenses": "b9189736032a3371a4c0953b72d055d217ca49a3defaf27023552c2ea122bd99",
-    "Support Services": "63cacad1ca7240c018e6e1c3fd3322d1f4e473155169d979e66e78ef47ccc1df",
-    "Catalog Diffs": "7a250b61a52184cdb57a963d1fb252851c5d4aace4750ab4b66bbacf20fad3de",
-    "Price History Timeline": "5f877d177ea9ee8196b60ecba26efdae3379bdd450ba077241fbe8fb62add32f",
-    "Processor": "aee3a1de04bacd004e05d035826bf20b1a0bbb68f563299810aeb5c28fbc5f13",
-    "Memory": "80e4777313fe33f71e3a82e061f736d44a9c115b246a49259036a5817c5270c3",
-    "Networking": "de70b9eafcc1de00a89c1e2fac81a7ffc2ea8fdf75c2ce96c3462be8dc5d16a6",
-    "Chassis": "45eb4af4dc85eba1ffc4272794472ced9fed568fd00294eb2562fe5b4b8db8ff",
-    "PCIe Risers": "bcff1e64e5d2a55f5825f00996d974f98036cce09d958185695a061aaae58b3e",
-    "Drive Enclosures  Drives": "699df87b92002571228de4ad5a86fdee9a78cb74ae0afd4b25548089cbb1fd88",
-    "Cooling  Thermal": "27e584e1ec33a20a428b64e5753c0a62c27983f5ddf964a903b33c0eeee122f0",
-    "Accessories & Infrastructure": "a3399a577a30e64d501ecdc0f1a3cdf74f5161390aade5df59e855fa09d4c654",
-    "Storage Controllers": "b569e8b87a60ea6b23eb7f54ad0d63e927e6613d250b69bad617e89715dfacf3",
-    "Cables & Enablement Kits": "d2a226c9026a83f9b614c854049829ba4baf2333e482921eb5df88d98085ef0c",
-    "Discontinued SKUs": "b1dcbd3016fb24631c5671cd2fcd7a3b362840bdc7371125afc1a3bb8a2d1e29",
-    "Supply Chain & Lead Times": "db3979543306e5ed0cca9024daa558e07e1df0bf265644cae0250a5628ea4e76",
-    "Metadata": "ea5cdb7f120b639734b840ad97250c124dd2c51821d687a140fab6d1cdbb1818"
+    "Software & Licenses": "b9e55fa00a6c65c0668890eb460a265c263967e21571b6eb0bc43040ec53b1bf",
+    "Support Services": "f0f1cbe3ffed12d054cb6e48648e1042063632eaff10b2170515dc88ae4450f2",
+    "Catalog Diffs": "42c26730d73a9df9b9be4c9856e38f905686f10245aee2cf124f5d73842a195d",
+    "Price History Timeline": "4010bb4d7f35d62a212e9cc6c9aa2719a95781bb0c5ecca8d4d55a563f7a2339",
+    "Processor": "c005517ce78b91c9e5393ea2cbf23921b70eb75868499ff36215e003f9cb4caa",
+    "Memory": "5bc514f9523b1d851ef6b217608d85566b206c73e5c836b3083f33e0c9bb99f2",
+    "Networking": "54c6ce1a7713ea4895c16db6fff476768b9b1997277a4795b5d377d43f034c3f",
+    "Chassis": "be3648dbfd200263e0254895b44d9ae94cd5d7addae41ddfb3d482e698f9a8cd",
+    "PCIe Risers": "2317065a3d699615d90b30efdba8a1b4a75442376608ddd50eb1812c6bd63447",
+    "Drive Enclosures  Drives": "d57805466d816de8d10a04d2201f0d17811921e2ee1c60579c20383946830eb3",
+    "Cooling  Thermal": "93920dafac483451d05c10eabd0d31fbdcfe2b79a5789d13d0d68dcef4884cf0",
+    "Accessories & Infrastructure": "76a23d2d15bf0ff6250def145997e1b69b8ba1a6553c7ca793863b37983fc1ab",
+    "Storage Controllers": "cb975720c1999136818bc36e4d69f877c5ea1367ddae5da1911d017f22066236",
+    "Cables & Enablement Kits": "55b32a0a0f114f48c82022b2ff370da10b70df1494242270281522542c4b6d8a",
+    "Discontinued SKUs": "d1092b35aaead24b7f0f9b8fdc1b34be3230109c9a7e8b56ead42ed3a21f6216",
+    "Supply Chain & Lead Times": "da047bd52cf35eda3d2b6aa0f3c709c9115e191cc0694d13b882dacee919c3a6",
+    "Metadata": "e7710872c1cd7203aa98b4b0c7b17c34df02d80d355706602f602723aa634513"
   },
-  "verifiedAt": "2026-11-24T15:06:21.273Z",
+  "verifiedAt": "2026-12-04T05:43:16.994Z",
   "fingerprints": {
-    "catalog": "d69dff5077b55bdc00ffb1c14229496b9c15c9e0a56cf2fbe087e9da6a61e4ab",
-    "learnings": "f7ba959534e37619570397d86e87980ae544a942d4d9475914e9a249bf895eb5",
-    "changes": "df00b74884a35ff61acb8b9c6f6a0910a7ea3d0c15a1a9e10668c348e17c451d",
-    "workbook": "46ed1ac8153c21b7c9571aec507492d103ee47b5c4445d76d13339006123cdc7",
-    "combined": "0d3cfa386cb994e8214ad7b3cd15b33df79e5783f2fac8feace7278c256b864a"
+    "catalog": "3b1f470923129e5c5b76fb0dbdfee0199f994f9efb6601fc7109c27747623547",
+    "learnings": "ea98634321c98ad8e71b3e8a2bc45f4a22bd00d403d65fec63cf053c8e820361",
+    "changes": "0b1022fb37e3983d2b3b81d7e45289dac075e3473d751d0a72af287ee1a378e9",
+    "workbook": "8e33f39e700b05c9c2e808cc1a7d21c12d6c7bb536c95b8be1ecdc86a10a55e9",
+    "combined": "3141b53b187f23d564fe11411a038c36fcccb612d735c0be73db9acf57672ffa"
   }
 }

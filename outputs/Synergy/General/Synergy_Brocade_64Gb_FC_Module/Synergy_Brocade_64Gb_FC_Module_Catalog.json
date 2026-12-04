@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:22:14.338Z",
-    "builtAt": "2026-11-22T02:58:42.994Z",
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:50:37.488Z",
+    "builtAt": "2026-12-04T05:50:42.125Z",
     "totalSubcategories": 6,
     "totalUniqueSKUs": 24,
     "totalTables": 6,
@@ -17,15 +17,15 @@
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
+      "attributeChanged": 7,
       "priceAndAttributeChanged": 0,
-      "unchanged": 24,
+      "unchanged": 17,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -86,16 +86,7 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 24,
-      "unchangedSkusCount": 24,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "85cbc882cd33dc3219cd8c11687b533b31a926818ed47e179198b77f4455093b"
+    "snapshotFingerprint": "01c8b6e1e3daf233cd986fd13db2fc00d6ff17487312a40bff89a3735cdf3a58"
   },
   "subcategories": [],
   "entries": [
@@ -143,8 +134,8 @@
           "leadTimeDays": 3,
           "Speed Tier": "OCA Estimate",
           "Lead Time Source": "OCA parent option row",
-          "Start Date": "",
-          "Discontinued Date": "",
+          "Start Date": "02/02/2026",
+          "Discontinued Date": "11/30/2032",
           "provenance": "Authenticated OCA owned component menu",
           "ownerProduct": "Synergy_Brocade_64Gb_FC_Module",
           "subCategory": "Variants",
@@ -159,12 +150,12 @@
             "opticsIncluded": false
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "63999.00",
+          "Attribute Deltas": "Start Date: \"(None)\" → \"02/02/2026\" | Discontinued Date: \"(None)\" → \"11/30/2032\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $63999.00"
+          "Price History Trail": "2026-11-12: $63999.00 → 2026-12-04: $63999.00 [Δ Attr: Start Date: \"(None)\" -> \"02/02/2026\"; Discontinued Date: \"(None)\" -> \"11/30/2032\"]"
         }
       ]
     },
@@ -244,11 +235,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "65.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $65.00"
         },
         {
@@ -303,12 +294,71 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "115.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $115.00"
+        },
+        {
+          "Product #": "AJ837A",
+          "Description": "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
+          "Current Qty": "0",
+          "Unit Price (USD)": "162.00",
+          "Extended Price (USD)": "NA",
+          "HPE Recommended": "No",
+          "Lead Time": "3",
+          "Start Date": "08/10/2017",
+          "Discontinued Date": "12/31/2028",
+          "sku": "AJ837A",
+          "Option Type": "Standard",
+          "CLIC Status": "Unpublished",
+          "clicStatus": "Unpublished",
+          "Lifecycle Status": "Active",
+          "lifecycleStatus": "Active",
+          "lifecycleBadge": "",
+          "Availability": "Available",
+          "leadTime": "3",
+          "leadTimeDays": 3,
+          "Lead Time Days": "3",
+          "leadTimeUnit": "DAYS",
+          "etaDate": null,
+          "Lead Time Source": "OCA row attribute",
+          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "vendorRecommended": false,
+          "lifecycleCanonical": "Active",
+          "List Price (USD)": "162.00",
+          "listPrice": 162,
+          "priceState": "PRICED",
+          "priceStatus": "PRICED",
+          "Cost (USD)": "",
+          "costPrice": null,
+          "rowType": "HARDWARE_OPTION",
+          "vendorAttributes": {
+            "leadTime": "3",
+            "leadTimeUnit": "DAYS",
+            "lifecycleCanonical": "Active",
+            "listPrice": 162,
+            "priceState": "PRICED",
+            "priceStatus": "PRICED",
+            "rowType": "HARDWARE_OPTION"
+          },
+          "Component Role": "Cable Kit",
+          "rawSubCategory": "OM3 LC-LC type connectors cable",
+          "ownerProduct": "Synergy_Brocade_64Gb_FC_Module",
+          "subCategory": "OM3 LC-LC type connectors cable",
+          "canonicalSpecs": {
+            "vendor": "HPE",
+            "category": "Other / Accessory"
+          },
+          "Price State": "PRICED",
+          "Previous List Price (USD)": "162.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
+          "Price Change (USD)": "$0.00",
+          "Price Change (%)": "0.00%",
+          "Price History Trail": "2026-11-12: $162.00 → 2026-12-04: $162.00 [Δ Attr: Lead Time: \"4\" -> \"3\"; Lead Time Days: \"4\" -> \"3\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DA...]"
         },
         {
           "Product #": "AJ838A",
@@ -362,11 +412,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "208.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $208.00"
         },
         {
@@ -421,11 +471,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "253.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $253.00"
         },
         {
@@ -480,11 +530,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "70.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $70.00"
         },
         {
@@ -494,7 +544,7 @@
           "Unit Price (USD)": "95.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "4",
+          "Lead Time": "14",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
           "sku": "AJ835A",
@@ -505,13 +555,13 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "Speed Tier": "Standard Delivery (8-30d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "95.00",
@@ -522,7 +572,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "4",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 95,
@@ -539,71 +589,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "95.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $95.00"
-        },
-        {
-          "Product #": "AJ837A",
-          "Description": "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
-          "Current Qty": "0",
-          "Unit Price (USD)": "162.00",
-          "Extended Price (USD)": "NA",
-          "HPE Recommended": "No",
-          "Lead Time": "4",
-          "Start Date": "08/10/2017",
-          "Discontinued Date": "12/31/2028",
-          "sku": "AJ837A",
-          "Option Type": "Standard",
-          "CLIC Status": "Unpublished",
-          "clicStatus": "Unpublished",
-          "Lifecycle Status": "Active",
-          "lifecycleStatus": "Active",
-          "lifecycleBadge": "",
-          "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
-          "leadTimeUnit": "DAYS",
-          "etaDate": null,
-          "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
-          "vendorRecommended": false,
-          "lifecycleCanonical": "Active",
-          "List Price (USD)": "162.00",
-          "listPrice": 162,
-          "priceState": "PRICED",
-          "priceStatus": "PRICED",
-          "Cost (USD)": "",
-          "costPrice": null,
-          "rowType": "HARDWARE_OPTION",
-          "vendorAttributes": {
-            "leadTime": "4",
-            "leadTimeUnit": "DAYS",
-            "lifecycleCanonical": "Active",
-            "listPrice": 162,
-            "priceState": "PRICED",
-            "priceStatus": "PRICED",
-            "rowType": "HARDWARE_OPTION"
-          },
-          "Component Role": "Cable Kit",
-          "rawSubCategory": "OM3 LC-LC type connectors cable",
-          "ownerProduct": "Synergy_Brocade_64Gb_FC_Module",
-          "subCategory": "OM3 LC-LC type connectors cable",
-          "canonicalSpecs": {
-            "vendor": "HPE",
-            "category": "Other / Accessory"
-          },
-          "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
-          "Price Change (USD)": "$0.00",
-          "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $162.00"
+          "Price History Trail": "2026-11-12: $95.00 → 2026-12-04: $95.00 [Δ Attr: Lead Time: \"4\" -> \"14\"; Lead Time Days: \"4\" -> \"14\"; Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DA...]"
         }
       ]
     },
@@ -683,11 +674,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "115.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $115.00"
         },
         {
@@ -742,11 +733,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "415.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $415.00"
         },
         {
@@ -756,7 +747,7 @@
           "Unit Price (USD)": "130.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "4",
+          "Lead Time": "14",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
           "sku": "QK733A",
@@ -767,13 +758,13 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Fast-Ship Certified (<=7d)",
+          "Speed Tier": "Standard Delivery (8-30d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
           "List Price (USD)": "130.00",
@@ -784,7 +775,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "4",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 130,
@@ -801,12 +792,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "130.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $130.00"
+          "Price History Trail": "2026-11-12: $130.00 → 2026-12-04: $130.00 [Δ Attr: Lead Time: \"4\" -> \"14\"; Lead Time Days: \"4\" -> \"14\"; Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "QK734A",
@@ -860,11 +851,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "147.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $147.00"
         },
         {
@@ -874,7 +865,7 @@
           "Unit Price (USD)": "195.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "8",
+          "Lead Time": "14",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
           "sku": "QK735A",
@@ -885,9 +876,9 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "8",
-          "leadTimeDays": 8,
-          "Lead Time Days": "8",
+          "leadTime": "14",
+          "leadTimeDays": 14,
+          "Lead Time Days": "14",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
@@ -902,7 +893,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "8",
+            "leadTime": "14",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 195,
@@ -919,12 +910,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "195.00",
+          "Attribute Deltas": "Lead Time: \"8\" → \"14\" | Lead Time Days: \"8\" → \"14\" | Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $195.00"
+          "Price History Trail": "2026-11-12: $195.00 → 2026-12-04: $195.00 [Δ Attr: Lead Time: \"8\" -> \"14\"; Lead Time Days: \"8\" -> \"14\"; Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "QK736A",
@@ -978,11 +969,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "239.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $239.00"
         }
       ]
@@ -1016,7 +1007,7 @@
           "Current Qty": "0",
           "Unit Price (USD)": "800.00",
           "Extended Price (USD)": "NA",
-          "Lead Time": "14",
+          "Lead Time": "4",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
           "sku": "K2Q46A",
@@ -1027,13 +1018,13 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "14",
-          "leadTimeDays": 14,
-          "Lead Time Days": "14",
+          "leadTime": "4",
+          "leadTimeDays": 4,
+          "Lead Time Days": "4",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
-          "Speed Tier": "Standard Delivery (8-30d)",
+          "Speed Tier": "Fast-Ship Certified (<=7d)",
           "HPE Recommended": "No",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
@@ -1045,7 +1036,7 @@
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "14",
+            "leadTime": "4",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
             "listPrice": 800,
@@ -1062,12 +1053,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "800.00",
+          "Attribute Deltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $800.00"
+          "Price History Trail": "2026-11-12: $800.00 → 2026-12-04: $800.00 [Δ Attr: Lead Time: \"14\" -> \"4\"; Lead Time Days: \"14\" -> \"4\"; Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"; Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"D...]"
         },
         {
           "Product #": "K2Q47A",
@@ -1121,11 +1112,11 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "1350.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $1350.00"
         }
       ]
@@ -1155,16 +1146,16 @@
       "skuCount": 3,
       "skus": [
         {
-          "Product #": "H6Z30A",
-          "Description": "HPE Premier Flex MPO12/MPO12 Multi-mode OM4 100m Fiber Cable",
+          "Product #": "QK729A",
+          "Description": "HPE Premier Flex MPO12/MPO12 Multi-mode OM4 10m Fiber Cable",
           "Current Qty": "0",
-          "Unit Price (USD)": "3422.00",
+          "Unit Price (USD)": "719.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
           "Lead Time": "3",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
-          "sku": "H6Z30A",
+          "sku": "QK729A",
           "Option Type": "Standard",
           "CLIC Status": "Unpublished",
           "clicStatus": "Unpublished",
@@ -1181,8 +1172,8 @@
           "Speed Tier": "Fast-Ship Certified (<=7d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
-          "List Price (USD)": "3422.00",
-          "listPrice": 3422,
+          "List Price (USD)": "719.00",
+          "listPrice": 719,
           "priceState": "PRICED",
           "priceStatus": "PRICED",
           "Cost (USD)": "",
@@ -1192,7 +1183,7 @@
             "leadTime": "3",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
-            "listPrice": 3422,
+            "listPrice": 719,
             "priceState": "PRICED",
             "priceStatus": "PRICED",
             "rowType": "HARDWARE_OPTION"
@@ -1206,12 +1197,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "719.00",
+          "Attribute Deltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\"",
+          "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $3422.00"
+          "Price History Trail": "2026-11-12: $719.00 → 2026-12-04: $719.00 [Δ Attr: Lead Time: \"4\" -> \"3\"; Lead Time Days: \"4\" -> \"3\"; Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DA...]"
         },
         {
           "Product #": "QK731A",
@@ -1265,24 +1256,24 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "2000.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $2000.00"
         },
         {
-          "Product #": "QK729A",
-          "Description": "HPE Premier Flex MPO12/MPO12 Multi-mode OM4 10m Fiber Cable",
+          "Product #": "H6Z30A",
+          "Description": "HPE Premier Flex MPO12/MPO12 Multi-mode OM4 100m Fiber Cable",
           "Current Qty": "0",
-          "Unit Price (USD)": "719.00",
+          "Unit Price (USD)": "3422.00",
           "Extended Price (USD)": "NA",
           "HPE Recommended": "No",
-          "Lead Time": "4",
+          "Lead Time": "3",
           "Start Date": "08/10/2017",
           "Discontinued Date": "12/31/2028",
-          "sku": "QK729A",
+          "sku": "H6Z30A",
           "Option Type": "Standard",
           "CLIC Status": "Unpublished",
           "clicStatus": "Unpublished",
@@ -1290,27 +1281,27 @@
           "lifecycleStatus": "Active",
           "lifecycleBadge": "",
           "Availability": "Available",
-          "leadTime": "4",
-          "leadTimeDays": 4,
-          "Lead Time Days": "4",
+          "leadTime": "3",
+          "leadTimeDays": 3,
+          "Lead Time Days": "3",
           "leadTimeUnit": "DAYS",
           "etaDate": null,
           "Lead Time Source": "OCA row attribute",
           "Speed Tier": "Fast-Ship Certified (<=7d)",
           "vendorRecommended": false,
           "lifecycleCanonical": "Active",
-          "List Price (USD)": "719.00",
-          "listPrice": 719,
+          "List Price (USD)": "3422.00",
+          "listPrice": 3422,
           "priceState": "PRICED",
           "priceStatus": "PRICED",
           "Cost (USD)": "",
           "costPrice": null,
           "rowType": "HARDWARE_OPTION",
           "vendorAttributes": {
-            "leadTime": "4",
+            "leadTime": "3",
             "leadTimeUnit": "DAYS",
             "lifecycleCanonical": "Active",
-            "listPrice": 719,
+            "listPrice": 3422,
             "priceState": "PRICED",
             "priceStatus": "PRICED",
             "rowType": "HARDWARE_OPTION"
@@ -1324,12 +1315,12 @@
             "category": "Other / Accessory"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "3422.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $719.00"
+          "Price History Trail": "2026-11-12: $3422.00"
         }
       ]
     },
@@ -1414,11 +1405,11 @@
             "licensedPorts": 8
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "8500.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $8500.00"
         },
         {
@@ -1476,11 +1467,11 @@
             "opticsIncluded": false
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "15220.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $15220.00"
         },
         {
@@ -1536,11 +1527,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "5277.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $5277.00"
         },
         {
@@ -1596,11 +1587,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "6125.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $6125.00"
         },
         {
@@ -1656,11 +1647,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "7815.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $7815.00"
         }
       ]

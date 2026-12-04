@@ -6,14 +6,14 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:22:14.338Z",
-    "builtAt": "2026-11-22T02:58:43.029Z",
-    "totalSubcategories": 3,
-    "totalUniqueSKUs": 16,
-    "totalTables": 3,
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:50:37.488Z",
+    "builtAt": "2026-12-04T05:50:42.152Z",
+    "totalSubcategories": 4,
+    "totalUniqueSKUs": 17,
+    "totalTables": 4,
     "diffSummary": {
-      "added": 0,
+      "added": 1,
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
@@ -23,9 +23,9 @@
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "services_catalog_2026-11-12.json",
+    "historySnapshot": "services_catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Software & Licenses": {
           "totalSKUs": 16,
@@ -50,6 +50,20 @@
             }
           },
           "avgPrice": 139493.4375
+        },
+        "Support Services": {
+          "totalSKUs": 0,
+          "totalPrice": 0,
+          "minPrice": 0,
+          "maxPrice": 0,
+          "subcategories": {
+            "System Options": {
+              "totalSKUs": 0,
+              "totalPrice": 0,
+              "avgPrice": 0
+            }
+          },
+          "avgPrice": 0
         }
       }
     }
@@ -132,11 +146,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "8334.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $8334.00"
         },
         {
@@ -192,11 +206,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "8586.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $8586.00"
         },
         {
@@ -252,11 +266,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "15374.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $15374.00"
         },
         {
@@ -312,11 +326,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "6163.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $6163.00"
         }
       ]
@@ -398,11 +412,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "135058.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $135058.00"
         },
         {
@@ -459,11 +473,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "324137.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $324137.00"
         },
         {
@@ -520,11 +534,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "540233.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $540233.00"
         },
         {
@@ -581,11 +595,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "36018.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $36018.00"
         },
         {
@@ -642,11 +656,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "86443.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $86443.00"
         },
         {
@@ -703,11 +717,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "144076.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $144076.00"
         },
         {
@@ -764,11 +778,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "90047.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $90047.00"
         },
         {
@@ -825,11 +839,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "216111.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $216111.00"
         },
         {
@@ -886,11 +900,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "360192.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $360192.00"
         }
       ]
@@ -972,11 +986,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "135058.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $135058.00"
         },
         {
@@ -1033,11 +1047,11 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
-          "Previous List Price (USD)": "N/A",
+          "Previous List Price (USD)": "36018.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
           "Price History Trail": "2026-11-12: $36018.00"
         },
         {
@@ -1094,12 +1108,91 @@
             "retention": "NONE"
           },
           "Price State": "PRICED",
-          "Diff Status": "BASELINE",
+          "Previous List Price (USD)": "90047.00",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
+          "Price Change (USD)": "$0.00",
+          "Price Change (%)": "0.00%",
+          "Price History Trail": "2026-11-12: $90047.00"
+        }
+      ]
+    },
+    {
+      "parentCategory": "Support Services",
+      "subCategory": "System Options",
+      "constraint": "",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "rules": [],
+      "headers": [
+        "Product #",
+        "Description",
+        "Price (USD)",
+        "Owner Configuration",
+        "Evidence Scope"
+      ],
+      "skuCount": 1,
+      "skus": [
+        {
+          "Product #": "HU4D5A50BU5",
+          "Description": "HPE 5Y Complete Care Addon Essential Service",
+          "Unit Price (USD)": "",
+          "Owner Configuration": "6FCA7DFBC47585DC452D0AB5CAE321A7",
+          "Evidence Scope": "Observed selected service; alternatives not enumerated",
+          "sku": "HU4D5A50BU5",
+          "Option Type": "Service",
+          "CLIC Status": "Unpublished",
+          "clicStatus": "Unpublished",
+          "Lifecycle Status": "Active",
+          "lifecycleStatus": "Active",
+          "lifecycleBadge": "",
+          "Availability": "Not published by OCA",
+          "Lead Time": "Unpublished",
+          "leadTime": "Unpublished",
+          "leadTimeDays": null,
+          "Lead Time Days": "",
+          "leadTimeUnit": null,
+          "etaDate": null,
+          "Lead Time Source": "Unpublished",
+          "Speed Tier": "Unpublished",
+          "HPE Recommended": "No",
+          "vendorRecommended": false,
+          "lifecycleCanonical": "Active",
+          "Current Qty": "0",
+          "List Price (USD)": "",
+          "listPrice": null,
+          "priceState": "UNPRICED",
+          "priceStatus": "UNPRICED",
+          "Cost (USD)": "",
+          "costPrice": null,
+          "rowType": "SUPPORT_SERVICE",
+          "vendorAttributes": {
+            "Owner Configuration": "6FCA7DFBC47585DC452D0AB5CAE321A7",
+            "Evidence Scope": "Observed selected service; alternatives not enumerated",
+            "leadTime": "Unpublished",
+            "lifecycleCanonical": "Active",
+            "priceState": "UNPRICED",
+            "priceStatus": "UNPRICED",
+            "rowType": "SUPPORT_SERVICE"
+          },
+          "Component Role": "Service & Support",
+          "ownerProduct": "Synergy_Brocade_64Gb_FC_Module",
+          "subCategory": "System Options",
+          "canonicalSpecs": {
+            "vendor": "HPE",
+            "category": "Software / Support / Services",
+            "layer": "SOFTWARE_OTHER",
+            "termYears": 5,
+            "retention": "NONE"
+          },
+          "Price State": "UNPRICED",
+          "Diff Status": "ADDED",
           "Previous List Price (USD)": "N/A",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Attribute Deltas": "None",
-          "Price History Trail": "2026-11-12: $90047.00"
+          "Attribute Deltas": "New SKU introduced",
+          "Price History Trail": "2026-12-04: (no price)"
         }
       ]
     }

@@ -11348,5 +11348,1035 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"listPrice\":16800}",
     "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "",
+    "newValue": "03/06/2023"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "",
+    "newValue": "09/30/2032"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time",
+    "oldValue": "",
+    "newValue": "14 days"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Source",
+    "oldValue": "Not published by OCA",
+    "newValue": "OCA candidate estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51174-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "OCA Estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Lead Time Source",
+    "oldValue": "OCA row attribute",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "835386-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Storage",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "872957-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "872957-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "872957-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "872957-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P54624-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P54624-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P54624-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Availability",
+    "oldValue": "Not published by OCA",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P54624-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Management Hardware",
+    "subCategory": "Appliance",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lead Time Source",
+    "oldValue": "OCA row attribute",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "755985-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "489184-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "System Options",
+    "field": "Description",
+    "oldValue": "HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem                       Product is obsolete: 489184-B21 ($c)",
+    "newValue": "HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "489184-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "System Options",
+    "field": "Rule/Note",
+    "oldValue": "Product is obsolete | 489184-B21 conditional visibility: portal selector activation required (Product is obsolete); PORTAL_CONDITIONAL",
+    "newValue": "Product is obsolete: 489184-B21 ($c)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845416-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Direct Attach Cables",
+    "field": "Discontinued Date",
+    "oldValue": "08/31/2027",
+    "newValue": "08/31/2028"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Direct Attach Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Direct Attach Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Direct Attach Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "845424-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Direct Attach Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51175-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "High Performance & Standard Fan Kits",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "11"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51175-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "High Performance & Standard Fan Kits",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "11"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51175-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "High Performance & Standard Fan Kits",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51175-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "High Performance & Standard Fan Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supply",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supply",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supply",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supply",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44074-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "11"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44074-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "11"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44074-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44074-B21",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Networking",
+    "subCategory": "PCIe Networking Adapters",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "A0N33A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "A0N33A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "A0N33A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P9B77A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords & Jumper Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P9B77A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords & Jumper Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P9B77A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords & Jumper Cables",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P9B77A",
+    "chassis": "Synergy 12000 Frame",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords & Jumper Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
   }
 ]

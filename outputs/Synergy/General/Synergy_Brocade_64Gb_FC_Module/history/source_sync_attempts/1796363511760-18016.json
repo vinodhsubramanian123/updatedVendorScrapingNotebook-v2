@@ -1,0 +1,20 @@
+{
+  "product": "Synergy_Brocade_64Gb_FC_Module",
+  "notebookId": "7b65f53f-ad1c-449d-b37f-9a5e7962e2af",
+  "replacementSourceId": "3edfd3a2-cd92-4613-a12f-e5fe0823de3d",
+  "verifiedAt": "2026-12-04T05:51:51.760Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "cfc6fa9447f64fd9f65290dacd287bd02775679e726723e974a507bb104e6c2e",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "e96cc0ef-ac96-475a-a8ca-7d86f49681ad",
+    "c93e538c-a2cf-4850-a31c-79fddd3581d4"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "e96cc0ef-ac96-475a-a8ca-7d86f49681ad",
+    "c93e538c-a2cf-4850-a31c-79fddd3581d4"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

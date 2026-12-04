@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:22:14.338Z",
-    "builtAt": "2026-11-22T02:58:42.994Z",
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:50:37.488Z",
+    "builtAt": "2026-12-04T05:50:42.125Z",
     "totalSubcategories": 6,
     "totalUniqueSKUs": 24,
     "totalTables": 6,
@@ -17,15 +17,15 @@
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
+      "attributeChanged": 7,
       "priceAndAttributeChanged": 0,
-      "unchanged": 24,
+      "unchanged": 17,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
@@ -86,18 +86,9 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 24,
-      "unchangedSkusCount": 24,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "85cbc882cd33dc3219cd8c11687b533b31a926818ed47e179198b77f4455093b",
+    "snapshotFingerprint": "01c8b6e1e3daf233cd986fd13db2fc00d6ff17487312a40bff89a3735cdf3a58",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T02:58:43.382Z"
+    "rulesGeneratedAt": "2026-12-04T05:50:42.304Z"
   },
   "chassisVariants": [
     {
@@ -109,12 +100,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "02/02/2026",
+      "discontinuedDate": "11/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "BASELINE",
-      "priceHistoryTrail": "2026-11-12: $63999.00"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-12: $63999.00 → 2026-12-04: $63999.00 [Δ Attr: Start Date: \"(None)\" -> \"02/02/2026\"; Discontinued Date: \"(None)\" -> \"11/30/2032\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -127,12 +118,12 @@
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "02/02/2026",
+      "discontinuedDate": "11/30/2032",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "BASELINE",
-      "priceHistoryTrail": "2026-11-12: $63999.00"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-11-12: $63999.00 → 2026-12-04: $63999.00 [Δ Attr: Start Date: \"(None)\" -> \"02/02/2026\"; Discontinued Date: \"(None)\" -> \"11/30/2032\"]"
     }
   },
   "smartChassisCombinations": [],

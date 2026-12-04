@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:18:03.540Z",
-    "builtAt": "2026-11-22T02:58:37.522Z",
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:25:39.318Z",
+    "builtAt": "2026-12-04T05:25:47.451Z",
     "totalSubcategories": 0,
     "totalUniqueSKUs": 0,
     "totalTables": 0,
@@ -23,9 +23,9 @@
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "services_catalog_2026-11-12.json",
+    "historySnapshot": "services_catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {}
     }
   },

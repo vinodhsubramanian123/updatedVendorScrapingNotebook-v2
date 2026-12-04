@@ -1,6 +1,100 @@
 [
   {
     "summary": {
+      "runId": "run_SY100Gb_F32_Module_1796305634189",
+      "sessionName": "SY100Gb_F32_Module",
+      "startTime": "2026-12-03T13:47:14.186Z",
+      "endTime": "2026-12-03T13:47:22.242Z",
+      "durationMs": 8056,
+      "durationSec": "8.06",
+      "overallStatus": "COMPLETED",
+      "totalSteps": 4,
+      "totalSKUsProcessed": 141,
+      "warningCount": 0,
+      "errorCount": 0,
+      "totalUniqueSKUs": 141,
+      "validationStats": {
+        "totalEntries": 8,
+        "totalSKUs": 141,
+        "validSKUs": 141,
+        "invalidSKUs": 0,
+        "baseVariantsCount": 1,
+        "zeroPriceSKUs": 25,
+        "priceErrors": 0,
+        "ruleCount": 73,
+        "categoryCount": 5
+      }
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-03T13:47:14.189Z",
+        "stepName": "Initialize Classification Engine",
+        "status": "SUCCESS",
+        "details": {
+          "rawInputPath": "outputs/.catalog-staging/staging_SY100Gb_F32_Module_1796305625377/raw_data/oca_raw_data_full.json",
+          "jsonOutputPath": "outputs/.catalog-staging/staging_SY100Gb_F32_Module_1796305625377/SY100Gb_F32_Module_Catalog.json",
+          "chassisLabel": "SY100Gb F32 Module"
+        }
+      },
+      {
+        "timestamp": "2026-12-03T13:47:21.484Z",
+        "stepName": "Step 5: Catalog Diff Engine",
+        "status": "SUCCESS",
+        "details": {
+          "totalSubcategories": 6,
+          "totalUniqueSKUs": 141,
+          "incrementalStats": {
+            "totalScrapedSkus": 141,
+            "unchangedSkusCount": 0,
+            "modifiedSkusCount": 0,
+            "addedSkusCount": 141,
+            "removedSkusCount": 0,
+            "estimatedTokensSaved": 0,
+            "estimatedProcessingTimeSavedMs": 0
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T13:47:21.530Z",
+        "stepName": "Pre-Commit Data Integrity Validation",
+        "status": "SUCCESS",
+        "details": {
+          "isValid": true,
+          "errorCount": 0,
+          "warningCount": 0,
+          "stats": {
+            "totalEntries": 8,
+            "totalSKUs": 141,
+            "validSKUs": 141,
+            "invalidSKUs": 0,
+            "baseVariantsCount": 1,
+            "zeroPriceSKUs": 25,
+            "priceErrors": 0,
+            "ruleCount": 73,
+            "categoryCount": 5
+          }
+        }
+      },
+      {
+        "timestamp": "2026-12-03T13:47:22.240Z",
+        "stepName": "Step 6: Atomic Save Output JSON",
+        "status": "SUCCESS",
+        "details": {
+          "path": "outputs/.catalog-staging/staging_SY100Gb_F32_Module_1796305625377/SY100Gb_F32_Module_Catalog.json"
+        }
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "skuSummary": {
+      "total": 141,
+      "classified": 141,
+      "ambiguous": 0,
+      "failed": 0
+    }
+  },
+  {
+    "summary": {
       "runId": "run_SY100Gb_F32_Module_1795316293410",
       "sessionName": "SY100Gb_F32_Module",
       "startTime": "2026-11-22T02:58:13.408Z",

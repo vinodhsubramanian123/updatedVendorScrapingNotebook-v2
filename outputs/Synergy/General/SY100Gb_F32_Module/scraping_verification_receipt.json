@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-21T05:35:16.165Z",
+  "verifiedAt": "2026-12-03T13:51:42.602Z",
   "productId": "SY100Gb_F32_Module",
   "family": "Synergy",
   "generation": "General",
   "preflight": {
-    "recordedAt": "2026-11-11T18:47:14.172Z",
+    "recordedAt": "2026-12-03T13:45:33.921Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -20,11 +20,14 @@
     },
     "notebookLm": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_HEALTHY"
     },
     "googleWorkspace": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_SCOPES",
+      "account": "authenticated",
+      "hasSheetsScope": true,
+      "hasDriveScope": true
     },
     "vendorPolicy": {
       "vendor": "HPE",
@@ -36,28 +39,33 @@
   },
   "postflight": {
     "pass": true,
-    "status": "PASS",
+    "status": "VERIFIED",
+    "qualityAuditPassed": true,
     "diffSummaryError": null,
     "hwSkuCount": 141,
     "serviceSkuCount": 2,
     "totalSkuCount": 143,
-    "conditionalSkusCount": 109,
+    "conditionalSkusCount": 65,
     "unavailableRulesCount": 3,
     "diffSummaryPresent": true,
     "diffCounts": {
-      "ADDED": 0,
-      "MODIFIED": 0,
-      "REMOVED": 1,
+      "ADDED": 1,
+      "MODIFIED": 14,
+      "PRICE_CHANGED": 0,
+      "ATTRIBUTE_CHANGED": 13,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 1,
+      "REINSTATED": 0,
+      "REMOVED": 0,
       "DISCONTINUED": 0,
-      "UNCHANGED": 140
+      "UNCHANGED": 128
     },
     "cloudSyncState": "CLOUD_VERIFIED",
-    "verifiedSourceId": "994db083-a127-4d2e-b40b-2565e5a1af76",
-    "cloudVerifiedAt": "2026-11-25T08:19:27.834Z",
-    "readbackVerified": true,
-    "canaryVerified": true,
     "notebookId": "c6390834-ff1e-4602-9391-8415f673afa3",
-    "verifiedSourceName": "SY100Gb_F32_Module_OCA_Catalog_2026-11-11",
-    "payloadSha256": "6102e1c32beeb8a65b2bcb936de91348a5599f06b6245237ce1de4222e58bead"
+    "verifiedSourceId": "42aee47b-5f2f-4c90-836f-5be1f504f0c6",
+    "verifiedSourceName": "SY100Gb_F32_Module_OCA_Catalog_2026-12-03",
+    "payloadSha256": "8386e6197a00aadecca8c76546b3039cf2ed9fce69359f10a11506a48e1a93ac",
+    "cloudVerifiedAt": "2026-12-03T13:51:42.602Z",
+    "readbackVerified": true,
+    "canaryVerified": true
   }
 }

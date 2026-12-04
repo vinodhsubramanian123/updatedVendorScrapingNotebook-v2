@@ -260,9 +260,20 @@
     "productNumber": "P49614-B21",
     "description": "Intel Xeon-Gold 6430 2.1GHz 32-core 270W Processor for HPE",
     "mainCategory": "Processor",
-    "subCategory": "Intel Xeon 6th Gen Scalable Processors",
+    "subCategory": "Processors",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "4933.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-09-09: $4933.00 → 2026-09-10: $4933.00 [Δ Attr] → 2026-11-20: $4933.00 [Δ Attr: Component Role: \"(None)\" -> \"Processor\"; Discontinued Date: \"12/31/2026\" -> \"01/31/2027\"; Lifecycle Status: \"Active\" -> \"EOL Warning (90-Day)\"; CLIC Status: \"Active\" -> \"Unpublished\"; Lifecycle Badge: \"(None)\" -> \"90\"; Availability: \"Available\" -> \"EOL Warning (90-Day)\"; Lead Time: \"(None)\" -> \"4\"; Lead Time Source: \"Not published by OCA\" -> \"OCA row attribute\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"(None)\" -> \"Fast-Ship Certified (<=7d)\"; Vendor Recommended: \"(None)\" -> \"false\"; Vendor Attributes: \"{\"Extended Price (USD)\":\"9,866.00\",\"Price Delta (USD)\":\"Selected\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":4933,\"priceState\":\"PRICED\",\"priceStat...] → 2026-12-03: $4933.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P49625-B21": {
     "productNumber": "P49625-B21",
@@ -1198,7 +1209,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "8935.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-11-20: $8935.00 → 2026-12-03: $8935.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P83347-B21": {
     "productNumber": "P83347-B21",
@@ -1270,7 +1292,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "8629.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-11-20: $8629.00 → 2026-12-03: $8629.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P40503-B21": {
     "productNumber": "P40503-B21",
@@ -1294,7 +1327,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "21909.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-11-20: $21909.00 → 2026-12-03: $21909.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P40510-B21": {
     "productNumber": "P40510-B21",
@@ -2895,9 +2939,20 @@
     "productNumber": "P49598-B21",
     "description": "Intel Xeon-Gold 6426Y 2.5GHz 16-core 185W Processor for HPE",
     "mainCategory": "Processor",
-    "subCategory": "Intel Xeon 6th Gen Scalable Processors",
+    "subCategory": "Processors",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "5789.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-09-09: $5789.00 → 2026-09-10: $5789.00 [Δ Attr] → 2026-11-20: $5789.00 [Δ Attr: Component Role: \"(None)\" -> \"Processor\"; Discontinued Date: \"10/31/2026\" -> \"01/31/2027\"; CLIC Status: \"EOL Warning (90-Day)\" -> \"Unpublished\"; Lead Time: \"(None)\" -> \"4\"; Lead Time Source: \"Not published by OCA\" -> \"OCA row attribute\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"(None)\" -> \"Fast-Ship Certified (<=7d)\"; Vendor Recommended: \"(None)\" -> \"false\"; Vendor Attributes: \"{\"Extended Price (USD)\":\"11,578.00\",\"Price Delta (USD)\":\"+856.00\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":5789,\"priceState\":\"PRICED\",\"priceStat...] → 2026-12-03: $5789.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P49599-B21": {
     "productNumber": "P49599-B21",
@@ -3535,9 +3590,20 @@
     "productNumber": "P50230-B21",
     "description": "HPE 3.2TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 PM1735a SSD",
     "mainCategory": "Drive Enclosures / Drives",
-    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "subCategory": "NVMe - SSD and AIC - Mixed Use",
     "firstSeenDate": "2026-08-27",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-03",
+    "daysActive": 98,
+    "lastKnownPrice": "49155.00",
+    "fullPriceTrail": "2026-08-27: (no price) → 2026-08-28: (no price) → 2026-11-20: $49155.00 → 2026-12-03: $49155.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "01/31/2027",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P63845-B21": {
     "productNumber": "P63845-B21",
@@ -8910,6 +8976,38 @@
     "mainCategory": "Software & Licenses",
     "subCategory": "Server Management & Operating System Licenses",
     "firstSeenDate": "2026-11-20",
+    "status": "ACTIVE"
+  },
+  "A9907A#008": {
+    "productNumber": "A9907A#008",
+    "description": "Customer Solution Specialist On-site Support and Knowledge Transfer Services",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "High Availability Computing - Cluster Software",
+    "firstSeenDate": "2026-12-03",
+    "status": "ACTIVE"
+  },
+  "A9907A#101": {
+    "productNumber": "A9907A#101",
+    "description": "Customer Solution Specialist Services -Tech. Computing and Emerging Technology",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "High Availability Computing - Cluster Software",
+    "firstSeenDate": "2026-12-03",
+    "status": "ACTIVE"
+  },
+  "A9907A#102": {
+    "productNumber": "A9907A#102",
+    "description": "Customer Solution Specialist Services - IT infrastructure",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "High Availability Computing - Cluster Software",
+    "firstSeenDate": "2026-12-03",
+    "status": "ACTIVE"
+  },
+  "S1J77A": {
+    "productNumber": "S1J77A",
+    "description": "HPE AMS HPC FIO Rack Config Service",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "High Availability Computing - Cluster Software",
+    "firstSeenDate": "2026-12-03",
     "status": "ACTIVE"
   }
 }

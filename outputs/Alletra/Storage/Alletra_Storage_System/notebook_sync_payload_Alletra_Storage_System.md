@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/STORAGE/Alletra/Storage/Alletra_Storage_System`
 
-**Sync Timestamp**: 2026-12-02T18:32:16.585Z
+**Sync Timestamp**: 2026-12-04T07:27:09.673Z
 
 **Total Verified SKUs**: `3` (`3` Hardware + `0` Services)
 

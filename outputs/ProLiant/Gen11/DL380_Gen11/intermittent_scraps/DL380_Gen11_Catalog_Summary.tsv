@@ -34,7 +34,7 @@ Storage Devices	Optical Drive	max 1	0	1	0	No	0
 Storage Devices	Riser Cards	max 3	0	3	0	No	0
 Storage Devices	Riser Cards Accessories	max 3	0	3	0	No	0
 Networking	InfiniBand PCIe	max 3	0	3	15	Yes	1
-Networking	Ethernet PCIe	max 3	0	3	18	Yes	1
+Networking	Ethernet PCIe	max 3	0	3	19	Yes	1
 Networking	OCP Ethernet	max 2	0	2	12	Yes	1
 Networking	Fibre Channel HBA	max 3	0	3	8	Yes	1
 Networking	Fibre Channel Cables and SFP	max 1	0	1	0	No	0
@@ -102,13 +102,13 @@ Storage Controllers	Smart Storage Batteries	max 2	0	2	2	Yes	1
 Cables & Enablement Kits	Smart Storage Battery	max 2	0	2	2	Yes	3
 Cables & Enablement Kits	Energy Star	max 1	0	1	9	Yes	13
 Cables & Enablement Kits	Storage Controller Cable Kits	max 1	0	1	1	Yes	2
-Cables & Enablement Kits	Solid State Drives (NVMe/SAS/SATA)	max 1	0	1	12	Yes	3
+Cables & Enablement Kits	Solid State Drives (NVMe/SAS/SATA)	max 1	0	1	8	Yes	3
 Storage Controllers	RAID Settings	max 1	0	1	6	Yes	1
 Drive Enclosures / Drives	Drive Cage	max 8	0	8	13	Yes	13
-Drive Enclosures / Drives	Solid State Drives (NVMe/SAS/SATA)	max 8	0	8	60	Yes	7
-Drive Enclosures / Drives	Hard Disk Drives (SAS/SATA)	max 8	0	8	19	Yes	5
-Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	0	8	50	Yes	8
-Drive Enclosures / Drives	NVMe - SSD and AIC - Mixed Use	max 8	0	8	33	Yes	1
+Drive Enclosures / Drives	Solid State Drives (NVMe/SAS/SATA)	max 8	0	8	62	Yes	7
+Drive Enclosures / Drives	Hard Disk Drives (SAS/SATA)	max 8	0	8	12	Yes	5
+Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	0	8	50	Yes	11
+Drive Enclosures / Drives	NVMe - SSD and AIC - Mixed Use	max 8	0	8	31	Yes	1
 Drive Enclosures / Drives	Optical Drive	max 1	0	1	3	Yes	3
 PCIe Risers	Riser Cards	max 3	0	3	4	Yes	1
 PCIe Risers	Primary PCIe Risers	max 1	0	1	2	Yes	3
@@ -152,11 +152,16 @@ Software & Licenses	Proliant Software Media Kits	no max	0	Unlimited	9	Yes	9
 Software & Licenses	Integrated Lights Out Software	no max	0	Unlimited	40	Yes	2
 Software & Licenses	Linux Value Added Software	no max	0	Unlimited	32	Yes	2
 Accessories & Infrastructure	Accessories & Infrastructure Options	no max	0	Unlimited	1	Yes	1
-Software & Licenses	HPC Software Products	no max	0	Unlimited	147	Yes	2
+Software & Licenses	HPC Software Products	no max	0	Unlimited	127	Yes	2
 Support Services	Support Services Options	no max	0	Unlimited	1	Yes	1
-Software & Licenses	High Availability Computing - Cluster Software	no max	0	Unlimited	54	Yes	2
+Software & Licenses	High Availability Computing - Cluster Software	no max	0	Unlimited	64	Yes	4
 Software & Licenses	Partner Software - Operating System 8pks	max 30969	0	30969	31	Yes	2
 Support Services	Manufacturing Services	max 1	0	1	1	Yes	1
 Support Services	Server Management & Operating System Licenses	no max	0	Unlimited	10	Yes	2
 Software & Licenses	VMware NSX	no max	0	Unlimited	20	Yes	1
 Software & Licenses	SUSE containers	no max	0	Unlimited	36	Yes	1
+Support Services	System Options		0	Unlimited	26	No	0
+Support Services	Energy Star	max 1	0	1	20	Yes	2
+Support Services	HPE Virtualization	no max	0	Unlimited	54	Yes	7
+Support Services	Data Management Framework DMF	no max	0	Unlimited	10	Yes	1
+Support Services	OCP3 Networking Adapters	no max	0	Unlimited	10	Yes	1

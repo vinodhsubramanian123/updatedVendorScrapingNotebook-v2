@@ -2,7 +2,7 @@
   "query": "DL380 Gen11",
   "selectedSku": "P52534-B21",
   "source": "HPE OCA Product Search via authenticated CDP session",
-  "capturedAt": "2026-11-20T17:05:00.432Z",
+  "capturedAt": "2026-12-03T11:54:37.686Z",
   "deliveryEstimate": "",
   "candidates": [
     {
@@ -11,14 +11,20 @@
       "optionValue": "P52534-B21",
       "text": "P52534-B21 - HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server",
       "sku": "P52534-B21",
-      "listPriceUsd": 0,
+      "listPriceUsd": 5070,
       "availability": "Available in OCA product catalog",
-      "leadTime": "",
+      "leadTime": "14 days",
       "deliveryLabel": "",
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028"
     },
     {
       "type": "dropdown-option",
@@ -33,7 +39,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -48,7 +55,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -63,7 +71,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -78,7 +87,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -93,7 +103,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -108,7 +119,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -123,7 +135,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -138,7 +151,156 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSAN8SFF2",
+      "text": "P52534-B21 - vSAN ESA AF-2 - HPE DL380 Gen11 8SFF NC CTO Svr(P52534-B21)",
+      "sku": "P52534-B21",
+      "listPriceUsd": 5070,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "14 days",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028"
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSAN8SFF4",
+      "text": "P52534-B21 - vSAN ESA AF-4 - HPE DL380 Gen11 8SFF NC CTO Svr(P52534-B21)",
+      "sku": "P52534-B21",
+      "listPriceUsd": 5070,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "14 days",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028"
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSanAF6_8SFF",
+      "text": "P52534-B21 - vSAN ESA AF-6 - HPE DL380 Gen11 8SFF NC CTO Svr (P52534-B21)",
+      "sku": "P52534-B21",
+      "listPriceUsd": 5070,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "14 days",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028"
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSANEDSFF",
+      "text": "P52536-B21 - vSAN ESA AF-4 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
+      "sku": "P52536-B21",
+      "listPriceUsd": 0,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSanAF2_EDSFF",
+      "text": "P52536-B21 - vSAN ESA AF-2 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
+      "sku": "P52536-B21",
+      "listPriceUsd": 0,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380G11vSanAF6_EDSFF",
+      "text": "P52536-B21 - vSAN ESA AF-6 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
+      "sku": "P52536-B21",
+      "listPriceUsd": 0,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380g11nebs",
+      "text": "P52534-B21 - Carrier Grade DL380 Gen11 (NEBS)",
+      "sku": "P52534-B21",
+      "listPriceUsd": 5070,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "14 days",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false,
+      "priceVerified": true,
+      "priceSource": "OCA_BOM_TAB",
+      "leadTimeDays": 14,
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028"
+    },
+    {
+      "type": "dropdown-option",
+      "cardSelector": "[data-cand-idx=\"0\"]",
+      "optionValue": "dl380g11oemnebs",
+      "text": "P55432-B21 - Carrier Grade OEM DL380 Gen11 (NEBS)",
+      "sku": "P55432-B21",
+      "listPriceUsd": 0,
+      "availability": "Available in OCA product catalog",
+      "leadTime": "",
+      "deliveryLabel": "",
+      "isBto": false,
+      "isTaa": false,
+      "isGta": false,
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -153,7 +315,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -168,7 +331,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -183,7 +347,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -198,7 +363,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -213,87 +379,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"7\"]",
-      "text": "DL380 Gen11 General purpose, virtualization, database management, web hosting, and data-intensive workloads The HPE ProLiant DL380 Gen11 Configure to Order Server with one Intel Xeon 5418Y 24 core processor, 256 GB total DDR5 4800 MHz memory, and two 1.92TB SATA read-intensive SSDs offers a flexible, high-performance platform ideal for virtualization, database management, web hosting, and data-intensive workloads that benefit from read-optimized storage and fast processing. - 2.1GHz 32-core - 128GB - 1.92TB SATA 6G Read Intensive SFF BC Multi Vendor SSD i Unlocked Compare STs USD 17,881.04 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"12\"]",
-      "text": "DL380 Gen11 DL380 Gen11 Optimized for Virtualization, Networking, Caching & Read-Optimized NVMe The HPE ProLiant DL380 Gen11 Configure to Order Server with with two Intel Xeon-S 4510 12-core processors, 128 GB DDR5 5600 MHz memory, and two 960GB NVMe Read Intensive SSDs is best suited to network infrastructure, moderate virtualization, containerized services, web/API tiers, read-heavy databases, caching, and edge computing. The DL360 Gen11 is designed for physical, virtualized, and containerized IT infrastructure and supports high-speed networking, PCIe Gen5 I/O, and substantial future memory and storage expansion. With HPE Zerto disaster recovery SW helping organizations move faster, recover smarter, and operate through disruption with continuous protection, application mobility, and resilience built for the AI era. - 1x 2.9GHz 24-core - 128GB - HPE 960GB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 Static V2 Multi Vendor SSD i Unlocked Compare STs USD 47,693.63 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSAN8SFF2",
-      "text": "P52534-B21 - vSAN ESA AF-2 - HPE DL380 Gen11 8SFF NC CTO Svr(P52534-B21)",
-      "sku": "DL380G11VSAN8SFF2",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSAN8SFF4",
-      "text": "P52534-B21 - vSAN ESA AF-4 - HPE DL380 Gen11 8SFF NC CTO Svr(P52534-B21)",
-      "sku": "DL380G11VSAN8SFF4",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSanAF6_8SFF",
-      "text": "P52534-B21 - vSAN ESA AF-6 - HPE DL380 Gen11 8SFF NC CTO Svr (P52534-B21)",
-      "sku": "DL380G11VSANAF6_8SFF",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S2U63A_Edge",
       "text": "S2U63A_Edge - HPEC DL380 Gen11 12LFF for Commvault Edge Solutions(S7Z78A)",
-      "sku": "S2U63A_EDGE",
+      "sku": "DL380",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -301,14 +395,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S2U63A_HSX",
       "text": "S2U63A - HPEc DL380 Gen11 12LFF for Commvault HSX Solutions (S4A16AAE)",
-      "sku": "S2U63A_HSX",
+      "sku": "S2U63A",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -316,14 +411,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S3N87AAE_SDS",
       "text": "S3N87AAE - HPE DL380 Gen11 CTO Svr for Veeam Trk(S3N87AAE)",
-      "sku": "S3N87AAE_SDS",
+      "sku": "S3N87AAE",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -331,14 +427,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSANEDSFF",
-      "text": "P52536-B21 - vSAN ESA AF-4 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
-      "sku": "DL380G11VSANEDSFF",
+      "cardSelector": "[data-cand-idx=\"4\"]",
+      "optionValue": "hc380AzureStackGen11AF",
+      "text": "hc380AzureStackGen11AF - HPE ProLiant DL380 Gen11 Server Premier Solution for Azure Local",
+      "sku": "HC380AZURESTACKGEN11AF",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -346,67 +443,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSanAF2_EDSFF",
-      "text": "P52536-B21 - vSAN ESA AF-2 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
-      "sku": "DL380G11VSANAF2_EDSFF",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380G11vSanAF6_EDSFF",
-      "text": "P52536-B21 - vSAN ESA AF-6 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21)",
-      "sku": "DL380G11VSANAF6_EDSFF",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380g11nebs",
-      "text": "P52534-B21 - Carrier Grade DL380 Gen11 (NEBS)",
-      "sku": "DL380G11NEBS",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"0\"]",
-      "optionValue": "dl380g11oemnebs",
-      "text": "P55432-B21 - Carrier Grade OEM DL380 Gen11 (NEBS)",
-      "sku": "DL380G11OEMNEBS",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": false,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": true
     }
   ],
   "excludedCandidates": [
@@ -423,7 +461,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -438,7 +477,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -453,7 +493,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -468,7 +509,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -483,7 +525,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -498,7 +541,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -513,7 +557,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -528,7 +573,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -543,7 +589,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -558,14 +605,15 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S2U63A_Edge#GTA",
       "text": "S2U63A_Edge#GTA - HPEC DL380 Gen11 12LFF for Commvault Edge Solutions(S7Z78A)",
-      "sku": "S2U63A_EDGE#GTA",
+      "sku": "DL380",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -573,14 +621,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S2U63A_HSX#GTA",
       "text": "S2U63A#GTA - HPEc DL380 Gen11 12LFF for Commvault HSX Solutions (S4A16AAE)",
-      "sku": "S2U63A_HSX#GTA",
+      "sku": "S2U63A#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -588,14 +637,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "S3N87AAE_SDS#GTA",
       "text": "S3N87AAE#GTA - HPE DL380 Gen11 CTO Svr for Veeam Trk(S3N87AAE#GTA)",
-      "sku": "S3N87AAE_SDS#GTA",
+      "sku": "S3N87AAE#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -603,7 +653,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -618,7 +669,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -633,7 +685,8 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -648,14 +701,15 @@
       "isBto": false,
       "isTaa": true,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSAN24SFF",
       "text": "P52534-B21 - dl380G11vSAN24SFF SET This manually the first time!",
-      "sku": "DL380G11VSAN24SFF",
+      "sku": "P52534-B21",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -663,14 +717,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSAN24SFFGTA",
       "text": "P52534-B21 - dl380G11vSAN24SFFGTA SET This manually the first time!",
-      "sku": "DL380G11VSAN24SFFGTA",
+      "sku": "P52534-B21",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -678,14 +733,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSAN8SFF",
       "text": "P52534-B21 - dl380G11vSAN8SFF SET This manually the first time!",
-      "sku": "DL380G11VSAN8SFF",
+      "sku": "P52534-B21",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -693,14 +749,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSANEDSFFGTA",
       "text": "P52536-B21#GTA - vSAN ESA AF-4 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21#GTA)",
-      "sku": "DL380G11VSANEDSFFGTA",
+      "sku": "P52536-B21#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -708,14 +765,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSanAF2_EDSFF#GTA",
       "text": "P52536-B21#GTA - vSAN ESA AF-2 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21#GTA)",
-      "sku": "DL380G11VSANAF2_EDSFF#GTA",
+      "sku": "P52536-B21#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -723,14 +781,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSanAF6_EDSFF#GTA",
       "text": "P52536-B21#GTA - vSAN ESA AF-6 - HPE DL380 Gen11 EDSFF NC CTO Svr (P52536-B21#GTA)",
-      "sku": "DL380G11VSANAF6_EDSFF#GTA",
+      "sku": "P52536-B21#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -738,14 +797,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380G11vSanAccelerated",
       "text": "P52534-B21 - dl380G11vSanAccelerated SET This manually the first time!",
-      "sku": "DL380G11VSANACCELERATED",
+      "sku": "P52534-B21",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -753,14 +813,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": false,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380g11nebs#GTA",
       "text": "P52534-B21#GTA - Carrier Grade DL380 Gen11 (NEBS)",
-      "sku": "DL380G11NEBS#GTA",
+      "sku": "P52534-B21#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -768,14 +829,15 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
       "cardSelector": "[data-cand-idx=\"0\"]",
       "optionValue": "dl380g11oemnebs#GTA",
       "text": "P55432-B21#GTA - Carrier Grade OEM DL380 Gen11 (NEBS)",
-      "sku": "DL380G11OEMNEBS#GTA",
+      "sku": "P55432-B21#GTA",
       "listPriceUsd": 0,
       "availability": "Available in OCA product catalog",
       "leadTime": "",
@@ -783,7 +845,8 @@
       "isBto": false,
       "isTaa": false,
       "isGta": true,
-      "isCto": true
+      "isCto": true,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -798,7 +861,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -813,7 +877,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -828,7 +893,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -843,7 +909,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -858,7 +925,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -873,7 +941,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -888,7 +957,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -903,7 +973,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -918,7 +989,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -933,7 +1005,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -948,7 +1021,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -963,7 +1037,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -978,7 +1053,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -993,7 +1069,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1008,7 +1085,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1023,7 +1101,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1038,22 +1117,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "dropdown-option",
-      "cardSelector": "[data-cand-idx=\"4\"]",
-      "optionValue": "hc380AzureStackGen11AF",
-      "text": "hc380AzureStackGen11AF - HPE ProLiant DL380 Gen11 Server Premier Solution for Azure Local",
-      "sku": "HC380AZURESTACKGEN11AF",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1065,10 +1130,11 @@
       "availability": "Available in OCA product catalog",
       "leadTime": "",
       "deliveryLabel": "",
-      "isBto": true,
+      "isBto": false,
       "isTaa": true,
       "isGta": false,
-      "isCto": false
+      "isCto": true,
+      "isWizard": true
     },
     {
       "type": "dropdown-option",
@@ -1083,7 +1149,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1098,7 +1165,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1113,7 +1181,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1128,7 +1197,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1143,7 +1213,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1158,7 +1229,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1173,7 +1245,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1188,7 +1261,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1203,7 +1277,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1218,7 +1293,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1233,7 +1309,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1248,7 +1325,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1263,7 +1341,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1278,7 +1357,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1293,7 +1373,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1308,7 +1389,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1323,7 +1405,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1338,7 +1421,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1353,7 +1437,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1368,7 +1453,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1383,7 +1469,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1398,7 +1485,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1413,7 +1501,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1428,7 +1517,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1443,7 +1533,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1458,7 +1549,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1473,7 +1565,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1488,7 +1581,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1503,7 +1597,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1518,7 +1613,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1533,7 +1629,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1548,7 +1645,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1563,7 +1661,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1578,7 +1677,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     },
     {
       "type": "dropdown-option",
@@ -1593,147 +1693,8 @@
       "isBto": true,
       "isTaa": false,
       "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"8\"]",
-      "text": "DL380 Gen11 Enterprise Server Designed for Power and Scalability The HPE ProLiant DL380 Gen11 is a robust 2U server powered by an Intel Xeon-Gold 6430 32-core processor and 1024GB of memory. Supported by HPE 3-Year Tech Care Essential Service, it delivers exceptional scalability and performance for demanding enterprise workloads. - 2x 2.1 GHZ 32-core - 1024GB - Not Applicable i Unlocked Compare STs USD 190,171.61 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"9\"]",
-      "text": "DL380 Gen11 Versatile Server for Reliable Enterprise Performance The HPE ProLiant DL380 Gen11 is a versatile 2U server powered by an Intel Xeon-Gold 6438N 32-core processor, 512GB memory, and 480GB SATA Mixed Use SSD. Supported by HPE 3-Year Tech Care Essential Service, it delivers reliable performance for enterprise workloads and business scalability. - 2x 2.0GHz 32-core - 512GB - HPE 480GB SATA 6G Mixed Use SFF BC Multi Vendor SSD i Unlocked Compare STs USD 60,059.48 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"10\"]",
-      "text": "DL380 Gen11 Enterprise Powerhouse for Scalable Business Operations The HPE ProLiant DL380 Gen11 is a robust 2U server powered by an Intel Xeon-Gold 6542Y 24-core processor and 1024GB of memory. Backed by HPE 3-Year Tech Care Essential Service, it delivers enterprise-grade performance for demanding workloads and scalability. - 2x 2.9GHz 24-core - 1024GB - Not Applicable i Unlocked Compare STs USD 199,464.38 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"11\"]",
-      "text": "DL380 Gen11 Powerful Server for Scalable Enterprise Workloads The HPE ProLiant DL380 Gen11 is a high-performance 2U server featuring an Intel Xeon-Gold 6430 32-core processor and 1024GB of memory. Backed by HPE 3-Year Tech Care Essential Service, it’s designed to handle demanding enterprise workloads with scalability and reliability. - 2x 2.1 GHZ 32-core - 1024GB - Not Applicable i Unlocked Compare STs USD 197,227.74 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"13\"]",
-      "text": "Commvault Commvault HSX N12 New Cluster DL380 Gen11 12x8TB 5yr 3x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x8TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 initial HSX deployment. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x8TB HDD i Unlocked Compare STs USD 493,224.32 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"14\"]",
-      "text": "Commvault Commvault HSX N12 Expansion DL380 Gen11 12x20TB 5yr 1x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x20TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 HSX Expansion. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x20TB HDD i Unlocked Compare STs USD 170,647.22 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"15\"]",
-      "text": "Commvault Commvault HSX N12 Expansion DL380 Gen11 12x16TB 5yr 1x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x16TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 HSX Expansion. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x16TB HDD i Unlocked Compare STs USD 169,663.46 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"16\"]",
-      "text": "Commvault Commvault HSX N12 Expansion DL380 Gen11 12x8TB 5yr 1x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x8TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 HSX Expansion. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x8TB HDD i Unlocked Compare STs USD 164,211.65 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"17\"]",
-      "text": "Commvault Commvault HSX N12 New Cluster DL380 Gen11 12x20TB 5yr 3x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x20TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 initial HSX deployment. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x20TB HDD i Unlocked Compare STs USD 510,774.48 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
-    },
-    {
-      "type": "direct-button",
-      "cardSelector": "[data-cand-idx=\"18\"]",
-      "text": "Commvault Commvault HSX N12 New Cluster DL380 Gen11 12x16TB 5yr 3x HPE ProLiant DL380 Gen11 with 2xG-6526Y, 512GB, NS204, MR216i-o, 12x16TB HDDs, 2x3.2TB NVMe and 2xBCM57414 10/25Gb 2-p for Commvault Hyperscale N12 initial HSX deployment. Includes HSX N12 5yr ELTU, 5yr HPE support and HPE Installation. Commvault - DL380 Gen11 - 2.8GHz 24-core 195W - 512GB - 12x16TB HDD i Unlocked Compare STs USD 507,351.63 Estimated Net Price Customize Quote",
-      "sku": "DL380",
-      "listPriceUsd": 0,
-      "availability": "Available in OCA product catalog",
-      "leadTime": "",
-      "deliveryLabel": "",
-      "isBto": true,
-      "isTaa": false,
-      "isGta": false,
-      "isCto": false
+      "isCto": false,
+      "isWizard": false
     }
   ]
 }

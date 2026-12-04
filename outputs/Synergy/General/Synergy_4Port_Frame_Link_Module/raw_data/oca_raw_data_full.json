@@ -1,14 +1,250 @@
 {
-  "timestamp": "2026-11-12T03:18:03.540Z",
+  "timestamp": "2026-12-04T05:25:39.318Z",
+  "vendor": "HPE",
+  "portalUrl": "https://oca.ext.hpe.com/oca/OCAInternalLogin",
   "pageTitle": "External OCA  | Hewlett Packard Enterprise",
   "url": "https://oca.ext.hpe.com/oca/OCAInternalLogin",
   "nodeText": "HPE Synergy 4-port Frame Link Module [876852-B21]",
   "qsLink": "https://www.hpe.com/psnow/doc/a00030303enw",
   "selectedBaseSku": "876852-B21",
   "baseSku": "876852-B21",
+  "ownerProduct": "Synergy_4Port_Frame_Link_Module",
   "ownerConfiguration": "4-port Frame Link Module #1",
   "parentConfiguration": "Synergy 12000 Frame #1",
   "parentBaseSku": "P51174-B21",
+  "parentOfferPriceUsd": null,
+  "supportCoverageStatus": "OWNER_ABSENT_IN_OBSERVED_SERVICE_TREE",
+  "columnCoverage": {
+    "verified": true,
+    "present": {
+      "sku": true,
+      "description": true,
+      "price": true,
+      "leadTime": true,
+      "lifecycleDates": false
+    },
+    "missing": [
+      "lifecycleDates"
+    ],
+    "observedHeaders": [
+      "Transceivers",
+      "SFP Transceivers (max 4)",
+      "Product #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  455886-B21\tHPE BladeSystem c-Class 10Gb SFP+ LR Transceiver\t\n0\n\t1,751.00\tNA\t\n\t3\t05/06/2016\t11/30/2030\t12/31/2030\n  813874-B21\tHPE 10GBase-T SFP+ Transceiver\t\n0\n\t1,173.00\tNA\t\n\t4\t05/06/2016\t07/31/2027\t08/30/2027\n  455883-B21\tHPE BladeSystem c-Class 10Gb SFP+ SR Transceiver\t\n0\n\t842.00\tNA\t\n\t8\t05/06/2016\t11/30/2030\t12/31/2030\n  JD092B\tHPE Networking X130 10G SFP+ LC SR Transceiver\t\n0\n\t840.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JD094B\tHPE Networking X130 10G SFP+ LC LR Transceiver\t\n0\n\t2,043.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JG234A\tHPE Networking X130 10G SFP+ LC ER 40km Transceiver\t\n0\n\t10,394.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099",
+      "Available",
+      "Product #",
+      "Description",
+      "Quantity",
+      "Price (USD)",
+      "Extended Price (USD)",
+      "HPE Recommended",
+      "Est. Lead Time",
+      "Start",
+      "Discontinued",
+      "Obsolete",
+      "455886-B21",
+      "HPE BladeSystem c-Class 10Gb SFP+ LR Transceiver",
+      "0",
+      "1,751.00",
+      "NA",
+      "3",
+      "05/06/2016",
+      "11/30/2030",
+      "12/31/2030",
+      "813874-B21",
+      "HPE 10GBase-T SFP+ Transceiver",
+      "1,173.00",
+      "4",
+      "07/31/2027",
+      "08/30/2027",
+      "455883-B21",
+      "HPE BladeSystem c-Class 10Gb SFP+ SR Transceiver",
+      "842.00",
+      "8",
+      "JD092B",
+      "HPE Networking X130 10G SFP+ LC SR Transceiver",
+      "840.00",
+      "13",
+      "12/31/2050",
+      "12/31/2099",
+      "JD094B",
+      "HPE Networking X130 10G SFP+ LC LR Transceiver",
+      "2,043.00",
+      "JG234A",
+      "HPE Networking X130 10G SFP+ LC ER 40km Transceiver",
+      "10,394.00",
+      "Max quantity of product limited by space available.\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\n        \n          \n\n        Product #\n        Description\n\n        Quantity\n\n\n\n\n        Price (USD)\n\n        \n\n\n        Extended Price (USD)\n        \n\n\n\n\n            \n            \n                HPE Recommended \n            \n            \n        \n         \n\t\t\n\t\t\tEst. Lead Time\n\t\t\t\n\t\t\t\n\t\t\n         \n\n  Start\n        Discontinued\n        \n          \n\n\n        Obsolete\n   \n   \n\n\n \n \n\n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n        \n\t\tQK724A\n\n        \n\n        \n        HPE B-series 16Gb SFP+ Short Wave Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        417.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        305/06/2016\n        03/31/2028\n\n\n\n        04/30/2028\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n        \n\t\tR6B10A\n\n        \n\n        \n        HPE B-series 16Gb SFP+ Short Wave 1-pack Secure Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,946.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        312/07/2020\n        03/31/2027\n\n\n\n        04/30/2027\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B21\n\n        \n\n        \n        HPE 3m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,250.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        04/30/2025\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B22\n\n        \n\n        \n        HPE 5m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,251.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B23\n\n        \n\n        \n        HPE 7m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,251.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B24\n\n        \n\n        \n        HPE 10m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,250.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B25\n\n        \n\n        \n        HPE 12m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,272.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/29/2025\n\n\n\n        04/30/2025\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B26\n\n        \n\n        \n        HPE 15m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,364.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B27\n\n        \n\n        \n        HPE 20m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,364.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/10/2024\n\n\n\n        04/11/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834972-B28\n\n        \n\n        \n        HPE 30m InfiniBand EDR QSFP Optical Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,575.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        04/25/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834973-B21\n\n        \n\n        \n        HPE 0.5m InfiniBand EDR QSFP Copper Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        263.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834973-B22\n\n        \n\n        \n        HPE 1m InfiniBand EDR QSFP Copper Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        247.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834973-B23\n\n        \n\n        \n        HPE 1.5m InfiniBand EDR QSFP Copper Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        273.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834973-B24\n\n        \n\n        \n        HPE 2m InfiniBand EDR QSFP Copper Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        287.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         834973-B25\n\n        \n\n        \n        HPE 3m InfiniBand EDR QSFP Copper Cable\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        335.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2024\n\n\n\n        12/31/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         AJ716B\n\n        \n\n        \n        HPE B-series 8Gb Shortwave Fibre Channel 1 Pack SFP+ Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        185.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        08/31/2026\n\n\n\n        09/30/2026\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         AJ717A\n\n        \n\n        \n        HPE B-series 8Gb Long Wave 10km Fibre Channel 1 Pack SFP+ Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        1,700.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        01/23/2024\n\n\n\n        01/24/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         AP783A\n\n        \n\n        \n        HPE C-series 10GbE Short Range SFP+ Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        2,428.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        10/01/2026\n\n\n\n        10/23/2026\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         AW538A\n\n        \n\n        \n        HPE B-series 8Gb Extended Long Wave 25km Fibre Channel SFP+ Transceiver 1 Pack\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        6,379.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        11/30/2019\n\n\n\n        12/31/2019\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         H6Z29A\n\n        \n\n        \n        HPE B-series 16Gb LW 25km FC SFP 1-pack Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        7,071.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        12/01/2022\n\n\n\n        12/02/2022\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         JD093B\n\n        \n\n        \n        HPE X130 10G SFP+ LC LRM Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        NA\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        505/06/2016\n        09/30/2018\n\n\n\n        10/01/2018\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         P9H29A\n\n        \n\n        \n        HPE B-Series 32Gb SFP28 Long Wave 1-pack Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        6,100.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        03/27/2017\n        10/31/2021\n\n\n\n        11/30/2021\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         P9H32A\n\n        \n\n        \n        HPE B-series 32Gb SFP28 Short Wave 1-pack Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        2,199.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        11/28/2016\n        08/03/2022\n\n\n\n        08/05/2022\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         Q2R27A\n\n        \n\n        \n        HPE B-series 4x32Gb 1-pack Short Wave QSFP Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        19,530.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        04/02/2019\n        11/30/2021\n\n\n\n        07/24/2022\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         Q2R31A\n\n        \n\n        \n        HPE B-series 4x32Gb 1-pack Long Wave 2km QSFP Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        50,526.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        09/25/2017\n        02/14/2024\n\n\n\n        02/15/2024\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         QK725A\n\n        \n\n        \n        HPE B-series 16Gb SFP+ Long Wave 10km Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        3,400.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        05/06/2016\n        02/23/2023\n\n\n\n        02/24/2023\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         R6B11A\n\n        \n\n        \n        HPE B-series 16Gb SFP+ Long Wave 10km 1-pack Secure Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        6,614.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        12/07/2020\n        05/31/2025\n\n\n\n        06/15/2025\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n        \n\t\tR6B12A\n\n        \n\n        \n        HPE B-series 32Gb SFP28 Short Wave 1-pack Secure Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        2,960.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        412/07/2020\n        02/28/2028\n\n\n\n        03/31/2028\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n        \n\t\tR6B13A\n\n        \n\n        \n        HPE B-series 32Gb SFP28 Long Wave 10km 1-pack Secure Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        9,722.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        412/07/2020\n        02/28/2028\n\n\n\n        03/31/2028\n\n\n\n       \n\n\n\n    \n    \n\n       \n \n     \t\t\n\n    \n  \n               \n\n         \n                    \n\t\n        \t\n        \n         OB\n         R6B21A\n\n        \n\n        \n        HPE B-series 16Gb SFP+ Extended Long Wave 25km 1-pack Secure Transceiver\n        \n             \n             \n\n    \n    \t0\n\n\n\n\n        \n        27,508.00\n        \n\n        NA\n\n\n        \n\n\n    \n    \n          \n    \n\n\t\n\n\n\n\n        \n        12/07/2020\n        05/31/2025\n\n\n\n        06/30/2025",
+      "Max quantity of product limited by space available.",
+      "QK724A",
+      "HPE B-series 16Gb SFP+ Short Wave Transceiver",
+      "417.00",
+      "03/31/2028",
+      "04/30/2028",
+      "R6B10A",
+      "HPE B-series 16Gb SFP+ Short Wave 1-pack Secure Transceiver",
+      "1,946.00",
+      "12/07/2020",
+      "03/31/2027",
+      "04/30/2027",
+      "OB\n         834972-B21",
+      "HPE 3m InfiniBand EDR QSFP Optical Cable",
+      "1,250.00",
+      "04/25/2024",
+      "04/30/2025",
+      "OB\n         834972-B22",
+      "HPE 5m InfiniBand EDR QSFP Optical Cable",
+      "1,251.00",
+      "12/31/2024",
+      "OB\n         834972-B23",
+      "HPE 7m InfiniBand EDR QSFP Optical Cable",
+      "OB\n         834972-B24",
+      "HPE 10m InfiniBand EDR QSFP Optical Cable",
+      "OB\n         834972-B25",
+      "HPE 12m InfiniBand EDR QSFP Optical Cable",
+      "1,272.00",
+      "04/29/2025",
+      "OB\n         834972-B26",
+      "HPE 15m InfiniBand EDR QSFP Optical Cable",
+      "1,364.00",
+      "OB\n         834972-B27",
+      "HPE 20m InfiniBand EDR QSFP Optical Cable",
+      "04/10/2024",
+      "04/11/2024",
+      "OB\n         834972-B28",
+      "HPE 30m InfiniBand EDR QSFP Optical Cable",
+      "1,575.00",
+      "OB\n         834973-B21",
+      "HPE 0.5m InfiniBand EDR QSFP Copper Cable",
+      "263.00",
+      "11/30/2024",
+      "OB\n         834973-B22",
+      "HPE 1m InfiniBand EDR QSFP Copper Cable",
+      "247.00",
+      "OB\n         834973-B23",
+      "HPE 1.5m InfiniBand EDR QSFP Copper Cable",
+      "273.00",
+      "OB\n         834973-B24",
+      "HPE 2m InfiniBand EDR QSFP Copper Cable",
+      "287.00",
+      "OB\n         834973-B25",
+      "HPE 3m InfiniBand EDR QSFP Copper Cable",
+      "335.00",
+      "OB\n         AJ716B",
+      "HPE B-series 8Gb Shortwave Fibre Channel 1 Pack SFP+ Transceiver",
+      "185.00",
+      "08/31/2026",
+      "09/30/2026",
+      "OB\n         AJ717A",
+      "HPE B-series 8Gb Long Wave 10km Fibre Channel 1 Pack SFP+ Transceiver",
+      "1,700.00",
+      "01/23/2024",
+      "01/24/2024",
+      "OB\n         AP783A",
+      "HPE C-series 10GbE Short Range SFP+ Transceiver",
+      "2,428.00",
+      "10/01/2026",
+      "10/23/2026",
+      "OB\n         AW538A",
+      "HPE B-series 8Gb Extended Long Wave 25km Fibre Channel SFP+ Transceiver 1 Pack",
+      "6,379.00",
+      "11/30/2019",
+      "12/31/2019",
+      "OB\n         H6Z29A",
+      "HPE B-series 16Gb LW 25km FC SFP 1-pack Transceiver",
+      "7,071.00",
+      "12/01/2022",
+      "12/02/2022",
+      "OB\n         JD093B",
+      "HPE X130 10G SFP+ LC LRM Transceiver",
+      "5",
+      "09/30/2018",
+      "10/01/2018",
+      "OB\n         P9H29A",
+      "HPE B-Series 32Gb SFP28 Long Wave 1-pack Transceiver",
+      "6,100.00",
+      "03/27/2017",
+      "10/31/2021",
+      "11/30/2021",
+      "OB\n         P9H32A",
+      "HPE B-series 32Gb SFP28 Short Wave 1-pack Transceiver",
+      "2,199.00",
+      "11/28/2016",
+      "08/03/2022",
+      "08/05/2022",
+      "OB\n         Q2R27A",
+      "HPE B-series 4x32Gb 1-pack Short Wave QSFP Transceiver",
+      "19,530.00",
+      "04/02/2019",
+      "07/24/2022",
+      "OB\n         Q2R31A",
+      "HPE B-series 4x32Gb 1-pack Long Wave 2km QSFP Transceiver",
+      "50,526.00",
+      "09/25/2017",
+      "02/14/2024",
+      "02/15/2024",
+      "OB\n         QK725A",
+      "HPE B-series 16Gb SFP+ Long Wave 10km Transceiver",
+      "3,400.00",
+      "02/23/2023",
+      "02/24/2023",
+      "OB\n         R6B11A",
+      "HPE B-series 16Gb SFP+ Long Wave 10km 1-pack Secure Transceiver",
+      "6,614.00",
+      "05/31/2025",
+      "06/15/2025",
+      "R6B12A",
+      "HPE B-series 32Gb SFP28 Short Wave 1-pack Secure Transceiver",
+      "2,960.00",
+      "02/28/2028",
+      "R6B13A",
+      "HPE B-series 32Gb SFP28 Long Wave 10km 1-pack Secure Transceiver",
+      "9,722.00",
+      "OB\n         R6B21A",
+      "HPE B-series 16Gb SFP+ Extended Long Wave 25km 1-pack Secure Transceiver",
+      "27,508.00",
+      "06/30/2025",
+      "487655-B21",
+      "HPE BladeSystem c-Class 10GbE SFP+ to SFP+ 3m Direct Attach Copper Cable",
+      "285.00",
+      "537963-B21",
+      "HPE BladeSystem c-Class 10GbE SFP+ to SFP+ 5m Direct Attach Copper Cable",
+      "327.00",
+      "JD095C",
+      "HPE Networking X240 10G SFP+ SFP+ 0.65m DAC Cable",
+      "199.00",
+      "JD096C",
+      "HPE Networking X240 10G SFP+ SFP+ 1.2m DAC Cable",
+      "220.00",
+      "AJ833A",
+      "HPE LC to LC Multi-mode OM3 2-Fiber 0.5m 1-Pack Fiber Optic Cable",
+      "65.00",
+      "11/30/2028",
+      "12/31/2028",
+      "AJ836A",
+      "HPE LC to LC Multi-mode OM3 2-Fiber 5.0m 1-Pack Fiber Optic Cable",
+      "115.00",
+      "QK732A",
+      "HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 1m Cable",
+      "QK737A",
+      "HPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 50m Cable",
+      "415.00"
+    ]
+  },
+  "scopePath": [
+    {
+      "productId": "Synergy_12000_Frame",
+      "baseSku": "P51174-B21",
+      "ownerConfiguration": "Synergy 12000 Frame #1"
+    },
+    {
+      "productId": "Synergy_4Port_Frame_Link_Module",
+      "baseSku": "876852-B21",
+      "ownerConfiguration": "4-port Frame Link Module #1"
+    }
+  ],
+  "ownedMenuDiscovery": {
+    "status": "OBSERVED_CONFIGURED_CHILD_MENUS",
+    "children": []
+  },
   "componentServiceEvidence": {
     "scope": "OWNER_ABSENT_IN_OBSERVED_SERVICE_TREE",
     "owners": [],
@@ -18,71 +254,7 @@
       "parent-level support changes"
     ]
   },
-  "unscopedServiceTables": [
-    {
-      "tableIndex": 0,
-      "tableId": "sui-components-tree",
-      "rowCount": 8,
-      "rows": [
-        [
-          "",
-          "Qty",
-          "Reactive support",
-          "Install",
-          "Device specific services"
-        ],
-        [
-          "Icon #1 - OCA Config 2\nIcon ID: I158316385-01EDT: 24 - 30 days",
-          "1",
-          "",
-          "",
-          ""
-        ],
-        [
-          "Synergy 12000 Frame #1\nP51174-B21CTO",
-          "1",
-          "HU4D5A5#WJN HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ],
-        [
-          "HPE Virtual Connect SE 100Gb F32 Module for Synergy",
-          "",
-          "HU4D5A5#Z1R HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ],
-        [
-          "HPE Virtual Connect SE 100Gb F32 Module for Synergy",
-          "",
-          "HU4D5A5#Z1R HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ],
-        [
-          "HPE Synergy Composer2 Management Appliance",
-          "",
-          "HU4D5A5#Z1Q HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ],
-        [
-          "HPE Synergy 12000 High Capacity Fan Kit",
-          "",
-          "HU4D5A5#699 HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ],
-        [
-          "HPE 1800W-2200W Flex Slot Titanium Hot Plug Power Supply Kit",
-          "",
-          "HU4D5A5#699 HPE 5Y Complete Care Addon Essential Service",
-          "N/A",
-          ""
-        ]
-      ]
-    }
-  ],
+  "unscopedServiceTables": [],
   "solutionDomain": "NETWORKING",
   "observedSelectors": [
     {
@@ -95,11 +267,11 @@
     }
   ],
   "finalSelectorsRestored": true,
-  "scrollHeight": 827,
-  "textLength": 5727,
+  "scrollHeight": 689,
+  "textLength": 5753,
   "textExtractionMode": "FULL_BODY_TEXT",
   "outsideTableNotesCaptured": true,
-  "fullText": "Home\nConfigure\n❯\nOCA Config 2\nAction-Required\nConfig Status\nProcess Control\nUCID\nTempUCID\nSolution Type\nIcon Separation\nEDT\n27 - 34 days\nQuote ID\nNot quoted\nLock Type\nUnlocked\nQuotation Mode\nBuy\nIQ with aaS Compatible\nSolution List Price\n⇄\nUSD 466,059.00\nAdd Opportunity\nQuote\nSave\nExport\nAdd Product\nAuto Updates\nSearch Icon\nNew Delegation\nDesign Solution / Add Product\nPrice\nComplete Quote\nOCA Config 2\n>\nIcon #1 - OCA Config 2\n>\nSynergy 12000 Frame #1\n>\n4-port Frame Link Module #1\nSummary\nComponents\nMenu\nPower\nBOM\nCustomer Intent\nServices\nWhere Used\nCollapse All\nExpand All\nExpand Subsections\nUndo Selection\nRemove Defaults\nView HPE Recommended only\nHPE Synergy 4-port Frame Link Module [876852-B21]\nTransceivers\nCables\nAd-Hoc\n Transceivers\n\n\nSFP Transceivers (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  455886-B21\tHPE BladeSystem c-Class 10Gb SFP+ LR Transceiver\t\n0\n\t1,751.00\tNA\t\n\t3\t05/06/2016\t11/30/2030\t12/31/2030\n  813874-B21\tHPE 10GBase-T SFP+ Transceiver\t\n0\n\t1,173.00\tNA\t\n\t3\t05/06/2016\t07/31/2027\t08/30/2027\n  455883-B21\tHPE BladeSystem c-Class 10Gb SFP+ SR Transceiver\t\n0\n\t842.00\tNA\t\n\t8\t05/06/2016\t11/30/2030\t12/31/2030\n  JD092B\tHPE Networking X130 10G SFP+ LC SR Transceiver\t\n0\n\t840.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JD094B\tHPE Networking X130 10G SFP+ LC LR Transceiver\t\n0\n\t2,043.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JG234A\tHPE Networking X130 10G SFP+ LC ER 40km Transceiver\t\n0\n\t10,394.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n\n\n\nDAC Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  487655-B21\tHPE BladeSystem c-Class 10GbE SFP+ to SFP+ 3m Direct Attach Copper Cable\t\n0\n\t285.00\tNA\t\n\t3\t05/06/2016\t07/31/2027\t08/30/2027\n  537963-B21\tHPE BladeSystem c-Class 10GbE SFP+ to SFP+ 5m Direct Attach Copper Cable\t\n0\n\t327.00\tNA\t\n\t3\t05/06/2016\t07/31/2027\t08/30/2027\n  JC784C\tHPE Networking X240 10G SFP+ 7m DAC Cable\t\n0\n\t430.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JD097C\tHPE Networking X240 10G SFP+ SFP+ 3m DAC Cable\t\n0\n\t314.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JG081C\tHPE Networking X240 10G SFP+ SFP+ 5m DAC Cable\t\n0\n\t346.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n\n\n\n Cables\n\n\nOM3 Fibre Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  AJ833A\tHPE LC to LC Multi-mode OM3 2-Fiber 0.5m 1-Pack Fiber Optic Cable\t\n0\n\t65.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ836A\tHPE LC to LC Multi-mode OM3 2-Fiber 5.0m 1-Pack Fiber Optic Cable\t\n0\n\t115.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ838A\tHPE LC to LC Multi-mode OM3 2-Fiber 30.0m 1-Pack Fiber Optic Cable\t\n0\n\t208.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ839A\tHPE LC to LC Multi-mode OM3 2-Fiber 50.0m 1-Pack Fiber Optic Cable\t\n0\n\t253.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ834A\tHPE LC to LC Multi-mode OM3 2-Fiber 1.0m 1-Pack Fiber Optic Cable\t\n0\n\t70.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ835A\tHPE LC to LC Multi-mode OM3 2-Fiber 2.0m 1-Pack Fiber Optic Cable\t\n0\n\t95.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ837A\tHPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable\t\n0\n\t162.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n\n\nOM4 Fibre Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  QK732A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 1m Cable\t\n0\n\t115.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  QK737A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 50m Cable\t\n0\n\t415.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  QK733A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 2m Cable\t\n0\n\t130.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n  QK734A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 5m Cable\t\n0\n\t147.00\tNA\t\n\t14\t05/06/2016\t11/30/2028\t12/31/2028\n  QK735A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 15m Cable\t\n0\n\t195.00\tNA\t\n\t8\t05/06/2016\t11/30/2028\t12/31/2028\n  QK736A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 30m Cable\t\n0\n\t239.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n\n\nCAT6A Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  861412-B21\tHPE Synergy Frame Link Module CAT6A 1.2m Cable\t\n0\n\t65.00\tNA\t8\t01/05/2017\t07/31/2027\t08/31/2027\n  861413-B21\tHPE Synergy Frame Link Module CAT6A 3m Cable\t\n0\n\t113.00\tNA\t8\t01/05/2017\t07/31/2027\t08/31/2027\n\n\n1Gb Transceivers for Management Ports Only (max 2)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  453151-B21\tHPE BladeSystem c-Class Virtual Connect 1G SFP SX Transceiver\t\n0\n\t427.00\tNA\t8\t05/06/2016\t07/31/2027\t08/30/2027\n  453154-B21\tHPE BladeSystem CClass Virtual Connect 1G SFP RJ45 Transceiver\t\n0\n\t426.00\tNA\t8\t05/06/2016\t07/31/2027\t08/30/2027\n\n\n Ad-Hoc\n\nImportant Note: Before using Ad-Hoc please make sure you have reviewed and are following the Ad-Hoc guidelines available here. Failure to follow the guidelines can lead to blocked orders.\nProducts added as Ad-Hoc will not get default support services. If you need Support services, add the product from the OCA catalog if it's available.\nOnly use Sub-item=Y when you want to integrate FIO products or products with #0D1 options into the base model\n+/-\tProduct #\tDescription\toption\tMultiply With Node\tSub-item\tPrice (USD) \tQuantity\tStart\tDiscontinued\tObsolete\n\t<new ad-hoc item>\t<search by description>\t\t\t\t\t\t\t\n\nCLIC Check\nLive chat\nSupport Services: no entry for this component in the observed service tree. Alternative service branches remain unexecuted.",
+  "fullText": "Home\nConfigure\n❯\nOCA Config 2\nWork-In-Progress\nConfig Status\nProcess Control\nView/Resolve issues\nUCID\nTempUCID\nSolution Type\nIcon Separation\nEDT\n27 - 34 days\nQuote ID\nNot quoted\nLock Type\nUnlocked\nQuotation Mode\nBuy\nIQ with aaS Compatible\nSolution List Price\n⇄\nUSD 466,059.00\nAdd Opportunity\nQuote\nSave\nExport\nAdd Product\nAuto Updates\nSearch Icon\nNew Delegation\nDesign Solution / Add Product\nPrice\nComplete Quote\nOCA Config 2\n>\nIcon #1 - OCA Config 2\n>\nSynergy 12000 Frame #1\n>\n4-port Frame Link Module #1\nSummary\nComponents\nMenu\nPower\nBOM\nCustomer Intent\nServices\nWhere Used\nCollapse All\nExpand All\nExpand Subsections\nUndo Selection\nRemove Defaults\nView HPE Recommended only\nHPE Synergy 4-port Frame Link Module [876852-B21]\nTransceivers\nCables\nAd-Hoc\n Transceivers\n\n\nSFP Transceivers (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  455886-B21\tHPE BladeSystem c-Class 10Gb SFP+ LR Transceiver\t\n0\n\t1,751.00\tNA\t\n\t3\t05/06/2016\t11/30/2030\t12/31/2030\n  813874-B21\tHPE 10GBase-T SFP+ Transceiver\t\n0\n\t1,173.00\tNA\t\n\t4\t05/06/2016\t07/31/2027\t08/30/2027\n  455883-B21\tHPE BladeSystem c-Class 10Gb SFP+ SR Transceiver\t\n0\n\t842.00\tNA\t\n\t8\t05/06/2016\t11/30/2030\t12/31/2030\n  JD092B\tHPE Networking X130 10G SFP+ LC SR Transceiver\t\n0\n\t840.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JD094B\tHPE Networking X130 10G SFP+ LC LR Transceiver\t\n0\n\t2,043.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JG234A\tHPE Networking X130 10G SFP+ LC ER 40km Transceiver\t\n0\n\t10,394.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n\n\n\nDAC Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  487655-B21\tHPE BladeSystem c-Class 10GbE SFP+ to SFP+ 3m Direct Attach Copper Cable\t\n0\n\t285.00\tNA\t\n\t3\t05/06/2016\t07/31/2027\t08/30/2027\n  537963-B21\tHPE BladeSystem c-Class 10GbE SFP+ to SFP+ 5m Direct Attach Copper Cable\t\n0\n\t327.00\tNA\t\n\t3\t05/06/2016\t07/31/2027\t08/30/2027\n  JC784C\tHPE Networking X240 10G SFP+ 7m DAC Cable\t\n0\n\t430.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JD097C\tHPE Networking X240 10G SFP+ SFP+ 3m DAC Cable\t\n0\n\t314.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n  JG081C\tHPE Networking X240 10G SFP+ SFP+ 5m DAC Cable\t\n0\n\t346.00\tNA\t\n\t13\t05/06/2016\t12/31/2050\t12/31/2099\n\n\n\n Cables\n\n\nOM3 Fibre Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  AJ833A\tHPE LC to LC Multi-mode OM3 2-Fiber 0.5m 1-Pack Fiber Optic Cable\t\n0\n\t65.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ836A\tHPE LC to LC Multi-mode OM3 2-Fiber 5.0m 1-Pack Fiber Optic Cable\t\n0\n\t115.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ837A\tHPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable\t\n0\n\t162.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ838A\tHPE LC to LC Multi-mode OM3 2-Fiber 30.0m 1-Pack Fiber Optic Cable\t\n0\n\t208.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ839A\tHPE LC to LC Multi-mode OM3 2-Fiber 50.0m 1-Pack Fiber Optic Cable\t\n0\n\t253.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ834A\tHPE LC to LC Multi-mode OM3 2-Fiber 1.0m 1-Pack Fiber Optic Cable\t\n0\n\t70.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n  AJ835A\tHPE LC to LC Multi-mode OM3 2-Fiber 2.0m 1-Pack Fiber Optic Cable\t\n0\n\t95.00\tNA\t\n\t14\t05/06/2016\t11/30/2028\t12/31/2028\n\n\nOM4 Fibre Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  QK732A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 1m Cable\t\n0\n\t115.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  QK737A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 50m Cable\t\n0\n\t415.00\tNA\t\n\t3\t05/06/2016\t11/30/2028\t12/31/2028\n  QK733A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 2m Cable\t\n0\n\t130.00\tNA\t\n\t14\t05/06/2016\t11/30/2028\t12/31/2028\n  QK734A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 5m Cable\t\n0\n\t147.00\tNA\t\n\t14\t05/06/2016\t11/30/2028\t12/31/2028\n  QK735A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 15m Cable\t\n0\n\t195.00\tNA\t\n\t14\t05/06/2016\t11/30/2028\t12/31/2028\n  QK736A\tHPE Premier Flex LC/LC Multi-mode OM4 2 Fiber 30m Cable\t\n0\n\t239.00\tNA\t\n\t4\t05/06/2016\t11/30/2028\t12/31/2028\n\n\nCAT6A Cables (max 4)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  861412-B21\tHPE Synergy Frame Link Module CAT6A 1.2m Cable\t\n0\n\t65.00\tNA\t8\t01/05/2017\t07/31/2027\t08/31/2027\n  861413-B21\tHPE Synergy Frame Link Module CAT6A 3m Cable\t\n0\n\t113.00\tNA\t8\t01/05/2017\t07/31/2027\t08/31/2027\n\n\n1Gb Transceivers for Management Ports Only (max 2)\n\n\n\nProduct #\tDescription\tQuantity\tPrice (USD)\tExtended Price (USD)\tHPE Recommended \tEst. Lead Time \tStart\tDiscontinued\tObsolete\n  453151-B21\tHPE BladeSystem c-Class Virtual Connect 1G SFP SX Transceiver\t\n0\n\t427.00\tNA\t\n\t8\t05/06/2016\t07/31/2027\t08/30/2027\n  453154-B21\tHPE BladeSystem CClass Virtual Connect 1G SFP RJ45 Transceiver\t\n0\n\t426.00\tNA\t\n\t8\t05/06/2016\t07/31/2027\t08/30/2027\n\n\n Ad-Hoc\n\nImportant Note: Before using Ad-Hoc please make sure you have reviewed and are following the Ad-Hoc guidelines available here. Failure to follow the guidelines can lead to blocked orders.\nProducts added as Ad-Hoc will not get default support services. If you need Support services, add the product from the OCA catalog if it's available.\nOnly use Sub-item=Y when you want to integrate FIO products or products with #0D1 options into the base model\n+/-\tProduct #\tDescription\toption\tMultiply With Node\tSub-item\tPrice (USD) \tQuantity\tStart\tDiscontinued\tObsolete\n\t<new ad-hoc item>\t<search by description>\t\t\t\t\t\t\t\n\nCLIC Check\nLive chat\nSupport Services: OWNER_ABSENT_IN_OBSERVED_SERVICE_TREE. Alternative service branches remain unexecuted.",
   "sections": [
     {
       "tagName": "H3",
@@ -214,7 +386,7 @@
           "1,173.00",
           "NA",
           "",
-          "3",
+          "4",
           "05/06/2016",
           "07/31/2027",
           "08/30/2027"
@@ -617,7 +789,7 @@
           "R6B12A",
           "HPE B-series 32Gb SFP28 Short Wave 1-pack Secure Transceiver",
           "0",
-          "2,691.00",
+          "2,960.00",
           "NA",
           "",
           "4",
@@ -629,7 +801,7 @@
           "R6B13A",
           "HPE B-series 32Gb SFP28 Long Wave 10km 1-pack Secure Transceiver",
           "0",
-          "8,838.00",
+          "9,722.00",
           "NA",
           "",
           "4",
@@ -824,6 +996,18 @@
           "12/31/2028"
         ],
         [
+          "AJ837A",
+          "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
+          "0",
+          "162.00",
+          "NA",
+          "",
+          "3",
+          "05/06/2016",
+          "11/30/2028",
+          "12/31/2028"
+        ],
+        [
           "AJ838A",
           "HPE LC to LC Multi-mode OM3 2-Fiber 30.0m 1-Pack Fiber Optic Cable",
           "0",
@@ -866,19 +1050,7 @@
           "95.00",
           "NA",
           "",
-          "4",
-          "05/06/2016",
-          "11/30/2028",
-          "12/31/2028"
-        ],
-        [
-          "AJ837A",
-          "HPE LC to LC Multi-mode OM3 2-Fiber 15.0m 1-Pack Fiber Optic Cable",
-          "0",
-          "162.00",
-          "NA",
-          "",
-          "4",
+          "14",
           "05/06/2016",
           "11/30/2028",
           "12/31/2028"
@@ -936,7 +1108,7 @@
           "130.00",
           "NA",
           "",
-          "4",
+          "14",
           "05/06/2016",
           "11/30/2028",
           "12/31/2028"
@@ -960,7 +1132,7 @@
           "195.00",
           "NA",
           "",
-          "8",
+          "14",
           "05/06/2016",
           "11/30/2028",
           "12/31/2028"
@@ -1047,6 +1219,7 @@
           "Quantity",
           "Price (USD)",
           "Extended Price (USD)",
+          "HPE Recommended",
           "Est. Lead Time",
           "Start",
           "Discontinued",
@@ -1058,6 +1231,7 @@
           "0",
           "427.00",
           "NA",
+          "",
           "8",
           "05/06/2016",
           "07/31/2027",
@@ -1069,6 +1243,7 @@
           "0",
           "426.00",
           "NA",
+          "",
           "8",
           "05/06/2016",
           "07/31/2027",
@@ -1090,7 +1265,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "R6B10A",
@@ -1103,7 +1285,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B21",
@@ -1116,7 +1305,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B22",
@@ -1129,7 +1325,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B23",
@@ -1142,7 +1345,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B24",
@@ -1155,7 +1365,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B25",
@@ -1168,7 +1385,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B26",
@@ -1181,7 +1405,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B27",
@@ -1194,7 +1425,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834972-B28",
@@ -1207,7 +1445,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834973-B21",
@@ -1220,7 +1465,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834973-B22",
@@ -1233,7 +1485,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834973-B23",
@@ -1246,7 +1505,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834973-B24",
@@ -1259,7 +1525,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "834973-B25",
@@ -1272,7 +1545,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "AJ716B",
@@ -1285,7 +1565,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "AJ717A",
@@ -1298,7 +1585,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "AP783A",
@@ -1311,7 +1605,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "AW538A",
@@ -1324,7 +1625,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "H6Z29A",
@@ -1337,7 +1645,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "JD093B",
@@ -1350,7 +1665,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "P9H29A",
@@ -1363,7 +1685,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "P9H32A",
@@ -1376,7 +1705,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "Q2R27A",
@@ -1389,7 +1725,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "Q2R31A",
@@ -1402,7 +1745,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "QK725A",
@@ -1415,7 +1765,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "R6B11A",
@@ -1428,7 +1785,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "R6B12A",
@@ -1441,7 +1805,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "R6B13A",
@@ -1454,7 +1825,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "R6B21A",
@@ -1467,7 +1845,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "JD095C",
@@ -1480,7 +1865,14 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     },
     {
       "sku": "JD096C",
@@ -1493,23 +1885,17 @@
       "operator": "requires_selection",
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: Max quantity of product limited by space available."
-    },
-    {
-      "sku": "861414-B21",
-      "badge": "OB",
-      "ruleContext": "OB",
-      "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
-      "hiddenAncestorClass": "item_tr extended",
-      "parentClass": "item_prod",
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "operator": "requires_selection",
-      "thresholdDegC": null,
-      "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: OB"
+      "evidence": "Gated/conditional: Max quantity of product limited by space available.",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "Max quantity of product limited by space available."
+      }
     }
   ],
-  "conditionalSkusCount": 33,
+  "conditionalSkusCount": 32,
   "conditionalDiscovery": "HIDDEN_DOM_AND_AMBIENT_ONLY_OTHER_MACROS_UNVERIFIED",
   "unavailableRules": [
     {
@@ -1579,7 +1965,14 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "R6B10A",
@@ -1595,7 +1988,14 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B21",
@@ -1611,7 +2011,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B22",
@@ -1627,7 +2034,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B23",
@@ -1643,7 +2057,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B24",
@@ -1659,7 +2080,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B25",
@@ -1675,7 +2103,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B26",
@@ -1691,7 +2126,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B27",
@@ -1707,7 +2149,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834972-B28",
@@ -1723,7 +2172,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834973-B21",
@@ -1739,7 +2195,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834973-B22",
@@ -1755,7 +2218,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834973-B23",
@@ -1771,7 +2241,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834973-B24",
@@ -1787,7 +2264,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "834973-B25",
@@ -1803,7 +2287,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "AJ716B",
@@ -1819,7 +2310,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "AJ717A",
@@ -1835,7 +2333,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "AP783A",
@@ -1851,7 +2356,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "AW538A",
@@ -1867,7 +2379,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "H6Z29A",
@@ -1883,7 +2402,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "JD093B",
@@ -1899,7 +2425,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "P9H29A",
@@ -1915,7 +2448,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "P9H32A",
@@ -1931,7 +2471,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "Q2R27A",
@@ -1947,7 +2494,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "Q2R31A",
@@ -1963,7 +2517,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "QK725A",
@@ -1979,7 +2540,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "R6B11A",
@@ -1995,14 +2563,21 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "R6B12A",
       "rawSku": "R6B12A",
       "isPrivateSku": false,
       "description": "HPE B-series 32Gb SFP28 Short Wave 1-pack Secure Transceiver",
-      "listPrice": 2691,
+      "listPrice": 2960,
       "startDate": "12/07/2020",
       "discontinuedDate": "02/28/2028",
       "section": "Transceivers",
@@ -2011,14 +2586,21 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "R6B13A",
       "rawSku": "R6B13A",
       "isPrivateSku": false,
       "description": "HPE B-series 32Gb SFP28 Long Wave 10km 1-pack Secure Transceiver",
-      "listPrice": 8838,
+      "listPrice": 9722,
       "startDate": "12/07/2020",
       "discontinuedDate": "02/28/2028",
       "section": "Transceivers",
@@ -2027,7 +2609,14 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "R6B21A",
@@ -2043,7 +2632,14 @@
       "supplyBadge": "OB",
       "supplyTitle": "Product is obsolete",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "JD095C",
@@ -2059,7 +2655,14 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     },
     {
       "sku": "JD096C",
@@ -2075,7 +2678,14 @@
       "supplyBadge": "",
       "supplyTitle": "",
       "isSelectable": false,
-      "status": "PORTAL_CONDITIONAL"
+      "status": "PORTAL_CONDITIONAL",
+      "scopeProvenance": {
+        "baseSku": "876852-B21",
+        "ownerProduct": "Synergy_4Port_Frame_Link_Module",
+        "ownerConfiguration": "4-port Frame Link Module #1",
+        "region": "US",
+        "selectorState": "default"
+      }
     }
   ],
   "unavailableSkusCount": 32,
@@ -2091,17 +2701,36 @@
     "query": "Synergy_4Port_Frame_Link_Module",
     "selectedSku": "876852-B21",
     "source": "Authenticated OCA owned component menu",
-    "capturedAt": "2026-11-12T03:17:50.161Z",
+    "capturedAt": "2026-12-04T05:24:30.998Z",
     "ownerConfiguration": "4-port Frame Link Module #1",
     "parentConfiguration": "Synergy 12000 Frame #1",
+    "scopePath": [
+      {
+        "productId": "Synergy_12000_Frame",
+        "baseSku": "P51174-B21",
+        "ownerConfiguration": "Synergy 12000 Frame #1"
+      },
+      {
+        "productId": "Synergy_4Port_Frame_Link_Module",
+        "baseSku": "876852-B21",
+        "ownerConfiguration": "4-port Frame Link Module #1"
+      }
+    ],
+    "parentBaseSku": "P51174-B21",
     "candidates": [
       {
         "sku": "876852-B21",
         "text": "HPE Synergy 4-port Frame Link Module [876852-B21]",
-        "visited": true
+        "visited": true,
+        "listPriceUsd": 2210,
+        "priceVerified": true,
+        "priceSource": "OCA_BOM_TAB",
+        "leadTime": "3 days",
+        "leadTimeDays": 3,
+        "startDate": "09/03/2019",
+        "discontinuedDate": "09/30/2032"
       }
     ],
-    "excludedCandidates": [],
-    "parentBaseSku": "P51174-B21"
+    "excludedCandidates": []
   }
 }

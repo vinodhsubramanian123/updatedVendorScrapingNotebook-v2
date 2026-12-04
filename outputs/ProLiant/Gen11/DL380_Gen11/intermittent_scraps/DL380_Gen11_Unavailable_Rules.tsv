@@ -20,7 +20,7 @@ RULE_18	CONDITIONAL_VISIBILITY	Storage Devices	This Drive cage can be selected w
 RULE_19	CONDITIONAL_VISIBILITY	Storage Devices	Private Product is not valid for current customer account	4	P47028-B21, P47032-B21, P74218-B21, P74221-B21
 RULE_20	CONDITIONAL_VISIBILITY	Storage Devices	Private Product is not valid for current customer account	2	P40432-B21, P53560-B21
 RULE_21	CONDITIONAL_VISIBILITY	Storage Devices	Private Product is not valid for current customer account	2	P72156-B21, P77079-B21
-RULE_22	CONDITIONAL_VISIBILITY	Storage Devices	Private Product is not valid for current customer account	6	P71146-B21, P71301-B21, P81553-B21, 30 P83497-B21, 30 P83500-B21, 30 P83503-B21
+RULE_22	CONDITIONAL_VISIBILITY	Storage Devices	Private Product is not valid for current customer account	6	P71146-B21, P71301-B21, P81553-B21, P83497-B21, P83500-B21, P83503-B21
 RULE_23	CONDITIONAL_VISIBILITY	Storage Devices	BTO products are not allowed in CTO Base Model.	1	701498-B21
 RULE_24	CONDITIONAL_VISIBILITY	Storage Devices	This Cable is supported with 8LFF CTO Server Only.	1	P52150-B21
 RULE_25	CONDITIONAL_VISIBILITY	Riser Cards	If this Primary Riser is selected then default Primary riser is replaced with this Riser. The “PCIe Card Capacity Limits” must account for this limitation...	2	P48803-B21, P48805-B21
@@ -29,7 +29,7 @@ RULE_27	CONDITIONAL_VISIBILITY	Riser Cards	Only get enabled with Tertiary Riser 
 RULE_28	CONDITIONAL_VISIBILITY	Riser Cards	Private Product is not valid for current customer account	1	P69136-B21
 RULE_29	CONDITIONAL_VISIBILITY	Networking	Private Product is not valid for current customer account	5	P31618-B21, P65078-B21, P75398-B21, P80855-B21, P97487-B21
 RULE_30	CONDITIONAL_VISIBILITY	Networking	Private Product is not valid for current customer account	1	P72536-B21
-RULE_31	CONDITIONAL_VISIBILITY	Networking	BTO products are not allowed in CTO Base Model.	6	AJ833A, AJ836A, AJ838A, AJ839A, AJ834A, AJ837A
+RULE_31	CONDITIONAL_VISIBILITY	Networking	BTO products are not allowed in CTO Base Model.	6	AJ833A, AJ836A, AJ837A, AJ838A, AJ839A, AJ834A
 RULE_32	CONDITIONAL_VISIBILITY	Networking	If OCP2 x16 Enable Kit is selected then CPU2 / OCP2 x8 Enable Kit OR CPU1 / OCP2 x8 Enable Kit cannot be selected and Vice-versa.	1	P48828-B21
 RULE_33	CONDITIONAL_VISIBILITY	OS Boot Device	HPE DL380 Gen11 NS204i-u FIO Kit can be selected only if HPE NS204i-u Boot Dev is selected.	1	P54542-B21
 RULE_34	CONDITIONAL_VISIBILITY	OS Boot Device	Private Product is not valid for current customer account	2	P61852-B21, P73722-B21

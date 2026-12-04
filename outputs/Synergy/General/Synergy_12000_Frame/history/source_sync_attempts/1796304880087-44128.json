@@ -1,0 +1,20 @@
+{
+  "product": "Synergy_12000_Frame",
+  "notebookId": "5b9ddeda-0d03-44ee-80c8-766f494ea34c",
+  "replacementSourceId": "7fdae1c2-9b5e-4db6-b20a-9e1ac3418bf4",
+  "verifiedAt": "2026-12-03T13:34:40.088Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "e01f0faeb3a06db3d7de1f1f37450c76b8f3445c84142c6002f95a7e45fa4e76",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "4966ee18-871b-4d2e-9ded-48f77ce16490",
+    "36b034f3-ff62-475f-ade0-a294071a4f8e"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "4966ee18-871b-4d2e-9ded-48f77ce16490",
+    "36b034f3-ff62-475f-ade0-a294071a4f8e"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-21T05:35:16.165Z",
+  "verifiedAt": "2026-12-03T13:37:19.220Z",
   "productId": "Synergy_12000_Frame",
   "family": "Synergy",
   "generation": "General",
   "preflight": {
-    "recordedAt": "2026-11-12T11:01:29.433Z",
+    "recordedAt": "2026-12-03T13:32:54.837Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -20,11 +20,14 @@
     },
     "notebookLm": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_HEALTHY"
     },
     "googleWorkspace": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_SCOPES",
+      "account": "authenticated",
+      "hasSheetsScope": true,
+      "hasDriveScope": true
     },
     "vendorPolicy": {
       "vendor": "HPE",
@@ -36,28 +39,33 @@
   },
   "postflight": {
     "pass": true,
-    "status": "PASS",
+    "status": "VERIFIED",
+    "qualityAuditPassed": true,
     "diffSummaryError": null,
-    "hwSkuCount": 228,
-    "serviceSkuCount": 216,
-    "totalSkuCount": 444,
-    "conditionalSkusCount": 295,
+    "hwSkuCount": 256,
+    "serviceSkuCount": 64,
+    "totalSkuCount": 320,
+    "conditionalSkusCount": 81,
     "unavailableRulesCount": 17,
     "diffSummaryPresent": true,
     "diffCounts": {
       "ADDED": 0,
-      "MODIFIED": 1,
+      "MODIFIED": 25,
+      "PRICE_CHANGED": 0,
+      "ATTRIBUTE_CHANGED": 25,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 0,
+      "REINSTATED": 0,
       "REMOVED": 0,
       "DISCONTINUED": 0,
-      "UNCHANGED": 228
+      "UNCHANGED": 296
     },
     "cloudSyncState": "CLOUD_VERIFIED",
-    "verifiedSourceId": "36b034f3-ff62-475f-ade0-a294071a4f8e",
-    "cloudVerifiedAt": "2026-11-25T08:17:44.600Z",
-    "readbackVerified": true,
-    "canaryVerified": true,
     "notebookId": "5b9ddeda-0d03-44ee-80c8-766f494ea34c",
-    "verifiedSourceName": "Synergy_12000_Frame_OCA_Catalog_2026-11-12",
-    "payloadSha256": "d89fd12cdcaa5cb1132f6dc2294451e03892be74d1821c2f06714b0abab93ec2"
+    "verifiedSourceId": "7fdae1c2-9b5e-4db6-b20a-9e1ac3418bf4",
+    "verifiedSourceName": "Synergy_12000_Frame_OCA_Catalog_2026-12-03",
+    "payloadSha256": "cd102cd2881a6d2349444fd6d785974001b72f46e738a8c84843f2795c73de01",
+    "cloudVerifiedAt": "2026-12-03T13:37:19.220Z",
+    "readbackVerified": true,
+    "canaryVerified": true
   }
 }

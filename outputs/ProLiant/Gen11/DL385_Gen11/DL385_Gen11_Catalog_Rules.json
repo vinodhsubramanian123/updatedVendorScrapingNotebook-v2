@@ -6,40 +6,40 @@
     "generation": "Gen11",
     "pillar": "SERVER",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-22",
-    "scrapeTimestamp": "2026-11-22T08:27:23.643Z",
-    "builtAt": "2026-11-22T08:27:27.768Z",
-    "totalSubcategories": 74,
-    "totalUniqueSKUs": 794,
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T07:42:54.678Z",
+    "builtAt": "2026-12-04T07:43:00.322Z",
+    "totalSubcategories": 73,
+    "totalUniqueSKUs": 835,
     "totalTables": 106,
     "diffSummary": {
-      "added": 45,
-      "removed": 0,
+      "added": 41,
+      "removed": 1,
       "categoryMigrated": 0,
-      "priceChanged": 0,
-      "attributeChanged": 19,
-      "priceAndAttributeChanged": 16,
-      "unchanged": 714,
-      "reinstated": 0,
-      "discontinuedTotal": 5
+      "priceChanged": 4,
+      "attributeChanged": 96,
+      "priceAndAttributeChanged": 41,
+      "unchanged": 652,
+      "reinstated": 5,
+      "discontinuedTotal": 1
     },
-    "historySnapshot": "catalog_2026-11-22.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-22",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 5,
-          "totalPrice": 14203,
-          "minPrice": 2450,
+          "totalPrice": 22015,
+          "minPrice": 4403,
           "maxPrice": 4403,
           "subcategories": {
             "Variants": {
               "totalSKUs": 5,
-              "totalPrice": 14203,
-              "avgPrice": 2840.6
+              "totalPrice": 22015,
+              "avgPrice": 4403
             }
           },
-          "avgPrice": 2840.6
+          "avgPrice": 4403
         },
         "Accessories & Infrastructure": {
           "totalSKUs": 31,
@@ -96,15 +96,15 @@
           "avgPrice": 182.6451612903226
         },
         "Processor": {
-          "totalSKUs": 43,
-          "totalPrice": 568075,
+          "totalSKUs": 48,
+          "totalPrice": 651936,
           "minPrice": 1633,
-          "maxPrice": 29908,
+          "maxPrice": 31495,
           "subcategories": {
             "Processors": {
-              "totalSKUs": 35,
-              "totalPrice": 503876,
-              "avgPrice": 14396.457142857143
+              "totalSKUs": 40,
+              "totalPrice": 587737,
+              "avgPrice": 14693.425
             },
             "Processor Options": {
               "totalSKUs": 8,
@@ -112,7 +112,7 @@
               "avgPrice": 8024.875
             }
           },
-          "avgPrice": 13211.046511627907
+          "avgPrice": 13582
         },
         "Cooling / Thermal": {
           "totalSKUs": 10,
@@ -202,15 +202,10 @@
               "totalPrice": 74,
               "avgPrice": 74
             },
-            "Tertiary PCIe Risers": {
-              "totalSKUs": 6,
-              "totalPrice": 50763,
-              "avgPrice": 8460.5
-            },
             "Solid State Drives (NVMe/SAS/SATA)": {
-              "totalSKUs": 1,
-              "totalPrice": 83,
-              "avgPrice": 83
+              "totalSKUs": 7,
+              "totalPrice": 50846,
+              "avgPrice": 7263.714285714285
             },
             "-48VDC Power Supplies & Cable Kits": {
               "totalSKUs": 1,
@@ -231,10 +226,10 @@
           "avgPrice": 1722.030303030303
         },
         "Drive Enclosures / Drives": {
-          "totalSKUs": 66,
-          "totalPrice": 982520,
+          "totalSKUs": 101,
+          "totalPrice": 2883629,
           "minPrice": 1,
-          "maxPrice": 83798,
+          "maxPrice": 191675,
           "subcategories": {
             "NVMe Enablement Setting": {
               "totalSKUs": 4,
@@ -262,26 +257,26 @@
               "avgPrice": 182.66666666666666
             },
             "SSD - Read Intensive (Drive Cage Selector)": {
-              "totalSKUs": 10,
-              "totalPrice": 188352,
-              "avgPrice": 18835.2
+              "totalSKUs": 16,
+              "totalPrice": 550291,
+              "avgPrice": 34393.1875
             },
             "SSD - Mixed Use (Drive Cage Selector)": {
-              "totalSKUs": 10,
-              "totalPrice": 169230,
-              "avgPrice": 16923
+              "totalSKUs": 12,
+              "totalPrice": 207677,
+              "avgPrice": 17306.416666666668
             },
             "Hot Plug SFF Drives (2SFF Stacking Backplane)": {
-              "totalSKUs": 25,
-              "totalPrice": 617331,
-              "avgPrice": 24693.24
+              "totalSKUs": 52,
+              "totalPrice": 2118054,
+              "avgPrice": 40731.807692307695
             }
           },
-          "avgPrice": 14886.666666666666
+          "avgPrice": 28550.78217821782
         },
         "Software & Licenses": {
           "totalSKUs": 423,
-          "totalPrice": 11396413,
+          "totalPrice": 11404211,
           "minPrice": 1,
           "maxPrice": 978579,
           "subcategories": {
@@ -322,18 +317,18 @@
             },
             "MS Windows Server Additional License": {
               "totalSKUs": 17,
-              "totalPrice": 225911,
-              "avgPrice": 13288.882352941177
+              "totalPrice": 225972,
+              "avgPrice": 13292.470588235294
             },
             "MS Windows Server CALs": {
               "totalSKUs": 27,
-              "totalPrice": 341336,
-              "avgPrice": 12642.074074074075
+              "totalPrice": 340764,
+              "avgPrice": 12620.888888888889
             },
             "MS Windows Server Not Preinstalled": {
               "totalSKUs": 7,
-              "totalPrice": 213236,
-              "avgPrice": 30462.285714285714
+              "totalPrice": 213395,
+              "avgPrice": 30485
             },
             "MS Windows Server Preinstalled": {
               "totalSKUs": 1,
@@ -342,18 +337,18 @@
             },
             "Red Hat Operating Systems": {
               "totalSKUs": 36,
-              "totalPrice": 203209,
-              "avgPrice": 5644.694444444444
+              "totalPrice": 204654,
+              "avgPrice": 5684.833333333333
             },
             "Red Hat SAP Operating System": {
               "totalSKUs": 16,
-              "totalPrice": 233041,
-              "avgPrice": 14565.0625
+              "totalPrice": 235682,
+              "avgPrice": 14730.125
             },
             "Red Hat-Virtualization": {
               "totalSKUs": 8,
-              "totalPrice": 57411,
-              "avgPrice": 7176.375
+              "totalPrice": 58389,
+              "avgPrice": 7298.625
             },
             "SUSE Add-ons": {
               "totalSKUs": 1,
@@ -362,8 +357,8 @@
             },
             "SUSE Operating Systems": {
               "totalSKUs": 27,
-              "totalPrice": 273139,
-              "avgPrice": 10116.25925925926
+              "totalPrice": 274085,
+              "avgPrice": 10151.296296296296
             },
             "SUSE SAP Operating Systems": {
               "totalSKUs": 2,
@@ -382,13 +377,13 @@
             },
             "Integrated Lights Out Software": {
               "totalSKUs": 36,
-              "totalPrice": 204040,
-              "avgPrice": 5667.777777777777
+              "totalPrice": 204080,
+              "avgPrice": 5668.888888888889
             },
             "Linux Value Added Software": {
               "totalSKUs": 18,
-              "totalPrice": 38228,
-              "avgPrice": 2123.777777777778
+              "totalPrice": 38449,
+              "avgPrice": 2136.0555555555557
             },
             "HPC Software Products": {
               "totalSKUs": 31,
@@ -402,11 +397,11 @@
             },
             "Partner Software - Operating System 8pks": {
               "totalSKUs": 10,
-              "totalPrice": 40852,
-              "avgPrice": 4085.2
+              "totalPrice": 42731,
+              "avgPrice": 4273.1
             }
           },
-          "avgPrice": 26941.874704491725
+          "avgPrice": 26960.309692671395
         },
         "Storage Controllers": {
           "totalSKUs": 33,
@@ -471,8 +466,8 @@
           "avgPrice": 570.1428571428571
         },
         "Networking": {
-          "totalSKUs": 72,
-          "totalPrice": 284223,
+          "totalSKUs": 73,
+          "totalPrice": 288222,
           "minPrice": 72,
           "maxPrice": 15334,
           "subcategories": {
@@ -487,9 +482,9 @@
               "avgPrice": 6657.5
             },
             "Ethernet PCIe": {
-              "totalSKUs": 16,
-              "totalPrice": 48806,
-              "avgPrice": 3050.375
+              "totalSKUs": 17,
+              "totalPrice": 52805,
+              "avgPrice": 3106.176470588235
             },
             "GPU Accelerators": {
               "totalSKUs": 1,
@@ -522,7 +517,7 @@
               "avgPrice": 72
             }
           },
-          "avgPrice": 3947.5416666666665
+          "avgPrice": 3948.246575342466
         },
         "Power Supplies": {
           "totalSKUs": 5,
@@ -559,9 +554,9 @@
         }
       }
     },
-    "snapshotFingerprint": "f385358d2c009d880071e9766616e10f72a008e811aa5dd09c3513eec81289f0",
+    "snapshotFingerprint": "6adc5cac1e706856352efa9a5c879725d043fe82554d13db24eba7f798d644c8",
     "chassisVariantCount": 5,
-    "rulesGeneratedAt": "2026-11-22T08:27:30.786Z"
+    "rulesGeneratedAt": "2026-12-04T07:43:02.913Z"
   },
   "chassisVariants": [
     {
@@ -577,15 +572,15 @@
       "discontinuedDate": "06/30/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-11-22: $4403.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"11/10/2022\"; Discontinued Date: \"(None)\" -> \"06/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-11-22: $4403.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"11/10/2022\"; Discontinued Date: \"(None)\" -> \"06/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"] → 2026-12-04: $4403.00 [Δ Attr: Lead Time: \"14 days\" -> \"9 days\"; Lead Time Days: \"14\" -> \"9\"]"
     },
     {
       "sku": "P57844-B21",
       "description": "HPE ProLiant DL385 Gen11 48SFF Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -593,15 +588,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     {
       "sku": "P53925-B21",
       "description": "HPE ProLiant DL385 Gen11 8LFF Configure-to-order Server",
       "formFactor": "Large Form Factor (8-Bay LFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -609,15 +604,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     {
       "sku": "P53929-B21",
       "description": "HPE ProLiant DL385 Gen11 12EDSFF Configure-to-order Server",
       "formFactor": "eDesign SFF (16-Bay EDSFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -625,15 +620,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     {
       "sku": "P54198-B21",
       "description": "HPE ProLiant DL385 Gen11 GPU Configure-to-order Server",
       "formFactor": "Unknown",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -641,8 +636,8 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     }
   ],
   "chassisVariantMatrix": {
@@ -659,15 +654,15 @@
       "discontinuedDate": "06/30/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-11-22: $4403.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"11/10/2022\"; Discontinued Date: \"(None)\" -> \"06/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
+      "diffStatus": "ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-11-22: $4403.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"11/10/2022\"; Discontinued Date: \"(None)\" -> \"06/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"] → 2026-12-04: $4403.00 [Δ Attr: Lead Time: \"14 days\" -> \"9 days\"; Lead Time Days: \"14\" -> \"9\"]"
     },
     "P57844-B21": {
       "sku": "P57844-B21",
       "description": "HPE ProLiant DL385 Gen11 48SFF Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -675,15 +670,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     "P53925-B21": {
       "sku": "P53925-B21",
       "description": "HPE ProLiant DL385 Gen11 8LFF Configure-to-order Server",
       "formFactor": "Large Form Factor (8-Bay LFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -691,15 +686,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     "P53929-B21": {
       "sku": "P53929-B21",
       "description": "HPE ProLiant DL385 Gen11 12EDSFF Configure-to-order Server",
       "formFactor": "eDesign SFF (16-Bay EDSFF)",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -707,15 +702,15 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     },
     "P54198-B21": {
       "sku": "P54198-B21",
       "description": "HPE ProLiant DL385 Gen11 GPU Configure-to-order Server",
       "formFactor": "Unknown",
-      "listPrice": 2450,
-      "listPriceFormatted": "$2450.00",
+      "listPrice": 4403,
+      "listPriceFormatted": "$4403.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
@@ -723,8 +718,8 @@
       "discontinuedDate": "",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-10-21: $2450.00"
+      "diffStatus": "PRICE_CHANGED",
+      "priceHistoryTrail": "2026-10-21: $2450.00 → 2026-12-04: $4403.00 (▲)"
     }
   },
   "smartChassisCombinations": [],
@@ -737,9 +732,9 @@
       "total": 86533
     },
     "deliveryAndSupport": {
-      "iconId": "I158545732-01",
+      "iconId": "I158876619-01",
       "edt": "24 - 30 days",
-      "configName": "OCA Config 2Icon ID: I158545732-01EDT: 24 - 30 days",
+      "configName": "OCA Config 2Icon ID: I158876619-01EDT: 24 - 30 days",
       "attachedServices": [
         {
           "deviceTarget": "DL385 Gen11  #1P53921-B21CTO",
@@ -3103,6 +3098,114 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P40508-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40508-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P49029-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P49029-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78808-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78808-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78810-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78810-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P83347-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P83347-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P83350-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P83350-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P40504-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -3274,6 +3377,42 @@
       "selectorTriggerSku": "P55087-B21",
       "portalVerificationRequired": true,
       "rule": "P78804-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Mixed Use (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P40560-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P40560-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "SSD - Mixed Use (Drive Cage Selector)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P83344-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P83344-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "SSD - Mixed Use (Drive Cage Selector)",
       "constraint": "",
@@ -3553,6 +3692,330 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "P84242-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84242-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91243-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91243-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91247-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91247-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91249-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91249-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61035-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61019-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61019-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61027-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61027-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85668-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85668-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85670-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85670-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85672-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85672-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85674-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85674-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85676-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P88533-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P88533-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91245-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91245-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92315-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92315-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92317-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92317-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92319-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92319-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92321-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92321-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "P50227-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -3679,24 +4142,6 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
-        "P50230-B21"
-      ],
-      "conditionType": "SELECTOR_STATE_CONDITIONAL",
-      "conditionKey": "backplaneSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "selectorTriggerSku": "P55087-B21",
-      "portalVerificationRequired": true,
-      "rule": "P50230-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
-      "parentCategory": "Drive Enclosures / Drives",
-      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
         "P61043-B21"
       ],
       "conditionType": "SELECTOR_STATE_CONDITIONAL",
@@ -3724,6 +4169,168 @@
       "selectorTriggerSku": "P55087-B21",
       "portalVerificationRequired": true,
       "rule": "P61051-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61059-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61059-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85662-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85662-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85664-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85664-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85666-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85666-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91237-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91237-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91239-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91239-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92309-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92309-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92311-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92311-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92313-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P55087-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92313-B21 conditional visibility: portal selector activation required (Revealed when P55087-B21 (HPE ProLiant DL385 Gen11 8SFF Tri-Mode U.3 x4 Mid Tray Backplane Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
       "parentCategory": "Drive Enclosures / Drives",
       "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
       "constraint": "",
@@ -4681,13 +5288,6 @@
       "constraint": "max 1",
       "maxQty": 1,
       "rule": "Selection constraint for Optical Drive Accessories: max 1"
-    },
-    {
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Tertiary PCIe Risers",
-      "constraint": "max 2",
-      "maxQty": 2,
-      "rule": "Selection constraint for Tertiary PCIe Risers: max 2"
     },
     {
       "parentCategory": "Cables & Enablement Kits",

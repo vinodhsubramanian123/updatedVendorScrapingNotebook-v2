@@ -1,0 +1,18 @@
+{
+  "product": "DL385_Gen11",
+  "notebookId": "52364fcf-acc3-442f-b4ff-f911053d45d2",
+  "replacementSourceId": "d1a74001-b49a-40a6-8739-4d81846ec9d5",
+  "verifiedAt": "2026-12-04T07:45:07.078Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "354eb3c70bfcf683d1f3d88f37fb1a962a0d3e47a6d99db6cb55cb44720293e6",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "b586884d-0afe-46f3-96f7-54e8a9465b83"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "b586884d-0afe-46f3-96f7-54e8a9465b83"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

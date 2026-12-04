@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "product": "Synergy_12000_Frame",
   "vendor": "HPE",
-  "capturedAt": "2026-11-12T11:02:23.642Z",
-  "auditedAt": "2026-11-12T11:02:47.252Z",
+  "capturedAt": "2026-12-03T13:33:12.171Z",
+  "auditedAt": "2026-12-03T13:33:19.713Z",
   "incompleteLegacyBaselinePreserved": false,
   "mode": "REFRESH",
   "status": "LOCAL_PROMOTED",
@@ -57,21 +57,15 @@
       "valid": true,
       "reason": "",
       "profileProduct": "Synergy_12000_Frame",
-      "scope": "PROFILE_MINIMUM_CAPTURE"
-    },
-    "columnCoverage": {
-      "verified": true,
-      "present": {
-        "sku": true,
-        "description": true,
-        "price": true,
-        "leadTime": true,
-        "lifecycleDates": false
+      "archivedStub": false,
+      "scope": "PROFILE_STAGING_HARDENED",
+      "stagingFloorMetrics": {
+        "actualDrives": 7,
+        "actualGpuCards": 0,
+        "zeroPriceBaseVariants": 0,
+        "ageDays": 0
       },
-      "missing": [
-        "lifecycleDates"
-      ],
-      "derivedFromRaw": true
+      "stagingFloorAdvisories": []
     },
     "qualityGate": {
       "passed": true,
@@ -97,43 +91,43 @@
       "replaySuiteVersion": "1.1.0",
       "replaySuiteSha256": "b8b507b9fde1f7013524a6700cad414341341f9316cde9ecbbce5a8e860256c5",
       "replayInputHashes": {
-        "Catalog.json": "433d90b963bff368b137b06a329be2bf4ea498465384b5f1417584e440befbb5",
-        "Services.json": "1163bcdf0700801b0cee40cb4728d72c939da0868e49fba128349d7fe02f2316",
-        "Catalog_Rules.json": "294f2446f2aaaed2e606b793763a504f4028620831308d185052d169ddc454d9",
-        "OCA_Catalog.xlsx": "a44258da277e6306f141a4dfbbfd07f81bd8a5c8383a77ec864d081546092424",
-        "conditional_skus.json": "46adc5a8a167d2c62aaf587437ab7b5912335736e10f602d41941282b5e7f538"
+        "Catalog.json": "cba10f522e91048b5d5b3511e428aa4f577242413930f5f6c78d2c9d7e693ec5",
+        "Services.json": "8b021ec6e26d83c1eb68829d689685e9c6fc20a50fbf3cb5f90fdeb8b15c220a",
+        "Catalog_Rules.json": "9f53536b96df3b9d1bf522876aa2eaf7f95b700448a12038e5ec35186a2a22e0",
+        "OCA_Catalog.xlsx": "7266243196faa058baacdcf674dfe33247d5beb89ea4f6f09ab6a8fce23e66e8",
+        "conditional_skus.json": "0f4a6dacb94a06ea0240a67db79357625a57e5ae2291d625b77e26f7f9728526"
       }
     }
   },
   "counts": {
-    "hardware": 257,
-    "services": 190,
-    "rules": 147,
+    "hardware": 256,
+    "services": 64,
+    "rules": 144,
     "categories": 11,
-    "retainedHardware": 257,
+    "retainedHardware": 256,
     "hardwareTombstones": 0
   },
   "previousCounts": {
-    "hardware": 229,
-    "services": 215,
-    "rules": 381,
-    "categories": 12
+    "hardware": 257,
+    "services": 190,
+    "rules": 147,
+    "categories": 11
   },
   "hashes": {
-    "Catalog.json": "433d90b963bff368b137b06a329be2bf4ea498465384b5f1417584e440befbb5",
-    "Services.json": "1163bcdf0700801b0cee40cb4728d72c939da0868e49fba128349d7fe02f2316",
-    "Catalog_Rules.json": "294f2446f2aaaed2e606b793763a504f4028620831308d185052d169ddc454d9",
-    "OCA_Catalog.xlsx": "a44258da277e6306f141a4dfbbfd07f81bd8a5c8383a77ec864d081546092424"
+    "Catalog.json": "cba10f522e91048b5d5b3511e428aa4f577242413930f5f6c78d2c9d7e693ec5",
+    "Services.json": "8b021ec6e26d83c1eb68829d689685e9c6fc20a50fbf3cb5f90fdeb8b15c220a",
+    "Catalog_Rules.json": "9f53536b96df3b9d1bf522876aa2eaf7f95b700448a12038e5ec35186a2a22e0",
+    "OCA_Catalog.xlsx": "7266243196faa058baacdcf674dfe33247d5beb89ea4f6f09ab6a8fce23e66e8"
   },
-  "rawSha256": "e6aeba7ebc8d261538b31a0607bcfe658a796979acc18d87b5b2698484fb07d3",
+  "rawSha256": "c861644e90151ea14dffa4039072eca558a737f73ec622a88b5f7884177325fc",
   "sheets": [
     {
       "name": "Category Summary",
-      "rows": 49
+      "rows": 48
     },
     {
       "name": "All SKUs",
-      "rows": 230
+      "rows": 258
     },
     {
       "name": "Chassis Variants",
@@ -145,35 +139,27 @@
     },
     {
       "name": "Rules & Constraints",
-      "rows": 351
+      "rows": 133
     },
     {
       "name": "Unavailable Rules & Gates",
       "rows": 18
     },
     {
-      "name": "Hardware Accessories",
-      "rows": 11
-    },
-    {
       "name": "Software & Licenses",
-      "rows": 117
-    },
-    {
-      "name": "Support Services",
-      "rows": 114
+      "rows": 102
     },
     {
       "name": "Catalog Diffs",
-      "rows": 3
+      "rows": 26
     },
     {
       "name": "Price History Timeline",
-      "rows": 446
+      "rows": 322
     },
     {
       "name": "Networking",
-      "rows": 20
+      "rows": 42
     },
     {
       "name": "Power Supplies",
@@ -189,70 +175,605 @@
     },
     {
       "name": "Accessories & Infrastructure",
-      "rows": 34
+      "rows": 32
     },
     {
       "name": "Drive Enclosures  Drives",
-      "rows": 14
+      "rows": 3
     },
     {
       "name": "Management Hardware",
       "rows": 7
     },
     {
-      "name": "Interconnects",
-      "rows": 22
-    },
-    {
       "name": "Cables & Enablement Kits",
       "rows": 82
+    },
+    {
+      "name": "Tape Drives",
+      "rows": 6
     },
     {
       "name": "Cooling  Thermal",
       "rows": 2
     },
     {
+      "name": "Discontinued SKUs",
+      "rows": 30
+    },
+    {
       "name": "Supply Chain & Lead Times",
-      "rows": 446
+      "rows": 322
     },
     {
       "name": "Metadata",
-      "rows": 22
+      "rows": 23
     }
   ],
   "deltas": {
     "hardware": {
       "added": [],
       "removed": [
-        "H36XCA1#006"
+        "Q2E57A"
+      ],
+      "modified": [
+        {
+          "sku": "P51174-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "6130.00",
+          "currentPrice": "6130.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Start Date: \"(None)\" → \"03/06/2023\" | Discontinued Date: \"(None)\" → \"09/30/2032\" | Lead Time: \"(None)\" → \"14 days\" | Lead Time Source: \"Not published by OCA\" → \"OCA candidate estimate\" | Lead Time Days: \"(None)\" → \"14\" | Speed Tier: \"Unpublished\" → \"OCA Estimate\""
+        },
+        {
+          "sku": "835386-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "4411.00",
+          "currentPrice": "4411.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lifecycle Status: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lifecycle Badge: \"DS\" → \"OB\" | Availability: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lead Time: \"4\" → \"Unpublished\" | Lead Time Source: \"OCA row attribute\" → \"Unpublished\" | Lead Time Days: \"4\" → \"(None)\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Unpublished\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "872957-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "10400.00",
+          "currentPrice": "10400.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lifecycle Status: \"Active\" → \"EOL Warning (90-Day)\" | Lifecycle Badge: \"(None)\" → \"90\" | Availability: \"Available\" → \"EOL Warning (90-Day)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "P54624-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "10400.00",
+          "currentPrice": "10400.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lifecycle Status: \"Active\" → \"EOL Warning (90-Day)\" | Lifecycle Badge: \"(None)\" → \"90\" | Availability: \"Not published by OCA\" → \"EOL Warning (90-Day)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "755985-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "2099.00",
+          "currentPrice": "2099.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lifecycle Status: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lifecycle Badge: \"DS\" → \"OB\" | Availability: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lead Time: \"4\" → \"Unpublished\" | Lead Time Source: \"OCA row attribute\" → \"Unpublished\" | Lead Time Days: \"4\" → \"(None)\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Unpublished\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "489184-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "N/A",
+          "currentPrice": "",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Description: \"HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem                       Product is obsolete: 489184-B21 ($c)\" → \"HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem\" | Rule/Note: \"Product is obsolete | 489184-B21 conditional visibility: portal selector activation required (Product is obsolete); PORTAL_CONDITIONAL\" → \"Product is obsolete: 489184-B21 ($c)\""
+        },
+        {
+          "sku": "845416-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "916.00",
+          "currentPrice": "916.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Discontinued Date: \"08/31/2027\" → \"08/31/2028\""
+        },
+        {
+          "sku": "845424-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "4302.00",
+          "currentPrice": "4302.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "P51175-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "300.00",
+          "currentPrice": "300.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"11\" | Lead Time Days: \"4\" → \"11\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "P44712-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "1588.00",
+          "currentPrice": "1588.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "P44074-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "295.00",
+          "currentPrice": "295.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"11\" | Lead Time Days: \"4\" → \"11\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "A0N33A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "78.00",
+          "currentPrice": "78.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"14\" → \"8\" | Lead Time Days: \"14\" → \"8\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF556A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"3\" → \"8\" | Lead Time Days: \"3\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF558A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "65.00",
+          "currentPrice": "65.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF560A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF561A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF562A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "194.00",
+          "currentPrice": "194.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF564A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF565A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF566A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"14\" → \"21\" | Lead Time Days: \"14\" → \"21\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF567A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "65.00",
+          "currentPrice": "65.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF568A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "71.00",
+          "currentPrice": "71.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"3\" → \"21\" | Lead Time Days: \"3\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF569A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "65.00",
+          "currentPrice": "65.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AF570A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "55.00",
+          "currentPrice": "55.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "P9B77A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "99.00",
+          "currentPrice": "99.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        }
       ]
     },
     "services": {
-      "added": [
-        "H36XCA1#006"
+      "added": [],
+      "removed": [
+        "HA849A1",
+        "HA851A1",
+        "ZU723A",
+        "H29BWA1",
+        "H29BXA1",
+        "HA838A1",
+        "HA839A1",
+        "HA846A1",
+        "HA848A1",
+        "HA867A1",
+        "A9907A#008",
+        "A9907A#101",
+        "A9907A#102",
+        "AC068A",
+        "HB480A1",
+        "HB481A1",
+        "HB482A1",
+        "HB483A1",
+        "HB484A1",
+        "S1J77A",
+        "H0JD0A1",
+        "H0JT1A1",
+        "H36NRA4",
+        "H36NRA5",
+        "H36NSA1",
+        "H36NTA1",
+        "H39VQA1#V0F",
+        "H42ZHA1",
+        "H42ZJA1",
+        "H42ZKA1",
+        "HA124A1#V0F",
+        "H0JT2A1",
+        "H29BRA1",
+        "H29BSA1",
+        "H36NLA1",
+        "H36NMA1",
+        "H36NNA1",
+        "H36NPA1",
+        "H36NQA1",
+        "H36NQA3",
+        "R3J78A",
+        "P1F74A",
+        "P1F76A",
+        "P1F78A",
+        "R2D12A",
+        "R2D20A",
+        "R2D10A",
+        "R2D04A",
+        "P1F71A",
+        "P1F81A",
+        "AC123A",
+        "BQ337A",
+        "BQ335A",
+        "G1H96A1",
+        "G1H97A1",
+        "G1H98A1",
+        "G1H99A1",
+        "H0JD1A1",
+        "H0JD7A1",
+        "H1Y26A1#002",
+        "H1Y26A1#003",
+        "H30RYA1",
+        "H30SDA1",
+        "H33XSA1",
+        "H33XTA2",
+        "H33XVA3",
+        "H33XWA4",
+        "H33XXA5",
+        "H36NVA1",
+        "H36XCA1#006",
+        "H57GHA1",
+        "H57GJA1",
+        "H57GKA1",
+        "H0JD9A1",
+        "H1WU9A1",
+        "H1WV0A1",
+        "H1XF9A1",
+        "H1XG0A1",
+        "H1XG7A1",
+        "H1Y25A1#002",
+        "H1Y25A1#003",
+        "H2S79A1",
+        "H2S81A1",
+        "H29BQA1",
+        "H30SBA1",
+        "H30SCA1",
+        "H30SLA1",
+        "H30SMA1",
+        "H30SNA1",
+        "H36NRA3",
+        "H36PBA1",
+        "H36PCA1",
+        "H36PDA1",
+        "HA124A1#V5K",
+        "H42ZQA1",
+        "H42ZRA1",
+        "H43BCA1",
+        "H44MDA1",
+        "H44NJA1",
+        "HU7D2A1",
+        "HU0R5A5#Y39",
+        "H0JD4A1#WFH",
+        "H0JD4A1#WFK",
+        "H0JD4A1#WFM",
+        "H0JD4A1#Y65",
+        "H0JD4A1#Y6B",
+        "H0JD4A1008E",
+        "H0JD4A10BK5",
+        "H0JD4A3#WFH",
+        "H0JD4A3#WFK",
+        "H54SBA5#Y35",
+        "H39DJA3#Y35",
+        "H39DJA4#Y35",
+        "H39DJA5#Y35",
+        "H39DKA3#Y35",
+        "H39DKA4#Y35",
+        "H39DKA5#Y35",
+        "H39DLA3#Y36",
+        "H39DLA4#Y36",
+        "H39DLA5#Y36",
+        "H40CSA3",
+        "H40CSA4",
+        "H40CSA5",
+        "HY0W3A3#Z5K",
+        "HY0W3A4#Z5K",
+        "HY0W3A5#Z5K"
       ],
-      "removed": []
+      "modified": []
     },
-    "rulesChanged": false,
+    "modifiedCount": 25,
+    "modifiedSkus": [
+      {
+        "sku": "P51174-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "6130.00",
+        "currentPrice": "6130.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Start Date: \"(None)\" → \"03/06/2023\" | Discontinued Date: \"(None)\" → \"09/30/2032\" | Lead Time: \"(None)\" → \"14 days\" | Lead Time Source: \"Not published by OCA\" → \"OCA candidate estimate\" | Lead Time Days: \"(None)\" → \"14\" | Speed Tier: \"Unpublished\" → \"OCA Estimate\""
+      },
+      {
+        "sku": "835386-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "4411.00",
+        "currentPrice": "4411.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lifecycle Status: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lifecycle Badge: \"DS\" → \"OB\" | Availability: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lead Time: \"4\" → \"Unpublished\" | Lead Time Source: \"OCA row attribute\" → \"Unpublished\" | Lead Time Days: \"4\" → \"(None)\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Unpublished\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "872957-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "10400.00",
+        "currentPrice": "10400.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lifecycle Status: \"Active\" → \"EOL Warning (90-Day)\" | Lifecycle Badge: \"(None)\" → \"90\" | Availability: \"Available\" → \"EOL Warning (90-Day)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "P54624-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "10400.00",
+        "currentPrice": "10400.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lifecycle Status: \"Active\" → \"EOL Warning (90-Day)\" | Lifecycle Badge: \"(None)\" → \"90\" | Availability: \"Not published by OCA\" → \"EOL Warning (90-Day)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10400,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "755985-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "2099.00",
+        "currentPrice": "2099.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lifecycle Status: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lifecycle Badge: \"DS\" → \"OB\" | Availability: \"Direct Ship (DS)\" → \"Obsolete (OB)\" | Lead Time: \"4\" → \"Unpublished\" | Lead Time Source: \"OCA row attribute\" → \"Unpublished\" | Lead Time Days: \"4\" → \"(None)\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Unpublished\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "489184-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "N/A",
+        "currentPrice": "",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Description: \"HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem                       Product is obsolete: 489184-B21 ($c)\" → \"HPE 4X QDR InfiniBand Switch Module for c-Class BladeSystem\" | Rule/Note: \"Product is obsolete | 489184-B21 conditional visibility: portal selector activation required (Product is obsolete); PORTAL_CONDITIONAL\" → \"Product is obsolete: 489184-B21 ($c)\""
+      },
+      {
+        "sku": "845416-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "916.00",
+        "currentPrice": "916.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Discontinued Date: \"08/31/2027\" → \"08/31/2028\""
+      },
+      {
+        "sku": "845424-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "4302.00",
+        "currentPrice": "4302.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4302,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "P51175-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "300.00",
+        "currentPrice": "300.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"11\" | Lead Time Days: \"4\" → \"11\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "P44712-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "1588.00",
+        "currentPrice": "1588.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "P44074-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "295.00",
+        "currentPrice": "295.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"11\" | Lead Time Days: \"4\" → \"11\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":295,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "A0N33A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "78.00",
+        "currentPrice": "78.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"14\" → \"8\" | Lead Time Days: \"14\" → \"8\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":78,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF556A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"3\" → \"8\" | Lead Time Days: \"3\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF558A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "65.00",
+        "currentPrice": "65.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF560A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF561A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF562A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "194.00",
+        "currentPrice": "194.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF564A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF565A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF566A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"14\" → \"21\" | Lead Time Days: \"14\" → \"21\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF567A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "65.00",
+        "currentPrice": "65.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF568A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "71.00",
+        "currentPrice": "71.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"3\" → \"21\" | Lead Time Days: \"3\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF569A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "65.00",
+        "currentPrice": "65.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AF570A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "55.00",
+        "currentPrice": "55.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"8\" | Lead Time Days: \"4\" → \"8\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "P9B77A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "99.00",
+        "currentPrice": "99.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"21\" | Lead Time Days: \"4\" → \"21\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":99,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      }
+    ],
+    "rulesChanged": true,
     "hardwareChanges": {
       "added": 0,
       "removed": 0,
-      "categoryMigrated": 1,
+      "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
-      "priceAndAttributeChanged": 1,
-      "unchanged": 228,
+      "attributeChanged": 25,
+      "priceAndAttributeChanged": 0,
+      "unchanged": 232,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
     "serviceChanges": {
-      "added": 1,
+      "added": 0,
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
       "attributeChanged": 0,
       "priceAndAttributeChanged": 0,
-      "unchanged": 215,
+      "unchanged": 64,
       "reinstated": 0,
       "discontinuedTotal": 0
     }
@@ -260,10 +781,9 @@
   "cloud": {
     "status": "CLOUD_VERIFIED",
     "success": true,
-    "sourceId": "94781b8e-016a-49ee-953e-66c74bc81d97",
-    "consolidationVerified": false,
-    "error": "Uploaded and canary-verified \"Synergy_12000_Frame_OCA_Catalog_2026-11-12\" in NotebookLM (5b9ddeda-0d03-44ee-80c8-766f494ea34c). Existing sources were preserved unless explicit retirement was confirmed."
+    "sourceId": "7fdae1c2-9b5e-4db6-b20a-9e1ac3418bf4",
+    "consolidationVerified": true,
+    "error": "Uploaded and canary-verified \"Synergy_12000_Frame_OCA_Catalog_2026-12-03\" in NotebookLM (5b9ddeda-0d03-44ee-80c8-766f494ea34c). Existing sources were preserved unless explicit retirement was confirmed."
   },
-  "promotedAt": "2026-11-12T11:06:34.231Z",
-  "rebuiltAt": "2026-11-22T07:28:03.509Z"
+  "promotedAt": "2026-12-03T13:37:16.389Z"
 }

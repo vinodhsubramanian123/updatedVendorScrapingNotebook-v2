@@ -6,40 +6,40 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-11",
-    "scrapeTimestamp": "2026-11-11T18:49:10.220Z",
-    "builtAt": "2026-11-22T02:58:15.310Z",
+    "scrapeDate": "2026-12-03",
+    "scrapeTimestamp": "2026-12-03T13:47:05.457Z",
+    "builtAt": "2026-12-03T13:47:20.120Z",
     "totalSubcategories": 6,
     "totalUniqueSKUs": 141,
     "totalTables": 8,
     "diffSummary": {
-      "added": 0,
-      "removed": 1,
+      "added": 1,
+      "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 140,
-      "priceAndAttributeChanged": 0,
-      "unchanged": 0,
-      "reinstated": 0,
-      "discontinuedTotal": 2
+      "attributeChanged": 12,
+      "priceAndAttributeChanged": 1,
+      "unchanged": 127,
+      "reinstated": 1,
+      "discontinuedTotal": 1
     },
-    "historySnapshot": "catalog_2026-11-11.json",
+    "historySnapshot": "catalog_2026-12-03.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-11",
+      "scrapeDate": "2026-12-03",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
-          "totalPrice": 3200,
-          "minPrice": 3200,
-          "maxPrice": 3200,
+          "totalPrice": 23527,
+          "minPrice": 23527,
+          "maxPrice": 23527,
           "subcategories": {
             "Variants": {
               "totalSKUs": 1,
-              "totalPrice": 3200,
-              "avgPrice": 3200
+              "totalPrice": 23527,
+              "avgPrice": 23527
             }
           },
-          "avgPrice": 3200
+          "avgPrice": 23527
         },
         "Networking": {
           "totalSKUs": 30,
@@ -104,35 +104,26 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 141,
-      "unchangedSkusCount": 141,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "6979a69f9e8e5cfb5f6bab59a21ed21320b56ae2a6b02640a9855bc265a59587",
+    "snapshotFingerprint": "76566c7e85f26215709bbcfbbb0a685fa2a6c23da621bde8998142e02a4645aa",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T02:58:17.080Z"
+    "rulesGeneratedAt": "2026-12-03T13:47:21.938Z"
   },
   "chassisVariants": [
     {
       "sku": "867796-B21",
       "description": "HPE Virtual Connect SE 100Gb F32 Module for Synergy [867796-B21]",
       "formFactor": "Unknown",
-      "listPrice": 3200,
-      "listPriceFormatted": "$3200.00",
+      "listPrice": 23527,
+      "listPriceFormatted": "$23527.00",
       "optionType": "CTO",
       "hpeRecommended": "Yes",
       "HPE Recommended": "Yes",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "07/01/2019",
+      "discontinuedDate": "11/30/2027",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-10-30: $3200.00 → 2026-11-11: $3200.00 [Δ Attr: CLIC Status: \"Valid\" -> \"Not evaluated\"]"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-10-30: $3200.00 → 2026-11-11: $3200.00 [Δ Attr: CLIC Status: \"Valid\" -> \"Not evaluated\"] → 2026-12-03: $23527.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"07/01/2019\"; Discontinued Date: \"(None)\" -> \"11/30/2027\"; Lead Time: \"(None)\" -> \"3 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"3\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -140,17 +131,17 @@
       "sku": "867796-B21",
       "description": "HPE Virtual Connect SE 100Gb F32 Module for Synergy [867796-B21]",
       "formFactor": "Unknown",
-      "listPrice": 3200,
-      "listPriceFormatted": "$3200.00",
+      "listPrice": 23527,
+      "listPriceFormatted": "$23527.00",
       "optionType": "CTO",
       "hpeRecommended": "Yes",
       "HPE Recommended": "Yes",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "07/01/2019",
+      "discontinuedDate": "11/30/2027",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-10-30: $3200.00 → 2026-11-11: $3200.00 [Δ Attr: CLIC Status: \"Valid\" -> \"Not evaluated\"]"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-10-30: $3200.00 → 2026-11-11: $3200.00 [Δ Attr: CLIC Status: \"Valid\" -> \"Not evaluated\"] → 2026-12-03: $23527.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"07/01/2019\"; Discontinued Date: \"(None)\" -> \"11/30/2027\"; Lead Time: \"(None)\" -> \"3 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"3\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   },
   "smartChassisCombinations": [],
@@ -203,23 +194,6 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "C7535A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
-      "parentCategory": "Accessories & Infrastructure",
-      "subCategory": "PCIe Networking Adapters",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "C7536A"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "C7536A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
       "parentCategory": "Accessories & Infrastructure",
       "subCategory": "PCIe Networking Adapters",
       "constraint": "",
@@ -977,6 +951,23 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "C7536A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "C7536A conditional visibility: portal selector activation required (Max quantity of product limited by space available.); PORTAL_CONDITIONAL",
+      "parentCategory": "Accessories & Infrastructure",
+      "subCategory": "PCIe Networking Adapters",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "J9283B"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -1279,7 +1270,6 @@
         "487655-B21",
         "C7533A",
         "C7535A",
-        "C7536A",
         "C7537A",
         "C7542A",
         "G9Q68A",
@@ -1324,6 +1314,7 @@
         "861412-B21",
         "861413-B21",
         "861414-B21",
+        "C7536A",
         "J9283B",
         "JC784C",
         "JD095C",

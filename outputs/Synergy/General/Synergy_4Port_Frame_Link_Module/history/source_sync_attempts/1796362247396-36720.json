@@ -1,0 +1,20 @@
+{
+  "product": "Synergy_4Port_Frame_Link_Module",
+  "notebookId": "4734668c-e278-4404-8343-b2a99853b58d",
+  "replacementSourceId": "b0d1c4ad-9433-4575-8c1a-30bc203225d0",
+  "verifiedAt": "2026-12-04T05:30:47.396Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "f57decfb479dcbdbdc6f370c7856bb3be5d4f1ebcaae29d1ae33a2a50204771c",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "c58b416a-f5a9-4bd3-80fe-f2767fea4c6b",
+    "34a9ae56-578b-474d-876f-3d0ef6bfbe95"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "c58b416a-f5a9-4bd3-80fe-f2767fea4c6b",
+    "34a9ae56-578b-474d-876f-3d0ef6bfbe95"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

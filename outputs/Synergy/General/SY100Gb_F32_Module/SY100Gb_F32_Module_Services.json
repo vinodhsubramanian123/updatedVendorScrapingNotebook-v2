@@ -6,9 +6,9 @@
     "generation": "General",
     "pillar": "NETWORKING",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-11",
-    "scrapeTimestamp": "2026-11-11T18:49:10.220Z",
-    "builtAt": "2026-11-22T02:58:15.422Z",
+    "scrapeDate": "2026-12-03",
+    "scrapeTimestamp": "2026-12-03T13:47:05.457Z",
+    "builtAt": "2026-12-03T13:47:20.253Z",
     "totalSubcategories": 2,
     "totalUniqueSKUs": 2,
     "totalTables": 2,
@@ -17,15 +17,15 @@
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 2,
+      "attributeChanged": 1,
       "priceAndAttributeChanged": 0,
-      "unchanged": 0,
+      "unchanged": 1,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "services_catalog_2026-11-11.json",
+    "historySnapshot": "services_catalog_2026-12-03.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-11",
+      "scrapeDate": "2026-12-03",
       "categoryBreakdown": {
         "Software & Licenses": {
           "totalSKUs": 1,
@@ -137,8 +137,8 @@
           },
           "Price State": "PRICED",
           "Previous List Price (USD)": "2999.00",
-          "Attribute Deltas": "Component Role: \"(None)\" → \"Operating System / License\" | Discontinued Date: \"09/30/2027\" → \"10/31/2027\" | Vendor Attributes: \"{\"listPrice\":2999}\" → \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\"",
-          "Diff Status": "ATTRIBUTE_CHANGED",
+          "Attribute Deltas": "None",
+          "Diff Status": "UNCHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
           "Price History Trail": "2026-10-30: $2999.00 → 2026-11-11: $2999.00 [Δ Attr: Component Role: \"(None)\" -> \"Operating System / License\"; Discontinued Date: \"09/30/2027\" -> \"10/31/2027\"; Vendor Attributes: \"{\"listPrice\":2999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}\"]"
@@ -166,7 +166,7 @@
           "Product #": "HU4D5A5#Z1R",
           "Description": "HPE 5Y Complete Care Addon Essential Service",
           "Unit Price (USD)": "",
-          "Owner Configuration": "40DFBA5F21575295DAD5FE86F2C55A9A",
+          "Owner Configuration": "A527578D8F6AA7371FBAA20964EE0B20",
           "Evidence Scope": "Observed selected service; alternatives not enumerated",
           "sku": "HU4D5A5#Z1R",
           "Option Type": "Service",
@@ -196,7 +196,7 @@
           "costPrice": null,
           "rowType": "SUPPORT_SERVICE",
           "vendorAttributes": {
-            "Owner Configuration": "40DFBA5F21575295DAD5FE86F2C55A9A",
+            "Owner Configuration": "A527578D8F6AA7371FBAA20964EE0B20",
             "Evidence Scope": "Observed selected service; alternatives not enumerated",
             "leadTime": "Unpublished",
             "lifecycleCanonical": "Active",
@@ -216,11 +216,11 @@
           },
           "Price State": "UNPRICED",
           "Previous List Price (USD)": "N/A",
-          "Attribute Deltas": "Component Role: \"(None)\" → \"Service & Support\" | Vendor Attributes: \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"Owner Configuration\":\"CE45087D126BB28FD3A232EBB77B29B2\"}\" → \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}\"",
+          "Attribute Deltas": "Vendor Attributes: \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}\" → \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"A527578D8F6AA7371FBAA20964EE0B20\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}\"",
           "Diff Status": "ATTRIBUTE_CHANGED",
           "Price Change (USD)": "$0.00",
           "Price Change (%)": "0.00%",
-          "Price History Trail": "2026-10-30: (no price) → 2026-11-11: (no price) [Δ Attr: Component Role: \"(None)\" -> \"Service & Support\"; Vendor Attributes: \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"Owner Configuration\":\"CE45087D126BB28FD3A232EBB77B29B2\"}\" -> \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}\"]"
+          "Price History Trail": "2026-10-30: (no price) → 2026-11-11: (no price) [Δ Attr: Component Role: \"(None)\" -> \"Service & Support\"; Vendor Attributes: \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"Owner Configuration\":\"CE45087D126BB28FD3A232EBB77B29B2\"}\" -> \"{\"Evidence Scope\":\"Observed selected service; alternatives ...] → 2026-12-03: (no price) [Δ Attr: Vendor Attributes: \"{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceStat...]"
         }
       ]
     }

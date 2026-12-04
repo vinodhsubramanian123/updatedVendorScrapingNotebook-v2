@@ -84888,5 +84888,3975 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"Extended Price (USD)\":\"NA\"}",
     "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":962,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "2026-08-28",
+    "newValue": "01/10/2023"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "2026-09-09",
+    "newValue": "04/30/2028"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time",
+    "oldValue": "",
+    "newValue": "14 days"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Source",
+    "oldValue": "Not published by OCA",
+    "newValue": "OCA candidate estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P52534-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "OCA Estimate"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67082-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67082-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67082-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67096-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+3,240.00",
+    "newValue": "+2,947.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67096-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8173,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7880,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67095-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+0.00",
+    "newValue": "-979.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67095-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4933,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3954,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67087-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+15,378.00",
+    "newValue": "+11,057.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67087-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":20311,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}",
+    "newValue": "{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":15990,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67088-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+18,944.00",
+    "newValue": "+13,393.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67088-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":23877,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}",
+    "newValue": "{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":18326,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67100-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67100-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67100-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1444,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1444,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67109-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+15,728.00",
+    "newValue": "+14,206.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67109-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20661,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":19139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P68449-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Price Delta (USD)",
+    "oldValue": "+19,858.00",
+    "newValue": "+15,890.00"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P68449-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":24791,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20823,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49607-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49607-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49607-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49607-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":20242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49639-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49639-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49639-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49639-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":4736,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4736,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time",
+    "oldValue": "120",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time Days",
+    "oldValue": "120",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Speed Tier",
+    "oldValue": "Constrained / Long Lead Time (>45d)",
+    "newValue": "Extended Schedule (31-45d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49645-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":24445,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"35\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":24445,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49653-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49653-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49653-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49653-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3017,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":3017,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67086-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67086-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P67086-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Processor",
+    "subCategory": "Processors",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16967,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16967,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43328-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43328-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43328-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43328-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43331-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43331-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43331-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43331-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64707-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64707-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64707-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64707-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74214-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Description",
+    "oldValue": "SKH 128G 4Rx4 5600B-R Spl Smart FIO Kit                       Product is obsolete: P74214-B21Product is obsolete: P74214-B21",
+    "newValue": "SKH 128G 4Rx4 5600B-R Spl Smart FIO Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74214-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for Memory: max 32",
+    "newValue": "Product is obsolete: P74214-B21Product is obsolete: P74214-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64706-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64706-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64706-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64706-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64705-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64705-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64705-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64705-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69976-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69976-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69976-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69976-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43322-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43322-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43322-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P43322-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P66675-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P66675-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P66675-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P66675-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":47056,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":47056,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69974-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69974-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69974-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P69974-F21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Memory",
+    "subCategory": "Memory",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Description",
+    "oldValue": "SKH 32G 2Rx8 5600B-R Spl Smart FIO Kit                       Product is discontinued: P74216-B21",
+    "newValue": "SKH 32G 2Rx8 5600B-R Spl Smart FIO Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P74216-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P74216-B21Product is obsolete: P74216-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":20606,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20606,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Description",
+    "oldValue": "SKH 64G 2Rx4 5600B-R Spl Smart FIO Kit                       Product is discontinued: P74346-B21",
+    "newValue": "SKH 64G 2Rx4 5600B-R Spl Smart FIO Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P74346-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P74346-B21Product is obsolete: P74346-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Lifecycle Status",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Lifecycle Badge",
+    "oldValue": "DS",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Availability",
+    "oldValue": "Direct Ship (DS)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74346-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Accessories & Infrastructure",
+    "subCategory": "Energy Star",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Direct Ship\",\"listPrice\":42269,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":42269,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P47789-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Infiniband",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P47789-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Infiniband",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P47789-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Infiniband",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48831-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "Storage Controller Cables",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48831-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "Storage Controller Cables",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48831-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "Storage Controller Cables",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1965,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1965,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84565-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "5"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84565-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "5"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84565-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84565-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":255,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":255,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48809-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Description",
+    "oldValue": "HPE ProLiant DL380 Gen11 4LFF SAS/SATA 12G LP Midplane Drive Cage Kit                       Mid Tray can be selected with 205W or below Processors only.",
+    "newValue": "HPE ProLiant DL380 Gen11 4LFF SAS/SATA 12G LP Midplane Drive Cage Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48809-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Rule/Note",
+    "oldValue": "This Drive cage can be selected with 8LFF CTO Server and 12LFF CTO Server Only. | P48809-B21 conditional visibility: portal selector activation required (This Drive cage can be selected with 8LFF CTO Server and 12LFF CTO Server Only.); PORTAL_CONDITIONAL | (+3 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Mid Tray can be selected with 205W or below Processors only."
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48809-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Component Role",
+    "oldValue": "Processor",
+    "newValue": "Drive Cage / Drive"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48823-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Component Role",
+    "oldValue": "Processor",
+    "newValue": "Drive Cage / Drive"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48826-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Component Role",
+    "oldValue": "Processor",
+    "newValue": "Drive Cage / Drive"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48826-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48826-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48826-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48826-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":994,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":994,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P51095-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage",
+    "field": "Component Role",
+    "oldValue": "Processor",
+    "newValue": "Drive Cage / Drive"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Sub-Category",
+    "oldValue": "NVMe - SSD and AIC - Read Intensive",
+    "newValue": "Solid State Drives (NVMe/SAS/SATA)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for NVMe - SSD and AIC - Read Intensive: max 8",
+    "newValue": "Selection constraint for Solid State Drives (NVMe/SAS/SATA): max 8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "30",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "30",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78806-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":22715,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":22715,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40501-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40501-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40501-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":53308,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":53308,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40506-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40506-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40506-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5853,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5853,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40508-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40508-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40508-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":25981,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":25981,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Discontinued Date",
+    "oldValue": "01/31/2027",
+    "newValue": "11/21/2026"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lifecycle Status",
+    "oldValue": "EOL Warning (90-Day)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lifecycle Badge",
+    "oldValue": "90",
+    "newValue": "OB"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Availability",
+    "oldValue": "EOL Warning (90-Day)",
+    "newValue": "Obsolete (OB)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "60",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Source",
+    "oldValue": "OCA row attribute",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "60",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Constrained / Long Lead Time (>45d)",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40557-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":12352,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":12352,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78808-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Sub-Category",
+    "oldValue": "NVMe - SSD and AIC - Read Intensive",
+    "newValue": "Solid State Drives (NVMe/SAS/SATA)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78808-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for NVMe - SSD and AIC - Read Intensive: max 8",
+    "newValue": "Selection constraint for Solid State Drives (NVMe/SAS/SATA): max 8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78810-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Sub-Category",
+    "oldValue": "NVMe - SSD and AIC - Read Intensive",
+    "newValue": "Solid State Drives (NVMe/SAS/SATA)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78810-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for NVMe - SSD and AIC - Read Intensive: max 8",
+    "newValue": "Selection constraint for Solid State Drives (NVMe/SAS/SATA): max 8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P83347-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "21",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P83347-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "21",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P83347-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Extended Schedule (31-45d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P83347-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":37100,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"35\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":37100,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78801-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Sub-Category",
+    "oldValue": "NVMe - SSD and AIC - Mixed Use",
+    "newValue": "Solid State Drives (NVMe/SAS/SATA)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78801-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for NVMe - SSD and AIC - Mixed Use: max 8",
+    "newValue": "Selection constraint for Solid State Drives (NVMe/SAS/SATA): max 8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78804-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Sub-Category",
+    "oldValue": "NVMe - SSD and AIC - Mixed Use",
+    "newValue": "Solid State Drives (NVMe/SAS/SATA)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P78804-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Selection constraint for NVMe - SSD and AIC - Mixed Use: max 8",
+    "newValue": "Selection constraint for Solid State Drives (NVMe/SAS/SATA): max 8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74218-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Description",
+    "oldValue": "HPE 480GB SATA MU SFF BC spl FIO SV SSD                       Product is obsolete: P74218-B21Product is obsolete: P74218-B21",
+    "newValue": "HPE 480GB SATA MU SFF BC spl FIO SV SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74218-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P74218-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+3 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P74218-B21Product is obsolete: P74218-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74221-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Description",
+    "oldValue": "HPE 960GB SATA MU SFF BC spl FIO SV SSD                       Product is obsolete: P74221-B21Product is obsolete: P74221-B21",
+    "newValue": "HPE 960GB SATA MU SFF BC spl FIO SV SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P74221-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P74221-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+3 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P74221-B21Product is obsolete: P74221-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28352-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "21",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28352-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "21",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28352-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3021,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3021,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28586-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "21",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28586-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "21",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28586-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P28586-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2000,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2000,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40432-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Description",
+    "oldValue": "HPE 900GB SAS 12G Mission Critical 15K SFF BC 3-year Warranty Multi Vendor HDD                       Product is obsolete: P40432-B21Product is obsolete: P40432-B21",
+    "newValue": "HPE 900GB SAS 12G Mission Critical 15K SFF BC 3-year Warranty Multi Vendor HDD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P40432-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P40432-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P40432-B21Product is obsolete: P40432-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P53560-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Description",
+    "oldValue": "HPE 600GB SAS 12G Mission Critical 15K SFF BC 3-year Warranty Multi Vendor HDD                       Product is obsolete: P53560-B21Product is obsolete: P53560-B21",
+    "newValue": "HPE 600GB SAS 12G Mission Critical 15K SFF BC 3-year Warranty Multi Vendor HDD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P53560-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hard Disk Drives (SAS/SATA)",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P53560-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P53560-B21Product is obsolete: P53560-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P50216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P50216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P50216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P50216-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10703,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":10703,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84244-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":27984,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":27984,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "60"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "60"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Constrained / Long Lead Time (>45d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84239-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":83798,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":83798,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84242-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84242-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84242-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P84242-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":48277,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":48277,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61035-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61035-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61035-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":32298,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":32298,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P72156-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Description",
+    "oldValue": "HPE 7.68TB NVMe RI BC U.3 PM1733 spl SSD                       Product is obsolete: P72156-B21Product is obsolete: P72156-B21",
+    "newValue": "HPE 7.68TB NVMe RI BC U.3 PM1733 spl SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P72156-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P72156-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P72156-B21Product is obsolete: P72156-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77079-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Description",
+    "oldValue": "HPE 15.36TB NVMe RI BC U.3 MV SPL SSD                       Product is obsolete: P77079-B21Product is obsolete: P77079-B21",
+    "newValue": "HPE 15.36TB NVMe RI BC U.3 MV SPL SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77079-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P77079-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P77079-B21Product is obsolete: P77079-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64999-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Mixed Use",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64999-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Mixed Use",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P64999-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Mixed Use",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6938,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6938,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71146-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Description",
+    "oldValue": "HPE 6.4TB NVMe MU SFF BC Spl SSD                       Product is obsolete: P71146-B21Product is obsolete: P71146-B21",
+    "newValue": "HPE 6.4TB NVMe MU SFF BC Spl SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71146-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P71146-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P71146-B21Product is obsolete: P71146-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71301-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Description",
+    "oldValue": "HPE 3.2TB NVMe MU SFF BC Spl SSD                       Product is obsolete: P71301-B21Product is obsolete: P71301-B21",
+    "newValue": "HPE 3.2TB NVMe MU SFF BC Spl SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71301-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P71301-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P71301-B21Product is obsolete: P71301-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81553-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Description",
+    "oldValue": "HPE 1.6TB NVMe MU SFF BC U.3ST Spl SSD                       Product is obsolete: P81553-B21Product is obsolete: P81553-B21",
+    "newValue": "HPE 1.6TB NVMe MU SFF BC U.3ST Spl SSD"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81553-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "NVMe - SSD and AIC - Read Intensive",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P81553-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P81553-B21Product is obsolete: P81553-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Secondary PCIe Risers",
+    "field": "Lead Time",
+    "oldValue": "8",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Secondary PCIe Risers",
+    "field": "Lead Time Days",
+    "oldValue": "8",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Secondary PCIe Risers",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P71078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Secondary PCIe Risers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P56073-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Riser Cards Accessories",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P56073-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Riser Cards Accessories",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P56073-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "PCIe Risers",
+    "subCategory": "Riser Cards Accessories",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":409,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":409,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45641-H23",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "InfiniBand PCIe",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45641-H23",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "InfiniBand PCIe",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45641-H23",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "InfiniBand PCIe",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6377,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6377,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73111-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Ethernet PCIe",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73111-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Ethernet PCIe",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73111-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Ethernet PCIe",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73111-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Ethernet PCIe",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4855,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4855,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P31618-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Description",
+    "oldValue": "Intel X710-T4L Ethernet 10Gb 4-port BASE-T Special Adapter for HPE                       Product is obsolete: P31618-B21Product is obsolete: P31618-B21",
+    "newValue": "Intel X710-T4L Ethernet 10Gb 4-port BASE-T Special Adapter for HPE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P31618-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P31618-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+4 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P31618-B21Product is obsolete: P31618-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P65078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Description",
+    "oldValue": "HPE 10/25G 2P SFP28 MCX5ADAT Spl Adp                       Product is obsolete: P65078-B21Product is obsolete: P65078-B21",
+    "newValue": "HPE 10/25G 2P SFP28 MCX5ADAT Spl Adp"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P65078-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P65078-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+4 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P65078-B21Product is obsolete: P65078-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P75398-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Description",
+    "oldValue": "HPE DL380G11 B3220 Spl Dpu Kit                       Product is obsolete: P75398-B21Product is obsolete: P75398-B21",
+    "newValue": "HPE DL380G11 B3220 Spl Dpu Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P75398-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Optical Transceivers & DAC Cables",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P75398-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+4 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P75398-B21Product is obsolete: P75398-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P42041-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P42041-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P42041-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1398,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1398,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P26269-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P26269-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P26269-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P26269-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "OCP Ethernet",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2598,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2598,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Energy Star",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Energy Star",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AJ837A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Energy Star",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q2F19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q2F19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "3"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q2F19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q2F19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2425,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2425,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49764-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49764-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P49764-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "Transceivers",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1866,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1866,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48183-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48183-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48183-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P48183-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81160-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81160-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81160-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81160-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81162-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "21",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81162-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "21",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81162-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Extended Schedule (31-45d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P81162-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"35\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61852-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61852-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61852-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P61852-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8849,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8849,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73722-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Description",
+    "oldValue": "HPE NS204i-u SKH 960GB Spl Boot Dev                       Product is obsolete: P73722-B21Product is obsolete: P73722-B21",
+    "newValue": "HPE NS204i-u SKH 960GB Spl Boot Dev"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P73722-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "OS Boot Device",
+    "subCategory": "Energy Star",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P73722-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P73722-B21Product is obsolete: P73722-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R8T26C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R8T26C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "90"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R8T26C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "EOL Warning (90-Day)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R8T26C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9558,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":9558,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S3T54C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Lead Time",
+    "oldValue": "Unpublished",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S3T54C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Lead Time Source",
+    "oldValue": "Unpublished",
+    "newValue": "OCA row attribute"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S3T54C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S3T54C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S3T54C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":3600,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":3600,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S2D92C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "GPU Accelerators",
+    "field": "Description",
+    "oldValue": "NVIDIA RTX A4000E Spl PCI GPU                       Product is obsolete: S2D92CProduct is obsolete: S2D92C",
+    "newValue": "NVIDIA RTX A4000E Spl PCI GPU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S2D92C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "GPU Accelerators",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S2D92C conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S2D92CProduct is obsolete: S2D92C"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S5A83C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "GPU Accelerators",
+    "field": "Description",
+    "oldValue": "NVIDIA RTX A1000 8GB Spl GPU                       Product is obsolete: S5A83CProduct is obsolete: S5A83C",
+    "newValue": "NVIDIA RTX A1000 8GB Spl GPU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S5A83C",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "GPU Accelerators",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S5A83C conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S5A83CProduct is obsolete: S5A83C"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77896-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics Accessories",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77896-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics Accessories",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77896-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics Accessories",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P77896-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Graphics & GPU",
+    "subCategory": "Graphics Accessories",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":115,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":115,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P55209-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "GPU Accelerators",
+    "field": "Description",
+    "oldValue": "HPE Gen10 Plus GPU 8Pto6P Spl Cable Kit                       Product is obsolete: P55209-B21Product is obsolete: P55209-B21",
+    "newValue": "HPE Gen10 Plus GPU 8Pto6P Spl Cable Kit"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P55209-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "GPU Accelerators",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | P55209-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+1 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: P55209-B21Product is obsolete: P55209-B21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P62038-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Power Cooling Options",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "56"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P62038-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Power Cooling Options",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "56"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P62038-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Power Cooling Options",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Constrained / Long Lead Time (>45d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P62038-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Power Cooling Options",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1200,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"56\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1200,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supplies",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supplies",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supplies",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P44712-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "Power Supplies",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1588,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P03178-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P03178-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time Days",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P03178-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P03178-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"6\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":926,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":926,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38995-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38995-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time Days",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38995-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38995-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"6\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":524,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":524,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38997-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38997-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time Days",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38997-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P38997-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"6\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":890,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":890,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P17023-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P17023-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Lead Time Days",
+    "oldValue": "6",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P17023-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P17023-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Power Supplies",
+    "subCategory": "-48VDC Power Supplies & Cable Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"6\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1561,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1561,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF556A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF558A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF560A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF561A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF562A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF564A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "11",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "11",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF565A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "11",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "11",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF566A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF567A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "3",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "3",
+    "newValue": "21"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF568A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"21\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":71,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "11",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "11",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF569A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"11\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time",
+    "oldValue": "13",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Lead Time Days",
+    "oldValue": "13",
+    "newValue": "8"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "AF570A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Cables & Enablement Kits",
+    "subCategory": "Power Cords",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"13\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46196-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server Additional License",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":272,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":263,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46212-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server Additional License",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5105,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46194-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server CALs",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":44,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":41,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46215-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server CALs",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":271,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":232,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46220-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server CALs",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1686,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45916-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server Not Preinstalled",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5105,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46155-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "MS Windows Server Preinstalled",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":948,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R38A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R39A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R41A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R42A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R47A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6110,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6432,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R48A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3759,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3957,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W20A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W21A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W22A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U19A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U20A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U21A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U22A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D22A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D23A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D25A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q9R65A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "SUSE Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q9R66A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "SUSE Operating Systems",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11086-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11086-051",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11086-041",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11083-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11083-051",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11083-041",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11083-061",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P11083-071",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45879-041",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45879-071",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P45862-051",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Integrated Lights Out Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4T23A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1251,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1317,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2A01A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2A02A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P41A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P42A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P35A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P38A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P36A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P39A",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P65333-H21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Networking",
+    "subCategory": "InfiniBand PCIe",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5425,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7331,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46128-B21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Server Management & Operating System Licenses",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":6899,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7260,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46171-021",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Server Management & Operating System Licenses",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":948,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "P46171-A21",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Server Management & Operating System Licenses",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":948,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
   }
 ]

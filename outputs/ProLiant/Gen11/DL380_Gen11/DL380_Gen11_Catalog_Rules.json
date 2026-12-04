@@ -6,40 +6,40 @@
     "generation": "Gen11",
     "pillar": "SERVER",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-20",
-    "scrapeTimestamp": "2026-11-20T17:07:19.289Z",
-    "builtAt": "2026-11-22T02:54:35.426Z",
+    "scrapeDate": "2026-12-03",
+    "scrapeTimestamp": "2026-12-03T11:57:09.187Z",
+    "builtAt": "2026-12-03T11:57:14.887Z",
     "totalSubcategories": 74,
-    "totalUniqueSKUs": 980,
-    "totalTables": 120,
+    "totalUniqueSKUs": 974,
+    "totalTables": 121,
     "diffSummary": {
-      "added": 253,
-      "removed": 14,
+      "added": 8,
+      "removed": 6,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 692,
-      "priceAndAttributeChanged": 21,
-      "unchanged": 0,
+      "attributeChanged": 94,
+      "priceAndAttributeChanged": 49,
+      "unchanged": 817,
       "reinstated": 0,
-      "discontinuedTotal": 16
+      "discontinuedTotal": 22
     },
-    "historySnapshot": "catalog_2026-11-20.json",
+    "historySnapshot": "catalog_2026-12-03.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-20",
+      "scrapeDate": "2026-12-03",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 5,
-          "totalPrice": 9650,
-          "minPrice": 1650,
-          "maxPrice": 2250,
+          "totalPrice": 13070,
+          "minPrice": 1750,
+          "maxPrice": 5070,
           "subcategories": {
             "Variants": {
               "totalSKUs": 5,
-              "totalPrice": 9650,
-              "avgPrice": 1930
+              "totalPrice": 13070,
+              "avgPrice": 2614
             }
           },
-          "avgPrice": 1930
+          "avgPrice": 2614
         },
         "Accessories & Infrastructure": {
           "totalSKUs": 35,
@@ -87,14 +87,14 @@
         },
         "Processor": {
           "totalSKUs": 74,
-          "totalPrice": 863917,
+          "totalPrice": 847283,
           "minPrice": 1133,
           "maxPrice": 62375,
           "subcategories": {
             "Processors": {
               "totalSKUs": 66,
-              "totalPrice": 799718,
-              "avgPrice": 12116.939393939394
+              "totalPrice": 783084,
+              "avgPrice": 11864.90909090909
             },
             "Processor Options": {
               "totalSKUs": 8,
@@ -102,7 +102,7 @@
               "avgPrice": 8024.875
             }
           },
-          "avgPrice": 11674.554054054053
+          "avgPrice": 11449.77027027027
         },
         "Cooling / Thermal": {
           "totalSKUs": 10,
@@ -153,10 +153,10 @@
           "avgPrice": 45604.57142857143
         },
         "Cables & Enablement Kits": {
-          "totalSKUs": 54,
-          "totalPrice": 97221,
+          "totalSKUs": 50,
+          "totalPrice": 86417,
           "minPrice": 1,
-          "maxPrice": 21304,
+          "maxPrice": 21909,
           "subcategories": {
             "Factory Configuration Settings": {
               "totalSKUs": 1,
@@ -179,9 +179,9 @@
               "avgPrice": 334
             },
             "Solid State Drives (NVMe/SAS/SATA)": {
-              "totalSKUs": 12,
-              "totalPrice": 91093,
-              "avgPrice": 7591.083333333333
+              "totalSKUs": 8,
+              "totalPrice": 80289,
+              "avgPrice": 10036.125
             },
             "OCP3 Networking Adapters": {
               "totalSKUs": 4,
@@ -214,11 +214,11 @@
               "avgPrice": 34
             }
           },
-          "avgPrice": 1800.388888888889
+          "avgPrice": 1728.34
         },
         "Drive Enclosures / Drives": {
-          "totalSKUs": 187,
-          "totalPrice": 4184283,
+          "totalSKUs": 180,
+          "totalPrice": 4235155,
           "minPrice": 1,
           "maxPrice": 191675,
           "subcategories": {
@@ -243,24 +243,24 @@
               "avgPrice": 540.9230769230769
             },
             "Solid State Drives (NVMe/SAS/SATA)": {
-              "totalSKUs": 58,
-              "totalPrice": 1115481,
-              "avgPrice": 19232.431034482757
+              "totalSKUs": 60,
+              "totalPrice": 1375477,
+              "avgPrice": 22924.616666666665
             },
             "Hard Disk Drives (SAS/SATA)": {
-              "totalSKUs": 19,
-              "totalPrice": 28023,
-              "avgPrice": 1474.8947368421052
+              "totalSKUs": 12,
+              "totalPrice": 15187,
+              "avgPrice": 1265.5833333333333
             },
             "NVMe - SSD and AIC - Read Intensive": {
               "totalSKUs": 50,
-              "totalPrice": 2144713,
-              "avgPrice": 42894.26
+              "totalPrice": 2006172,
+              "avgPrice": 40123.44
             },
             "NVMe - SSD and AIC - Mixed Use": {
-              "totalSKUs": 33,
-              "totalPrice": 888522,
-              "avgPrice": 26924.909090909092
+              "totalSKUs": 31,
+              "totalPrice": 830775,
+              "avgPrice": 26799.1935483871
             },
             "Optical Drive": {
               "totalSKUs": 3,
@@ -268,18 +268,18 @@
               "avgPrice": 162.66666666666666
             }
           },
-          "avgPrice": 22375.844919786097
+          "avgPrice": 23528.63888888889
         },
         "Software & Licenses": {
           "totalSKUs": 419,
-          "totalPrice": 8207151,
+          "totalPrice": 8215614,
           "minPrice": 1,
           "maxPrice": 543984,
           "subcategories": {
             "Server Management & Operating System Licenses": {
               "totalSKUs": 117,
-              "totalPrice": 1277120,
-              "avgPrice": 10915.555555555555
+              "totalPrice": 1277561,
+              "avgPrice": 10919.324786324787
             },
             "VMWare VCenter Srm Products": {
               "totalSKUs": 12,
@@ -323,18 +323,18 @@
             },
             "Red Hat Operating Systems": {
               "totalSKUs": 36,
-              "totalPrice": 203209,
-              "avgPrice": 5644.694444444444
+              "totalPrice": 204654,
+              "avgPrice": 5684.833333333333
             },
             "Red Hat SAP Operating System": {
               "totalSKUs": 16,
-              "totalPrice": 233041,
-              "avgPrice": 14565.0625
+              "totalPrice": 235682,
+              "avgPrice": 14730.125
             },
             "Red Hat-Virtualization": {
               "totalSKUs": 6,
-              "totalPrice": 45554,
-              "avgPrice": 7592.333333333333
+              "totalPrice": 46532,
+              "avgPrice": 7755.333333333333
             },
             "SUSE Add-ons": {
               "totalSKUs": 1,
@@ -343,8 +343,8 @@
             },
             "SUSE Operating Systems": {
               "totalSKUs": 27,
-              "totalPrice": 247029,
-              "avgPrice": 9149.222222222223
+              "totalPrice": 247975,
+              "avgPrice": 9184.25925925926
             },
             "SUSE SAP Operating Systems": {
               "totalSKUs": 2,
@@ -363,13 +363,13 @@
             },
             "Integrated Lights Out Software": {
               "totalSKUs": 36,
-              "totalPrice": 204128,
-              "avgPrice": 5670.222222222223
+              "totalPrice": 204040,
+              "avgPrice": 5667.777777777777
             },
             "Linux Value Added Software": {
               "totalSKUs": 18,
-              "totalPrice": 38228,
-              "avgPrice": 2123.777777777778
+              "totalPrice": 38449,
+              "avgPrice": 2136.0555555555557
             },
             "HPC Software Products": {
               "totalSKUs": 31,
@@ -383,15 +383,15 @@
             },
             "Partner Software - Operating System 8pks": {
               "totalSKUs": 10,
-              "totalPrice": 40852,
-              "avgPrice": 4085.2
+              "totalPrice": 42731,
+              "avgPrice": 4273.1
             }
           },
-          "avgPrice": 19587.472553699285
+          "avgPrice": 19607.670644391408
         },
         "Networking": {
-          "totalSKUs": 84,
-          "totalPrice": 324845,
+          "totalSKUs": 85,
+          "totalPrice": 328844,
           "minPrice": 227,
           "maxPrice": 23499,
           "subcategories": {
@@ -406,9 +406,9 @@
               "avgPrice": 4148.333333333333
             },
             "Ethernet PCIe": {
-              "totalSKUs": 18,
-              "totalPrice": 58726,
-              "avgPrice": 3262.5555555555557
+              "totalSKUs": 19,
+              "totalPrice": 62725,
+              "avgPrice": 3301.315789473684
             },
             "Optical Transceivers & DAC Cables": {
               "totalSKUs": 5,
@@ -436,7 +436,7 @@
               "avgPrice": 2397.9375
             }
           },
-          "avgPrice": 3867.2023809523807
+          "avgPrice": 3868.752941176471
         },
         "Storage Controllers": {
           "totalSKUs": 18,
@@ -574,35 +574,26 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 980,
-      "unchangedSkusCount": 980,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 0,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "80d3bf731569f0b5a5144b978f7eb6369ec91dbeb8791df32a5dd13b16a9cd40",
+    "snapshotFingerprint": "9b3dd46c600382851861a00b33e043b99bc419e4d78b4ab6fa793887f2b4ab2f",
     "chassisVariantCount": 6,
-    "rulesGeneratedAt": "2026-11-22T02:54:39.655Z"
+    "rulesGeneratedAt": "2026-12-03T11:57:17.860Z"
   },
   "chassisVariants": [
     {
       "sku": "P52534-B21",
       "description": "HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 1650,
-      "listPriceFormatted": "$1650.00",
+      "listPrice": 5070,
+      "listPriceFormatted": "$5070.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "2026-08-28",
-      "discontinuedDate": "2026-09-09",
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-08-10: $5070.00 → 2026-08-27: $1650.00 (✕ REMOVED) → 2026-08-28: $1650.00 (✕ REMOVED) → 2026-09-09: $1650.00 (✕ REMOVED) → 2026-09-10: $1650.00 [Δ Attr] → 2026-11-20: $1650.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-08-10: $5070.00 → 2026-08-27: $1650.00 (✕ REMOVED) → 2026-08-28: $1650.00 (✕ REMOVED) → 2026-09-09: $1650.00 (✕ REMOVED) → 2026-09-10: $1650.00 [Δ Attr] → 2026-11-20: $1650.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"] → 2026-12-03: $5070.00 (▲) [Δ Attr: Start Date: \"2026-08-28\" -> \"01/10/2023\"; Discontinued Date: \"2026-09-09\" -> \"04/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     },
     {
       "sku": "P52532-B21",
@@ -617,7 +608,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-27: $1750.00 → 2026-08-28: $1750.00 (✕ REMOVED) → 2026-09-09: $1750.00 (✕ REMOVED) → 2026-09-10: $1750.00 [Δ Attr] → 2026-11-20: $1750.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Lead Time: \"EDT 27 - 34 days\" -> \"(None)\"; Lead Time Source: \"OCA selected configuration estimate\" -> \"Not published by OCA\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     {
@@ -633,7 +624,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-27: $1900.00 → 2026-08-28: $1900.00 (✕ REMOVED) → 2026-09-09: $1900.00 (✕ REMOVED) → 2026-09-10: $1900.00 [Δ Attr] → 2026-11-20: $1900.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     {
@@ -649,7 +640,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-10: $1900.00 → 2026-08-27: $2100.00 (▲) [Δ Attr] → 2026-08-28: $2100.00 (✕ REMOVED) → 2026-09-09: $2100.00 (✕ REMOVED) → 2026-09-10: $2100.00 [Δ Attr] → 2026-11-20: $2100.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     {
@@ -665,7 +656,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-10: $2250.00 → 2026-08-27: $2250.00 (✕ REMOVED) → 2026-08-28: $2250.00 (✕ REMOVED) → 2026-09-09: $2250.00 (✕ REMOVED) → 2026-09-10: $2250.00 [Δ Attr] → 2026-11-20: $2250.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     {
@@ -689,17 +680,17 @@
       "sku": "P52534-B21",
       "description": "HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 1650,
-      "listPriceFormatted": "$1650.00",
+      "listPrice": 5070,
+      "listPriceFormatted": "$5070.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "2026-08-28",
-      "discontinuedDate": "2026-09-09",
+      "startDate": "01/10/2023",
+      "discontinuedDate": "04/30/2028",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
-      "priceHistoryTrail": "2026-08-10: $5070.00 → 2026-08-27: $1650.00 (✕ REMOVED) → 2026-08-28: $1650.00 (✕ REMOVED) → 2026-09-09: $1650.00 (✕ REMOVED) → 2026-09-10: $1650.00 [Δ Attr] → 2026-11-20: $1650.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-08-10: $5070.00 → 2026-08-27: $1650.00 (✕ REMOVED) → 2026-08-28: $1650.00 (✕ REMOVED) → 2026-09-09: $1650.00 (✕ REMOVED) → 2026-09-10: $1650.00 [Δ Attr] → 2026-11-20: $1650.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"] → 2026-12-03: $5070.00 (▲) [Δ Attr: Start Date: \"2026-08-28\" -> \"01/10/2023\"; Discontinued Date: \"2026-09-09\" -> \"04/30/2028\"; Lead Time: \"(None)\" -> \"14 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"14\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     },
     "P52532-B21": {
       "sku": "P52532-B21",
@@ -714,7 +705,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-27: $1750.00 → 2026-08-28: $1750.00 (✕ REMOVED) → 2026-09-09: $1750.00 (✕ REMOVED) → 2026-09-10: $1750.00 [Δ Attr] → 2026-11-20: $1750.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Lead Time: \"EDT 27 - 34 days\" -> \"(None)\"; Lead Time Source: \"OCA selected configuration estimate\" -> \"Not published by OCA\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     "P52533-B21": {
@@ -730,7 +721,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-27: $1900.00 → 2026-08-28: $1900.00 (✕ REMOVED) → 2026-09-09: $1900.00 (✕ REMOVED) → 2026-09-10: $1900.00 [Δ Attr] → 2026-11-20: $1900.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     "P52535-B21": {
@@ -746,7 +737,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-10: $1900.00 → 2026-08-27: $2100.00 (▲) [Δ Attr] → 2026-08-28: $2100.00 (✕ REMOVED) → 2026-09-09: $2100.00 (✕ REMOVED) → 2026-09-10: $2100.00 [Δ Attr] → 2026-11-20: $2100.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     "P52536-B21": {
@@ -762,7 +753,7 @@
       "discontinuedDate": "2026-09-09",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "ATTRIBUTE_CHANGED",
+      "diffStatus": "UNCHANGED",
       "priceHistoryTrail": "2026-08-10: $2250.00 → 2026-08-27: $2250.00 (✕ REMOVED) → 2026-08-28: $2250.00 (✕ REMOVED) → 2026-09-09: $2250.00 (✕ REMOVED) → 2026-09-10: $2250.00 [Δ Attr] → 2026-11-20: $2250.00 [Δ Attr: CLIC Status: \"Active\" -> \"Valid\"; Speed Tier: \"(None)\" -> \"Unpublished\"]"
     },
     "P52537-B21": {
@@ -782,7 +773,498 @@
     }
   },
   "smartChassisCombinations": [],
-  "solutionManifest": null,
+  "solutionManifest": {
+    "commercialBreakdown": {
+      "hardware": 142873,
+      "support": 16734,
+      "services": 1444,
+      "software": 1220,
+      "total": 162271
+    },
+    "deliveryAndSupport": {
+      "iconId": "I158830964-01",
+      "edt": "24 - 30 days",
+      "configName": "OCA Config 2Icon ID: I158830964-01EDT: 24 - 30 days",
+      "attachedServices": [
+        {
+          "deviceTarget": "DL380 Gen11  #1P52534-B21CTO",
+          "reactiveSupport": "HU4A6A500DK HPE 5Y Tech Care Essential Service",
+          "installation": "H39VPA1#5A6 HPE Technology Remote Installation and Startup Service",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "Intel Xeon-Gold 6430 2.1GHz 32-core 270W Processor for HPE",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE 64GB (1x64GB) Dual Rank x4 DDR5-4800 CAS-40-39-39 EC8 Registered Smart FIO Memory Kit",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE 1800W-2200W Flex Slot Titanium Hot Plug Power Supply Kit",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE ProLiant DL380/DL560 Gen11 2U High Performance Fan Kit",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE ProLiant DL380 Gen11 2U 8SFF x1 Tri-Mode U.3 Drive Cage Kit",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "Broadcom BCM5719 Ethernet 1Gb 4-port BASE-T OCP3 Adapter for HPE",
+          "reactiveSupport": "HU4A6A5#699 HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE DL380Gen11 Standard Riser",
+          "reactiveSupport": "",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        },
+        {
+          "deviceTarget": "HPE iLO Advanced 1-server License with 3yr Support on iLO Licensed Features",
+          "reactiveSupport": "HU4A6A5#R2M HPE 5Y Tech Care Essential Service",
+          "installation": "N/A",
+          "deviceSpecific": ""
+        }
+      ]
+    },
+    "baselineHierarchy": [
+      {
+        "hierarchyLevel": "(1)",
+        "sku": "P52534-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 5070,
+        "extPrice": 5070,
+        "startDate": "01/10/2023",
+        "discDate": "04/30/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P52534-B21",
+        "optionCode": "B19",
+        "quantity": 1,
+        "description": "HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server Europe Multilingual",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "04/30/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "30P49614-B21",
+        "optionCode": "",
+        "quantity": 2,
+        "description": "Intel Xeon-Gold 6430 2.1GHz 32-core 270W Processor for HPE",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 4933,
+        "extPrice": 9866,
+        "startDate": "01/10/2023",
+        "discDate": "12/31/2026"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "30P49614-B21",
+        "optionCode": "0D1",
+        "quantity": 2,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "12/31/2026"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P43331-F21",
+        "optionCode": "",
+        "quantity": 4,
+        "description": "HPE 64GB (1x64GB) Dual Rank x4 DDR5-4800 CAS-40-39-39 EC8 Registered Smart FIO Memory Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 28532,
+        "extPrice": 114128,
+        "startDate": "04/06/2026",
+        "discDate": "06/30/2029"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P48813-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant DL380 Gen11 2U 8SFF x1 Tri-Mode U.3 Drive Cage Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 629,
+        "extPrice": 629,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P48813-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P47777-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Plug-in Storage Controller",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 7649,
+        "extPrice": 7649,
+        "startDate": "11/10/2022",
+        "discDate": "04/30/2029"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P47777-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "11/10/2022",
+        "discDate": "04/30/2029"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P01366-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE 96W Smart Storage Lithium-ion Battery with 145mm Cable Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 110,
+        "extPrice": 110,
+        "startDate": "12/18/2017",
+        "discDate": "04/30/2029"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P01366-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "12/18/2017",
+        "discDate": "04/30/2029"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P48918-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant Storage Controller Enablement Cable Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 38,
+        "extPrice": 38,
+        "startDate": "01/10/2023",
+        "discDate": "06/30/2029"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P48918-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "06/30/2029"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P51181-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "Broadcom BCM5719 Ethernet 1Gb 4-port BASE-T OCP3 Adapter for HPE",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 485,
+        "extPrice": 485,
+        "startDate": "06/06/2022",
+        "discDate": "12/31/2028"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P51181-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "06/06/2022",
+        "discDate": "12/31/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P44712-B21",
+        "optionCode": "",
+        "quantity": 2,
+        "description": "HPE 1800W-2200W Flex Slot Titanium Hot Plug Power Supply Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 1588,
+        "extPrice": 3176,
+        "startDate": "03/06/2023",
+        "discDate": "11/30/2030"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P44712-B21",
+        "optionCode": "0D1",
+        "quantity": 2,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "03/06/2023",
+        "discDate": "11/30/2030"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "BD505A",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE iLO Advanced 1-server License with 3yr Support on iLO Licensed Features",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 469,
+        "extPrice": 469,
+        "startDate": "03/26/2012",
+        "discDate": "01/25/2036"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "BD505A",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/08/2013",
+        "discDate": "01/25/2036"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "S1A05A",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE Compute Cloud Management Server FIO Enablement",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 1,
+        "extPrice": 1,
+        "startDate": "04/01/2024",
+        "discDate": "02/29/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P51911-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant DL360 Gen11 CPU1 to OCP2 x8 Enablement Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 120,
+        "extPrice": 120,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P51911-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P48820-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant DL380/DL560 Gen11 2U High Performance Fan Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 972,
+        "extPrice": 972,
+        "startDate": "01/10/2023",
+        "discDate": "06/30/2029"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P48820-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "06/30/2029"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P48818-B21",
+        "optionCode": "",
+        "quantity": 2,
+        "description": "HPE ProLiant DL380/DL560 Gen11 High Performance 2U Heat Sink Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 233,
+        "extPrice": 466,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P48818-B21",
+        "optionCode": "0D1",
+        "quantity": 2,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "01/10/2023",
+        "discDate": "05/31/2028"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "P52341-B21",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant DL3XX Gen11 Easy Install Rail 3 Kit",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 164,
+        "extPrice": 164,
+        "startDate": "11/10/2022",
+        "discDate": "05/31/2029"
+      },
+      {
+        "hierarchyLevel": "(3)",
+        "sku": "P52341-B21",
+        "optionCode": "0D1",
+        "quantity": 1,
+        "description": "Factory Integrated",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "11/10/2022",
+        "discDate": "05/31/2029"
+      },
+      {
+        "hierarchyLevel": "(1)",
+        "sku": "R7A12AAE",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE Compute Ops Management Standard 5-year Upfront ProLiant SaaS",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 750,
+        "extPrice": 750,
+        "startDate": "06/06/2022",
+        "discDate": "02/29/2028"
+      },
+      {
+        "hierarchyLevel": "(1)",
+        "sku": "AC114A",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE ProLiant Door/dock Medium Logistic Service",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 210,
+        "extPrice": 210,
+        "startDate": "08/26/2008",
+        "discDate": "12/31/2098"
+      },
+      {
+        "hierarchyLevel": "(1)",
+        "sku": "H39VPA1",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE Technology Remote Installation and Startup Service",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "07/24/2023",
+        "discDate": "12/31/2099"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "H39VPA1",
+        "optionCode": "5A6",
+        "quantity": 1,
+        "description": "HPE Proliant DL/ML Rmt Startup SVC",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 1234,
+        "extPrice": 1234,
+        "startDate": "07/24/2023",
+        "discDate": "12/31/2099"
+      },
+      {
+        "hierarchyLevel": "(1)",
+        "sku": "HU4A6A5",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE 5Y Tech Care Essential Service",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 0,
+        "extPrice": 0,
+        "startDate": "03/01/2021",
+        "discDate": "12/31/2099"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "HU4A6A5",
+        "optionCode": "R2M",
+        "quantity": 1,
+        "description": "HPE iLO Advanced Non Blade Support",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 77,
+        "extPrice": 77,
+        "startDate": "03/01/2021",
+        "discDate": "02/08/2050"
+      },
+      {
+        "hierarchyLevel": "(2)",
+        "sku": "HU4A6A500DK",
+        "optionCode": "",
+        "quantity": 1,
+        "description": "HPE DL380 Gen11 Support",
+        "configName": "DL380 Gen11  #1",
+        "unitPrice": 16657,
+        "extPrice": 16657,
+        "startDate": "03/01/2021",
+        "discDate": "12/31/2099"
+      }
+    ]
+  },
   "subcategories": [
     {
       "parentCategory": "Processor",
@@ -1899,6 +2381,8 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "P83497-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "NVMe - SSD and AIC - Read Intensive",
       "constraint": "",
       "maxQty": ""
     },
@@ -1914,6 +2398,8 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "P83500-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "NVMe - SSD and AIC - Read Intensive",
       "constraint": "",
       "maxQty": ""
     },
@@ -1929,6 +2415,8 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "P83503-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "NVMe - SSD and AIC - Read Intensive",
       "constraint": "",
       "maxQty": ""
     },
@@ -2191,6 +2679,23 @@
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
       "affectedSkus": [
+        "AJ837A"
+      ],
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "conditionKey": "portalSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "portalVerificationRequired": true,
+      "rule": "AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
+      "parentCategory": "Cables & Enablement Kits",
+      "subCategory": "Energy Star",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
         "AJ838A"
       ],
       "conditionType": "PORTAL_CONDITIONAL_VIEW",
@@ -2233,23 +2738,6 @@
       "thresholdValue": null,
       "portalVerificationRequired": true,
       "rule": "AJ834A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
-      "parentCategory": "Cables & Enablement Kits",
-      "subCategory": "Energy Star",
-      "constraint": "",
-      "maxQty": ""
-    },
-    {
-      "level": "CHASSIS",
-      "ruleType": "CONDITIONAL_VISIBILITY",
-      "affectedSkus": [
-        "AJ837A"
-      ],
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "conditionKey": "portalSelector",
-      "conditionOperator": "requires_selection",
-      "thresholdValue": null,
-      "portalVerificationRequired": true,
-      "rule": "AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL",
       "parentCategory": "Cables & Enablement Kits",
       "subCategory": "Energy Star",
       "constraint": "",
@@ -3860,10 +4348,10 @@
       "affectedSkus": [
         "AJ833A",
         "AJ836A",
+        "AJ837A",
         "AJ838A",
         "AJ839A",
-        "AJ834A",
-        "AJ837A"
+        "AJ834A"
       ],
       "ineligibilityReason": "BTO products are not allowed in CTO Base Model.",
       "source": "HPE_OCA_DOM_UNAVAILABLE_TABLE",
@@ -4929,6 +5417,34 @@
       "constraint": "max 1",
       "maxQty": 1,
       "rule": "Selection constraint for Server Management & Operating System Licenses: max 1"
+    },
+    {
+      "parentCategory": "Support Services",
+      "subCategory": "Energy Star",
+      "constraint": "max 1",
+      "maxQty": 1,
+      "rule": "Selection constraint for Energy Star: max 1"
+    },
+    {
+      "parentCategory": "Support Services",
+      "subCategory": "HPE Virtualization",
+      "constraint": "no max",
+      "maxQty": "",
+      "rule": "Selection constraint for HPE Virtualization: no max"
+    },
+    {
+      "parentCategory": "Support Services",
+      "subCategory": "Data Management Framework DMF",
+      "constraint": "no max",
+      "maxQty": "",
+      "rule": "Selection constraint for Data Management Framework DMF: no max"
+    },
+    {
+      "parentCategory": "Support Services",
+      "subCategory": "OCP3 Networking Adapters",
+      "constraint": "no max",
+      "maxQty": "",
+      "rule": "Selection constraint for OCP3 Networking Adapters: no max"
     }
   ]
 }

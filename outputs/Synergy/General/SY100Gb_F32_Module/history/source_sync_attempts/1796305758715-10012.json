@@ -1,0 +1,20 @@
+{
+  "product": "SY100Gb_F32_Module",
+  "notebookId": "c6390834-ff1e-4602-9391-8415f673afa3",
+  "replacementSourceId": "42aee47b-5f2f-4c90-836f-5be1f504f0c6",
+  "verifiedAt": "2026-12-03T13:49:18.715Z",
+  "contentFingerprints": null,
+  "legacyFingerprint": "a031eba96bf7d1922e5c689f809e6fee8069fc2e62ad0b5b5d5f3acf06fd603a",
+  "retirementRequested": true,
+  "plannedRetirementIds": [
+    "994db083-a127-4d2e-b40b-2565e5a1af76",
+    "83af3e70-42b3-4719-8257-b6b8445ec84d"
+  ],
+  "status": "CONSOLIDATED",
+  "retiredSourceIds": [
+    "994db083-a127-4d2e-b40b-2565e5a1af76",
+    "83af3e70-42b3-4719-8257-b6b8445ec84d"
+  ],
+  "remainingSourceIds": [],
+  "retirementErrors": []
+}

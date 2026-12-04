@@ -186,6 +186,9 @@ Drive Enclosures / Drives	NVMe - SSD and AIC - Mixed Use	max 8	Configuration Rul
 Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P71146-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
 Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P71301-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
 Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P81553-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
+Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P83497-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
+Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P83500-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
+Drive Enclosures / Drives	NVMe - SSD and AIC - Read Intensive	max 8	Configuration Rule	P83503-B21 conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
 Drive Enclosures / Drives	Optical Drive	max 1	Configuration Rule	Selection constraint for Optical Drive: max 1
 Drive Enclosures / Drives	Optical Drive	max 1	Configuration Rule	BTO products are not allowed in CTO Base Model.
 Drive Enclosures / Drives	Optical Drive	max 1	Configuration Rule	701498-B21 conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
@@ -216,10 +219,10 @@ Networking	Fibre Channel HBA	max 3	Configuration Rule	Selection constraint for F
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	BTO products are not allowed in CTO Base Model.
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ833A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ836A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
+Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ838A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ839A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
 Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ834A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
-Cables & Enablement Kits	Energy Star	max 1	Configuration Rule	AJ837A conditional visibility: portal selector activation required (BTO products are not allowed in CTO Base Model.); PORTAL_CONDITIONAL
 Networking	Transceivers	max 16	Configuration Rule	Selection constraint for Transceivers: max 16
 Cables & Enablement Kits	OCP3 Networking Adapters	max 2	Configuration Rule	Selection constraint for OCP3 Networking Adapters: max 2
 Cables & Enablement Kits	OCP3 Networking Adapters	max 1	Configuration Rule	Selection constraint for OCP3 Networking Adapters: max 1
@@ -342,6 +345,10 @@ Software & Licenses	VMWare VSphere Kits	no max	Configuration Rule	S4F97AAE condi
 Software & Licenses	VMWare VSphere Kits	no max	Configuration Rule	S4G03AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL
 Software & Licenses	SUSE containers	no max	Configuration Rule	Selection constraint for SUSE containers: no max
 Support Services	Server Management & Operating System Licenses	max 1	Configuration Rule	Selection constraint for Server Management & Operating System Licenses: max 1
+Support Services	Energy Star	max 1	Configuration Rule	Selection constraint for Energy Star: max 1
+Support Services	HPE Virtualization	no max	Configuration Rule	Selection constraint for HPE Virtualization: no max
+Support Services	Data Management Framework DMF	no max	Configuration Rule	Selection constraint for Data Management Framework DMF: no max
+Support Services	OCP3 Networking Adapters	no max	Configuration Rule	Selection constraint for OCP3 Networking Adapters: no max
 Processor	Configuration Rules	Mixing of Heat sink is not allowed.	Learned Feedback Rule	[MUTUAL_EXCLUSION] Mixing of Heat sink is not allowed.
 Memory	Configuration Rules	Supports only PC5-4800B Memory	Learned Feedback Rule	[MUTUAL_EXCLUSION] Supports only PC5-4800B Memory
 Memory	Configuration Rules	BTO Memories are not allowed in CTO Base Model.	Learned Feedback Rule	[BTO_DISALLOWED] BTO Memories are not allowed in CTO Base Model.

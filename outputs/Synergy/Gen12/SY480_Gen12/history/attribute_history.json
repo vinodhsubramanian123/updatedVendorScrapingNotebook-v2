@@ -40158,5 +40158,1265 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"listPrice\":0}",
     "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Start Date",
+    "oldValue": "",
+    "newValue": "05/05/2025"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Discontinued Date",
+    "oldValue": "",
+    "newValue": "06/30/2029"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time",
+    "oldValue": "",
+    "newValue": "4 days"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Source",
+    "oldValue": "Not published by OCA",
+    "newValue": "OCA candidate estimate"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68217-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Chassis",
+    "subCategory": "Variants",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "OCA Estimate"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80318-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Discontinued Date",
+    "oldValue": "10/31/2027",
+    "newValue": "01/31/2029"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80318-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80318-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80318-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3661,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80321-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80321-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P80321-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Solid State Drives (NVMe/SAS/SATA)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74503-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74503-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74503-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74503-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1756,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2106,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74504-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74504-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74504-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74504-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2293,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2612,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74506-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74506-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74506-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74506-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2457,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2792,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74507-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74507-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "30"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74507-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3734,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4333,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74568-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74568-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74568-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74568-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4936,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74570-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74570-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74570-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74570-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8123,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8123,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74571-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74571-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74571-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74571-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6830,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7771,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74573-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74573-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74573-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74576-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74576-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74576-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74576-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14682,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14682,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73829-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73829-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73829-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13124,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73831-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18938,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73832-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "120",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73832-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "120",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73832-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Constrained / Long Lead Time (>45d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73832-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16517,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18923,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73834-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "60"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73834-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "60"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73834-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Constrained / Long Lead Time (>45d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73834-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":22485,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":25982,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73837-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73837-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "5",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P73837-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":23285,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":26873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74575-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74575-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74575-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P74575-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10247,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11474,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P81591-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "60",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P81591-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "60",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P81591-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Constrained / Long Lead Time (>45d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P81591-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14818,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16750,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P94926-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time",
+    "oldValue": "Unpublished",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P94926-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Source",
+    "oldValue": "Unpublished",
+    "newValue": "OCA row attribute"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P94926-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Lead Time Days",
+    "oldValue": "",
+    "newValue": "35"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P94926-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Speed Tier",
+    "oldValue": "Unpublished",
+    "newValue": "Extended Schedule (31-45d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P94926-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Processor",
+    "subCategory": "Processors (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1825,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"35\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68225-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68225-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68225-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68225-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68226-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68226-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68226-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68226-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Cooling / Thermal",
+    "subCategory": "Standard & Performance Heat Sinks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68222-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage (required)",
+    "field": "Lead Time",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68222-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage (required)",
+    "field": "Lead Time Days",
+    "oldValue": "4",
+    "newValue": "14"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68222-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage (required)",
+    "field": "Speed Tier",
+    "oldValue": "Fast-Ship Certified (<=7d)",
+    "newValue": "Standard Delivery (8-30d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68222-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Drive Cage (required)",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68223-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "OCP3 Networking Adapters",
+    "field": "Lead Time",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68223-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "OCP3 Networking Adapters",
+    "field": "Lead Time Days",
+    "oldValue": "14",
+    "newValue": "4"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68223-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "OCP3 Networking Adapters",
+    "field": "Speed Tier",
+    "oldValue": "Standard Delivery (8-30d)",
+    "newValue": "Fast-Ship Certified (<=7d)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P68223-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Storage Controllers",
+    "subCategory": "OCP3 Networking Adapters",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":329,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":329,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Lifecycle Status",
+    "oldValue": "Active",
+    "newValue": "Constrained Supply (CS)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Lifecycle Badge",
+    "oldValue": "",
+    "newValue": "CS"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Availability",
+    "oldValue": "Available",
+    "newValue": "Constrained Supply (CS)"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Lead Time",
+    "oldValue": "56",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Lead Time Source",
+    "oldValue": "OCA row attribute",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Lead Time Days",
+    "oldValue": "56",
+    "newValue": ""
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Speed Tier",
+    "oldValue": "Constrained / Long Lead Time (>45d)",
+    "newValue": "Unpublished"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P76653-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Networking",
+    "subCategory": "Fibre Channel",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"56\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "P47781-B21",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SAS",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5699,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7299,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R47A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6110,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6432,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R48A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3759,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3957,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D22A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D23A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R38A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R41A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R39A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4R42A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W20A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W19A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W22A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q5W21A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U19A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U21A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U20A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q8U22A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "Q0D25A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat Enterprise Linux Server",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "S4T23A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1251,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1317,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2A01A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R2A02A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P41A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P42A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P35A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P38A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P36A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
+  },
+  {
+    "date": "2026-12-04",
+    "productNumber": "R1P39A",
+    "chassis": "SY480 Gen12",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}"
   }
 ]

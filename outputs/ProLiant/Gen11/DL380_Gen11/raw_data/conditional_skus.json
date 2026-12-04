@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-20T17:07:19.379Z",
+  "timestamp": "2026-12-03T11:57:09.380Z",
   "chassisName": "DL380_Gen11",
   "totalConditionalSkus": 147,
   "skus": [
@@ -408,7 +408,7 @@
     },
     {
       "sku": "P74216-B21",
-      "badge": "DS",
+      "badge": "OB",
       "ruleContext": "Private Product is not valid for current customer account",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
       "hiddenAncestorClass": "item_prod",
@@ -421,7 +421,7 @@
     },
     {
       "sku": "P74346-B21",
-      "badge": "DS",
+      "badge": "OB",
       "ruleContext": "Private Product is not valid for current customer account",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
       "hiddenAncestorClass": "item_prod",
@@ -798,7 +798,7 @@
     },
     {
       "sku": "P83497-B21",
-      "badge": "30",
+      "badge": "DS",
       "ruleContext": "Private Product is not valid for current customer account",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
       "hiddenAncestorClass": "item_prod",
@@ -811,7 +811,7 @@
     },
     {
       "sku": "P83500-B21",
-      "badge": "30",
+      "badge": "DS",
       "ruleContext": "Private Product is not valid for current customer account",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
       "hiddenAncestorClass": "item_prod",
@@ -824,7 +824,7 @@
     },
     {
       "sku": "P83503-B21",
-      "badge": "30",
+      "badge": "DS",
       "ruleContext": "Private Product is not valid for current customer account",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
       "hiddenAncestorClass": "item_prod",
@@ -1044,6 +1044,19 @@
       "evidence": "Gated/conditional: BTO products are not allowed in CTO Base Model."
     },
     {
+      "sku": "AJ837A",
+      "badge": "",
+      "ruleContext": "BTO products are not allowed in CTO Base Model.",
+      "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
+      "hiddenAncestorClass": "item_prod",
+      "parentClass": "item_prod",
+      "conditionType": "PORTAL_CONDITIONAL_VIEW",
+      "operator": "requires_selection",
+      "thresholdDegC": null,
+      "visibleAtDefaultC": false,
+      "evidence": "Gated/conditional: BTO products are not allowed in CTO Base Model."
+    },
+    {
       "sku": "AJ838A",
       "badge": "",
       "ruleContext": "BTO products are not allowed in CTO Base Model.",
@@ -1071,19 +1084,6 @@
     },
     {
       "sku": "AJ834A",
-      "badge": "",
-      "ruleContext": "BTO products are not allowed in CTO Base Model.",
-      "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
-      "hiddenAncestorClass": "item_prod",
-      "parentClass": "item_prod",
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "operator": "requires_selection",
-      "thresholdDegC": null,
-      "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: BTO products are not allowed in CTO Base Model."
-    },
-    {
-      "sku": "AJ837A",
       "badge": "",
       "ruleContext": "BTO products are not allowed in CTO Base Model.",
       "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",

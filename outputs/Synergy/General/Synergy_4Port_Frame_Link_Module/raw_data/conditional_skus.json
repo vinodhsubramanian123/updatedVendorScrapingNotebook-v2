@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-11-12T03:18:03.556Z",
+  "timestamp": "2026-12-04T05:25:39.363Z",
   "chassisName": "Synergy_4Port_Frame_Link_Module",
-  "totalConditionalSkus": 33,
+  "totalConditionalSkus": 32,
   "skus": [
     {
       "sku": "QK724A",
@@ -418,19 +418,6 @@
       "thresholdDegC": null,
       "visibleAtDefaultC": false,
       "evidence": "Gated/conditional: Max quantity of product limited by space available."
-    },
-    {
-      "sku": "861414-B21",
-      "badge": "OB",
-      "ruleContext": "OB",
-      "visibilityReason": "HIDDEN_IN_DEFAULT_DOM_STATE",
-      "hiddenAncestorClass": "item_tr extended",
-      "parentClass": "item_prod",
-      "conditionType": "PORTAL_CONDITIONAL_VIEW",
-      "operator": "requires_selection",
-      "thresholdDegC": null,
-      "visibleAtDefaultC": false,
-      "evidence": "Gated/conditional: OB"
     }
   ]
 }

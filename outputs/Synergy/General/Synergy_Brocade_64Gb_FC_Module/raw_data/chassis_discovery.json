@@ -2,21 +2,42 @@
   "query": "Synergy_Brocade_64Gb_FC_Module",
   "selectedSku": "P77653-B21",
   "source": "Authenticated OCA owned component menu",
-  "capturedAt": "2026-11-12T03:21:59.273Z",
+  "capturedAt": "2026-12-04T05:50:19.557Z",
   "ownerConfiguration": "Brocade 64Gb Fibre Channel Module for HPE Synergy #1",
   "parentConfiguration": "Synergy 12000 Frame #1",
+  "scopePath": [
+    {
+      "productId": "Synergy_12000_Frame",
+      "baseSku": "P51174-B21",
+      "ownerConfiguration": "Synergy 12000 Frame #1"
+    },
+    {
+      "productId": "Synergy_Brocade_64Gb_FC_Module",
+      "baseSku": "P77653-B21",
+      "ownerConfiguration": "Brocade 64Gb Fibre Channel Module for HPE Synergy #1",
+      "parentOption": {
+        "sku": "P77653-B21",
+        "category": "bladeEnclosureInterconnects",
+        "quantity": 1
+      }
+    }
+  ],
+  "parentBaseSku": "P51174-B21",
   "candidates": [
     {
       "sku": "P77653-B21",
       "text": "Brocade 64Gb Fibre Channel Module for HPE Synergy [P77653-B21]",
       "visited": true,
+      "priceVerified": true,
       "listPriceUsd": 63999,
       "leadTime": "3 days",
-      "leadTimeDays": 3
+      "leadTimeDays": 3,
+      "priceSource": "OCA_BOM_TAB",
+      "startDate": "02/02/2026",
+      "discontinuedDate": "11/30/2032"
     }
   ],
   "excludedCandidates": [],
-  "parentBaseSku": "P51174-B21",
   "parentOption": {
     "sku": "P77653-B21",
     "category": "bladeEnclosureInterconnects",

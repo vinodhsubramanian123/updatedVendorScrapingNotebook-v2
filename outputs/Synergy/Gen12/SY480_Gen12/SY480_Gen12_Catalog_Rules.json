@@ -6,40 +6,40 @@
     "generation": "Gen12",
     "pillar": "SERVER",
     "validationScope": "CATALOG_ONLY_REQUIRES_PRODUCT_AND_TOPOLOGY_CHECKS",
-    "scrapeDate": "2026-11-12",
-    "scrapeTimestamp": "2026-11-12T03:27:37.665Z",
-    "builtAt": "2026-11-22T02:58:01.767Z",
-    "totalSubcategories": 30,
-    "totalUniqueSKUs": 313,
-    "totalTables": 39,
+    "scrapeDate": "2026-12-04",
+    "scrapeTimestamp": "2026-12-04T05:42:31.323Z",
+    "builtAt": "2026-12-04T05:42:36.466Z",
+    "totalSubcategories": 31,
+    "totalUniqueSKUs": 364,
+    "totalTables": 40,
     "diffSummary": {
-      "added": 12,
+      "added": 51,
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 278,
-      "priceAndAttributeChanged": 22,
-      "unchanged": 1,
+      "attributeChanged": 9,
+      "priceAndAttributeChanged": 43,
+      "unchanged": 261,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
-    "historySnapshot": "catalog_2026-11-12.json",
+    "historySnapshot": "catalog_2026-12-04.json",
     "priceAnalytics": {
-      "scrapeDate": "2026-11-12",
+      "scrapeDate": "2026-12-04",
       "categoryBreakdown": {
         "Chassis": {
           "totalSKUs": 1,
-          "totalPrice": 4200,
-          "minPrice": 4200,
-          "maxPrice": 4200,
+          "totalPrice": 4459,
+          "minPrice": 4459,
+          "maxPrice": 4459,
           "subcategories": {
             "Variants": {
               "totalSKUs": 1,
-              "totalPrice": 4200,
-              "avgPrice": 4200
+              "totalPrice": 4459,
+              "avgPrice": 4459
             }
           },
-          "avgPrice": 4200
+          "avgPrice": 4459
         },
         "PCIe Risers": {
           "totalSKUs": 1,
@@ -56,15 +56,15 @@
           "avgPrice": 332
         },
         "Drive Enclosures / Drives": {
-          "totalSKUs": 7,
-          "totalPrice": 32348,
+          "totalSKUs": 58,
+          "totalPrice": 2387333,
           "minPrice": 249,
-          "maxPrice": 11350,
+          "maxPrice": 191675,
           "subcategories": {
             "Solid State Drives (NVMe/SAS/SATA)": {
               "totalSKUs": 4,
-              "totalPrice": 25851,
-              "avgPrice": 6462.75
+              "totalPrice": 20382,
+              "avgPrice": 5095.5
             },
             "Drive Cage (required)": {
               "totalSKUs": 2,
@@ -73,25 +73,30 @@
             },
             "SAS": {
               "totalSKUs": 1,
-              "totalPrice": 5699,
-              "avgPrice": 5699
+              "totalPrice": 7299,
+              "avgPrice": 7299
+            },
+            "Hot Plug SFF Drives (2SFF Stacking Backplane)": {
+              "totalSKUs": 51,
+              "totalPrice": 2358854,
+              "avgPrice": 46252.03921568627
             }
           },
-          "avgPrice": 4621.142857142857
+          "avgPrice": 41160.91379310345
         },
         "Processor": {
           "totalSKUs": 17,
-          "totalPrice": 173529,
-          "minPrice": 1756,
-          "maxPrice": 23285,
+          "totalPrice": 193821,
+          "minPrice": 2106,
+          "maxPrice": 26873,
           "subcategories": {
             "Processors (required)": {
               "totalSKUs": 17,
-              "totalPrice": 173529,
-              "avgPrice": 10207.588235294117
+              "totalPrice": 193821,
+              "avgPrice": 11401.235294117647
             }
           },
-          "avgPrice": 10207.588235294117
+          "avgPrice": 11401.235294117647
         },
         "Cooling / Thermal": {
           "totalSKUs": 2,
@@ -147,7 +152,7 @@
         },
         "Software & Licenses": {
           "totalSKUs": 215,
-          "totalPrice": 2980896,
+          "totalPrice": 2988060,
           "minPrice": 1,
           "maxPrice": 99999,
           "subcategories": {
@@ -178,8 +183,8 @@
             },
             "Red Hat Enterprise Linux Server": {
               "totalSKUs": 40,
-              "totalPrice": 384846,
-              "avgPrice": 9621.15
+              "totalPrice": 389910,
+              "avgPrice": 9747.75
             },
             "VMWare Core Editions": {
               "totalSKUs": 40,
@@ -193,8 +198,8 @@
             },
             "Linux Value Added Software": {
               "totalSKUs": 12,
-              "totalPrice": 27881,
-              "avgPrice": 2323.4166666666665
+              "totalPrice": 28102,
+              "avgPrice": 2341.8333333333335
             },
             "High Availability Computing - Cluster Software": {
               "totalSKUs": 1,
@@ -208,8 +213,8 @@
             },
             "Partner Software - Operating System 8pks": {
               "totalSKUs": 9,
-              "totalPrice": 40444,
-              "avgPrice": 4493.777777777777
+              "totalPrice": 42323,
+              "avgPrice": 4702.555555555556
             },
             "OEM Software": {
               "totalSKUs": 6,
@@ -217,7 +222,7 @@
               "avgPrice": 15324
             }
           },
-          "avgPrice": 13864.632558139534
+          "avgPrice": 13897.953488372093
         },
         "Storage Controllers": {
           "totalSKUs": 8,
@@ -278,35 +283,26 @@
         }
       }
     },
-    "incrementalStats": {
-      "totalScrapedSkus": 313,
-      "unchangedSkusCount": 309,
-      "modifiedSkusCount": 0,
-      "addedSkusCount": 4,
-      "removedSkusCount": 0,
-      "estimatedTokensSaved": 0,
-      "estimatedProcessingTimeSavedMs": 0
-    },
-    "snapshotFingerprint": "29db0a1fa2f65d09ecc87baa4438bd143247d7025b82a8eb2a9b031370123093",
+    "snapshotFingerprint": "f5d2051dfae00d817c4d81d8ea431c09a3b61369dfb7ef24b54168e17e248c1b",
     "chassisVariantCount": 1,
-    "rulesGeneratedAt": "2026-11-22T02:58:03.544Z"
+    "rulesGeneratedAt": "2026-12-04T05:42:38.006Z"
   },
   "chassisVariants": [
     {
       "sku": "P68217-B21",
       "description": "HPE Synergy 480 Gen12 Configure-to-order Compute Module",
       "formFactor": "Unknown",
-      "listPrice": 4200,
-      "listPriceFormatted": "$4200.00",
+      "listPrice": 4459,
+      "listPriceFormatted": "$4459.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "05/05/2025",
+      "discontinuedDate": "06/30/2029",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-09-11: $4200.00 → 2026-10-29: $4200.00 [Δ Attr] → 2026-11-12: $4200.00"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-09-11: $4200.00 → 2026-10-29: $4200.00 [Δ Attr] → 2026-11-12: $4200.00 → 2026-12-04: $4459.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"05/05/2025\"; Discontinued Date: \"(None)\" -> \"06/30/2029\"; Lead Time: \"(None)\" -> \"4 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   ],
   "chassisVariantMatrix": {
@@ -314,17 +310,17 @@
       "sku": "P68217-B21",
       "description": "HPE Synergy 480 Gen12 Configure-to-order Compute Module",
       "formFactor": "Unknown",
-      "listPrice": 4200,
-      "listPriceFormatted": "$4200.00",
+      "listPrice": 4459,
+      "listPriceFormatted": "$4459.00",
       "optionType": "CTO",
       "hpeRecommended": "No",
       "HPE Recommended": "No",
-      "startDate": "",
-      "discontinuedDate": "",
+      "startDate": "05/05/2025",
+      "discontinuedDate": "06/30/2029",
       "constraint": "min 1, max 1",
       "maxQty": "1",
-      "diffStatus": "UNCHANGED",
-      "priceHistoryTrail": "2026-09-11: $4200.00 → 2026-10-29: $4200.00 [Δ Attr] → 2026-11-12: $4200.00"
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "priceHistoryTrail": "2026-09-11: $4200.00 → 2026-10-29: $4200.00 [Δ Attr] → 2026-11-12: $4200.00 → 2026-12-04: $4459.00 (▲) [Δ Attr: Start Date: \"(None)\" -> \"05/05/2025\"; Discontinued Date: \"(None)\" -> \"06/30/2029\"; Lead Time: \"(None)\" -> \"4 days\"; Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"; Lead Time Days: \"(None)\" -> \"4\"; Speed Tier: \"Unpublished\" -> \"OCA Estimate\"]"
     }
   },
   "smartChassisCombinations": [],
@@ -337,12 +333,12 @@
       "total": 341203
     },
     "deliveryAndSupport": {
-      "iconId": "I158316730-01",
+      "iconId": "I158874619-01",
       "edt": "14 - 18 days",
-      "configName": "OCA Config 2",
+      "configName": "OCA Config 2Icon ID: I158874619-01EDT: 14 - 18 days",
       "attachedServices": [
         {
-          "deviceTarget": "Synergy 480 Gen12 #1\nP68217-B21CTO",
+          "deviceTarget": "Synergy 480 Gen12 #1P68217-B21CTO",
           "reactiveSupport": "HU4D5A50BT7 HPE 5Y Complete Care Addon Essential Service",
           "installation": "HA113A1#5ZZ HPE Installation Service",
           "deviceSpecific": ""
@@ -746,6 +742,924 @@
     {
       "level": "CHASSIS",
       "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P50227-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P50227-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P50216-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P50216-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P50224-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P50224-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84236-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84236-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P50219-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P50219-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84244-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84244-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P64846-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64846-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91241-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91241-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P50233-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P50233-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P64999-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64999-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P64842-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64842-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P65007-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P65007-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91243-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91243-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P64844-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64844-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91249-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91249-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84239-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84239-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78801-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78801-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P65015-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P65015-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78806-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78806-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78804-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78804-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P65023-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P65023-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91247-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91247-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P84242-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P84242-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P64848-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P64848-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61035-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61035-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91237-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91237-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85662-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85662-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61043-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61043-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92309-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92309-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85668-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85668-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61019-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61019-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92315-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92315-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85674-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85674-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78810-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78810-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92321-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92321-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91239-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91239-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85664-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85664-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61051-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61051-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92311-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92311-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P91245-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P91245-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85670-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85670-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61027-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61027-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92317-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92317-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85676-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85676-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P88533-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P88533-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85666-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85666-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P61059-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P61059-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92313-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92313-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P85672-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P85672-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P78808-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P78808-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
+      "affectedSkus": [
+        "P92319-B21"
+      ],
+      "conditionType": "SELECTOR_STATE_CONDITIONAL",
+      "conditionKey": "backplaneSelector",
+      "conditionOperator": "requires_selection",
+      "thresholdValue": null,
+      "selectorTriggerSku": "P68219-B21",
+      "portalVerificationRequired": true,
+      "rule": "P92319-B21 conditional visibility: portal selector activation required (Revealed when P68219-B21 (HPE Synergy 480 Gen12 4SFF NVMe Direct Connect Drive Cage Kit) = 1; restored to 0); PORTAL_CONDITIONAL",
+      "parentCategory": "Drive Enclosures / Drives",
+      "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+      "constraint": "",
+      "maxQty": ""
+    },
+    {
+      "level": "CHASSIS",
+      "ruleType": "CONDITIONAL_VISIBILITY",
       "vendorRuleClassification": "MUTUAL_EXCLUSION",
       "parentCategory": "Processors",
       "subCategory": "Configuration Rules",
@@ -1087,13 +2001,6 @@
       "constraint": "max 1",
       "maxQty": 1,
       "rule": "Selection constraint for PCIe Networking Adapters: max 1"
-    },
-    {
-      "parentCategory": "Support Services",
-      "subCategory": "Reseller Option Kit",
-      "constraint": "no max",
-      "maxQty": "",
-      "rule": "Selection constraint for Reseller Option Kit: no max"
     },
     {
       "parentCategory": "Support Services",

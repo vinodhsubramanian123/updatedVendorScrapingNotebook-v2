@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/NETWORKING/SAN/FC/SN3600B_FC`
 
-**Sync Timestamp**: 2026-12-02T18:32:43.621Z
+**Sync Timestamp**: 2026-12-04T07:28:49.512Z
 
 **Total Verified SKUs**: `208` (`82` Hardware + `126` Services)
 

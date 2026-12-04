@@ -177,14 +177,15 @@
     "daysActive": 30,
     "lastKnownPrice": "8102.00",
     "fullPriceTrail": "2026-10-21: $8102.00 → 2026-11-20: $8102.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-04"
   },
   "P63491-B21": {
     "productNumber": "P63491-B21",
@@ -196,14 +197,15 @@
     "daysActive": 30,
     "lastKnownPrice": "12936.00",
     "fullPriceTrail": "2026-10-21: $12936.00 → 2026-11-20: $12936.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-04"
   },
   "P63493-B21": {
     "productNumber": "P63493-B21",
@@ -215,14 +217,15 @@
     "daysActive": 30,
     "lastKnownPrice": "31495.00",
     "fullPriceTrail": "2026-10-21: $31495.00 → 2026-11-20: $31495.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-04"
   },
   "P53707-B21": {
     "productNumber": "P53707-B21",
@@ -234,14 +237,15 @@
     "daysActive": 30,
     "lastKnownPrice": "5312.00",
     "fullPriceTrail": "2026-10-21: $5312.00 → 2026-11-20: $5312.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-04"
   },
   "P60463-B21": {
     "productNumber": "P60463-B21",
@@ -253,14 +257,15 @@
     "daysActive": 30,
     "lastKnownPrice": "26016.00",
     "fullPriceTrail": "2026-10-21: $26016.00 → 2026-11-20: $26016.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-04"
   },
   "339781-B21": {
     "productNumber": "339781-B21",
@@ -1140,7 +1145,18 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-22",
-    "status": "ACTIVE"
+    "discontinuedDate": "2026-12-04",
+    "daysActive": 12,
+    "lastKnownPrice": "49155.00",
+    "fullPriceTrail": "2026-11-22: $49155.00 → 2026-12-04: $49155.00 (✕ REMOVED)",
+    "status": "DISCONTINUED",
+    "removalReason": "VENDOR_OBSOLETE",
+    "previousLifecycleStatus": "EOL Warning (90-Day)",
+    "vendorDiscontinuedDate": "12/31/2026",
+    "trackingState": "STOPPED_AFTER_REMOVAL",
+    "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
+    "businessRelevant": false,
+    "reason": "Vendor marked obsolete/EOL in portal"
   },
   "P61043-B21": {
     "productNumber": "P61043-B21",
@@ -1156,6 +1172,294 @@
     "mainCategory": "Drive Enclosures / Drives",
     "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
     "firstSeenDate": "2026-11-22",
+    "status": "ACTIVE"
+  },
+  "R8M41A": {
+    "productNumber": "R8M41A",
+    "description": "NVIDIA Ethernet 100Gb 2-port NVMe-oF Offload Adapter for HPE",
+    "mainCategory": "Networking",
+    "subCategory": "Ethernet PCIe",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P40508-B21": {
+    "productNumber": "P40508-B21",
+    "description": "HPE 3.84TB SAS 12G Read Intensive SFF BC Value SAS Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P49029-B21": {
+    "productNumber": "P49029-B21",
+    "description": "HPE 960GB SAS 24G Read Intensive SFF BC Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P78808-B21": {
+    "productNumber": "P78808-B21",
+    "description": "HPE 7.68TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Static PM1753 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P78810-B21": {
+    "productNumber": "P78810-B21",
+    "description": "HPE 15.36TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Static PM1753 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P83347-B21": {
+    "productNumber": "P83347-B21",
+    "description": "HPE 3.84TB SAS Read Intensive SFF BC Self-encrypting FIPS 140-3 PM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P83350-B21": {
+    "productNumber": "P83350-B21",
+    "description": "HPE 7.68TB SAS Read Intensive SFF BC Self-encrypting FIPS 140-3 PM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Read Intensive (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P40560-B21": {
+    "productNumber": "P40560-B21",
+    "description": "HPE 800GB SAS 12G Mixed Use SFF BC PM1645a SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Mixed Use (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P83344-B21": {
+    "productNumber": "P83344-B21",
+    "description": "HPE 1.6TB SAS Mixed Use SFF BC Self-encrypting FIPS 140-3 PM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "SSD - Mixed Use (Drive Cage Selector)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P84242-B21": {
+    "productNumber": "P84242-B21",
+    "description": "HPE 7.68TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 SPDM 7500 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91243-B21": {
+    "productNumber": "P91243-B21",
+    "description": "HPE 1.92TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91247-B21": {
+    "productNumber": "P91247-B21",
+    "description": "HPE 7.68TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91249-B21": {
+    "productNumber": "P91249-B21",
+    "description": "HPE 15.36TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P61035-B21": {
+    "productNumber": "P61035-B21",
+    "description": "HPE 7.68TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Self-encrypting FIPS 140-3 CM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P61019-B21": {
+    "productNumber": "P61019-B21",
+    "description": "HPE 1.92TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Self-encrypting FIPS 140-3 CM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P61027-B21": {
+    "productNumber": "P61027-B21",
+    "description": "HPE 3.84TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Self-encrypting FIPS 140-3 CM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85668-B21": {
+    "productNumber": "P85668-B21",
+    "description": "HPE 1.92TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85670-B21": {
+    "productNumber": "P85670-B21",
+    "description": "HPE 3.84TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85672-B21": {
+    "productNumber": "P85672-B21",
+    "description": "HPE 7.68TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85674-B21": {
+    "productNumber": "P85674-B21",
+    "description": "HPE 15.36TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85676-B21": {
+    "productNumber": "P85676-B21",
+    "description": "HPE 30.72TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P88533-B21": {
+    "productNumber": "P88533-B21",
+    "description": "HPE 30.72TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91245-B21": {
+    "productNumber": "P91245-B21",
+    "description": "HPE 3.84TB NVMe Gen4 High Performance Read Intensive SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92315-B21": {
+    "productNumber": "P92315-B21",
+    "description": "HPE 1.92TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92317-B21": {
+    "productNumber": "P92317-B21",
+    "description": "HPE 3.84TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92319-B21": {
+    "productNumber": "P92319-B21",
+    "description": "HPE 7.68TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92321-B21": {
+    "productNumber": "P92321-B21",
+    "description": "HPE 15.36TB NVMe Gen4 Mainstream Performance Read Intensive SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P61059-B21": {
+    "productNumber": "P61059-B21",
+    "description": "HPE 6.4TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 Self-encrypting FIPS 140-3 CM7 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85662-B21": {
+    "productNumber": "P85662-B21",
+    "description": "HPE 1.6TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85664-B21": {
+    "productNumber": "P85664-B21",
+    "description": "HPE 3.2TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P85666-B21": {
+    "productNumber": "P85666-B21",
+    "description": "HPE 6.4TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 PQC27 CM9 SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91237-B21": {
+    "productNumber": "P91237-B21",
+    "description": "HPE 1.6TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P91239-B21": {
+    "productNumber": "P91239-B21",
+    "description": "HPE 3.2TB NVMe Gen4 High Performance Mixed Use SFF BC U.3 Multi Vendor SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92309-B21": {
+    "productNumber": "P92309-B21",
+    "description": "HPE 1.6TB NVMe Gen4 Mainstream Performance Mixed Use SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92311-B21": {
+    "productNumber": "P92311-B21",
+    "description": "HPE 3.2TB NVMe Gen4 Mainstream Performance Mixed Use SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
+    "status": "ACTIVE"
+  },
+  "P92313-B21": {
+    "productNumber": "P92313-B21",
+    "description": "HPE 6.4TB NVMe Gen4 Mainstream Performance Mixed Use SFF BC U.3 PQC27 CD9P SSD",
+    "mainCategory": "Drive Enclosures / Drives",
+    "subCategory": "Hot Plug SFF Drives (2SFF Stacking Backplane)",
+    "firstSeenDate": "2026-12-04",
     "status": "ACTIVE"
   }
 }

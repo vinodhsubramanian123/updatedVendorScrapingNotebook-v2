@@ -90018,5 +90018,485 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"Extended Price (USD)\":\"NA\"}",
     "newValue": ""
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F93AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Firewall Term Add-on per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F93AAEProduct is obsolete: S4F93AAE",
+    "newValue": "VMware Firewall Term Add-on per Core 3-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F93AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4F93AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4F93AAEProduct is obsolete: S4F93AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F95AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Live Recovery Protected VM per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F95AAEProduct is obsolete: S4F95AAE",
+    "newValue": "VMware Live Recovery Protected VM per Core 3-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F95AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4F95AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4F95AAEProduct is obsolete: S4F95AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F99AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Firewall Term Add-on per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F99AAEProduct is obsolete: S4F99AAE",
+    "newValue": "VMware Firewall Term Add-on per Core 5-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F99AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4F99AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4F99AAEProduct is obsolete: S4F99AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4G01AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Live Recovery Protected VM per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4G01AAEProduct is obsolete: S4G01AAE",
+    "newValue": "VMware Live Recovery Protected VM per Core 5-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4G01AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4G01AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4G01AAEProduct is obsolete: S4G01AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R69AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R69AAEProduct is obsolete: S4R69AAE",
+    "newValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 1-year 24x7 E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R69AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4R69AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4R69AAEProduct is obsolete: S4R69AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R70AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 3-year 24x7 E-RTU                       Product is obsolete: S4R70AAEProduct is obsolete: S4R70AAE",
+    "newValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 3-year 24x7 E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R70AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4R70AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4R70AAEProduct is obsolete: S4R70AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R71AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 5-year 24x7 E-RTU                       Product is obsolete: S4R71AAEProduct is obsolete: S4R71AAE",
+    "newValue": "VMware vDefend Firewall with Advanced Thread Prevention Term Add-on per Core 5-year 24x7 E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R71AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4R71AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4R71AAEProduct is obsolete: S4R71AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R75AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware vDefend Firewall Term Add-on per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R75AAEProduct is obsolete: S4R75AAE",
+    "newValue": "VMware vDefend Firewall Term Add-on per Core 1-year 24x7 E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R75AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4R75AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4R75AAEProduct is obsolete: S4R75AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R77AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Live Recovery Protected VM per Core 1-year 24x7 E-RTU                       Product is obsolete: S4R77AAEProduct is obsolete: S4R77AAE",
+    "newValue": "VMware Live Recovery Protected VM per Core 1-year 24x7 E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R77AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4R77AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+11 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4R77AAEProduct is obsolete: S4R77AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F94AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE",
+    "newValue": "VMware Cloud Foundation Term per Core 3-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F94AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4F94AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4F94AAEProduct is obsolete: S4F94AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4G00AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Description",
+    "oldValue": "VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU                       Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE",
+    "newValue": "VMware Cloud Foundation Term per Core 5-year Subscription 24x7 Support E-RTU"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4G00AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare Core Editions",
+    "field": "Rule/Note",
+    "oldValue": "Private Product is not valid for current customer account | S4G00AAE conditional visibility: portal selector activation required (Private Product is not valid for current customer account); PORTAL_CONDITIONAL | (+2 sibling conditional visibility rules in Rules & Constraints)",
+    "newValue": "Product is obsolete: S4G00AAEProduct is obsolete: S4G00AAE"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4R78AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare VSphere Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":465,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4F96AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare VSphere Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1179,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1402,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "S4G02AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "VMWare VSphere Kits",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1981,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2357,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W19AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W20AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W21AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q5W22AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U19AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U20AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U21AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q8U22AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat SAP Operating System",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D22AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D23AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "Q0D25AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Red Hat-Virtualization",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2A01AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2A02AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Linux Value Added Software",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P41AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P42AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2Z52AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":392,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2Z53AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":653,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":688,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P35AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P38AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P36AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R1P39AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2Z46AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9728,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "R2Z47AAE",
+    "chassis": "DL380 Gen11",
+    "mainCategory": "Software & Licenses",
+    "subCategory": "Partner Software - Operating System 8pks",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15403,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}",
+    "newValue": "{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16214,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"SOFTWARE_SUBSCRIPTION\"}"
   }
 ]

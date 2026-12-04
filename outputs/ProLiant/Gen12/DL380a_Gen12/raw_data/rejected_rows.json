@@ -1,81 +1,70 @@
 {
   "schemaVersion": "1.0.0",
   "product": "DL380a_Gen12",
-  "generatedAt": "2026-11-22T02:56:32.432Z",
-  "rejectedCount": 10,
+  "generatedAt": "2026-12-03T13:20:31.411Z",
+  "rejectedCount": 9,
   "rows": [
     {
       "tableIndex": 1,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Ambient Temperature"
       ]
     },
     {
       "tableIndex": 11,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "M.2"
       ]
     },
     {
       "tableIndex": 14,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
       ]
     },
     {
       "tableIndex": 15,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Complete Software"
       ]
     },
     {
       "tableIndex": 16,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Security Compliance Software"
       ]
     },
     {
       "tableIndex": 17,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "ProLiant Media Kits and License"
       ]
     },
     {
       "tableIndex": 18,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "SGI Software"
       ]
     },
     {
       "tableIndex": 88,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Hardware",
-        "USD159,340.00",
+        "USD160,728.00",
         "Support",
         "USD34,658.00"
       ]
     },
     {
       "tableIndex": 91,
-      "reason": "NO_VALID_HEADER_OR_SKU",
-      "sampleCells": [
-        "",
-        "Qty",
-        "Reactive support",
-        "Install",
-        "Device specific services"
-      ]
-    },
-    {
-      "tableIndex": 109,
       "reason": "NO_VALID_HEADER_OR_SKU",
       "sampleCells": [
         "",

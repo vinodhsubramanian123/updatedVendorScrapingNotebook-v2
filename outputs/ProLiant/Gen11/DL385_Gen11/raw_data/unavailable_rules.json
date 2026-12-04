@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-22T08:27:23.783Z",
+  "timestamp": "2026-12-04T07:42:54.747Z",
   "chassisName": "DL385_Gen11",
   "totalUnavailableRules": 37,
   "totalUnavailableSkus": 106,
@@ -244,7 +244,7 @@
       "affectedSkusCount": 3,
       "affectedSkus": [
         "P66104-B21",
-        "DS     P71815-B21",
+        "P71815-B21",
         "P80855-B21"
       ]
     },
@@ -255,7 +255,7 @@
       "reason": "Private Product is not valid for current customer account",
       "affectedSkusCount": 1,
       "affectedSkus": [
-        "DS     P71812-B21"
+        "P71812-B21"
       ]
     },
     {
@@ -1294,18 +1294,18 @@
       "status": "PORTAL_CONDITIONAL"
     },
     {
-      "sku": "DS     P71815-B21",
-      "rawSku": "DS\n    P71815-B21\n\n    PVT",
+      "sku": "P71815-B21",
+      "rawSku": "OB\n         P71815-B21\n\n    PVT",
       "isPrivateSku": true,
-      "description": "BCM 957508-P2 100Gb/s 2p Spl PCIe Adapter\n        \n             Product is discontinued: P71815-B21",
+      "description": "BCM 957508-P2 100Gb/s 2p Spl PCIe Adapter\n        \n             Product is obsolete: P71815-B21Product is obsolete: P71815-B21",
       "listPrice": 0,
       "startDate": "03/15/2024",
       "discontinuedDate": "10/31/2026",
       "section": "Networking",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Private Product is not valid for current customer account",
-      "supplyBadge": "DS",
-      "supplyTitle": "Product is discontinued",
+      "supplyBadge": "OB",
+      "supplyTitle": "Product is obsolete",
       "isSelectable": false,
       "status": "PORTAL_CONDITIONAL"
     },
@@ -1326,18 +1326,18 @@
       "status": "PORTAL_CONDITIONAL"
     },
     {
-      "sku": "DS     P71812-B21",
-      "rawSku": "DS\n    P71812-B21\n\n    PVT",
+      "sku": "P71812-B21",
+      "rawSku": "OB\n         P71812-B21\n\n    PVT",
       "isPrivateSku": true,
-      "description": "BCM 957508-N2 100Gb/s 2p Spl OCP3 Adapter\n        \n             Product is discontinued: P71812-B21",
+      "description": "BCM 957508-N2 100Gb/s 2p Spl OCP3 Adapter\n        \n             Product is obsolete: P71812-B21Product is obsolete: P71812-B21",
       "listPrice": 3640,
       "startDate": "03/15/2024",
       "discontinuedDate": "10/31/2026",
       "section": "Networking",
       "ruleType": "MUTUAL_EXCLUSION",
       "ineligibilityReason": "Private Product is not valid for current customer account",
-      "supplyBadge": "DS",
-      "supplyTitle": "Product is discontinued",
+      "supplyBadge": "OB",
+      "supplyTitle": "Product is obsolete",
       "isSelectable": false,
       "status": "PORTAL_CONDITIONAL"
     },
@@ -1842,7 +1842,7 @@
       "rawSku": "S4R78AAE\n\n    PVT",
       "isPrivateSku": true,
       "description": "VMware vSAN Term per TiB 1-year 24x7 E-RTU",
-      "listPrice": 392,
+      "listPrice": 465,
       "startDate": "08/05/2024",
       "discontinuedDate": "06/08/2028",
       "section": "Virtualization",
@@ -1858,7 +1858,7 @@
       "rawSku": "S4F96AAE\n\n    PVT",
       "isPrivateSku": true,
       "description": "VMware vSAN Term per TiB 3-year Subscription 24x7 Support E-RTU",
-      "listPrice": 1179,
+      "listPrice": 1402,
       "startDate": "07/01/2024",
       "discontinuedDate": "06/08/2028",
       "section": "Virtualization",
@@ -1874,7 +1874,7 @@
       "rawSku": "S4G02AAE\n\n    PVT",
       "isPrivateSku": true,
       "description": "VMware vSAN Term per TiB 5-year Subscription 24x7 Support E-RTU",
-      "listPrice": 1981,
+      "listPrice": 2357,
       "startDate": "07/01/2024",
       "discontinuedDate": "06/08/2028",
       "section": "Virtualization",

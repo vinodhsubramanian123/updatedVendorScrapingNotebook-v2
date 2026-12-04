@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-24T15:07:43.859Z",
+  "verifiedAt": "2026-12-04T05:47:11.063Z",
   "productId": "SY480_Gen12",
   "family": "Synergy",
   "generation": "Gen12",
   "preflight": {
-    "recordedAt": "2026-11-12T03:27:37.665Z",
+    "recordedAt": "2026-12-04T05:39:31.724Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -15,8 +15,8 @@
       "notebookId": "49a3c69e-115f-4332-9454-c5d4f2941327",
       "canonicalDriveEnabled": false,
       "publishDriveWorkbook": true,
-      "expectedWorkbookSheets": 24,
-      "requiredSheetsCount": 0
+      "expectedWorkbookSheets": null,
+      "requiredSheetsCount": 8
     },
     "notebookLm": {
       "pass": true,
@@ -42,20 +42,30 @@
     "status": "VERIFIED",
     "qualityAuditPassed": true,
     "diffSummaryError": null,
-    "hwSkuCount": 308,
-    "serviceSkuCount": 293,
-    "totalSkuCount": 601,
-    "conditionalSkusCount": 10,
-    "unavailableRulesCount": 5,
+    "hwSkuCount": 364,
+    "serviceSkuCount": 285,
+    "totalSkuCount": 649,
+    "conditionalSkusCount": 62,
+    "unavailableRulesCount": 4,
     "diffSummaryPresent": true,
+    "diffCounts": {
+      "ADDED": 51,
+      "MODIFIED": 107,
+      "PRICE_CHANGED": 0,
+      "ATTRIBUTE_CHANGED": 41,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 66,
+      "REINSTATED": 0,
+      "REMOVED": 0,
+      "DISCONTINUED": 0,
+      "UNCHANGED": 491
+    },
     "cloudSyncState": "CLOUD_VERIFIED",
     "notebookId": "49a3c69e-115f-4332-9454-c5d4f2941327",
-    "verifiedSourceId": "0da6b66b-7e7a-4607-8974-fff6b27759b8",
-    "verifiedSourceName": "SY480_Gen12_OCA_Catalog_2026-11-12",
-    "payloadSha256": "ade119df5a4bc6807d61cf4916c5a6b621f20250705c9f9354519c69af0fc3cb",
-    "cloudVerifiedAt": "2026-11-24T15:07:43.859Z",
+    "verifiedSourceId": "3c26c65b-7115-4304-b7e9-19dc7d1e8bec",
+    "verifiedSourceName": "SY480_Gen12_OCA_Catalog_2026-12-04",
+    "payloadSha256": "aeba34abf03637adbafd97f04a22784aa0f8affe3ee04bebcbb1442857e0b4f1",
+    "cloudVerifiedAt": "2026-12-04T05:47:11.063Z",
     "readbackVerified": true,
     "canaryVerified": true
-  },
-  "overallPass": true
+  }
 }

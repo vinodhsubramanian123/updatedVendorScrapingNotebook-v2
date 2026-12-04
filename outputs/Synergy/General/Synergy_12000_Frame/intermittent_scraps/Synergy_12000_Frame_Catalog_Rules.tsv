@@ -114,9 +114,6 @@ Drive Enclosures / Drives	Hard Disk Drives (SAS/SATA)	max 24	Configuration Rule	
 Software & Licenses	Server Management & Operating System Licenses	max 24	Configuration Rule	Selection constraint for Hard Disk Drives (SAS/SATA): max 24
 Software & Licenses	Non Preinstalled Operating System	no max	Configuration Rule	Selection constraint for Non Preinstalled Operating System: no max
 Support Services	Server Management & Operating System Licenses	max 1	Configuration Rule	Selection constraint for Server Management & Operating System Licenses: max 1
-Support Services	Manufacturing Services	max 1	Configuration Rule	Selection constraint for Manufacturing Services: max 1
-Support Services	Support & Deployment Services	max 8	Configuration Rule	Selection constraint for OCP3 Networking Adapters: max 8
-Support Services	Compute	max 12	Configuration Rule	Selection constraint for Compute: max 12
 Compute and Storage	Configuration Rules	Non-TAA Model cannot support TAA products.	Learned Feedback Rule	[MUTUAL_EXCLUSION] Non-TAA Model cannot support TAA products.
 Compute and Storage	Configuration Rules	CTO Compute and Storage Modules can only be configured in a CTO Frame.	Learned Feedback Rule	[MUTUAL_EXCLUSION] CTO Compute and Storage Modules can only be configured in a CTO Frame.
 Management Hardware	Configuration Rules	Mixing Composer and Composer 2 is not allowed	Learned Feedback Rule	[MUTUAL_EXCLUSION] Mixing Composer and Composer 2 is not allowed
@@ -133,4 +130,4 @@ Power	Configuration Rules	Model X - No Mixing of Power Supplies is allowed. All 
 Power	Configuration Rules	This cable kit support with only the following power supplies	Learned Feedback Rule	[MUTUAL_EXCLUSION] This cable kit support with only the following power supplies
 Power	Configuration Rules	This option cable kit contains 6 six power cords and support only with the following power supplies	Learned Feedback Rule	[MUTUAL_EXCLUSION] This option cable kit contains 6 six power cords and support only with the following power supplies
 Operating Environment	Red Hat Enterprise Linux Server		Minimum Requirement	Minimum 1 of any of the OS SKUs must be selected.
-Operating Environment	Red Hat Enterprise Linux Server		Recommendation	It is recommended to select an Operating System (Non Preinstalled Operating System, Red Hat Enterprise Linux Server)
+Operating Environment	Red Hat Enterprise Linux Server		Recommendation	It is recommended to select an Operating System (Red Hat Enterprise Linux Server, Non Preinstalled Operating System)

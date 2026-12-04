@@ -1,20 +1,20 @@
 {
   "version": "1.0.0",
   "chassis": "DL380_Gen11",
-  "generatedAt": "2026-11-22T02:54:31.312Z",
-  "executionDurationMs": 18927,
+  "generatedAt": "2026-12-03T11:57:10.988Z",
+  "executionDurationMs": 7215,
   "summary": {
-    "totalRawTables": 129,
-    "validProductTables": 127,
-    "skippedTablesCount": 27,
-    "rejectedRowsCount": 6,
+    "totalRawTables": 149,
+    "validProductTables": 142,
+    "skippedTablesCount": 32,
+    "rejectedRowsCount": 8,
     "parseFailedPriceCount": 0,
-    "unmeasuredLeadTimeCount": 637,
+    "unmeasuredLeadTimeCount": 632,
     "selfHealedTablesCount": 0,
     "selfHealedSkusCount": 0,
-    "totalExtractedSKUs": 980,
-    "totalUniqueSKUs": 980,
-    "totalRulesExtracted": 298,
+    "totalExtractedSKUs": 974,
+    "totalUniqueSKUs": 974,
+    "totalRulesExtracted": 302,
     "chassisVariantsCount": 6
   },
   "skippedTables": [
@@ -35,7 +35,7 @@
     },
     {
       "tableIndex": 3,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "tableIndex": 5,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "tableIndex": 8,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -90,7 +90,7 @@
     },
     {
       "tableIndex": 14,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -110,7 +110,7 @@
     },
     {
       "tableIndex": 18,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "tableIndex": 21,
-      "reason": "No valid SKU or headers detected",
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
       "sampleSnippet": null
     },
     {
@@ -152,49 +152,95 @@
       "tableIndex": 26,
       "reason": "Table rows < 2 or empty",
       "sampleSnippet": null
+    },
+    {
+      "tableIndex": 156,
+      "reason": "LAYOUT_CHROME: Portal navigation/layout table without catalog rows",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 157,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 158,
+      "reason": "Solution hierarchy BOM summary table",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 159,
+      "reason": "No valid SKU or headers detected",
+      "sampleSnippet": null
+    },
+    {
+      "tableIndex": 167,
+      "reason": "Table rows < 2 or empty",
+      "sampleSnippet": null
     }
   ],
   "rejectedRows": [
     {
       "tableIndex": 3,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Component Removal/Replacement Setting"
       ]
     },
     {
       "tableIndex": 5,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Optical Drive Accessories"
       ]
     },
     {
       "tableIndex": 8,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Accessories"
       ]
     },
     {
       "tableIndex": 14,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Smart IO (SW)"
       ]
     },
     {
       "tableIndex": 18,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "HPE Security Compliance Software"
       ]
     },
     {
       "tableIndex": 21,
-      "reason": "NO_VALID_HEADER_OR_SKU",
+      "reason": "LAYOUT_CHROME",
       "sampleCells": [
         "Private Cloud Business Edition"
+      ]
+    },
+    {
+      "tableIndex": 156,
+      "reason": "LAYOUT_CHROME",
+      "sampleCells": [
+        "Hardware",
+        "USD142,873.00",
+        "Support",
+        "USD16,734.00"
+      ]
+    },
+    {
+      "tableIndex": 159,
+      "reason": "NO_VALID_HEADER_OR_SKU",
+      "sampleCells": [
+        "",
+        "Qty",
+        "Reactive support",
+        "Install",
+        "Device specific services"
       ]
     }
   ],
@@ -223,7 +269,7 @@
       "minQty": 0,
       "maxQty": 2,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 66,
+      "skuCount": 64,
       "rulesCount": 1
     },
     {
@@ -647,7 +693,7 @@
       "subCategory": "Drive Cage",
       "parentCategory": "Drive Enclosures / Drives",
       "matchedVia": "direct_taxonomy_keyword",
-      "detectedRole": "Processor",
+      "detectedRole": "Drive Cage / Drive",
       "constraint": "max 8",
       "minQty": 0,
       "maxQty": 8,
@@ -678,7 +724,7 @@
       "minQty": 0,
       "maxQty": 8,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 35,
+      "skuCount": 37,
       "rulesCount": 1
     },
     {
@@ -756,7 +802,7 @@
       "minQty": 0,
       "maxQty": 8,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 45,
+      "skuCount": 42,
       "rulesCount": 1
     },
     {
@@ -782,7 +828,7 @@
       "minQty": 0,
       "maxQty": 8,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 33,
+      "skuCount": 30,
       "rulesCount": 1
     },
     {
@@ -795,7 +841,7 @@
       "minQty": 0,
       "maxQty": 8,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 3,
+      "skuCount": 6,
       "rulesCount": 1
     },
     {
@@ -925,7 +971,7 @@
       "minQty": 0,
       "maxQty": 3,
       "maxQtySemantics": "BOUNDED",
-      "skuCount": 18,
+      "skuCount": 19,
       "rulesCount": 1
     },
     {
@@ -1850,6 +1896,201 @@
       "maxQtySemantics": "UNBOUNDED",
       "skuCount": 30,
       "rulesCount": 1
+    },
+    {
+      "tableIndex": 160,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 161,
+      "subCategory": "High Availability Computing - Cluster Software",
+      "parentCategory": "Software & Licenses",
+      "matchedVia": "direct_taxonomy_keyword",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 162,
+      "subCategory": "Energy Star",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 163,
+      "subCategory": "Energy Star",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "max 1",
+      "minQty": 0,
+      "maxQty": 1,
+      "maxQtySemantics": "BOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 164,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 165,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 3,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 166,
+      "subCategory": "Data Management Framework DMF",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 168,
+      "subCategory": "OCP3 Networking Adapters",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 169,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 170,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 171,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 1,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 172,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 6,
+      "rulesCount": 0
+    },
+    {
+      "tableIndex": 173,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 174,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
+    },
+    {
+      "tableIndex": 175,
+      "subCategory": "HPE Virtualization",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "no max",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 10,
+      "rulesCount": 1
     }
   ],
   "categoryDistribution": {
@@ -1858,10 +2099,10 @@
     "Processor": 74,
     "Cooling / Thermal": 10,
     "Memory": 35,
-    "Cables & Enablement Kits": 54,
-    "Drive Enclosures / Drives": 189,
-    "Software & Licenses": 440,
-    "Networking": 84,
+    "Cables & Enablement Kits": 50,
+    "Drive Enclosures / Drives": 182,
+    "Software & Licenses": 444,
+    "Networking": 85,
     "Storage Controllers": 18,
     "PCIe Risers": 12,
     "OS Boot Device": 3,
@@ -1873,32 +2114,32 @@
     "P52534-B21": {
       "description": "HPE ProLiant DL380 Gen11 8SFF NC Configure-to-order Server",
       "formFactor": "Small Form Factor (8-Bay SFF)",
-      "listPrice": 1650,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "listPrice": 5070,
+      "diffStatus": "PRICE_AND_ATTRIBUTE_CHANGED"
     },
     "P52532-B21": {
       "description": "HPE ProLiant DL380 Gen11 8LFF NC Configure-to-order Server",
       "formFactor": "Large Form Factor (8-Bay LFF)",
       "listPrice": 1750,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "diffStatus": "UNCHANGED"
     },
     "P52533-B21": {
       "description": "HPE ProLiant DL380 Gen11 12LFF NC Configure-to-order Server",
       "formFactor": "Large Form Factor (12-Bay LFF)",
       "listPrice": 1900,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "diffStatus": "UNCHANGED"
     },
     "P52535-B21": {
       "description": "HPE ProLiant DL380 Gen11 24SFF NC Configure-to-order Server",
       "formFactor": "Small Form Factor (24-Bay SFF)",
       "listPrice": 2100,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "diffStatus": "UNCHANGED"
     },
     "P52536-B21": {
       "description": "HPE ProLiant DL380 Gen11 12EDSFF NC Configure-to-order Server",
       "formFactor": "eDesign SFF (16-Bay EDSFF)",
       "listPrice": 2250,
-      "diffStatus": "ATTRIBUTE_CHANGED"
+      "diffStatus": "UNCHANGED"
     },
     "P52537-B21": {
       "description": "[REMOVED SKU] HPE ProLiant DL380 Gen11 8SFF NVMe Configure-to-order Server",
@@ -1914,20 +2155,20 @@
     "duplicateSKUs": []
   },
   "attributeFidelity": {
-    "skusWithLeadTime": 343,
+    "skusWithLeadTime": 342,
     "skusWithCost": 0,
-    "skusWithPriceDelta": 114,
-    "skusWithPricePerGb": 205,
+    "skusWithPriceDelta": 104,
+    "skusWithPricePerGb": 196,
     "clicStatusDistribution": {
       "Valid": 5,
-      "Unpublished": 975
+      "Unpublished": 969
     },
     "lifecycleStatusDistribution": {
-      "Active": 560,
+      "Active": 558,
       "Constrained Supply (CS)": 11,
-      "EOL Warning (90-Day)": 46,
-      "Obsolete (OB)": 358,
-      "Direct Ship (DS)": 5
+      "Obsolete (OB)": 351,
+      "EOL Warning (90-Day)": 50,
+      "Direct Ship (DS)": 4
     }
   }
 }

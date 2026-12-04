@@ -58,5 +58,15 @@
     "field": "Vendor Attributes",
     "oldValue": "{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"Owner Configuration\":\"CE45087D126BB28FD3A232EBB77B29B2\"}",
     "newValue": "{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "productNumber": "HU4D5A5#Z1R",
+    "chassis": "SY100Gb F32 Module",
+    "mainCategory": "Support Services",
+    "subCategory": "System Options",
+    "field": "Vendor Attributes",
+    "oldValue": "{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"40DFBA5F21575295DAD5FE86F2C55A9A\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}",
+    "newValue": "{\"Evidence Scope\":\"Observed selected service; alternatives not enumerated\",\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"Owner Configuration\":\"A527578D8F6AA7371FBAA20964EE0B20\",\"priceState\":\"UNPRICED\",\"priceStatus\":\"UNPRICED\",\"rowType\":\"SUPPORT_SERVICE\"}"
   }
 ]

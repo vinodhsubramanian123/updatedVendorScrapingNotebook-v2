@@ -2,16 +2,33 @@
   "schemaVersion": 1,
   "product": "Synergy_Brocade_64Gb_FC_Module",
   "vendor": "HPE",
-  "capturedAt": "2026-11-12T03:22:14.338Z",
-  "auditedAt": "2026-11-12T03:22:56.865Z",
+  "capturedAt": "2026-12-04T05:50:37.488Z",
+  "auditedAt": "2026-12-04T05:50:43.706Z",
   "incompleteLegacyBaselinePreserved": false,
-  "mode": "FIRST_CAPTURE",
+  "mode": "REFRESH",
   "status": "LOCAL_PROMOTED",
   "provenance": {
     "baseSku": "P77653-B21",
     "ownerConfiguration": "Brocade 64Gb Fibre Channel Module for HPE Synergy #1",
     "parentBaseSku": "P51174-B21",
     "parentConfiguration": "Synergy 12000 Frame #1",
+    "scopePath": [
+      {
+        "productId": "Synergy_12000_Frame",
+        "baseSku": "P51174-B21",
+        "ownerConfiguration": "Synergy 12000 Frame #1"
+      },
+      {
+        "productId": "Synergy_Brocade_64Gb_FC_Module",
+        "baseSku": "P77653-B21",
+        "ownerConfiguration": "Brocade 64Gb Fibre Channel Module for HPE Synergy #1",
+        "parentOption": {
+          "sku": "P77653-B21",
+          "category": "bladeEnclosureInterconnects",
+          "quantity": 1
+        }
+      }
+    ],
     "solutionDomain": "NETWORKING",
     "observedUrl": "https://oca.ext.hpe.com/oca/OCAInternalLogin"
   },
@@ -23,8 +40,8 @@
       "scope": "OBSERVED_SELECTED_SERVICES_ONLY",
       "owners": [
         {
-          "owner": "C1E6737A03AC60CC7B398AB416B08497",
-          "support": "N/A",
+          "owner": "6FCA7DFBC47585DC452D0AB5CAE321A7",
+          "support": "HU4D5A50BU5 HPE 5Y Complete Care Addon Essential Service",
           "install": "N/A"
         }
       ],
@@ -33,6 +50,10 @@
         "alternative service types, terms and tiers",
         "parent-level support changes"
       ]
+    },
+    "ownedMenuDiscovery": {
+      "status": "OBSERVED_CONFIGURED_CHILD_MENUS",
+      "children": []
     },
     "baseSku": "P77653-B21",
     "ownerConfiguration": "Brocade 64Gb Fibre Channel Module for HPE Synergy #1",
@@ -44,6 +65,7 @@
       },
       {
         "selector": "parentOption",
+        "productId": "Synergy_Brocade_64Gb_FC_Module",
         "value": {
           "sku": "P77653-B21",
           "category": "bladeEnclosureInterconnects",
@@ -61,21 +83,15 @@
       "valid": true,
       "reason": "",
       "profileProduct": "Synergy_Brocade_64Gb_FC_Module",
-      "scope": "PROFILE_MINIMUM_CAPTURE"
-    },
-    "columnCoverage": {
-      "verified": true,
-      "present": {
-        "sku": true,
-        "description": true,
-        "price": true,
-        "leadTime": true,
-        "lifecycleDates": false
+      "archivedStub": false,
+      "scope": "PROFILE_STAGING_HARDENED",
+      "stagingFloorMetrics": {
+        "actualDrives": 0,
+        "actualGpuCards": 0,
+        "zeroPriceBaseVariants": 0,
+        "ageDays": 0
       },
-      "missing": [
-        "lifecycleDates"
-      ],
-      "derivedFromRaw": true
+      "stagingFloorAdvisories": []
     },
     "qualityGate": {
       "passed": true,
@@ -101,34 +117,39 @@
       "replaySuiteVersion": "1.1.0",
       "replaySuiteSha256": "b8b507b9fde1f7013524a6700cad414341341f9316cde9ecbbce5a8e860256c5",
       "replayInputHashes": {
-        "Catalog.json": "4e183dc11f77f45fef1206dcdcac1efe447941eba92a55eac84afe000b01a377",
-        "Services.json": "c3a5b71d140cb308f291ba98b451cb5c285ff55e5b10bf58f76a72165078e587",
-        "Catalog_Rules.json": "a645931bacb91aab94326cc3973060b72668191ddbdbf9ee21910d86dce5c818",
-        "OCA_Catalog.xlsx": "128ca80c9e7e71cf16efb03babdbcb4afa918b981d1b7f2b73a27c8d71b9d22a",
-        "conditional_skus.json": "8163aa4f617ef4247798cbe51b02924ae755cd72f28e4bacdffcd188e6df340e"
+        "Catalog.json": "62eb19a27455f48d75122af45882ca342d24df3f74e4af544daa955406477714",
+        "Services.json": "807811bacf46c6dc778f6c7b34aa09f9986cb41f74f04c1877dbf8c7a9ce7de5",
+        "Catalog_Rules.json": "e37c1fb53abfa8280c09a68939a0b0ffc19aaf6ffd1108eee08055c54ccec262",
+        "OCA_Catalog.xlsx": "eea6028bd4c8e8e9cd96160461bc10cb3510af723d19bd58c9ffbddfb57bae89",
+        "conditional_skus.json": null
       }
     }
   },
   "counts": {
     "hardware": 24,
-    "services": 16,
+    "services": 17,
     "rules": 8,
     "categories": 3,
     "retainedHardware": 24,
     "hardwareTombstones": 0
   },
-  "previousCounts": null,
-  "hashes": {
-    "Catalog.json": "4e183dc11f77f45fef1206dcdcac1efe447941eba92a55eac84afe000b01a377",
-    "Services.json": "c3a5b71d140cb308f291ba98b451cb5c285ff55e5b10bf58f76a72165078e587",
-    "Catalog_Rules.json": "a645931bacb91aab94326cc3973060b72668191ddbdbf9ee21910d86dce5c818",
-    "OCA_Catalog.xlsx": "128ca80c9e7e71cf16efb03babdbcb4afa918b981d1b7f2b73a27c8d71b9d22a"
+  "previousCounts": {
+    "hardware": 24,
+    "services": 16,
+    "rules": 8,
+    "categories": 3
   },
-  "rawSha256": "fb2fe78c6799578f86c1bccdc5c0c61ab097b78bfb697f2fbae4eae5030de6c8",
+  "hashes": {
+    "Catalog.json": "62eb19a27455f48d75122af45882ca342d24df3f74e4af544daa955406477714",
+    "Services.json": "807811bacf46c6dc778f6c7b34aa09f9986cb41f74f04c1877dbf8c7a9ce7de5",
+    "Catalog_Rules.json": "e37c1fb53abfa8280c09a68939a0b0ffc19aaf6ffd1108eee08055c54ccec262",
+    "OCA_Catalog.xlsx": "eea6028bd4c8e8e9cd96160461bc10cb3510af723d19bd58c9ffbddfb57bae89"
+  },
+  "rawSha256": "e60de1ca07993eb87ceaf9bd5e75fbee71e35ef3da38b34f92869257daf062b2",
   "sheets": [
     {
       "name": "Category Summary",
-      "rows": 16
+      "rows": 17
     },
     {
       "name": "All SKUs",
@@ -144,15 +165,23 @@
     },
     {
       "name": "Rules & Constraints",
-      "rows": 23
+      "rows": 16
     },
     {
       "name": "Software & Licenses",
       "rows": 22
     },
     {
+      "name": "Support Services",
+      "rows": 2
+    },
+    {
+      "name": "Catalog Diffs",
+      "rows": 9
+    },
+    {
       "name": "Price History Timeline",
-      "rows": 41
+      "rows": 42
     },
     {
       "name": "Chassis",
@@ -164,78 +193,156 @@
     },
     {
       "name": "Supply Chain & Lead Times",
-      "rows": 41
+      "rows": 42
     },
     {
       "name": "Metadata",
-      "rows": 22
+      "rows": 23
     }
   ],
   "deltas": {
     "hardware": {
-      "added": [
-        "P77653-B21",
-        "AJ833A",
-        "AJ836A",
-        "AJ838A",
-        "AJ839A",
-        "AJ834A",
-        "AJ835A",
-        "AJ837A",
-        "QK732A",
-        "QK737A",
-        "QK733A",
-        "QK734A",
-        "QK735A",
-        "QK736A",
-        "K2Q46A",
-        "K2Q47A",
-        "H6Z30A",
-        "QK731A",
-        "QK729A",
-        "Q2E58A",
-        "Q2E60A",
-        "5517AAE",
-        "5527AAE",
-        "TC464BAE"
-      ],
-      "removed": []
+      "added": [],
+      "removed": [],
+      "modified": [
+        {
+          "sku": "P77653-B21",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "63999.00",
+          "currentPrice": "63999.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Start Date: \"(None)\" → \"02/02/2026\" | Discontinued Date: \"(None)\" → \"11/30/2032\""
+        },
+        {
+          "sku": "AJ837A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "162.00",
+          "currentPrice": "162.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "AJ835A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "95.00",
+          "currentPrice": "95.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "QK733A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "130.00",
+          "currentPrice": "130.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "QK735A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "195.00",
+          "currentPrice": "195.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"8\" → \"14\" | Lead Time Days: \"8\" → \"14\" | Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "K2Q46A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "800.00",
+          "currentPrice": "800.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        },
+        {
+          "sku": "QK729A",
+          "diffStatus": "ATTRIBUTE_CHANGED",
+          "previousPrice": "719.00",
+          "currentPrice": "719.00",
+          "priceChange": "$0.00",
+          "attributeDeltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+        }
+      ]
     },
     "services": {
       "added": [
-        "D4U69AAE",
-        "Q2E58AAE",
-        "Q2E60AAE",
-        "TC514AAE",
-        "R3P47AAE",
-        "R3P50AAE",
-        "R4P31AAE",
-        "R3P45AAE",
-        "R3P48AAE",
-        "R4P29AAE",
-        "R3P46AAE",
-        "R3P49AAE",
-        "R4P30AAE",
-        "S1S58AAE",
-        "S1S52AAE",
-        "S1S55AAE"
+        "HU4D5A50BU5"
       ],
-      "removed": []
+      "removed": [],
+      "modified": []
     },
-    "rulesChanged": true,
+    "modifiedCount": 7,
+    "modifiedSkus": [
+      {
+        "sku": "P77653-B21",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "63999.00",
+        "currentPrice": "63999.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Start Date: \"(None)\" → \"02/02/2026\" | Discontinued Date: \"(None)\" → \"11/30/2032\""
+      },
+      {
+        "sku": "AJ837A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "162.00",
+        "currentPrice": "162.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":162,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "AJ835A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "95.00",
+        "currentPrice": "95.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":95,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "QK733A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "130.00",
+        "currentPrice": "130.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"14\" | Lead Time Days: \"4\" → \"14\" | Speed Tier: \"Fast-Ship Certified (<=7d)\" → \"Standard Delivery (8-30d)\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "QK735A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "195.00",
+        "currentPrice": "195.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"8\" → \"14\" | Lead Time Days: \"8\" → \"14\" | Vendor Attributes: \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "K2Q46A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "800.00",
+        "currentPrice": "800.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"14\" → \"4\" | Lead Time Days: \"14\" → \"4\" | Speed Tier: \"Standard Delivery (8-30d)\" → \"Fast-Ship Certified (<=7d)\" | Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      },
+      {
+        "sku": "QK729A",
+        "diffStatus": "ATTRIBUTE_CHANGED",
+        "previousPrice": "719.00",
+        "currentPrice": "719.00",
+        "priceChange": "$0.00",
+        "attributeDeltas": "Lead Time: \"4\" → \"3\" | Lead Time Days: \"4\" → \"3\" | Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" → \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":719,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      }
+    ],
+    "rulesChanged": false,
     "hardwareChanges": {
       "added": 0,
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
-      "attributeChanged": 0,
+      "attributeChanged": 7,
       "priceAndAttributeChanged": 0,
-      "unchanged": 24,
+      "unchanged": 17,
       "reinstated": 0,
       "discontinuedTotal": 0
     },
     "serviceChanges": {
-      "added": 0,
+      "added": 1,
       "removed": 0,
       "categoryMigrated": 0,
       "priceChanged": 0,
@@ -247,12 +354,11 @@
     }
   },
   "cloud": {
-    "status": "CLOUD_FAILED",
-    "success": false,
-    "sourceId": null,
-    "consolidationVerified": false,
-    "error": "WORKFLOW_BUSY: notebook-catalog-sync; acquisition transaction at outputs/history/locks/notebook-catalog-sync.lock; workflow lease busy"
+    "status": "CLOUD_VERIFIED",
+    "success": true,
+    "sourceId": "3edfd3a2-cd92-4613-a12f-e5fe0823de3d",
+    "consolidationVerified": true,
+    "error": "Uploaded and canary-verified \"Synergy_Brocade_64Gb_FC_Module_OCA_Catalog_2026-12-04\" in NotebookLM (7b65f53f-ad1c-449d-b37f-9a5e7962e2af). Existing sources were preserved unless explicit retirement was confirmed."
   },
-  "promotedAt": "2026-11-12T03:24:30.597Z",
-  "rebuiltAt": "2026-11-22T02:58:44.672Z"
+  "promotedAt": "2026-12-04T05:54:33.447Z"
 }

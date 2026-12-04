@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "chassis": "Synergy_Brocade_64Gb_FC_Module",
-  "generatedAt": "2026-11-22T02:58:41.445Z",
-  "executionDurationMs": 3304,
+  "generatedAt": "2026-12-04T05:50:40.651Z",
+  "executionDurationMs": 1695,
   "summary": {
-    "totalRawTables": 8,
-    "validProductTables": 7,
+    "totalRawTables": 9,
+    "validProductTables": 8,
     "skippedTablesCount": 1,
     "rejectedRowsCount": 0,
     "parseFailedPriceCount": 0,
@@ -117,6 +117,19 @@
       "maxQtySemantics": "UNBOUNDED",
       "skuCount": 3,
       "rulesCount": 1
+    },
+    {
+      "tableIndex": 9,
+      "subCategory": "System Options",
+      "parentCategory": "Support Services",
+      "matchedVia": "role_classifier",
+      "detectedRole": "Service & Support",
+      "constraint": "N/A",
+      "minQty": 0,
+      "maxQty": null,
+      "maxQtySemantics": "UNBOUNDED",
+      "skuCount": 1,
+      "rulesCount": 0
     }
   ],
   "categoryDistribution": {
@@ -129,7 +142,7 @@
       "description": "Brocade 64Gb Fibre Channel Module for HPE Synergy [P77653-B21]",
       "formFactor": "Unknown",
       "listPrice": 63999,
-      "diffStatus": "BASELINE"
+      "diffStatus": "ATTRIBUTE_CHANGED"
     }
   },
   "dataAnomalies": {

@@ -24,7 +24,8 @@
         "Lead Time Days: \"(None)\" -> \"3\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":332}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":332,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P40513-B21": [
@@ -51,7 +52,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2635}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2635,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69543-B21": [
@@ -78,7 +80,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2736}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2736,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P80318-B21": [
@@ -107,6 +110,19 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":9130}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 3661,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 9130,
+      "attributeDeltas": [
+        "Discontinued Date: \"10/31/2027\" -> \"01/31/2029\"",
+        "Lead Time: \"5\" -> \"4\"",
+        "Lead Time Days: \"5\" -> \"4\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9130,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3661,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -136,6 +152,17 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"30\",\"listPrice\":11350}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 11350,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"5\" -> \"4\"",
+        "Lead Time Days: \"5\" -> \"4\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -164,6 +191,19 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":22485}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":22485,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 25982,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 22485,
+      "attributeDeltas": [
+        "Lead Time: \"5\" -> \"60\"",
+        "Lead Time Days: \"5\" -> \"60\"",
+        "Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Constrained / Long Lead Time (>45d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":22485,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":25982,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -192,6 +232,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":2457}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2457,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2792,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2457,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2457,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2792,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -220,6 +273,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":8123}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8123,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 8123,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8123,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8123,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -248,6 +313,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":6830}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6830,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7771,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6830,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6830,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7771,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -276,6 +354,18 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":13124}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13124,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 14820,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 13124,
+      "attributeDeltas": [
+        "Lead Time: \"5\" -> \"4\"",
+        "Lead Time Days: \"5\" -> \"4\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13124,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -304,6 +394,16 @@
         "Lead Time Days: \"(None)\" -> \"120\"",
         "Speed Tier: \"Unpublished\" -> \"Constrained / Long Lead Time (>45d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"120\",\"listPrice\":16595}\" -> \"{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 18938,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 16595,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18938,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -332,6 +432,19 @@
         "Lead Time Days: \"(None)\" -> \"120\"",
         "Speed Tier: \"Unpublished\" -> \"Constrained / Long Lead Time (>45d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"120\",\"listPrice\":16517}\" -> \"{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16517,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 18923,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 16517,
+      "attributeDeltas": [
+        "Lead Time: \"120\" -> \"14\"",
+        "Lead Time Days: \"120\" -> \"14\"",
+        "Speed Tier: \"Constrained / Long Lead Time (>45d)\" -> \"Standard Delivery (8-30d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"120\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16517,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18923,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -360,6 +473,18 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":23285}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":23285,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 26873,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 23285,
+      "attributeDeltas": [
+        "Lead Time: \"5\" -> \"4\"",
+        "Lead Time Days: \"5\" -> \"4\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":23285,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":26873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -388,6 +513,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":1756}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1756,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2106,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1756,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1756,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2106,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -416,6 +554,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":2293}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2293,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2612,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2293,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2293,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2612,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -444,6 +595,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":3734}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3734,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4333,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 3734,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"30\"",
+        "Lead Time Days: \"14\" -> \"30\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3734,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"30\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4333,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -472,6 +635,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":4242}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4936,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4242,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4242,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4936,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -500,6 +676,17 @@
         "Lead Time Days: \"(None)\" -> \"5\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":10516}\" -> \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 10516,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"5\" -> \"4\"",
+        "Lead Time Days: \"5\" -> \"4\"",
+        "Vendor Attributes: \"{\"leadTime\":\"5\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -528,6 +715,19 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":10247}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10247,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 11474,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 10247,
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10247,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11474,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -556,6 +756,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":14682}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14682,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 14682,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14682,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14682,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -584,6 +796,19 @@
         "Lead Time Days: \"(None)\" -> \"60\"",
         "Speed Tier: \"Unpublished\" -> \"Constrained / Long Lead Time (>45d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"60\",\"listPrice\":14818}\" -> \"{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14818,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 16750,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 14818,
+      "attributeDeltas": [
+        "Lead Time: \"60\" -> \"14\"",
+        "Lead Time Days: \"60\" -> \"14\"",
+        "Speed Tier: \"Constrained / Long Lead Time (>45d)\" -> \"Standard Delivery (8-30d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"60\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14818,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":16750,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -613,6 +838,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"4\",\"listPrice\":399}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 399,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -642,6 +879,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"4\",\"listPrice\":399}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 399,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -671,7 +920,8 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":28532}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69727-F21": [
@@ -700,7 +950,8 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":13909}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69729-F21": [
@@ -729,7 +980,8 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":47056}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":47056,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69730-F21": [
@@ -758,7 +1010,8 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":60190}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P73447-F21": [
@@ -789,7 +1042,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"10\",\"listPrice\":133186}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":133186,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69726-B21": [
@@ -817,7 +1071,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":7439,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69726-F21": [
@@ -845,7 +1100,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":7439,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":7439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69727-B21": [
@@ -873,7 +1129,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":13909,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":13909,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69728-B21": [
@@ -901,7 +1158,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":28532,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":28532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69729-B21": [
@@ -929,7 +1187,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":47056,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":47056,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P69730-B21": [
@@ -957,7 +1216,8 @@
         "Lifecycle Badge: \"(None)\" -> \"CS\"",
         "Availability: \"CS (vendor status; meaning unverified)\" -> \"Constrained Supply (CS)\"",
         "Vendor Attributes: \"{\"listPrice\":60190,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":60190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P73447-B21": [
@@ -987,7 +1247,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":133186,\"Vendor Status Badge\":\"CS\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":133186,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P07818-B21": [
@@ -1015,7 +1276,8 @@
         "Lead Time Days: \"(None)\" -> \"8\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"8\",\"listPrice\":129}\" -> \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":129,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P68218-B21": [
@@ -1043,7 +1305,8 @@
         "Lead Time Days: \"(None)\" -> \"3\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":549}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":549,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P68219-B21": [
@@ -1149,6 +1412,18 @@
         "Lead Time Days: \"(None)\" -> \"4\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"4\",\"listPrice\":249}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 249,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"4\" -> \"14\"",
+        "Lead Time Days: \"4\" -> \"14\"",
+        "Speed Tier: \"Fast-Ship Certified (<=7d)\" -> \"Standard Delivery (8-30d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":249,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -1177,7 +1452,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P08040-B21": [
@@ -1205,7 +1481,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "875293-B21": [
@@ -1233,7 +1510,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "389692-B21": [
@@ -1253,7 +1531,8 @@
     {
       "date": "2026-11-12",
       "price": 1,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "339777-B21": [
@@ -1281,7 +1560,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "339778-B21": [
@@ -1309,7 +1589,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "339779-B21": [
@@ -1337,7 +1618,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "339781-B21": [
@@ -1357,7 +1639,8 @@
     {
       "date": "2026-11-12",
       "price": 1,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "339780-B21": [
@@ -1385,7 +1668,8 @@
         "Lead Time Days: \"(None)\" -> \"1\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"1\",\"listPrice\":1}\" -> \"{\"leadTime\":\"1\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P63226-B21": [
@@ -1413,7 +1697,8 @@
         "Lead Time Days: \"(None)\" -> \"8\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"8\",\"listPrice\":1}\" -> \"{\"leadTime\":\"8\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P64724-B21": [
@@ -1442,7 +1727,8 @@
         "Lead Time Days: \"(None)\" -> \"4\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":2165}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2165,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P68223-B21": [
@@ -1470,6 +1756,18 @@
         "Lead Time Days: \"(None)\" -> \"14\"",
         "Speed Tier: \"Unpublished\" -> \"Standard Delivery (8-30d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"14\",\"listPrice\":329}\" -> \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":329,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 329,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lead Time: \"14\" -> \"4\"",
+        "Lead Time Days: \"14\" -> \"4\"",
+        "Speed Tier: \"Standard Delivery (8-30d)\" -> \"Fast-Ship Certified (<=7d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"14\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":329,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":329,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -1498,7 +1796,8 @@
         "Lead Time Days: \"(None)\" -> \"3\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":265}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":265,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P76653-B21": [
@@ -1526,6 +1825,22 @@
         "Lead Time Days: \"(None)\" -> \"56\"",
         "Speed Tier: \"Unpublished\" -> \"Constrained / Long Lead Time (>45d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"14\",\"listPrice\":2925}\" -> \"{\"leadTime\":\"56\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2925,
+      "status": "ATTRIBUTE_CHANGED",
+      "attributeDeltas": [
+        "Lifecycle Status: \"Active\" -> \"Constrained Supply (CS)\"",
+        "Lifecycle Badge: \"(None)\" -> \"CS\"",
+        "Availability: \"Available\" -> \"Constrained Supply (CS)\"",
+        "Lead Time: \"56\" -> \"Unpublished\"",
+        "Lead Time Source: \"OCA row attribute\" -> \"Unpublished\"",
+        "Lead Time Days: \"56\" -> \"(None)\"",
+        "Speed Tier: \"Constrained / Long Lead Time (>45d)\" -> \"Unpublished\"",
+        "Vendor Attributes: \"{\"leadTime\":\"56\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"isSupplyConstrained\":true,\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Constrained Supply\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\",\"supplyConstraintDetails\":\"This SKU is currently unavailable based on supply constraints. Select equivalent alternative SKU.\",\"Vendor Status Badge\":\"CS\",\"vendorSupplyStatus\":\"CONSTRAINED_SUPPLY\"}\""
       ]
     }
   ],
@@ -1554,7 +1869,8 @@
         "Lead Time Days: \"(None)\" -> \"3\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":2925}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P47781-B21": [
@@ -1583,6 +1899,16 @@
         "Lead Time Days: \"(None)\" -> \"4\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"4\",\"listPrice\":5699}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5699,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7299,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 5699,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5699,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"4\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7299,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -1611,7 +1937,8 @@
         "Lead Time Days: \"(None)\" -> \"3\"",
         "Speed Tier: \"Unpublished\" -> \"Fast-Ship Certified (<=7d)\"",
         "Vendor Attributes: \"{\"Est. Lead Time\":\"3\",\"listPrice\":422}\" -> \"{\"leadTime\":\"3\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":422,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46195-B21": [
@@ -1639,7 +1966,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1087}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1087,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46196-B21": [
@@ -1669,7 +1997,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":272}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":263,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46199-AA1": [
@@ -1697,7 +2026,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46199-AB1": [
@@ -1725,7 +2055,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46199-B21": [
@@ -1753,7 +2084,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":136}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":136,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46212-B21": [
@@ -1781,7 +2113,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46213-B21": [
@@ -1810,7 +2143,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1238}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1283,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46214-B21": [
@@ -1838,7 +2172,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":619}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":619,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77104-B21": [
@@ -1864,7 +2199,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1258}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1258,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77105-B21": [
@@ -1890,7 +2226,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":320}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":320,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77106-AA1": [
@@ -1964,7 +2301,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":164}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":164,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77107-B21": [
@@ -1990,7 +2328,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77108-B21": [
@@ -2016,7 +2355,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1434}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1434,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77109-B21": [
@@ -2042,7 +2382,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":721}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":721,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46155-291": [
@@ -2070,7 +2411,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46155-B21": [
@@ -2098,7 +2440,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":988}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77096-291": [
@@ -2154,7 +2497,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q0D22A": [
@@ -2182,6 +2526,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":10183}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 10720,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 10183,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10183,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10720,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2210,6 +2564,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":6264}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 6595,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6264,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6264,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6595,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2238,6 +2602,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4072}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4287,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4072,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2266,6 +2640,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2505}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2637,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2505,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2294,6 +2678,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":6787}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7145,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6787,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2322,6 +2716,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4175}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4395,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4175,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2350,6 +2754,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":6737}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7092,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6737,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6737,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7092,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2378,6 +2792,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5483}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 5772,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 5483,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5483,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5772,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2406,6 +2830,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":11229}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 11820,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 11229,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":11820,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2434,6 +2868,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":9139}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 9620,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 9139,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9139,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9620,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2462,7 +2906,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":24680}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":24680,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8U17A": [
@@ -2490,7 +2935,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20325}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20325,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8U16A": [
@@ -2518,7 +2964,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":41134}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":41134,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q8U18A": [
@@ -2546,7 +2993,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":33874}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":33874,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5W24A": [
@@ -2574,7 +3022,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":14516}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5W23A": [
@@ -2602,7 +3051,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":9072}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5W26A": [
@@ -2630,7 +3080,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":24194}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":24194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5W25A": [
@@ -2658,7 +3109,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":15119}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15119,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q0D26A": [
@@ -2686,7 +3138,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7532}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7532,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q0D25A": [
@@ -2714,6 +3167,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2085}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2195,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2085,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2085,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2195,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -2742,7 +3205,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":15095}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15095,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q0D29A": [
@@ -2770,7 +3234,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4395}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11086-B21": [
@@ -2799,7 +3264,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11086-051": [
@@ -2829,7 +3295,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11086-041": [
@@ -2859,7 +3326,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11086-061": [
@@ -2889,7 +3357,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11086-291": [
@@ -2945,7 +3414,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11083-B21": [
@@ -2975,7 +3445,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11083-051": [
@@ -3005,7 +3476,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11083-041": [
@@ -3035,7 +3507,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11083-061": [
@@ -3064,7 +3537,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P11083-291": [
@@ -3120,7 +3594,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-B21": [
@@ -3151,7 +3626,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-051": [
@@ -3181,7 +3657,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-041": [
@@ -3212,7 +3689,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-061": [
@@ -3242,7 +3720,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-291": [
@@ -3271,7 +3750,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45879-071": [
@@ -3302,7 +3782,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-B21": [
@@ -3333,7 +3814,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-051": [
@@ -3364,7 +3846,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-041": [
@@ -3393,7 +3876,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-061": [
@@ -3423,7 +3907,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-291": [
@@ -3454,7 +3939,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45862-071": [
@@ -3487,7 +3973,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":28,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77125-291": [
@@ -3547,7 +4034,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":33}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":33,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77124-291": [
@@ -3607,7 +4095,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":33}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":33,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5T84A": [
@@ -3632,7 +4121,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":752}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":752,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "Q5T85A": [
@@ -3657,7 +4147,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":3390}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3390,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "J1U56A": [
@@ -3684,7 +4175,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":55}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "QL803B": [
@@ -3712,7 +4204,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":225}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":225,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "BD476A": [
@@ -3740,7 +4233,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":300}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":300,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "BD477A": [
@@ -3768,7 +4262,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":65}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":65,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "TD378A": [
@@ -4008,7 +4503,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7803}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7803,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "N0U75A": [
@@ -4036,7 +4532,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13005}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":13005,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46172-AA1": [
@@ -4063,7 +4560,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46172-AB1": [
@@ -4090,7 +4588,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46172-371": [
@@ -4117,7 +4616,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46172-021": [
@@ -4146,7 +4646,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":407}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":394,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46172-A21": [
@@ -4173,7 +4674,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":407}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":407,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46123-AA1": [
@@ -4200,7 +4702,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46123-AB1": [
@@ -4227,7 +4730,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46123-371": [
@@ -4254,7 +4758,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46123-021": [
@@ -4283,7 +4788,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":5105,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46123-A21": [
@@ -4310,7 +4816,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46128-B21": [
@@ -4337,7 +4844,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7260}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7260,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46128-291": [
@@ -4364,7 +4872,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46171-AA1": [
@@ -4391,7 +4900,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46171-AB1": [
@@ -4418,7 +4928,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46171-371": [
@@ -4445,7 +4956,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46171-021": [
@@ -4472,7 +4984,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":988}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46171-A21": [
@@ -4499,7 +5012,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":988}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77102-291": [
@@ -4553,7 +5067,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":7733}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":7733,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77101-AA1": [
@@ -4659,7 +5174,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77101-A21": [
@@ -4687,7 +5203,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77101-371": [
@@ -4829,7 +5346,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77100-A21": [
@@ -4859,7 +5377,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77100-371": [
@@ -4908,6 +5427,20 @@
       "price": 4200,
       "status": "UNCHANGED",
       "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4459,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4200,
+      "attributeDeltas": [
+        "Start Date: \"(None)\" -> \"05/05/2025\"",
+        "Discontinued Date: \"(None)\" -> \"06/30/2029\"",
+        "Lead Time: \"(None)\" -> \"4 days\"",
+        "Lead Time Source: \"Not published by OCA\" -> \"OCA candidate estimate\"",
+        "Lead Time Days: \"(None)\" -> \"4\"",
+        "Speed Tier: \"Unpublished\" -> \"OCA Estimate\""
+      ]
     }
   ],
   "R7J57A": [
@@ -4928,7 +5461,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"02/29/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":371}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":371,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3Q19A": [
@@ -4949,7 +5483,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"02/29/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":229}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":229,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6K30B": [
@@ -4970,7 +5505,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L35B": [
@@ -4993,7 +5529,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R43A": [
@@ -5014,7 +5551,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/03/2027\" -> \"12/03/2027\"",
         "Vendor Attributes: \"{\"listPrice\":1429}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1429,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R44A": [
@@ -5035,7 +5573,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/03/2027\" -> \"12/03/2027\"",
         "Vendor Attributes: \"{\"listPrice\":879}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":879,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R45A": [
@@ -5056,7 +5595,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/03/2027\" -> \"12/03/2027\"",
         "Vendor Attributes: \"{\"listPrice\":2144}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2144,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R46A": [
@@ -5077,7 +5617,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/03/2027\" -> \"12/03/2027\"",
         "Vendor Attributes: \"{\"listPrice\":1319}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1319,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R47A": [
@@ -5100,6 +5641,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":6110}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6110,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 6432,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6110,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6110,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6432,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5123,6 +5674,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":3759}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3759,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 3957,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 3759,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3759,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3957,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5146,7 +5707,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1429}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1429,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R40A": [
@@ -5169,7 +5731,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":879}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":879,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R38A": [
@@ -5192,6 +5755,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4072}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4287,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4072,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4287,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5215,6 +5788,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2505}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2637,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 2505,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2505,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5238,6 +5821,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":6787}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 7145,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 6787,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6787,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5261,6 +5854,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4175}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 4395,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 4175,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4175,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4395,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5284,7 +5887,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4839}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4839,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R34A": [
@@ -5307,7 +5911,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":3024}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3024,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R32A": [
@@ -5330,7 +5935,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":14516}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14516,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R35A": [
@@ -5353,7 +5959,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":9072}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9072,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R33A": [
@@ -5376,7 +5983,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":24194}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":24194,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4R36A": [
@@ -5399,7 +6007,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":15119}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":15119,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V76A": [
@@ -5420,7 +6029,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":3980}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3980,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V74A": [
@@ -5441,7 +6051,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":2260}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2260,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V77A": [
@@ -5462,7 +6073,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":10800}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10800,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V75A": [
@@ -5483,7 +6095,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":6110}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":6110,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V78A": [
@@ -5504,7 +6117,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":18000}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18000,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V79A": [
@@ -5527,7 +6141,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":10200}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":10200,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V72A": [
@@ -5550,7 +6165,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18873}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":18873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V73A": [
@@ -5573,7 +6189,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":31455}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":31455,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N87A": [
@@ -5596,7 +6213,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18873}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7P10A": [
@@ -5619,7 +6237,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18873}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":18873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7P11A": [
@@ -5642,7 +6261,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":31455}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":31455,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N88A": [
@@ -5665,7 +6285,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":31455}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":31455,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L47A": [
@@ -5688,7 +6309,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L45A": [
@@ -5710,7 +6332,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L46A": [
@@ -5733,7 +6356,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":20}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":20,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L44A": [],
@@ -5757,7 +6381,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":33}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":33,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L43A": [
@@ -5780,7 +6405,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":33}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":33,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L41A": [],
@@ -5801,7 +6427,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":1506}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1506,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4T27A": [
@@ -5821,7 +6448,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":4519}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4519,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4T22A": [
@@ -5841,7 +6469,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":439}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":439,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4T23A": [
@@ -5861,6 +6490,16 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":1251}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1251,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1317,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1251,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1251,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1317,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -5881,7 +6520,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":879}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":879,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S4T25A": [
@@ -5901,7 +6541,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/07/2027\" -> \"12/07/2027\"",
         "Vendor Attributes: \"{\"listPrice\":2637}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2637,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R2A03A": [
@@ -5921,7 +6562,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1482}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1482,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R2A04A": [
@@ -5941,7 +6583,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":4447}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4447,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R2A05A": [
@@ -5961,7 +6604,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":7411}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7411,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R2A00A": [
@@ -5981,7 +6625,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":385}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":385,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R2A01A": [
@@ -6001,6 +6646,16 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1097}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1155,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1097,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1097,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1155,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6021,6 +6676,16 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1828}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 1925,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1828,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1828,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1925,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6044,7 +6709,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":50}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":50,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1P40A": [
@@ -6065,7 +6731,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":87}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":87,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1P41A": [
@@ -6086,6 +6753,16 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":248}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 261,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 248,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":248,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":261,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6107,6 +6784,16 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"09/30/2028\" -> \"12/30/2028\"",
         "Vendor Attributes: \"{\"listPrice\":413}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 435,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 413,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":413,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":435,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6130,7 +6817,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2858}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2858,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1P37A": [
@@ -6153,7 +6841,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1758}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1758,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R1P35A": [
@@ -6176,6 +6865,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":8145}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 8573,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 8145,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8573,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6199,6 +6898,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":5010}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 5273,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 5010,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5010,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5273,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6222,6 +6931,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13575}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 14289,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 13575,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13575,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":14289,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6245,6 +6964,16 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":8350}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 8789,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 8350,
+      "attributeDeltas": [
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8350,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":8789,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6268,7 +6997,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":18873}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":18873,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "R8V85A": [
@@ -6291,7 +7021,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":31455}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":31455,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7P12A": [
@@ -6312,7 +7043,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":7803}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7803,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7P13A": [
@@ -6333,7 +7065,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":13005}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13005,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L39A": [
@@ -6353,7 +7086,8 @@
         "Max Qty: \"-1\" -> \"(None)\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":445}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":445,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L37A": [
@@ -6373,7 +7107,8 @@
         "Max Qty: \"-1\" -> \"(None)\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":7733}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7733,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L36A": [
@@ -6393,7 +7128,8 @@
         "Max Qty: \"-1\" -> \"(None)\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L38A": [
@@ -6415,7 +7151,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P94926-B21": [
@@ -6433,6 +7170,20 @@
         "Component Role: \"(None)\" -> \"Processor\"",
         "Discontinued Date: \"06/30/2029\" -> \"07/31/2029\"",
         "Vendor Attributes: \"{\"listPrice\":1825}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1825,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
+      ],
+      "validationState": "VALIDATED"
+    },
+    {
+      "date": "2026-12-04",
+      "price": 2190,
+      "status": "PRICE_AND_ATTRIBUTE_CHANGED",
+      "prevPrice": 1825,
+      "attributeDeltas": [
+        "Lead Time: \"Unpublished\" -> \"35\"",
+        "Lead Time Source: \"Unpublished\" -> \"OCA row attribute\"",
+        "Lead Time Days: \"(None)\" -> \"35\"",
+        "Speed Tier: \"Unpublished\" -> \"Extended Schedule (31-45d)\"",
+        "Vendor Attributes: \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1825,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\" -> \"{\"leadTime\":\"35\",\"leadTimeUnit\":\"DAYS\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2190,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
       ]
     }
   ],
@@ -6453,7 +7204,8 @@
         "Component Role: \"(None)\" -> \"Operating System / License\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46194-B21": [
@@ -6476,7 +7228,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":44}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":41,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46191-AA1": [
@@ -6498,7 +7251,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46191-B21": [
@@ -6520,7 +7274,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":55}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":55,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46218-B21": [
@@ -6542,7 +7297,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":429}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":429,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46217-B21": [
@@ -6564,7 +7320,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":539}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":539,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46216-B21": [
@@ -6586,7 +7343,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":216}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":216,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46215-AA1": [
@@ -6608,7 +7366,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46215-AB1": [
@@ -6630,7 +7389,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46215-B21": [
@@ -6653,7 +7413,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":271}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":232,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46220-B21": [
@@ -6675,7 +7436,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2145}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2145,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46219-B21": [
@@ -6697,7 +7459,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2695}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2695,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46222-B21": [
@@ -6719,7 +7482,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":880}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":880,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46221-B21": [
@@ -6741,7 +7505,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":935}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":935,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77111-B21": [
@@ -6761,7 +7526,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":52}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":52,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77110-AA1": [
@@ -6800,7 +7566,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":72}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":72,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77115-B21": [
@@ -6820,7 +7587,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":444}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":444,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77114-B21": [
@@ -6840,7 +7608,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":636}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":636,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77113-B21": [
@@ -6860,7 +7629,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":226}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":226,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77112-AA1": [
@@ -6918,7 +7688,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":322}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":322,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77117-B21": [
@@ -6938,7 +7709,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":2184}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2184,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77116-B21": [
@@ -6960,7 +7732,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":3143}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":3143,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77119-B21": [
@@ -6982,7 +7755,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":201}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":201,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77118-B21": [
@@ -7004,7 +7778,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":280}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":280,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77121-B21": [
@@ -7026,7 +7801,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":974}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":974,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77120-B21": [
@@ -7048,7 +7824,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1364}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1364,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77123-B21": [
@@ -7070,7 +7847,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":9666}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":9666,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77122-B21": [
@@ -7092,7 +7870,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13566}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13566,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45916-291": [
@@ -7114,7 +7893,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P45916-B21": [
@@ -7136,7 +7916,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46005-291": [
@@ -7158,7 +7939,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":99999}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":99999,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P46005-B21": [
@@ -7180,7 +7962,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":988}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":988,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S6L28B": [
@@ -7200,7 +7983,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"11/30/2027\" -> \"02/29/2028\"",
         "Vendor Attributes: \"{\"listPrice\":445}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":445,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77097-291": [
@@ -7245,7 +8029,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":5712}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":5712,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P77095-291": [
@@ -7290,7 +8075,8 @@
         "Lifecycle Badge: \"(None)\" -> \"90\"",
         "Availability: \"Available\" -> \"EOL Warning (90-Day)\"",
         "Vendor Attributes: \"{\"listPrice\":1147}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"90-Day Warning\",\"listPrice\":1147,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"INTERNAL_CONFIGURATION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "M6K34A": [
@@ -7310,7 +8096,8 @@
         "Component Role: \"(None)\" -> \"Service & Support\"",
         "Discontinued Date: \"04/30/2028\" -> \"05/31/2028\"",
         "Vendor Attributes: \"{\"listPrice\":2040}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2040,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "M6K35A": [
@@ -7374,7 +8161,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7803}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7803,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "M6K32A": [
@@ -7396,7 +8184,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13005}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":13005,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N85A": [
@@ -7418,7 +8207,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7803}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7803,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N86A": [
@@ -7440,7 +8230,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":13005}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":13005,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R50A": [
@@ -7462,7 +8253,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1599}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1599,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R51A": [
@@ -7484,7 +8276,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1099}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":1099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R49A": [
@@ -7506,7 +8299,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R53A": [
@@ -7528,7 +8322,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2990}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":2990,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R52A": [
@@ -7550,7 +8345,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7196}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":7196,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S3R54A": [
@@ -7572,7 +8368,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Obsolete\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N89A": [
@@ -7594,7 +8391,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1599}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1599,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N90A": [
@@ -7616,7 +8414,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":1099}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":1099,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N91A": [
@@ -7638,7 +8437,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4399}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4399,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N92A": [
@@ -7660,7 +8460,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":2990}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":2990,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N93A": [
@@ -7682,7 +8483,8 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":7196}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":7196,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "S7N94A": [
@@ -7704,49 +8506,56 @@
         "Portal Visibility: \"PORTAL_CONDITIONAL\" -> \"(None)\"",
         "Condition Type: \"PORTAL_CONDITIONAL_VIEW\" -> \"(None)\"",
         "Vendor Attributes: \"{\"listPrice\":4946}\" -> \"{\"leadTime\":\"Unpublished\",\"lifecycleCanonical\":\"Active\",\"listPrice\":4946,\"priceState\":\"PRICED\",\"priceStatus\":\"PRICED\",\"rowType\":\"HARDWARE_OPTION\"}\""
-      ]
+      ],
+      "validationState": "VALIDATED"
     }
   ],
   "P83865-F21": [
     {
       "date": "2026-11-12",
       "price": 32811,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "P83867-F21": [
     {
       "date": "2026-11-12",
       "price": 54115,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "P83869-F21": [
     {
       "date": "2026-11-12",
       "price": 69219,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "P83865-B21": [
     {
       "date": "2026-11-12",
       "price": 32811,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "P83867-B21": [
     {
       "date": "2026-11-12",
       "price": 54115,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "P83869-B21": [
     {
       "date": "2026-11-12",
       "price": 69219,
-      "status": "ADDED"
+      "status": "ADDED",
+      "validationState": "VALIDATED"
     }
   ],
   "H36XCA1#006": [
@@ -7781,6 +8590,363 @@
     {
       "date": "2026-11-12",
       "price": 0,
+      "status": "ADDED"
+    }
+  ],
+  "P50227-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 10937,
+      "status": "ADDED"
+    }
+  ],
+  "P50216-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 10703,
+      "status": "ADDED"
+    }
+  ],
+  "P50224-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 32718,
+      "status": "ADDED"
+    }
+  ],
+  "P84236-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 36819,
+      "status": "ADDED"
+    }
+  ],
+  "P50219-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 17156,
+      "status": "ADDED"
+    }
+  ],
+  "P84244-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 27984,
+      "status": "ADDED"
+    }
+  ],
+  "P64846-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 14443,
+      "status": "ADDED"
+    }
+  ],
+  "P91241-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 28525,
+      "status": "ADDED"
+    }
+  ],
+  "P50233-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 27485,
+      "status": "ADDED"
+    }
+  ],
+  "P64999-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 6938,
+      "status": "ADDED"
+    }
+  ],
+  "P64842-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 5958,
+      "status": "ADDED"
+    }
+  ],
+  "P65007-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 23985,
+      "status": "ADDED"
+    }
+  ],
+  "P91243-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 8387,
+      "status": "ADDED"
+    }
+  ],
+  "P64844-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 23281,
+      "status": "ADDED"
+    }
+  ],
+  "P91249-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 131541,
+      "status": "ADDED"
+    }
+  ],
+  "P84239-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 83798,
+      "status": "ADDED"
+    }
+  ],
+  "P78801-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 22715,
+      "status": "ADDED"
+    }
+  ],
+  "P65015-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 35874,
+      "status": "ADDED"
+    }
+  ],
+  "P78806-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 22715,
+      "status": "ADDED"
+    }
+  ],
+  "P78804-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 35032,
+      "status": "ADDED"
+    }
+  ],
+  "P65023-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 52590,
+      "status": "ADDED"
+    }
+  ],
+  "P91247-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 66729,
+      "status": "ADDED"
+    }
+  ],
+  "P84242-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 48277,
+      "status": "ADDED"
+    }
+  ],
+  "P64848-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 46937,
+      "status": "ADDED"
+    }
+  ],
+  "P61035-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 32298,
+      "status": "ADDED"
+    }
+  ],
+  "P91237-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 25168,
+      "status": "ADDED"
+    }
+  ],
+  "P85662-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 25814,
+      "status": "ADDED"
+    }
+  ],
+  "P61043-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 33771,
+      "status": "ADDED"
+    }
+  ],
+  "P92309-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 16850,
+      "status": "ADDED"
+    }
+  ],
+  "P85668-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 24995,
+      "status": "ADDED"
+    }
+  ],
+  "P61019-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 24766,
+      "status": "ADDED"
+    }
+  ],
+  "P92315-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 16850,
+      "status": "ADDED"
+    }
+  ],
+  "P85674-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 134914,
+      "status": "ADDED"
+    }
+  ],
+  "P78810-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 144914,
+      "status": "ADDED"
+    }
+  ],
+  "P92321-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 70899,
+      "status": "ADDED"
+    }
+  ],
+  "P91239-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 38769,
+      "status": "ADDED"
+    }
+  ],
+  "P85664-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 39763,
+      "status": "ADDED"
+    }
+  ],
+  "P61051-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 38760,
+      "status": "ADDED"
+    }
+  ],
+  "P92311-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 24816,
+      "status": "ADDED"
+    }
+  ],
+  "P91245-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 39585,
+      "status": "ADDED"
+    }
+  ],
+  "P85670-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 40600,
+      "status": "ADDED"
+    }
+  ],
+  "P61027-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 44724,
+      "status": "ADDED"
+    }
+  ],
+  "P92317-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 24816,
+      "status": "ADDED"
+    }
+  ],
+  "P85676-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 191675,
+      "status": "ADDED"
+    }
+  ],
+  "P88533-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 141778,
+      "status": "ADDED"
+    }
+  ],
+  "P85666-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 67715,
+      "status": "ADDED"
+    }
+  ],
+  "P61059-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 66602,
+      "status": "ADDED"
+    }
+  ],
+  "P92313-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 41976,
+      "status": "ADDED"
+    }
+  ],
+  "P85672-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 68440,
+      "status": "ADDED"
+    }
+  ],
+  "P78808-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 74093,
+      "status": "ADDED"
+    }
+  ],
+  "P92319-B21": [
+    {
+      "date": "2026-12-04",
+      "price": 41976,
       "status": "ADDED"
     }
   ]

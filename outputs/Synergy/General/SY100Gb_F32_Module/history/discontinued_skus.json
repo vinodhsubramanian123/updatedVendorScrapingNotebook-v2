@@ -185,14 +185,15 @@
     "daysActive": 12,
     "lastKnownPrice": "180.00",
     "fullPriceTrail": "2026-10-30: $180.00 → 2026-11-11: $180.00 (✕ REMOVED)",
-    "status": "DISCONTINUED",
+    "status": "REINSTATED",
     "removalReason": "VENDOR_OBSOLETE",
     "previousLifecycleStatus": "EOL Warning (90-Day)",
     "vendorDiscontinuedDate": "11/30/2026",
     "trackingState": "STOPPED_AFTER_REMOVAL",
     "retentionClass": "COMPACT_LIFECYCLE_TOMBSTONE",
     "businessRelevant": false,
-    "reason": "Vendor marked obsolete/EOL in portal"
+    "reason": "Vendor marked obsolete/EOL in portal",
+    "reinstatedDate": "2026-12-03"
   },
   "E7Y09A": {
     "productNumber": "E7Y09A",

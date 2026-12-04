@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-11-21T05:35:16.165Z",
+  "verifiedAt": "2026-12-04T05:35:47.175Z",
   "productId": "Synergy_4Port_Frame_Link_Module",
   "family": "Synergy",
   "generation": "General",
   "preflight": {
-    "recordedAt": "2026-11-12T03:17:15.875Z",
+    "recordedAt": "2026-12-04T05:23:01.637Z",
     "pass": true,
     "product": {
       "pass": true,
@@ -20,11 +20,14 @@
     },
     "notebookLm": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_HEALTHY"
     },
     "googleWorkspace": {
       "pass": true,
-      "status": "SKIPPED_BY_FLAG"
+      "status": "VERIFIED_SCOPES",
+      "account": "authenticated",
+      "hasSheetsScope": true,
+      "hasDriveScope": true
     },
     "vendorPolicy": {
       "vendor": "HPE",
@@ -36,28 +39,33 @@
   },
   "postflight": {
     "pass": true,
-    "status": "PASS",
+    "status": "VERIFIED",
+    "qualityAuditPassed": true,
     "diffSummaryError": null,
     "hwSkuCount": 62,
     "serviceSkuCount": 0,
     "totalSkuCount": 62,
-    "conditionalSkusCount": 33,
+    "conditionalSkusCount": 32,
     "unavailableRulesCount": 2,
     "diffSummaryPresent": true,
     "diffCounts": {
       "ADDED": 0,
-      "MODIFIED": 0,
+      "MODIFIED": 8,
+      "PRICE_CHANGED": 0,
+      "ATTRIBUTE_CHANGED": 6,
+      "PRICE_AND_ATTRIBUTE_CHANGED": 2,
+      "REINSTATED": 0,
       "REMOVED": 0,
       "DISCONTINUED": 0,
-      "UNCHANGED": 62
+      "UNCHANGED": 54
     },
     "cloudSyncState": "CLOUD_VERIFIED",
-    "verifiedSourceId": "34a9ae56-578b-474d-876f-3d0ef6bfbe95",
-    "cloudVerifiedAt": "2026-11-25T08:20:53.695Z",
-    "readbackVerified": true,
-    "canaryVerified": true,
     "notebookId": "4734668c-e278-4404-8343-b2a99853b58d",
-    "verifiedSourceName": "Synergy_4Port_Frame_Link_Module_OCA_Catalog_2026-11-12",
-    "payloadSha256": "a2bc1a38494b7f560a395b11e9d447eac17671f7580e592f5c70826e6dd7b9d4"
+    "verifiedSourceId": "b0d1c4ad-9433-4575-8c1a-30bc203225d0",
+    "verifiedSourceName": "Synergy_4Port_Frame_Link_Module_OCA_Catalog_2026-12-04",
+    "payloadSha256": "f36ab1a607aa01d5f95dceb55d0e1ecafff2b5e15fa052875e6c5a906fd12665",
+    "cloudVerifiedAt": "2026-12-04T05:35:47.175Z",
+    "readbackVerified": true,
+    "canaryVerified": true
   }
 }

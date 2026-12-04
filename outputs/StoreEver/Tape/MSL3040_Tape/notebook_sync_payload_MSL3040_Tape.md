@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/STORAGE/StoreEver/Tape/MSL3040_Tape`
 
-**Sync Timestamp**: 2026-12-02T18:32:44.765Z
+**Sync Timestamp**: 2026-12-04T07:28:55.009Z
 
 **Total Verified SKUs**: `277` (`124` Hardware + `153` Services)
 
