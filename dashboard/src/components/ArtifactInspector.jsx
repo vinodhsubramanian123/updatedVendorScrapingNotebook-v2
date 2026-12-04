@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FileCode, ShieldCheck, RefreshCw, FileText, CheckCircle2, AlertCircle, Eye, X, BookOpen, AlertTriangle, Download } from 'lucide-react';
 import ExportHistoryCard from './ExportHistoryCard';
@@ -140,204 +140,277 @@ function ArtifactFilesGrid({ currentCatalog, onViewArtifact, onTriggerDownloadPd
   );
 }
 
-export default function ArtifactInspector({ currentCatalog, onTriggerDownloadPdf, onNavigateTab, isTaskRunning }) {
-  const [auditResult, setAuditResult] = useState(null);
-  const [isAuditing, setIsAuditing] = useState(false);
-  const [viewFile, setViewFile] = useState(null);
-  const [fileContent, setFileContent] = useState('');
-  const [showRegistry, setShowRegistry] = useState(false);
-  const [registryContent, setRegistryContent] = useState('');
-  const [verifyAllStatus, setVerifyAllStatus] = useState(null);
-
+function RegistryDialog({ isOpen, content, onClose }) {
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && showRegistry) {
-        setShowRegistry(false);
-      }
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showRegistry]);
+  }, [isOpen, onClose]);
 
-  const handleRunAudit = async () => {
-    if (!currentCatalog?.xlsxPath) return;
-    setIsAuditing(true);
-    setAuditResult(null);
+  if (!isOpen) return null;
+
+  const modal = (
+    <div
+      className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Master Portfolio Registry"
+        className="bg-white rounded-2xl p-6 max-w-3xl w-full max-h-[80vh] flex flex-col shadow-2xl border border-slate-200"
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+          <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-blue-600" /> Master Portfolio Registry (SCRAPED_CATALOGS.md)
+          </h3>
+          <button aria-label="Close" onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+        <pre className="terminal-view text-[11px] flex-1 overflow-y-auto p-4">
+          {content}
+        </pre>
+      </div>
+    </div>
+  );
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal;
+}
+
+function ArtifactPreviewCard({ filePath, content, onClose }) {
+  if (!filePath) return null;
+  return (
+    <div className="glass-card p-4 space-y-2">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+        <span className="mono text-xs font-semibold text-slate-800">{filePath}</span>
+        <button onClick={onClose} className="text-xs text-slate-400 hover:text-slate-600">Close</button>
+      </div>
+      <pre className="terminal-view text-[11px] max-h-80 overflow-y-auto">
+        {content}
+      </pre>
+    </div>
+  );
+}
+
+function IntermediateTsvCard({ folderPath, tsvSkusPath, tsvRulesPath, onViewArtifact }) {
+  if (!folderPath) return null;
+  return (
+    <div className="glass-card p-4 space-y-3">
+      <h4 className="font-bold text-xs text-slate-900 uppercase tracking-wider">Intermediate Scraping TSV Files:</h4>
+      <div className="flex gap-3">
+        {tsvSkusPath && (
+          <button onClick={() => onViewArtifact(tsvSkusPath)} className="btn-secondary text-xs">
+            <Eye className="w-3.5 h-3.5 text-purple-600" /> View SKUs TSV
+          </button>
+        )}
+        {tsvRulesPath && (
+          <button onClick={() => onViewArtifact(tsvRulesPath)} className="btn-secondary text-xs">
+            <Eye className="w-3.5 h-3.5 text-purple-600" /> View Rules TSV
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function InspectorHeaderCard({ verifyAllStatus, isAuditing, hasXlsxPath, onViewRegistry, onVerifyAll, onRunAudit }) {
+  return (
+    <div className="glass-card p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <FileCode className="w-5 h-5 text-purple-600" />
+          Pipeline Artifact & Data Quality Inspector
+        </h2>
+        <p className="text-xs text-slate-500 mt-0.5">
+          Full transparency into raw JSON extractions, TSVs, catalog diffs, and 7-check audit certificates.
+        </p>
+        {verifyAllStatus && (
+          <p className={`text-xs font-semibold mt-1 flex items-center gap-1.5 ${verifyAllStatus.startsWith('ERROR') ? 'text-rose-600' : 'text-purple-600'}`}>
+            <ShieldCheck className="w-3.5 h-3.5" />
+            {verifyAllStatus === 'STARTED' ? 'Portfolio verification suite launched! Watch the Pipeline Ops SSE Terminal for live logs.' : verifyAllStatus}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button onClick={onViewRegistry} className="btn-secondary text-xs">
+          <BookOpen className="w-3.5 h-3.5 text-blue-600" />
+          View Master Registry
+        </button>
+        <button
+          onClick={onVerifyAll}
+          disabled={verifyAllStatus === 'LAUNCHING'}
+          className="btn-secondary text-xs"
+          title="Run 81-Assertion Verification Suite across all product lines"
+        >
+          <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+          {verifyAllStatus === 'LAUNCHING' ? 'Starting Suite...' : 'Run Portfolio Verification Suite'}
+        </button>
+        <button
+          onClick={onRunAudit}
+          disabled={isAuditing || !hasXlsxPath}
+          className="btn-primary text-xs disabled:opacity-50"
+        >
+          {isAuditing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
+          Run 7-Check Audit
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function useCatalogAudit(xlsxPath) {
+  const [auditState, setAuditState] = useState(null);
+  const request = useRef(null);
+
+  useEffect(() => {
+    setAuditState(null);
+    return () => request.current?.abort();
+  }, [xlsxPath]);
+
+  const runAudit = async () => {
+    if (!xlsxPath) return;
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setAuditState({ xlsxPath, running: true, result: null });
+
+    let result;
     try {
       const res = await fetch('/api/audit-catalog', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ xlsxPath: currentCatalog.xlsxPath })
+        body: JSON.stringify({ xlsxPath }),
+        signal: controller.signal
       });
       const data = await res.json();
-      setAuditResult(data);
+      if (!res.ok) throw new Error(data?.error || 'Audit execution failed');
+      result = data;
     } catch (err) {
-      setAuditResult({ passed: false, error: err.message || 'Audit execution failed' });
+      result = { passed: false, error: err.message || 'Audit execution failed' };
     }
-    setIsAuditing(false);
-  };
-
-  const handleViewArtifact = async (artifactPath) => {
-    setViewFile(artifactPath);
-    try {
-      const res = await fetch(artifactPath);
-      const text = await res.text();
-      setFileContent(text);
-    } catch (e) {
-      console.warn('Caught suppressed error in ArtifactInspector.jsx:', e);
-      setFileContent('Error loading artifact content.');
+    if (!controller.signal.aborted) {
+      setAuditState({ xlsxPath, running: false, result });
     }
   };
 
-  const handleViewRegistry = async () => {
-    setShowRegistry(true);
-    try {
-      const res = await fetch('/artifacts/SCRAPED_CATALOGS.md');
-      const text = await res.text();
-      setRegistryContent(text);
-    } catch (e) {
-      console.warn('Caught suppressed error in ArtifactInspector.jsx:', e);
-      setRegistryContent('Could not load SCRAPED_CATALOGS.md');
-    }
-  };
+  return { auditState: auditState?.xlsxPath === xlsxPath ? auditState : null, runAudit };
+}
 
-  const handleVerifyAll = async () => {
+function usePortfolioVerification() {
+  const [verifyAllStatus, setVerifyAllStatus] = useState(null);
+
+  useEffect(() => {
+    if (verifyAllStatus !== 'STARTED') return undefined;
+    const timer = setTimeout(() => setVerifyAllStatus(null), 4000);
+    return () => clearTimeout(timer);
+  }, [verifyAllStatus]);
+
+  const runVerifyAll = async () => {
     setVerifyAllStatus('LAUNCHING');
     try {
       const res = await fetch('/api/verify-all', { method: 'POST' });
       if (res.ok) {
         setVerifyAllStatus('STARTED');
-        setTimeout(() => setVerifyAllStatus(null), 4000);
-      } else {
-        const data = await res.json();
-        setVerifyAllStatus(`ERROR: ${data.error || 'Failed to start verification'}`);
+        return;
       }
+      const data = await res.json();
+      setVerifyAllStatus(`ERROR: ${data.error || 'Failed to start verification'}`);
     } catch (err) {
       setVerifyAllStatus(`ERROR: ${err.message}`);
     }
   };
 
+  return { verifyAllStatus, runVerifyAll };
+}
+
+function useTextPreview(errorMessage, catalogPath) {
+  const [preview, setPreview] = useState(null);
+  const request = useRef(null);
+
+  useEffect(() => {
+    setPreview(null);
+    return () => request.current?.abort();
+  }, [catalogPath]);
+
+  const open = async (filePath) => {
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setPreview({ filePath, content: 'Loading…' });
+    let content;
+    try {
+      const response = await fetch(filePath, { signal: controller.signal });
+      content = response.ok ? await response.text() : errorMessage;
+    } catch {
+      content = errorMessage;
+    }
+    if (!controller.signal.aborted) setPreview({ filePath, content });
+  };
+
+  const close = useCallback(() => {
+    request.current?.abort();
+    setPreview(null);
+  }, []);
+
+  return { preview, open, close };
+}
+
+export default function ArtifactInspector({ currentCatalog, onTriggerDownloadPdf, onNavigateTab, isTaskRunning }) {
+  const { auditState, runAudit } = useCatalogAudit(currentCatalog?.xlsxPath);
+  const { verifyAllStatus, runVerifyAll } = usePortfolioVerification();
+  const artifact = useTextPreview('Error loading artifact content.', currentCatalog?.jsonPath);
+  const registry = useTextPreview('Could not load SCRAPED_CATALOGS.md');
+
   const folderPath = currentCatalog?.jsonPath
     ? currentCatalog.jsonPath.substring(0, currentCatalog.jsonPath.lastIndexOf('/'))
     : null;
   const prefix = currentCatalog?.id || 'Catalog';
-  const tsvSkusPath = folderPath ? `${folderPath}/intermittent_scraps/${prefix}_Catalog_SKUs.tsv` : null;
-  const tsvRulesPath = folderPath ? `${folderPath}/intermittent_scraps/${prefix}_Catalog_Rules.tsv` : null;
 
   return (
     <div className="space-y-6">
-      <div className="glass-card p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <FileCode className="w-5 h-5 text-purple-600" />
-            Pipeline Artifact & Data Quality Inspector
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Full transparency into raw JSON extractions, TSVs, catalog diffs, and 7-check audit certificates.
-          </p>
-          {verifyAllStatus && (
-            <p className={`text-xs font-semibold mt-1 flex items-center gap-1.5 ${verifyAllStatus.startsWith('ERROR') ? 'text-rose-600' : 'text-purple-600'}`}>
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {verifyAllStatus === 'STARTED' ? 'Portfolio verification suite launched! Watch the Pipeline Ops SSE Terminal for live logs.' : verifyAllStatus}
-            </p>
-          )}
-        </div>
+      <InspectorHeaderCard
+        verifyAllStatus={verifyAllStatus}
+        isAuditing={auditState?.running}
+        hasXlsxPath={Boolean(currentCatalog?.xlsxPath)}
+        onViewRegistry={() => registry.open('/artifacts/SCRAPED_CATALOGS.md')}
+        onVerifyAll={runVerifyAll}
+        onRunAudit={runAudit}
+      />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button onClick={handleViewRegistry} className="btn-secondary text-xs">
-            <BookOpen className="w-3.5 h-3.5 text-blue-600" />
-            View Master Registry
-          </button>
-          <button
-            onClick={handleVerifyAll}
-            disabled={verifyAllStatus === 'LAUNCHING'}
-            className="btn-secondary text-xs"
-            title="Run 81-Assertion Verification Suite across all product lines"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
-            {verifyAllStatus === 'LAUNCHING' ? 'Starting Suite...' : 'Run Portfolio Verification Suite'}
-          </button>
-          <button
-            onClick={handleRunAudit}
-            disabled={isAuditing || !currentCatalog?.xlsxPath}
-            className="btn-primary text-xs disabled:opacity-50"
-          >
-            {isAuditing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
-            Run 7-Check Audit
-          </button>
-        </div>
-      </div>
-
-      <AuditCertificateResultCard auditResult={auditResult} />
+      <AuditCertificateResultCard auditResult={auditState?.result} />
 
       <ArtifactFilesGrid
         currentCatalog={currentCatalog}
-        onViewArtifact={handleViewArtifact}
+        onViewArtifact={artifact.open}
         onTriggerDownloadPdf={onTriggerDownloadPdf}
         onNavigateTab={onNavigateTab}
         isTaskRunning={isTaskRunning}
       />
 
-      {folderPath && (
-        <div className="glass-card p-4 space-y-3">
-          <h4 className="font-bold text-xs text-slate-900 uppercase tracking-wider">Intermediate Scraping TSV Files:</h4>
-          <div className="flex gap-3">
-            {tsvSkusPath && (
-              <button onClick={() => handleViewArtifact(tsvSkusPath)} className="btn-secondary text-xs">
-                <Eye className="w-3.5 h-3.5 text-purple-600" /> View SKUs TSV
-              </button>
-            )}
-            {tsvRulesPath && (
-              <button onClick={() => handleViewArtifact(tsvRulesPath)} className="btn-secondary text-xs">
-                <Eye className="w-3.5 h-3.5 text-purple-600" /> View Rules TSV
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      <IntermediateTsvCard
+        folderPath={folderPath}
+        tsvSkusPath={folderPath ? `${folderPath}/intermittent_scraps/${prefix}_Catalog_SKUs.tsv` : null}
+        tsvRulesPath={folderPath ? `${folderPath}/intermittent_scraps/${prefix}_Catalog_Rules.tsv` : null}
+        onViewArtifact={artifact.open}
+      />
 
-      {showRegistry && (() => {
-        const modal = (
-          <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setShowRegistry(false);
-            }}
-          >
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Master Portfolio Registry"
-              className="bg-white rounded-2xl p-6 max-w-3xl w-full max-h-[80vh] flex flex-col shadow-2xl border border-slate-200"
-            >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
-                <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-blue-600" /> Master Portfolio Registry (SCRAPED_CATALOGS.md)
-                </h3>
-                <button aria-label="Close" onClick={() => setShowRegistry(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <pre className="terminal-view text-[11px] flex-1 overflow-y-auto p-4">
-                {registryContent}
-              </pre>
-            </div>
-          </div>
-        );
-        return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal;
-      })()}
+      <RegistryDialog
+        isOpen={Boolean(registry.preview)}
+        content={registry.preview?.content}
+        onClose={registry.close}
+      />
 
-      {viewFile && (
-        <div className="glass-card p-4 space-y-2">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-            <span className="mono text-xs font-semibold text-slate-800">{viewFile}</span>
-            <button onClick={() => setViewFile(null)} className="text-xs text-slate-400 hover:text-slate-600">Close</button>
-          </div>
-          <pre className="terminal-view text-[11px] max-h-80 overflow-y-auto">
-            {fileContent}
-          </pre>
-        </div>
-      )}
+      <ArtifactPreviewCard
+        filePath={artifact.preview?.filePath}
+        content={artifact.preview?.content}
+        onClose={artifact.close}
+      />
 
       <ExportHistoryCard />
     </div>

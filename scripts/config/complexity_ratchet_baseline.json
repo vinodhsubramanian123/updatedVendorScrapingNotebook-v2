@@ -5,58 +5,8 @@
     "maxLoc": 80,
     "maxNesting": 4
   },
-  "legacyRatchetCount": 396,
+  "legacyRatchetCount": 379,
   "entries": {
-    "scripts/lib/catalog/builder/table_sku_parser.js::parseSingleTableRow": {
-      "cc": 28,
-      "loc": 70,
-      "nesting": 3
-    },
-    "scripts/lib/catalog/capture_query_replay.js::_inspectRowPricingAndLeadTime": {
-      "cc": 28,
-      "loc": 32,
-      "nesting": 4
-    },
-    "scripts/lib/catalog/cross_solution_pricing.js::compareSkuAcrossSolutions": {
-      "cc": 28,
-      "loc": 60,
-      "nesting": 2
-    },
-    "scripts/lib/catalog/sku_versioning.js::generatePresalesLifecycleAdvisories": {
-      "cc": 28,
-      "loc": 80,
-      "nesting": 6
-    },
-    "scripts/lib/conflict/tradeoff_explainer.js::computeCandidateRunwayAndTradeOffs": {
-      "cc": 28,
-      "loc": 62,
-      "nesting": 1
-    },
-    "scripts/scrapers/parse_clic_modal.js::classifyClicRowSeverity": {
-      "cc": 28,
-      "loc": 53,
-      "nesting": 0
-    },
-    "dashboard/src/components/ArtifactInspector.jsx::ArtifactInspector": {
-      "cc": 28,
-      "loc": 203,
-      "nesting": 2
-    },
-    "dashboard/src/components/matrix/RankCard.jsx::RankCard": {
-      "cc": 28,
-      "loc": 203,
-      "nesting": 0
-    },
-    "dashboard/src/components/matrix/ValueEngineeringPanel.jsx::ValueEngineeringPanel": {
-      "cc": 28,
-      "loc": 122,
-      "nesting": 1
-    },
-    "dashboard/src/services/topologyGraphBuilder.js::detectProductFamily": {
-      "cc": 28,
-      "loc": 26,
-      "nesting": 1
-    },
     "scripts/evaluators/eval_multi_boq.js::evaluateTargets": {
       "cc": 27,
       "loc": 76,
@@ -547,11 +497,6 @@
       "loc": 28,
       "nesting": 4
     },
-    "scripts/lib/scraper/navigate_oca.js::navigateToOCAChassis": {
-      "cc": 25,
-      "loc": 73,
-      "nesting": 4
-    },
     "scripts/lib/sync/knowledge_sync.js::_resolveEnrichedDeltaScope": {
       "cc": 25,
       "loc": 27,
@@ -675,11 +620,6 @@
     "scripts/lib/catalog/builder/variant_reconciler.js::extractBaseChassisEvidence": {
       "cc": 24,
       "loc": 48,
-      "nesting": 3
-    },
-    "scripts/lib/catalog/catalog_discovery.js::detectChassisVariant": {
-      "cc": 24,
-      "loc": 66,
       "nesting": 3
     },
     "scripts/lib/catalog/catalog_portfolio.js::getCatalogPortfolioCoverage": {
@@ -957,11 +897,6 @@
       "loc": 34,
       "nesting": 0
     },
-    "scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js::scoreActiveReplacementCandidate": {
-      "cc": 23,
-      "loc": 34,
-      "nesting": 1
-    },
     "scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js::isActiveLifecycleCandidate": {
       "cc": 23,
       "loc": 15,
@@ -1097,11 +1032,6 @@
       "loc": 34,
       "nesting": 2
     },
-    "scripts/lib/boq/eval_output_serializer.js::_buildWorkloadSection": {
-      "cc": 22,
-      "loc": 38,
-      "nesting": 1
-    },
     "scripts/lib/boq/eval_output_serializer.js::_buildProvenanceTrace": {
       "cc": 22,
       "loc": 44,
@@ -1172,11 +1102,6 @@
       "loc": 53,
       "nesting": 0
     },
-    "scripts/lib/catalog/diff_catalog.js::_diffExistingSku": {
-      "cc": 22,
-      "loc": 24,
-      "nesting": 0
-    },
     "scripts/lib/catalog/product_meta.js::parseModelAndGeneration": {
       "cc": 22,
       "loc": 42,
@@ -1227,11 +1152,6 @@
       "loc": 48,
       "nesting": 1
     },
-    "scripts/lib/feedback/instruction_promoter.js::promoteLearnedInstructions": {
-      "cc": 22,
-      "loc": 94,
-      "nesting": 3
-    },
     "scripts/lib/feedback/quarantined_deltas.js::verifyOcaSessionReceipt": {
       "cc": 22,
       "loc": 81,
@@ -1272,11 +1192,6 @@
       "loc": 23,
       "nesting": 2
     },
-    "scripts/maintenance/check_nlm_auth.js::checkAuthHealth": {
-      "cc": 22,
-      "loc": 79,
-      "nesting": 4
-    },
     "scripts/maintenance/create_migration_bundle.js::main": {
       "cc": 22,
       "loc": 150,
@@ -1314,7 +1229,7 @@
     },
     "scripts/lib/aspects/memory_channel.js::_processMemoryLine": {
       "cc": 21,
-      "loc": 42,
+      "loc": 35,
       "nesting": 1
     },
     "scripts/lib/aspects/pcie_riser.js::tallyPcieCablesAndGpus": {
@@ -1355,6 +1270,11 @@
     "scripts/lib/boq/evaluators/power_memory_support_rules.js::validateBaseChassisRules": {
       "cc": 21,
       "loc": 16,
+      "nesting": 1
+    },
+    "scripts/lib/boq/eval_output_serializer.js::_buildWorkloadSection": {
+      "cc": 21,
+      "loc": 34,
       "nesting": 1
     },
     "scripts/lib/boq/eval_output_serializer.js::_completeLedgerPhase9": {
@@ -1432,15 +1352,15 @@
       "loc": 57,
       "nesting": 0
     },
-    "scripts/lib/catalog/diff_catalog.js::buildTrailString": {
-      "cc": 21,
-      "loc": 30,
-      "nesting": 1
-    },
     "scripts/lib/catalog/diff_catalog.js::recordAttributeDeltas": {
       "cc": 21,
       "loc": 33,
       "nesting": 2
+    },
+    "scripts/lib/catalog/diff_catalog.js::_diffExistingSku": {
+      "cc": 21,
+      "loc": 24,
+      "nesting": 0
     },
     "scripts/lib/catalog/field_parsers.js::parseLeadTimeOrEta": {
       "cc": 21,
@@ -1687,11 +1607,6 @@
       "loc": 46,
       "nesting": 5
     },
-    "scripts/lib/sync/post_flow_sync.js::triggerPostFlowSync": {
-      "cc": 16,
-      "loc": 84,
-      "nesting": 3
-    },
     "scripts/services/jules_task_manager.js::autoUnblockSessions": {
       "cc": 16,
       "loc": 39,
@@ -1741,6 +1656,11 @@
       "cc": 14,
       "loc": 123,
       "nesting": 2
+    },
+    "scripts/lib/sync/post_flow_sync.js::triggerPostFlowSync": {
+      "cc": 14,
+      "loc": 82,
+      "nesting": 3
     },
     "scripts/maintenance/test_dashboard_browser_e2e.js::verifyOrder2Exports": {
       "cc": 14,
@@ -1866,11 +1786,6 @@
       "cc": 10,
       "loc": 82,
       "nesting": 2
-    },
-    "scripts/lib/aspects/storage_tri_mode.js::evalStorageTriMode": {
-      "cc": 10,
-      "loc": 91,
-      "nesting": 0
     },
     "scripts/lib/boq/synergy_composite_evaluator.js::evaluateSynergyComposite": {
       "cc": 10,

@@ -1,9 +1,14 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import ResolutionMatrix from '../ResolutionMatrix';
 
 describe('ResolutionMatrix', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
   const mockEvalResults = {
     conflictGraph: {
       rankedSolutions: [
@@ -172,5 +177,71 @@ describe('ResolutionMatrix', () => {
     expect(clusterBanner).toHaveTextContent(/High-Line 200-240V Mandated/i);
     expect(clusterBanner).toHaveTextContent(/100% Covered/i);
     expect(clusterBanner).toHaveTextContent(/query_parent_1234/i);
+  });
+
+  it('triggers XLSX download metadata and renders conditional SKU gates and nested expansions', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        success: true,
+        filename: 'DL380_Gen12_Rank1.xlsx',
+        downloadPath: '/artifacts/exports/DL380_Gen12_Rank1.xlsx',
+        candidateSha256: 'abc1234567890000',
+        workbookSha256: 'def1234567890000'
+      })
+    }));
+
+    const evalWithConditional = {
+      ...mockEvalResults,
+      runId: 'run_download_ui',
+      manifestFingerprint: 'f'.repeat(64),
+      acceptanceGate: { isValid: true, blockersCount: 0 },
+      deliveryAuthorization: {
+        token: `DELIV-AUTH-${'a'.repeat(64)}`,
+        signature: 'a'.repeat(64),
+        manifestFingerprint: 'f'.repeat(64)
+      },
+      conflictGraph: {
+        ...mockEvalResults.conflictGraph,
+        rankedSolutions: [
+          {
+            ...mockEvalResults.conflictGraph.rankedSolutions[0],
+            portalConditionalSkus: [{ sku: 'P67088-B21', conditionKey: 'ambient', operator: '<=', thresholdDegC: 27 }],
+            leastDeltaAnalysis: {
+              troublesomeRootSku: 'P40000-B21',
+              alternativeSku: 'P40001-B21',
+              presalesValuePitch: 'Pruned expander cascade',
+              cascadingSkusEliminated: ['P40002-B21'],
+              deltaSummary: 'Saved 2 cages'
+            },
+            decisionTrace: [
+              {
+                decisionPoint: 'CONTROLLER_SWAP',
+                trigger: '16 drives exceed 8 ports',
+                confidence: 0.95,
+                selectedAlternative: { id: 'P40001-B21', selectionRationale: 'Direct 16-port attach' },
+                alternativesEvaluated: [{ id: 'P40000-B21', status: 'REJECTED', rejectionReason: 'Needs SAS expander' }]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    render(<ResolutionMatrix evalResults={evalWithConditional} selectedChassis="DL380_Gen12_SFF" />);
+    expect(screen.getByText('PORTAL_CONDITIONAL')).toBeInTheDocument();
+    expect(screen.getByText('P67088-B21')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Details$/i }));
+    expect(screen.getByText('P40000-B21')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /1 Decision/i }));
+    expect(screen.getByText('CONTROLLER_SWAP')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Export XLSX/i }));
+    await waitFor(() => expect(screen.getByText('DL380_Gen12_Rank1.xlsx')).toBeInTheDocument());
+    const downloadLink = screen.getByRole('link', { name: /Download/i });
+    expect(downloadLink).toHaveAttribute('href', '/artifacts/exports/DL380_Gen12_Rank1.xlsx');
+    expect(downloadLink).toHaveAttribute('download');
   });
 });

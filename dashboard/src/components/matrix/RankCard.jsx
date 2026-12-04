@@ -319,6 +319,186 @@ function AutomatedFixesList({ swaps = [] }) {
   );
 }
 
+function RankCardHeader({ tier }) {
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className={`badge ${tier.badgeClass}`}>
+            Rank {tier.rank} Solution
+          </span>
+          {(tier.leastDeltaAnalysis || tier.isLeastDeltaPath) && (
+            <span className="badge badge-blue flex items-center gap-1 text-[10px] font-semibold">
+              <GitFork className="w-3 h-3 text-blue-600" /> Least-Delta Pruned
+            </span>
+          )}
+        </div>
+        {tier.isOptimal && (
+          <span className="badge badge-emerald flex items-center gap-1 font-bold shadow-sm animate-pulse">
+            <Award className="w-3.5 h-3.5 text-emerald-600" /> First Ranked Candidate
+          </span>
+        )}
+      </div>
+
+      <h3 className="font-bold text-slate-900 text-base leading-snug">{tier.title}</h3>
+      <p className="text-xs text-slate-500 mt-1">{humanizeEnum(tier.subtitle)}</p>
+
+      <div className="mt-4 p-3 bg-slate-50 rounded-xl space-y-2 border border-slate-100">
+        <div className="flex items-center justify-between text-xs gap-2">
+          <span className="text-slate-500 font-medium">Workload Intent Alignment:</span>
+          <span className="font-bold text-slate-800">{tier.intentMatch}</span>
+        </div>
+        <div className="flex flex-wrap items-baseline justify-between text-xs gap-x-2 gap-y-0.5">
+          <span className="text-slate-500 font-medium shrink-0">Estimated CapEx Budget:</span>
+          <span className="font-bold font-mono text-emerald-700 text-xs sm:text-sm text-right leading-snug">{tier.capex}</span>
+        </div>
+        <BudgetBreakdownSection tier={tier} />
+      </div>
+    </>
+  );
+}
+
+function CascadingImpactSection({ cascadingImpact }) {
+  if (!cascadingImpact) return null;
+  return (
+    <div className="mt-3 p-3 bg-indigo-50/80 rounded-xl border border-indigo-200 text-xs">
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="font-bold text-indigo-950 flex items-center gap-1">
+          <Zap className="w-3.5 h-3.5 text-indigo-600" />
+          Cascading Ripple Analysis:
+        </span>
+        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">
+          {cascadingImpact.affectedCount || 0} Affected SKU(s)
+        </span>
+      </div>
+      <p className="text-indigo-900 text-[11px] leading-relaxed mb-2">
+        {cascadingImpact.summary}
+      </p>
+      {cascadingImpact.humanRationale && (
+        <div className="text-[10px] text-indigo-800 bg-white/70 p-1.5 rounded border border-indigo-100 leading-snug">
+          <strong>Presales Guidance:</strong> {cascadingImpact.humanRationale}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RagSecondOpinionSection({ ragSecondOpinion }) {
+  if (!ragSecondOpinion) return null;
+  return (
+    <div className="mt-3 p-3 bg-amber-50/60 rounded-xl border border-amber-200 text-xs">
+      <div className="flex items-center gap-1.5 font-bold text-amber-900 mb-1">
+        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+        NotebookLM RAG Grounding Verification:
+      </div>
+      <MarkdownText
+        text={ragSecondOpinion}
+        className="text-amber-900 text-[11px] leading-relaxed max-h-40 overflow-y-auto pr-1"
+      />
+    </div>
+  );
+}
+
+function ConditionalSkusSection({ conditionalSkus }) {
+  if (!conditionalSkus?.length) return null;
+  return (
+    <div className="mt-3 p-3 bg-amber-50/80 rounded-xl border border-amber-300 text-xs">
+      <div className="flex items-center gap-1.5 font-bold text-amber-900 mb-1">
+        <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-600 text-white font-mono font-bold">PORTAL_CONDITIONAL</span>
+        <span>Gated Options ({conditionalSkus.length})</span>
+      </div>
+      <p className="text-[11px] text-amber-800 mb-2 leading-tight">
+        Hardware option(s) require portal selector activation or ambient operating constraints:
+      </p>
+      <div className="space-y-1">
+        {conditionalSkus.map((cs, csIdx) => (
+          <div key={csIdx} className="bg-white/80 p-1.5 rounded border border-amber-200 text-[11px] flex items-center justify-between font-mono">
+            <span className="font-bold text-slate-800">{cs.sku}</span>
+            <span className="text-amber-700 font-semibold">{cs.conditionKey || 'ambient'}: {cs.operator || '<='} {cs.thresholdDegC || cs.thresholdValue || '27'}°C</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RankCardActions({
+  tier,
+  onExportXlsx,
+  isExporting,
+  exportedFile,
+  exportEligibility,
+  onOpenVendorVerification,
+  onOpenRejectionModal
+}) {
+  return (
+    <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          onClick={() => onExportXlsx(tier)}
+          disabled={isExporting || !exportEligibility.eligible}
+          className={`btn-secondary text-xs flex items-center justify-center gap-1.5 ${!exportEligibility.eligible ? 'opacity-60 cursor-not-allowed' : ''}`}
+          title={exportEligibility.eligible ? 'Download full categorized Excel workbook' : exportEligibility.reason}
+        >
+          {isExporting ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+          {isExporting ? 'Exporting...' : 'Export XLSX'}
+        </button>
+        <button
+          onClick={() => onOpenVendorVerification(tier)}
+          className="btn-secondary text-xs flex items-center justify-center gap-1.5 text-indigo-700 border-indigo-200 hover:bg-indigo-50"
+          title="Cross-verify against Partner Vendor Quote"
+        >
+          <ShieldCheck className="w-3.5 h-3.5" />
+          Verify Quote
+        </button>
+      </div>
+
+      {!exportEligibility.eligible && exportEligibility.reason && (
+        <details
+          data-testid={`rank-${tier.rank}-export-blocked`}
+          className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5 leading-snug"
+        >
+          <summary className="cursor-pointer font-semibold select-none truncate" title={exportEligibility.reason}>
+            Export blocked — view blockers
+          </summary>
+          <p className="mt-1 text-amber-900/90">{exportEligibility.reason}</p>
+        </details>
+      )}
+
+      <button
+        onClick={() => onOpenRejectionModal(tier)}
+        className="w-full text-xs text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg px-3 py-2 flex items-center justify-center gap-1.5 font-medium transition-colors"
+        title="Record portal rejection or auto-inserted SKU for evidence-backed review"
+      >
+        <MessageSquare className="w-3.5 h-3.5" />
+        Test in Portal / Confirm Difference
+      </button>
+
+      {exportedFile && (
+        <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] text-emerald-800 space-y-1">
+          <div className="flex items-center justify-between">
+            <span className="truncate">Saved: <strong>{exportedFile.filename}</strong></span>
+            <a
+              href={exportedFile.downloadPath}
+              download
+              className="text-emerald-700 underline font-bold shrink-0 ml-2"
+            >
+              Download
+            </a>
+          </div>
+          {(exportedFile.candidateSha256 || exportedFile.workbookSha256) && (
+            <div className="text-[10px] font-mono text-emerald-700 truncate">
+              {exportedFile.candidateSha256 ? `Cand: ${exportedFile.candidateSha256.slice(0, 12)}` : ''}
+              {exportedFile.candidateSha256 && exportedFile.workbookSha256 ? ' · ' : ''}
+              {exportedFile.workbookSha256 ? `File: ${exportedFile.workbookSha256.slice(0, 12)}` : ''}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function RankCard({
   tier,
   isExpanded,
@@ -342,39 +522,7 @@ export default function RankCard({
       }`}
     >
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className={`badge ${tier.badgeClass}`}>
-              Rank {tier.rank} Solution
-            </span>
-            {(tier.leastDeltaAnalysis || tier.isLeastDeltaPath) && (
-              <span className="badge badge-blue flex items-center gap-1 text-[10px] font-semibold">
-                <GitFork className="w-3 h-3 text-blue-600" /> Least-Delta Pruned
-              </span>
-            )}
-          </div>
-          {tier.isOptimal && (
-            <span className="badge badge-emerald flex items-center gap-1 font-bold shadow-sm animate-pulse">
-              <Award className="w-3.5 h-3.5 text-emerald-600" /> First Ranked Candidate
-            </span>
-          )}
-        </div>
-
-        <h3 className="font-bold text-slate-900 text-base leading-snug">{tier.title}</h3>
-        <p className="text-xs text-slate-500 mt-1">{humanizeEnum(tier.subtitle)}</p>
-
-        <div className="mt-4 p-3 bg-slate-50 rounded-xl space-y-2 border border-slate-100">
-          <div className="flex items-center justify-between text-xs gap-2">
-            <span className="text-slate-500 font-medium">Workload Intent Alignment:</span>
-            <span className="font-bold text-slate-800">{tier.intentMatch}</span>
-          </div>
-          <div className="flex flex-wrap items-baseline justify-between text-xs gap-x-2 gap-y-0.5">
-            <span className="text-slate-500 font-medium shrink-0">Estimated CapEx Budget:</span>
-            <span className="font-bold font-mono text-emerald-700 text-xs sm:text-sm text-right leading-snug">{tier.capex}</span>
-          </div>
-          <BudgetBreakdownSection tier={tier} />
-        </div>
-
+        <RankCardHeader tier={tier} />
         <AutomatedFixesList swaps={tier.swaps} />
         <ClosureStatusStrip tier={tier} compact={true} />
         <RankAvailability tier={tier} />
@@ -387,67 +535,14 @@ export default function RankCard({
           </p>
         </div>
 
-        {tier.cascadingImpact && (
-          <div className="mt-3 p-3 bg-indigo-50/80 rounded-xl border border-indigo-200 text-xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="font-bold text-indigo-950 flex items-center gap-1">
-                <Zap className="w-3.5 h-3.5 text-indigo-600" />
-                Cascading Ripple Analysis:
-              </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">
-                {tier.cascadingImpact.affectedCount || 0} Affected SKU(s)
-              </span>
-            </div>
-            <p className="text-indigo-900 text-[11px] leading-relaxed mb-2">
-              {tier.cascadingImpact.summary}
-            </p>
-            {tier.cascadingImpact.humanRationale && (
-              <div className="text-[10px] text-indigo-800 bg-white/70 p-1.5 rounded border border-indigo-100 leading-snug">
-                <strong>Presales Guidance:</strong> {tier.cascadingImpact.humanRationale}
-              </div>
-            )}
-          </div>
-        )}
-
-        {tier.ragSecondOpinion && (
-          <div className="mt-3 p-3 bg-amber-50/60 rounded-xl border border-amber-200 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-amber-900 mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              NotebookLM RAG Grounding Verification:
-            </div>
-            <MarkdownText
-              text={tier.ragSecondOpinion}
-              className="text-amber-900 text-[11px] leading-relaxed max-h-40 overflow-y-auto pr-1"
-            />
-          </div>
-        )}
-
+        <CascadingImpactSection cascadingImpact={tier.cascadingImpact} />
+        <RagSecondOpinionSection ragSecondOpinion={tier.ragSecondOpinion} />
         <LeastDeltaSection
           leastDeltaAnalysis={tier.leastDeltaAnalysis}
           isExpanded={isLeastDeltaExpanded}
           onToggle={() => setIsLeastDeltaExpanded(!isLeastDeltaExpanded)}
         />
-
-        {tier.portalConditionalSkus?.length > 0 && (
-          <div className="mt-3 p-3 bg-amber-50/80 rounded-xl border border-amber-300 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-amber-900 mb-1">
-              <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-600 text-white font-mono font-bold">PORTAL_CONDITIONAL</span>
-              <span>Gated Options ({tier.portalConditionalSkus.length})</span>
-            </div>
-            <p className="text-[11px] text-amber-800 mb-2 leading-tight">
-              Hardware option(s) require portal selector activation or ambient operating constraints:
-            </p>
-            <div className="space-y-1">
-              {tier.portalConditionalSkus.map((cs, csIdx) => (
-                <div key={csIdx} className="bg-white/80 p-1.5 rounded border border-amber-200 text-[11px] flex items-center justify-between font-mono">
-                  <span className="font-bold text-slate-800">{cs.sku}</span>
-                  <span className="text-amber-700 font-semibold">{cs.conditionKey || 'ambient'}: {cs.operator || '<='} {cs.thresholdDegC || cs.thresholdValue || '27'}°C</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
+        <ConditionalSkusSection conditionalSkus={tier.portalConditionalSkus} />
         <DecisionTraceSection
           decisionTrace={tier.decisionTrace}
           isExpanded={isDecisionTraceExpanded}
@@ -455,70 +550,15 @@ export default function RankCard({
         />
       </div>
 
-      <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => onExportXlsx(tier)}
-            disabled={isExporting || !exportEligibility.eligible}
-            className={`btn-secondary text-xs flex items-center justify-center gap-1.5 ${!exportEligibility.eligible ? 'opacity-60 cursor-not-allowed' : ''}`}
-            title={exportEligibility.eligible ? 'Download full categorized Excel workbook' : exportEligibility.reason}
-          >
-            {isExporting ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-            {isExporting ? 'Exporting...' : 'Export XLSX'}
-          </button>
-          <button
-            onClick={() => onOpenVendorVerification(tier)}
-            className="btn-secondary text-xs flex items-center justify-center gap-1.5 text-indigo-700 border-indigo-200 hover:bg-indigo-50"
-            title="Cross-verify against Partner Vendor Quote"
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Verify Quote
-          </button>
-        </div>
-
-        {!exportEligibility.eligible && exportEligibility.reason && (
-          <details
-            data-testid={`rank-${tier.rank}-export-blocked`}
-            className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5 leading-snug"
-          >
-            <summary className="cursor-pointer font-semibold select-none truncate" title={exportEligibility.reason}>
-              Export blocked — view blockers
-            </summary>
-            <p className="mt-1 text-amber-900/90">{exportEligibility.reason}</p>
-          </details>
-        )}
-
-        <button
-          onClick={() => onOpenRejectionModal(tier)}
-          className="w-full text-xs text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg px-3 py-2 flex items-center justify-center gap-1.5 font-medium transition-colors"
-          title="Record portal rejection or auto-inserted SKU for evidence-backed review"
-        >
-          <MessageSquare className="w-3.5 h-3.5" />
-          Test in Portal / Confirm Difference
-        </button>
-
-        {exportedFile && (
-          <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] text-emerald-800 space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="truncate">Saved: <strong>{exportedFile.filename}</strong></span>
-              <a
-                href={exportedFile.downloadPath}
-                download
-                className="text-emerald-700 underline font-bold shrink-0 ml-2"
-              >
-                Download
-              </a>
-            </div>
-            {(exportedFile.candidateSha256 || exportedFile.workbookSha256) && (
-              <div className="text-[10px] font-mono text-emerald-700 truncate">
-                {exportedFile.candidateSha256 ? `Cand: ${exportedFile.candidateSha256.slice(0, 12)}` : ''}
-                {exportedFile.candidateSha256 && exportedFile.workbookSha256 ? ' · ' : ''}
-                {exportedFile.workbookSha256 ? `File: ${exportedFile.workbookSha256.slice(0, 12)}` : ''}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <RankCardActions
+        tier={tier}
+        onExportXlsx={onExportXlsx}
+        isExporting={isExporting}
+        exportedFile={exportedFile}
+        exportEligibility={exportEligibility}
+        onOpenVendorVerification={onOpenVendorVerification}
+        onOpenRejectionModal={onOpenRejectionModal}
+      />
     </div>
   );
 }
