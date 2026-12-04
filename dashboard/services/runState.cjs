@@ -17,6 +17,7 @@ function shouldPersist() {
 }
 
 const MAX_RUNS_HISTORY = 50;
+const MAX_LOG_ENTRIES = 2000;
 const runsById = new Map();
 let snapshot = { activeTask: null, latestResult: null, latestQueryResult: null, logs: [], progress: null };
 let sequence = 0;
@@ -79,12 +80,30 @@ function persistResult() {
   }
 }
 
+function _selectRecentRunFilePaths(dir, maxFiles = MAX_RUNS_HISTORY + 10) {
+  const names = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'latest.json');
+  if (names.length <= maxFiles) {
+    return names.map(name => path.join(dir, name));
+  }
+  return names
+    .map(name => {
+      const fullPath = path.join(dir, name);
+      try {
+        return { fullPath, mtimeMs: fs.statSync(fullPath).mtimeMs || 0, name };
+      } catch (_) {
+        return { fullPath, mtimeMs: 0, name };
+      }
+    })
+    .sort((a, b) => (b.mtimeMs - a.mtimeMs) || b.name.localeCompare(a.name))
+    .slice(0, maxFiles)
+    .map(entry => entry.fullPath);
+}
+
 function _loadSortedRunFiles(dir) {
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'latest.json');
+  const filePaths = _selectRecentRunFilePaths(dir);
   const parsed = [];
-  for (const f of files) {
+  for (const fullPath of filePaths) {
     try {
-      const fullPath = path.join(dir, f);
       const runData = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
       if (!runData || !isValidRunId(runData.runId)) continue;
       if (runData.status === 'RUNNING') {
@@ -363,11 +382,11 @@ function captureEvent(event) {
     if (runId === snapshot.activeTask?.runId && (event.qualifications || !snapshot.progress?.qualifications)) snapshot.progress = scoped;
   } else if (event.type === 'LOG') {
     if (targetRun) {
-      if (targetRun.logs.length >= 200) targetRun.logs.shift();
+      if (targetRun.logs.length >= MAX_LOG_ENTRIES) targetRun.logs.shift();
       targetRun.logs.push(scoped);
     }
     if (!runId || runId === latestTaskId) {
-      if (snapshot.logs.length >= 200) snapshot.logs.shift();
+      if (snapshot.logs.length >= MAX_LOG_ENTRIES) snapshot.logs.shift();
       snapshot.logs.push(scoped);
     }
   } else if (['EVAL_RESULT', 'EVAL_RESULT_UPDATED'].includes(event.type)) {
@@ -396,6 +415,20 @@ function getRunById(runId) {
   return null;
 }
 
+function _reconcileStaleDiskRun(parsed) {
+  const activeRunId = snapshot.activeTask?.runId || null;
+  if (parsed?.status !== 'RUNNING' || parsed.runId === activeRunId || runsById.has(parsed.runId)) {
+    return parsed;
+  }
+  return {
+    ...parsed,
+    status: 'INTERRUPTED',
+    stage: 'INTERRUPTED',
+    interruptedAt: parsed.interruptedAt || parsed.updatedAt || Date.now(),
+    error: parsed.error || { code: 'INTERRUPTED_BY_RESTART', message: 'Run is no longer active on this server' }
+  };
+}
+
 function listPersistedRuns() {
   const byId = new Map();
   if (shouldPersist()) {
@@ -405,7 +438,7 @@ function listPersistedRuns() {
         for (const f of fs.readdirSync(dir).filter(name => name.endsWith('.json') && name !== 'latest.json')) {
           try {
             const parsed = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-            if (parsed && isValidRunId(parsed.runId)) byId.set(parsed.runId, parsed);
+            if (parsed && isValidRunId(parsed.runId)) byId.set(parsed.runId, _reconcileStaleDiskRun(parsed));
           } catch (_) {}
         }
       }

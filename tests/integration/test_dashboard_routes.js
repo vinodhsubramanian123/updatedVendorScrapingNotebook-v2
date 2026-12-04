@@ -10,6 +10,7 @@
 
 const assert = require('assert');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const http = require('http');
@@ -61,8 +62,9 @@ async function main() {
   console.log('================================================================\n');
 
   const hasBuiltDist = fs.existsSync(path.join(__dirname, '../../dashboard/dist/index.html'));
+  const runsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dashboard-routes-runs-'));
   const serverProcess = spawn('node', [path.join(__dirname, '../../dashboard/server.cjs')], {
-    env: { ...process.env, PORT: '3457', ...(hasBuiltDist ? { DASHBOARD_SERVE_DIST: '1' } : {}) }
+    env: { ...process.env, PORT: '3457', DASHBOARD_RUNS_DIR: runsDir, ...(hasBuiltDist ? { DASHBOARD_SERVE_DIST: '1' } : {}) }
   });
 
   let serverReady = false;
@@ -228,6 +230,18 @@ async function main() {
 
   } finally {
     serverProcess.kill('SIGTERM');
+    await new Promise(resolve => {
+      if (serverProcess.exitCode !== null) return resolve();
+      const timer = setTimeout(() => {
+        try { serverProcess.kill('SIGKILL'); } catch (_) {}
+        resolve();
+      }, 1500);
+      serverProcess.once('exit', () => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
+    try { fs.rmSync(runsDir, { recursive: true, force: true }); } catch (_) {}
   }
 
   console.log(`\n================================================================`);

@@ -139,7 +139,8 @@ async function initAndStartServer() {
     app.use(express.static(distPath));
     app.use((req, res, next) => {
       if (req.path.startsWith('/api') || req.path.startsWith('/artifacts')) return next();
-      res.sendFile(path.join(distPath, 'index.html'));
+      // Use `root` so dot-directories in the install path (e.g. ~/.gemini) don't trigger send's dotfiles=ignore 404.
+      res.sendFile('index.html', { root: distPath });
     });
   } else {
     try {

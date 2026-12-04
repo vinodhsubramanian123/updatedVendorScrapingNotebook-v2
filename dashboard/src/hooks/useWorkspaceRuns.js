@@ -5,6 +5,8 @@ import { requestJson, postJson } from "../services/api.js";
 import { deriveDualBrainBadges, normalizeEvalResult } from "../services/evalNormalizer.js";
 import { isBoqFileInput, buildBoqRequestPayload, dispatchBackgroundMatrixRagQuery, buildGroundedRagState, triggerMatrixRecomputeIfApplicable, readSessionValue, writeSessionJson, SESSION_BOQ_RUN_KEY, SESSION_BOQ_LAST_COMPLETED_KEY, SESSION_BOQ_INTAKE_KEY } from "../services/workspaceRequests.js";
 
+const MAX_UI_LOG_ENTRIES = 2000;
+
 export function completeMatrixRagForRun(answer, fullData, context, state) {
   if (context?.epoch !== state.evaluationEpoch.current || context?.runId !== state.evaluationRunRef.current) return;
   const previous = state.evalRef.current;
@@ -447,12 +449,12 @@ export function useProgressStream({
         detail: payload.detail,
         qualifications: payload.qualifications
       }));
-      setLogStream(prev => [...prev.slice(-200), payload]);
+      setLogStream(prev => [...prev.slice(-MAX_UI_LOG_ENTRIES), payload]);
     }, [activeRunRef, setActiveProgress, setLogStream]),
 
     onLog: useCallback((payload) => {
       if (payload.runId && payload.runId !== visibleRunRef.current) return;
-      setLogStream(prev => [...prev.slice(-200), payload]);
+      setLogStream(prev => [...prev.slice(-MAX_UI_LOG_ENTRIES), payload]);
     }, [setLogStream]),
 
     onLogsRestored: setLogStream,
