@@ -94,3 +94,7 @@ The versioned workflow advisory seed is `scripts/config/scraping_workflow_learni
 ### Verified correction (2026-10-01)
 
 See [the post-check-in review](audits/2026-10-01-post-checkin-scraping-review.md). Ambient tracking may be selectable SKU rows; the row adapter is implemented and restoration failures are fatal. Distinguish collapsed layout from unavailable status: S3U30C existed at 30C but was unavailable on P73282-B21; at tested 27C the restriction disappeared. Do not infer an allowed <=30C gate or all lower temperatures. NotebookLM row counts and fingerprints do not replace content: the semantic projection now retains displayed sheet data with shared-text references and full-content readback. The four scoped advisory lessons were cloud-verified in the exact DL380 Gen12 notebook; full catalog republishing remains separate.
+
+### DL380a Gen12 accelerator capture
+
+The dashboard scrape probes the DL380a Gen12 8DW/16SW GPU Mode P75008-B21 and 2DW captive riser P74685-B21 at quantity one. It reads active rows from the accelerator section, records both choices as visibility evidence, and checks that both quantities return to zero before promotion. The minimum accelerator count remains enforced. Other GPU mode and riser combinations require separate observation.

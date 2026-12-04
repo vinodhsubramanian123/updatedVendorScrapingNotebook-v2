@@ -129,3 +129,23 @@ Hard-won architectural lessons observed directly in this codebase. Consult along
 - **Live CLIC `91001655` Blocks ALL Standalone (`-B21`) DDR5 Memory in `Ad-Hoc #1`:** In `UCID 5158806651-01` (`CLIC_Advice_5158806651-01.xlsx`, KB `2.0.0 8713`), even non-128GB standalone DDR5 SKUs (`P43331-B21` 64GB DDR5-4800, `P69727-B21` 32GB DDR5-6400) triggered CLIC **Error `91001655`** (*unavailable due to global memory supply constraints as a Standalone SKU; triggers Quote/Order Process Control*), while `P69730-B21` (128GB) is additionally blocked by `91001659`. Enforced deterministically via `_collectStandaloneMemorySupplyErrors()` in `scripts/lib/aspects/memory_channel.js`.
 - **Verified `0 Unbuildables / 0 Errors / 0 Warnings` Clean Submissions:** Dropping `P69730-B21`, `P43331-B21`, `P69727-B21`, `P40508-B21` (`91001695` — SAS 24G drop-in is `P49035-B21`, `$16,774`, `3d` LT, `-$9,207`/drive), and `HA113A1*` produced clean submitted UCIDs: `UCID 5158806651-01` (`2_Spare-23SRV`: 14 SKUs, `$460,575` including `S3U30C` NVIDIA H200 NVL @ `322d` LT, `P40511-B21` SSD, mixed PSUs `P38997-B21` + `P67252-B21`, `R7N87A`, `S4T09A`, `P47777-B21`, NICs, transceivers, `P79656-B21`, `P01366-B21`, `P48918-B21`) and `UCID 5158806751-02` (`4_Spare-24SRV`: 8 SKUs, `$87,934`).
 - **Pending Customer Follow-Up:** Revisit alternative handling for dropped Ad-Hoc memory (Tech Care warranty replacement vs. `<=64GB -F21` CTO allocation) and `P40508-B21 -> P49035-B21` once customer/HPE responds.
+
+## DL380 Gen11 refresh and dashboard recovery (2026-12-03)
+
+The DL380 Gen11 8SFF NC capture on P52534-B21 promoted 974 hardware and 671 service SKUs. The workbook tally passed. The capture receipt limits coverage to observed states, including hidden DOM rows and the restored ambient-temperature sweep. Other selector combinations remain unverified.
+
+The dashboard worker retained a connection to Chrome after writing the verified receipt. On an interrupted run, compare the product, payload SHA-256, source ID, readback, canary and run start time before reusing the publication. Replay manifest onboarding and check the manifest hash on both sides. The catalog verification receipt and the dashboard process exit are separate evidence. Close worker-owned debugger transports when the CLI finishes, and give dashboard integration tests a temporary run-history directory.
+
+P67088-B21 had a recorded list price of USD 23,877 on November 20 and USD 18,326 on December 3. Historical price assertions need an observation date. Bare-model path resolution can be tested against the canonical directory independently of the latest list price. Neither figure establishes current orderability.
+
+## DL380a Gen12 dashboard refresh (2026-12-03)
+
+The default OCA menu included GPU mode and accessories but omitted accelerator cards. The hardware coverage gate rejected the staged refresh and preserved the live catalog. On P76706-B21, the scoped probe recovered six active accelerator rows using P75008-B21 and P74685-B21 and verified that both quantities returned to zero. OCA can redirect to Services after a selector update. Reopen Menu before checking the quantity if the selector row disappears.
+
+The published catalog passed the workbook tally with 531 hardware SKUs and 279 service SKUs. The initial NotebookLM publication failed product isolation because one learned workflow rule named multiple registered chassis. Keep that rule in the shared registry and exclude it from the individual product payload. A successful sync retry requires NotebookLM readback and a grounded canary. Update the capture and verification receipts with the confirmed publication.
+
+## Synergy 12000 Frame catalog refresh (2026-12-03 and 2026-12-04)
+
+The frame and its registered descendants have distinct catalog scopes. Route the three owned module captures through the exact frame and child path. The Synergy 480 Gen12 compute catalog uses its own commercial CTO search. The frame can display multiple configured icons with the same SKU, so count each distinct registered child catalog once.
+
+The component Services pane can appear before its tree loads. Wait for owner data in the tree widget or rendered rows, and stop the capture if neither appears. An absent child in a loaded service tree is a separate observation. Keep unscoped parent support out of the component catalog. For the Brocade module, use the verified quantity popup flow and read quantity one from the exact parent row before opening the child menu.
