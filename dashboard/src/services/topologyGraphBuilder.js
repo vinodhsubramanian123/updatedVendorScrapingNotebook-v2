@@ -23,32 +23,66 @@ export const SUBSYSTEM_DEFS = [
   { id: 'SERVICES', label: 'Services & Care', icon: 'ShieldCheck', color: 'indigo' }
 ];
 
+const PRODUCT_FAMILY_RULES = [
+  { family: 'Synergy', pattern: /\b(?:synergy|vc\s*100gb|sy\s*480|sy\s*660|sy\s*100gb|f32)\b/i },
+  { family: 'Alletra', pattern: /\b(?:alletra|nimble|storeonce|msa\d*)\b/i },
+  { family: 'StoreEver', pattern: /\b(?:storeever|msl\d*|tape)\b/i },
+  { family: 'Cray', pattern: /\b(?:cray|gx\s*\d{4}|slingshot)\b/i },
+  { family: 'SAN', pattern: /\b(?:sn\s*\d{4}[a-z]?|storefabric|fibre\s+channel\s+switch|b-series|fc\s+switch)\b/i },
+  { family: 'ProLiant', pattern: /\b(?:proliant|microserver|[dmrx]l\s*\d{3}[a-z]?)\b/i }
+];
+
+function _normalizeTopologyText(rawText) {
+  return String(rawText || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function _matchProductFamilyText(rawText) {
+  const normalized = _normalizeTopologyText(rawText);
+  if (!normalized) return null;
+  for (const rule of PRODUCT_FAMILY_RULES) {
+    if (rule.pattern.test(normalized)) return rule.family;
+  }
+  return null;
+}
+
+function _findItemBySku(items, value) {
+  if (!value) return null;
+  const sku = String(value).trim().toUpperCase();
+  return items.find(item => item?.sku && String(item.sku).trim().toUpperCase() === sku);
+}
+
+function _findExplicitChassisItem(evalResults, items) {
+  const chassisInfo = evalResults?.conflictGraph?.chassisInfo;
+  return _findItemBySku(items, chassisInfo?.chassisSku)
+    || _findItemBySku(items, chassisInfo?.baseSku)
+    || _findItemBySku(items, evalResults?.chassis)
+    || _findItemBySku(items, evalResults?.detectedChassis)
+    || _findItemBySku(items, evalResults?.variations?.[0]?.baseChassisSku);
+}
+
+function _describeTopologyItem(item) {
+  return [item?.sku, item?.description, item?.category].join(' ');
+}
+
 /**
- * Detect product family from chassis info, items, or descriptions.
+ * Detect product family from explicit chassis info first, then BOM items.
  */
 export function detectProductFamily(evalResults, items = []) {
-  const combined = [
-    evalResults?.chassis || '',
-    evalResults?.workloadDna?.detectedChassis || '',
-    evalResults?.conflictGraph?.chassisInfo?.chassisSku || '',
-    evalResults?.conflictGraph?.chassisInfo?.formFactor || '',
-    ...items.map(i => `${i.sku || ''} ${i.description || ''} ${i.category || ''}`)
-  ].join(' ').toLowerCase();
-
-  if (combined.includes('synergy') || combined.includes('vc 100gb') || combined.includes('sy480') || combined.includes('sy660') || combined.includes('f32')) {
-    return 'Synergy';
-  }
-  if (combined.includes('alletra') || combined.includes('nimble') || combined.includes('storeonce') || combined.includes('msa')) {
-    return 'Alletra';
-  }
-  if (combined.includes('storeever') || combined.includes('msl') || combined.includes('tape')) {
-    return 'StoreEver';
-  }
-  if (combined.includes('cray') || combined.includes('gx5000') || combined.includes('slingshot')) {
-    return 'Cray';
-  }
-  if (combined.includes('sn3600') || combined.includes('storefabric') || combined.includes('fibre channel switch') || combined.includes('b-series') || combined.includes('fc switch')) {
-    return 'SAN';
+  const itemList = Array.isArray(items) ? items : [];
+  const chassisInfo = evalResults?.conflictGraph?.chassisInfo;
+  const explicitItem = _findExplicitChassisItem(evalResults, itemList);
+  const sources = [
+    chassisInfo?.model,
+    evalResults?.chassis,
+    evalResults?.detectedChassis,
+    _describeTopologyItem(explicitItem),
+    chassisInfo?.formFactor,
+    evalResults?.workloadDna?.detectedChassis,
+    itemList.map(_describeTopologyItem).join(' ')
+  ];
+  for (const source of sources) {
+    const family = _matchProductFamilyText(source);
+    if (family) return family;
   }
   return 'ProLiant';
 }
@@ -135,26 +169,36 @@ function resolveChassisDisplayName(productFamily, resolvedModel, evalResults) {
 }
 
 function resolveChassisBaseSku(evalResults, firstChassisItem, productFamily) {
-  return evalResults.conflictGraph?.chassisInfo?.chassisSku
+  const chassisInfo = evalResults.conflictGraph?.chassisInfo;
+  return chassisInfo?.chassisSku
+    || chassisInfo?.baseSku
     || firstChassisItem?.sku
-    || evalResults.workloadDna?.detectedChassis
     || evalResults.chassis
     || evalResults.detectedChassis
     || evalResults.variations?.[0]?.baseChassisSku
+    || evalResults.workloadDna?.detectedChassis
     || (productFamily === 'Synergy' ? 'SY12000-FRAME' : 'UNKNOWN_BASE_SKU');
+}
+
+function _findFamilyChassisItem(items, productFamily, explicitModel) {
+  const candidates = items.filter(item => item &&
+    /cto\b|chassis|server|switch|library|array/i.test(_describeTopologyItem(item) + ' ' + (item.subCategory || ''))
+  );
+  const familyCandidates = candidates.filter(item => _matchProductFamilyText(_describeTopologyItem(item)) === productFamily);
+  const modelText = _normalizeTopologyText(explicitModel);
+  const modelMatch = modelText && familyCandidates.find(item => _normalizeTopologyText(item.description).includes(modelText));
+  if (modelMatch) return modelMatch;
+  const neutralCandidate = candidates.find(item => !_matchProductFamilyText(_describeTopologyItem(item)));
+  return neutralCandidate || familyCandidates[0];
 }
 
 function resolveRootAndSubProducts(evalResults, rawItems, productFamily) {
   const subProducts = identifySubProducts(rawItems, productFamily);
-  const firstChassisItem = (rawItems || []).find(it =>
-    /cto\b|chassis|server|switch|library|array/i.test(`${it.category || ''} ${it.subCategory || ''} ${it.description || ''}`)
-  );
+  const explicitModel = evalResults.conflictGraph?.chassisInfo?.model || evalResults.chassis || evalResults.detectedChassis;
+  const firstChassisItem = _findExplicitChassisItem(evalResults, rawItems)
+    || _findFamilyChassisItem(rawItems, productFamily, explicitModel);
   const chassisSku = resolveChassisBaseSku(evalResults, firstChassisItem, productFamily);
-  const resolvedModel = evalResults.conflictGraph?.chassisInfo?.model
-    || evalResults.chassis
-    || evalResults.detectedChassis
-    || firstChassisItem?.description
-    || null;
+  const resolvedModel = explicitModel || firstChassisItem?.description || null;
   const chassisName = resolveChassisDisplayName(productFamily, resolvedModel, evalResults);
   const formFactor = evalResults.conflictGraph?.chassisInfo?.formFactor || (productFamily === 'Synergy' ? '10U Frame' : 'Evaluated Base');
   const nodeQuantity = evalResults.serverCount || evalResults.nodeCount || evalResults.configurationContext?.multiplier || evalResults.preflightData?.ctoNodeMultiplier || 1;

@@ -42,6 +42,15 @@ describe('topologyGraphBuilder', () => {
       expect(detectProductFamily({ chassis: 'Cray GX5000' }, [])).toBe('Cray');
       expect(detectProductFamily({}, [{ sku: 'R0X43A', description: 'HPE Slingshot 200Gb Fabric Adapter' }])).toBe('Cray');
     });
+
+    it('gives explicit chassis precedence over secondary mixed-product items', () => {
+      const mixedItems = [
+        { sku: 'Q6Q68B', description: 'HPE StoreEver MSL3040 Scalable Base Module', category: 'Tape Library' },
+        { sku: 'P73282-B21', description: 'HPE ProLiant DL380 Gen12 8SFF CTO Server', category: 'Chassis' }
+      ];
+      expect(detectProductFamily({ chassis: 'DL380 Gen12' }, mixedItems)).toBe('ProLiant');
+      expect(detectProductFamily({ chassis: 'P73282-B21' }, mixedItems)).toBe('ProLiant');
+    });
   });
 
   describe('getSubsystemForSku', () => {
@@ -181,6 +190,20 @@ describe('topologyGraphBuilder', () => {
       expect(depGap.label).toBe('HPE No Drive FIO Kit');
       expect(depGap.label).not.toContain('[object Object]');
       expect(depGap.subsystem).toBe('STORAGE');
+    });
+
+    it('prefers evaluated chassisInfo.baseSku over secondary same-family chassis descriptions', () => {
+      const mixedSameFamily = buildTopologyGraph({
+        chassis: 'DL380 Gen12',
+        conflictGraph: { chassisInfo: { baseSku: 'P73282-B21', model: 'DL380 Gen12' } },
+        items: [
+          { sku: 'P73282-B21', description: 'Server Chassis', category: 'Chassis', quantity: 1 },
+          { sku: 'P77238-B21', description: 'HPE ProLiant DL360 Gen12 CTO Server', category: 'Chassis', quantity: 1 }
+        ]
+      }, 'BASELINE');
+      expect(mixedSameFamily.rootNode.sku).toBe('P73282-B21');
+      expect(mixedSameFamily.rootNode.productFamily).toBe('ProLiant');
+      expect(mixedSameFamily.rootNode.label).toContain('DL380 Gen12');
     });
   });
 });

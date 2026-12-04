@@ -18,7 +18,7 @@ const assert = require('node:assert');
 describe('🧪 Topology Graph Builder & React Normalizer Boundaries', () => {
 
   test('1. detectProductFamily correctly identifies all 5 enterprise product families', async () => {
-    const { detectProductFamily } = await import('../../dashboard/src/services/topologyGraphBuilder.js');
+    const { detectProductFamily, buildTopologyGraph } = await import('../../dashboard/src/services/topologyGraphBuilder.js');
 
     const families = [
       { input: { chassis: 'DL380_Gen12' }, items: [], expected: 'ProLiant' },
@@ -32,6 +32,24 @@ describe('🧪 Topology Graph Builder & React Normalizer Boundaries', () => {
       const detected = detectProductFamily(input, items);
       assert.strictEqual(detected, expected, `Failed to detect family ${expected}`);
     });
+
+    // Mixed-product fixture: explicit DL380 Gen12 chassis must keep ProLiant root even when StoreEver tape library is present
+    const mixedRootEval = {
+      chassis: 'DL380_Gen12',
+      workloadDna: { detectedChassis: 'StoreEver MSL3040' },
+      items: [
+        { sku: 'Q6Q68B', description: 'HPE StoreEver MSL3040 Tape Library', category: 'Storage', quantity: 1 },
+        { sku: 'P77238-B21', description: 'HPE ProLiant DL360 Gen12 CTO Server', category: 'Chassis', quantity: 1 },
+        { sku: 'P73282-B21', description: 'HPE ProLiant DL380 Gen12 8SFF CTO Server', category: 'Chassis', quantity: 1 }
+      ]
+    };
+    assert.strictEqual(detectProductFamily(mixedRootEval, mixedRootEval.items), 'ProLiant');
+    const mixedGraph = buildTopologyGraph(mixedRootEval, 'BASELINE');
+    assert.strictEqual(mixedGraph.rootNode.sku, 'P73282-B21');
+    assert.strictEqual(mixedGraph.rootNode.productFamily, 'ProLiant');
+    assert.strictEqual(mixedGraph.diagnostics.productFamily, 'ProLiant');
+    assert.strictEqual(detectProductFamily({}, mixedRootEval.items), 'StoreEver');
+    assert.strictEqual(detectProductFamily({}, [...mixedRootEval.items].reverse()), 'StoreEver');
   });
 
   test('2. buildTopologyGraph handles null, empty, and malformed inputs gracefully without throwing', async () => {
