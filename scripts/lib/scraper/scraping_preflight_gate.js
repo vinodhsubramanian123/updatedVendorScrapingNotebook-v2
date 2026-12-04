@@ -74,9 +74,17 @@ function verifyNotebookLmPreflight(skipCloudCheck) {
   const { checkAuthHealth } = require('../../maintenance/check_nlm_auth.js');
   const nlmOk = checkAuthHealth({ autoHeal: true });
   if (!nlmOk || (typeof nlmOk === 'object' && nlmOk.valid === false)) {
-    throw new Error('[PREFLIGHT_NLM_AUTH_FAILED] NotebookLM authentication check and auto-heal failed. Run `npm run auth:nlm:fix` before scraping.');
+    const details = [
+      nlmOk?.healStatus ? `healStatus=${nlmOk.healStatus}` : null,
+      nlmOk?.healError ? `healError=${nlmOk.healError}` : null,
+      nlmOk?.error ? `checkError=${nlmOk.error}` : null
+    ].filter(Boolean).join('; ');
+    throw new Error(
+      `[PREFLIGHT_NLM_AUTH_FAILED] NotebookLM authentication check and auto-heal failed` +
+      `${details ? ` (${details})` : ''}. Run \`npm run auth:nlm:fix\` before scraping.`
+    );
   }
-  return { pass: true, status: 'VERIFIED_HEALTHY' };
+  return { pass: true, status: nlmOk.healed ? 'VERIFIED_HEALED' : 'VERIFIED_HEALTHY' };
 }
 
 async function verifyGoogleDriveSheetsPreflight(skipCloudCheck) {

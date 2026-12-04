@@ -558,7 +558,11 @@ async function _finalizeStorageWorkspaceAndEmit({
 }
 
 if (require.main === module) {
-  main().catch(err => {
+  main().finally(() => {
+    try {
+      require('../lib/scraper/cdp.js').disconnectDebuggerSockets();
+    } catch (_) {}
+  }).catch(err => {
     if (JSON_MODE) {
       emitResult('ERROR', {}, err.message || String(err));
     } else {

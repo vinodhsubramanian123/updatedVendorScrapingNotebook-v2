@@ -115,9 +115,9 @@ test('🏛️ SYSTEM INVARIANTS HARNESS (INV-1 to INV-19)', async (t) => {
   });
 
   await t.test('INV-34: Dynamic GPL Price Baseline Preservation Across Unbundled Views', () => {
-    // When an active scrape returns $0.00 for a known SKU, historical price map resolves list price
+    // Verify the observed historical baseline even after a later portal price change.
     const gen11Dir = path.join(process.cwd(), 'outputs', 'ProLiant', 'Gen11', 'DL380_Gen11');
-    const priceRecord = getHistoricalSkuPrice('P67088-B21', gen11Dir);
+    const priceRecord = getHistoricalSkuPrice('P67088-B21', '2026-11-20', gen11Dir);
     assert.ok(priceRecord, 'Price record must exist');
     assert.strictEqual(priceRecord.priceUsd, 23877, 'Must preserve $23,877 GPL list price for Xeon Platinum 8580');
   });
@@ -165,7 +165,10 @@ test('🏛️ SYSTEM INVARIANTS HARNESS (INV-1 to INV-19)', async (t) => {
   await t.test('INV-38: Dynamic Chassis Directory Path Resolution in Sku Versioning', () => {
     const { getHistoricalSkuPrice } = require('../../scripts/lib/catalog/sku_versioning.js');
     const res = getHistoricalSkuPrice('P67088-B21', 'DL380_Gen11');
-    assert.strictEqual(res.priceUsd, 23877, 'Must dynamically resolve bare model DL380_Gen11 to outputs directory');
+    const expected = fs.realpathSync(path.join(process.cwd(), 'outputs', 'ProLiant', 'Gen11', 'DL380_Gen11'));
+    assert.strictEqual(fs.realpathSync(path.resolve(res.sourceDirectory)), expected);
+    assert.ok(res.priceUsd > 0);
+    assert.strictEqual(res.priceUsd, getHistoricalSkuPrice('P67088-B21', expected).priceUsd);
   });
 
   await t.test('INV-42: Mathematically Rigorous Hamilton–Hare Diophantine Multiplier Allocation', () => {

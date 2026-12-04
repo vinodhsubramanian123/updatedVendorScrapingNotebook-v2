@@ -91,28 +91,15 @@ async function selectOptionalChild(ws, registration, parentSku, api) {
   if (!category.result?.value || !await api.waitForDOMPredicate(ws, parentOption('return Boolean(qty);'), 15000, 250)) {
     throw new Error('OWNED_COMPONENT_OPTION_NOT_DISCOVERED');
   }
-  const opened = await evaluate(parentOption(`
-    if (qty?.textContent.trim() !== '0') return false;
-    qty.scrollIntoView({ block: 'center' });
-    const rect = qty.getBoundingClientRect();
-    qty.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
-    return true;
+  const baseline = await evaluate(parentOption(`
+    return qty?.textContent.trim() === '0' ? qty.closest('tr')?.id || null : null;
   `));
-  if (!opened.result?.value) throw new Error('OWNED_COMPONENT_OPTION_NOT_AT_BASELINE');
-  const selected = await evaluate(parentOption(`
-    if (!qty?.closest('tr.editing')) return false;
-    const origin = qty.getBoundingClientRect();
-    const choices = [...document.querySelectorAll('ul.popup-menu-body a[name="1"]')].filter(option => {
-      const rect = option.getBoundingClientRect();
-      return option.getClientRects().length && Math.abs(rect.x - origin.x) < 250 && Math.abs(rect.y - origin.y) < 250;
-    });
-    if (choices.length !== 1) return false;
-    choices[0].click();
-    return true;
-  `));
-  if (!selected.result?.value || !await api.waitForDOMPredicate(ws, parentOption("return qty?.textContent.trim() === '1';"), 30000, 500)) {
-    throw new Error('OWNED_COMPONENT_OPTION_SELECTION_UNVERIFIED');
-  }
+  const rowId = baseline.result?.value;
+  if (!rowId) throw new Error('OWNED_COMPONENT_OPTION_NOT_AT_BASELINE');
+  const { _setSelectorRowQty, _ensureMenuAndRowVisible } = require('./drive_cage_selector_probe.js');
+  const selected = await _setSelectorRowQty(ws, api.sendCommand, rowId, 1, cdp.sleep, _ensureMenuAndRowVisible);
+  if (selected?.present !== true || selected.qtyText !== '1') throw new Error('OWNED_COMPONENT_OPTION_SELECTION_UNVERIFIED');
+
   const observed = await evaluate(parentOption(`
     const row = qty?.closest('tr');
     if (qty?.textContent.trim() !== '1' || !row) return false;

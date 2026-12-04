@@ -349,6 +349,21 @@ function getAnyPageTarget() {
  * Open a WebSocket connection to the given CDP debugger URL.
  * Resolves with the open WebSocket instance.
  */
+const openDebuggerSockets = new Set();
+
+// A standalone scrape owns its debugger transports. Leave Chrome and its tabs open.
+function disconnectDebuggerSockets() {
+  try {
+    for (const ws of openDebuggerSockets) {
+      try {
+        ws.terminate();
+      } catch (_) {}
+    }
+  } finally {
+    openDebuggerSockets.clear();
+  }
+}
+
 async function connectWS(debuggerUrl, retries = 3, backoffMs = 1500) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -361,6 +376,8 @@ async function connectWS(debuggerUrl, retries = 3, backoffMs = 1500) {
 
         ws.once('open', () => {
           clearTimeout(connectTimer);
+          openDebuggerSockets.add(ws);
+          ws.once('close', () => openDebuggerSockets.delete(ws));
           resolve(ws);
         });
         ws.once('error', (err) => {
@@ -908,6 +925,7 @@ module.exports = {
   getOCATarget,
   getAnyPageTarget,
   connectWS,
+  disconnectDebuggerSockets,
   ensureTabUnthrottled,
   setupDialogAutoHandler,
   setupNetworkSniffer,

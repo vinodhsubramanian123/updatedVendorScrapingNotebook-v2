@@ -92,9 +92,11 @@ describe('DL380 Gen12 E2E Catalog Hygiene & Bloat Fixes', () => {
     }
   });
 
-  it('4) generate_xlsx enables ZIP compression when writing workbooks', () => {
+  it('4) generate_xlsx enables ZIP compression and consolidates Support Services without Support Services_2', () => {
     const src = fs.readFileSync(path.join(ROOT, 'scripts', 'catalogs', 'generate_xlsx.js'), 'utf8');
     assert.match(src, /XLSX\.writeFile\(\s*wb\s*,\s*xlsxPath\s*,\s*\{\s*compression:\s*true\s*\}\s*\)/);
+    assert.match(src, /const supportServices = \[\s*\.\.\.servicesData\.data\.filter\(isSupportRow\),\s*\.\.\.skuData\.data\.filter\(isSupportRow\)\s*\];/);
+    assert.match(src, /catLower\.includes\('support'\)/);
   });
 
   it('5) sync_payload_builder embeds Product Capability Manifest hardware limits into Gemini Notebook markdown', () => {

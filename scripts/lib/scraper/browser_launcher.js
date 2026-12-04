@@ -408,7 +408,12 @@ async function _ensureVisibleTabIfNeeded(result, initialUrl, options) {
     return { ...result, openPageCount: pages.length };
   }
   if (pages.length > 0 && options.ensurePortalTab === true) {
-    const alreadyOpen = pages.some(t => (t.url || '').startsWith(initialUrl) || initialUrl.includes(t.url || '__none__'));
+    const isHpePortalUrl = /^https:\/\/partner\.hpe\.com\//i.test(initialUrl);
+    const alreadyOpen = pages.some(t =>
+      (t.url || '').startsWith(initialUrl) ||
+      initialUrl.includes(t.url || '__none__') ||
+      (isHpePortalUrl && /(?:partner|oca(?:\.ext)?)\.hpe\.com/i.test(t.url || ''))
+    );
     if (alreadyOpen) return { ...result, openPageCount: pages.length };
   }
   const tabRes = await openNewCdpTab(activePort, initialUrl, options);

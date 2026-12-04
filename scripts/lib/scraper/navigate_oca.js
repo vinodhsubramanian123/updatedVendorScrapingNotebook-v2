@@ -9,7 +9,7 @@
 
 const http = require('http');
 const path = require('path');
-const { sendCommand, connectWS, waitForDOMPredicate, sleep, getCdpPort, ensureTabUnthrottled } = require('./cdp.js');
+const { sendCommand, connectWS, waitForDOMPredicate, sleep, getCdpPort, ensureTabUnthrottled, isAuthenticatedExternalOcaPage } = require('./cdp.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 require('dotenv').config({ path: path.join(PROJECT_ROOT, '.env') });
@@ -151,13 +151,13 @@ function safeNavigationLabel(value) {
 
 async function closePageTarget(targetId) {
   const cdpPort = getCdpPort();
+  let ws;
   try {
-    const ws = await connectWS(`ws://localhost:${cdpPort}/devtools/page/${targetId}`);
+    ws = await connectWS(`ws://localhost:${cdpPort}/devtools/page/${targetId}`);
     await sendCommand(ws, 'Runtime.evaluate', { expression: 'window.onbeforeunload = null;' });
     await sendCommand(ws, 'Page.enable');
     await sendCommand(ws, 'Page.handleJavaScriptDialog', { accept: true });
-    ws.close();
-  } catch (_) {}
+  } catch (_) {} finally { ws?.close(); }
   return new Promise((resolve) => {
     const req = http.get(`http://localhost:${cdpPort}/json/close/${encodeURIComponent(targetId)}`, res => {
       if (typeof res.resume === 'function') res.resume();
@@ -192,13 +192,21 @@ const CHECK_ACTIVE_MENU_TAB_SCRIPT = `(() => {
   const bodyText = documents.map(d => (d.body?.innerText || '').slice(0, 25000)).join('\\n');
   const menuText = documents.map(d => (d.getElementById('extended_overview_menu')?.textContent || '').slice(0, 25000)).join('\\n');
   const pageText = (bodyText + '\\n' + menuText).slice(0, 35000);
-  const isLoggedOut = /you are logged out|logged out successfully|session (?:has )?expired|session (?:is )?invalid|session timed out|please sign in again/i.test(bodyText);
+  const isLoggedOut = /you are logged out|logged out successfully|session (?:has )?expired|session (?:is )?invalid|(?:your )?session (?:has )?timed out|session has been terminated|inactivity timeout|please sign in again/i.test(bodyText);
 
   const visible = el => {
     if (!el) return false;
     const s = window.getComputedStyle(el);
     return el.offsetWidth > 0 && el.offsetHeight > 0 && s.display !== 'none' && s.visibility !== 'hidden';
   };
+
+  if (!isLoggedOut) {
+    for (const doc of documents) {
+      const keepAliveBtn = Array.from(doc.querySelectorAll('button, a, input[type="button"], input[type="submit"]'))
+        .find(el => visible(el) && /resume current session|continue session|stay logged in|extend session/i.test((el.innerText || el.value || '').trim()));
+      if (keepAliveBtn) { try { keepAliveBtn.click(); } catch (_) {} }
+    }
+  }
 
   // Check for true fatal WebLogic exceptions, strictly excluding benign modals (CLIC advice, notifications)
   let exceptionBox = null;
@@ -208,15 +216,27 @@ const CHECK_ACTIVE_MENU_TAB_SCRIPT = `(() => {
     if (found) { exceptionBox = found; break; }
   }
 
-  const hasException = Boolean(exceptionBox);
-  const exceptionDetail = exceptionBox ? (exceptionBox.innerText || '').slice(0, 300).replace(/\\s+/g, ' ') : '';
   const hasMenu = documents.some(doc => Boolean(
     doc.querySelector('#extended_overview_menu, .menu_label, .eo_nav_div, a[href*="extended_overview_menu"]') ||
     doc.querySelectorAll('table').length > 20 ||
     Array.from(doc.querySelectorAll('a, button, div, span')).some(e => ['Menu', 'Components', 'Summary', 'BOM'].includes((e.innerText || '').trim()))
   ));
+  const hasSearch = documents.some(doc => Boolean(doc.querySelector('#searchProductInput, #search-config, textarea[name="search-config"]')));
+  const isLoading = documents.some(doc =>
+    Array.from(doc.querySelectorAll('.loading_div, .maui-loading-div, .toolbar_loading, .dqe-loading'))
+      .filter(el => !el.closest('.blockMsg, .blockUI'))
+      .some(visible)
+  );
+  const fatalBodyMatch = bodyText.match(/(?:\\(oca\\)\\s*has encountered a problem|please log a support case for this issue|weblogic bridge message|failure of web server bridge|error 500--internal server error|503 service unavailable|403 forbidden|service temporarily unavailable)/i);
+  const isBlankDeadLogin = !hasMenu && !hasSearch && !isLoading && document.readyState === 'complete' &&
+    (/ocainternallogin/i.test(location.pathname || '') || /oca\\.ext\\.hpe\\.com/i.test(location.hostname || '')) &&
+    bodyText.trim().length === 0;
+  const hasException = Boolean(exceptionBox || fatalBodyMatch || isBlankDeadLogin);
+  const exceptionDetail = exceptionBox
+    ? (exceptionBox.innerText || '').slice(0, 300).replace(/\\s+/g, ' ')
+    : (fatalBodyMatch ? bodyText.trim().slice(0, 300).replace(/\\s+/g, ' ') : (isBlankDeadLogin ? 'Blank/dead OCAInternalLogin shell' : ''));
 
-  return { hasMenu, isLoggedOut, hasException, exceptionDetail, pageText };
+  return { hasMenu, hasSearch, isLoggedOut, hasException, exceptionDetail, pageText };
 })()`;
 
 async function _handleMenuTabStaleOrException(ocaTarget, ws, activeState) {
@@ -570,16 +590,23 @@ function _clientDiscoveryLoop(queryJson, upperQueryJson) {
   `;
 }
 
-function buildDiscoveryExpression(query) {
+function buildDiscoveryExpression(query, targetSku = '') {
   const queryJson = JSON.stringify(query);
   const upperQueryJson = JSON.stringify(query.toUpperCase());
   return `
     (async function() {
+      ${_clientExtractCandidatesFunction()}
+      const exactSku = ${JSON.stringify(String(targetSku || '').toUpperCase())};
+      if (exactSku) {
+        const rendered = extractCandidates();
+        if (rendered.some(candidate => candidate.sku === exactSku && document.querySelector(candidate.cardSelector)?.getClientRects().length)) {
+          return { success: true, action: 'CANDIDATES_COLLECTED', candidates: rendered };
+        }
+      }
       ${_clientEnsureCatalogSearchMode()}
       const searchInput = await ${_clientWaitForSearchInput()};
       if (!searchInput) return { success: false, candidates: [], action: 'SEARCH_INPUT_NOT_READY' };
       ${_clientRunSearchFunction()}
-      ${_clientExtractCandidatesFunction()}
       ${_clientDiscoveryLoop(queryJson, upperQueryJson)}
     })()
   `;
@@ -940,7 +967,7 @@ async function _verifyConfigWorkspaceReady(activeOca) {
 async function searchAndConfigureChassis(ws, query, ocaTarget, options = {}) {
   await ensureTabUnthrottled(ws);
   console.log(`🔍 At OCA Product Search page. Entering chassis query: "${query}"...`);
-  const navExpr = buildDiscoveryExpression(query);
+  const navExpr = buildDiscoveryExpression(query, options.targetSku);
 
   const discoveryRes = await sendCommand(ws, 'Runtime.evaluate', {
     expression: navExpr,
@@ -1281,17 +1308,17 @@ function _isLoginPageTarget(partnerTarget) {
 }
 
 async function _probeLoginPageDom(partnerTarget) {
+  let probeWs;
   try {
-    const probeWs = await connectWS(partnerTarget.webSocketDebuggerUrl);
+    probeWs = await connectWS(partnerTarget.webSocketDebuggerUrl);
     const domCheck = await sendCommand(probeWs, 'Runtime.evaluate', {
       expression: `Boolean(document.querySelector('#oktaEmailInput, #password-sign-in, #oktaSignInBtn, input[type="password"], form[data-se="o-form"]'))`,
       returnByValue: true
     });
-    probeWs.close();
     return Boolean(domCheck?.result?.value);
   } catch {
     return false;
-  }
+  } finally { probeWs?.close(); }
 }
 
 async function _findPortalHomeTarget(currentPages, preferredTarget = null) {
@@ -1388,17 +1415,26 @@ async function _triggerPortalQuickLink(partnerWs) {
   return false;
 }
 
-async function _waitForFreshOcaTab(timeoutMs = 90000) {
+async function _waitForOcaTabOrLoginRedirect(timeoutMs = 60000, portalTargetId = null) {
   const waitStart = Date.now();
   while (Date.now() - waitStart < timeoutMs) {
     await sleep(1000);
     try {
       const currentTargets = await getPageTargets();
       const freshOca = currentTargets.find(t => !isSeismicTarget(t) && t.url && t.url.includes('oca.ext.hpe.com'));
-      if (freshOca) return freshOca;
+      if (freshOca) return { ocaTarget: freshOca, redirectedToLogin: false, loginTarget: null };
+      const portalTab = portalTargetId ? currentTargets.find(t => t.id === portalTargetId) : null;
+      if (portalTab && _isLoginPageTarget(portalTab)) {
+        return { ocaTarget: null, redirectedToLogin: true, loginTarget: portalTab };
+      }
     } catch { /* ignore */ }
   }
-  return null;
+  return { ocaTarget: null, redirectedToLogin: false, loginTarget: null };
+}
+
+async function _waitForFreshOcaTab(timeoutMs = 90000) {
+  const res = await _waitForOcaTabOrLoginRedirect(timeoutMs, null);
+  return res.ocaTarget;
 }
 
 /**
@@ -1445,7 +1481,13 @@ async function handlePartnerPortalLaunch(partnerTarget, query, options) {
   }
 
   console.log(`⏳ Waiting for newly created OCA tab (Tab 2) to initialize with fresh SAML tokens...`);
-  const freshOca = await _waitForFreshOcaTab(60000);
+  // A fresh sign-in can leave the SAML handoff pending after the portal click.
+  const waitResult = await _waitForOcaTabOrLoginRedirect(120000, targetToUse?.id);
+  if (waitResult.redirectedToLogin && !options._portalReauthAttempted) {
+    console.log(`🔐 [STALE_PORTAL_REDIRECT] Partner Portal session expired and redirected to sign-in; authenticating automatically...`);
+    return handlePartnerPortalLaunch(waitResult.loginTarget, query, { ...options, _portalReauthAttempted: true });
+  }
+  const freshOca = waitResult.ocaTarget;
 
   if (!freshOca) {
     const launchError = new Error('OCA_LAUNCH_PENDING: Partner Portal did not open One Config Advanced; retain the portal tab and inspect the tool launcher before retrying.');
@@ -1541,7 +1583,154 @@ async function _recoverNavigationInteraction(err, ocaTarget, query, options) {
   console.warn(`⚠️ [RECOVERY] OCA interaction error: ${err.message}. Re-establishing session via Partner Portal...`);
   try { await closePageTarget(ocaTarget.id); } catch (_) {}
   await new Promise(r => setTimeout(r, 2000));
+  if (options.skipRecoveryOnStale) return { __staleTabClosed: true };
   return recoverAndLaunchFreshOCA(query, options);
+}
+
+function _isClearlyDeadOcaUrl(url) {
+  return /\/logout|login_error|session_expired/i.test(String(url || ''));
+}
+
+function _partitionOcaTargets(pages = []) {
+  const ocaTabs = (Array.isArray(pages) ? pages : [])
+    .filter(t => !isSeismicTarget(t) && /oca\.(?:ext\.)?hpe\.com/i.test(t.url || ''));
+  const deadUrlTabs = [];
+  const healthyCandidates = [];
+  const pendingLoginTabs = [];
+  for (const tab of ocaTabs) {
+    if (_isClearlyDeadOcaUrl(tab.url)) {
+      deadUrlTabs.push(tab);
+    } else if (isAuthenticatedExternalOcaPage(tab)) {
+      healthyCandidates.push(tab);
+    } else {
+      pendingLoginTabs.push(tab);
+    }
+  }
+  return { deadUrlTabs, healthyCandidates, pendingLoginTabs };
+}
+
+function _partnerTargetRank(tab) {
+  const url = (tab.url || '').toLowerCase();
+  if (_isLoginPageTarget(tab)) return 2;
+  if (url.includes('partner.hpe.com') && (url.includes('/group/prp') || url.includes('/home'))) return 0;
+  if (url.includes('partner.hpe.com')) return 1;
+  return 2;
+}
+
+function _selectBestPartnerTarget(pages = []) {
+  const candidates = (Array.isArray(pages) ? pages : []).filter(t => {
+    if (isSeismicTarget(t)) return false;
+    const url = (t.url || '').toLowerCase();
+    return url.includes('partner.hpe.com') || ((url.includes('login') || url.includes('sso') || url.includes('auth')) && url.includes('hpe.com'));
+  });
+  candidates.sort((a, b) => _partnerTargetRank(a) - _partnerTargetRank(b));
+  return candidates[0] || null;
+}
+
+async function _pruneDuplicatePartnerLoginTabs(pages) {
+  const partnerTabs = (pages || []).filter(page => /^https:\/\/partner\.hpe\.com\//i.test(page.url || ''));
+  if (partnerTabs.length <= 1) return false;
+  const hasNonLoginPartner = partnerTabs.some(t => !/\/web\/prp/i.test(t.url || ''));
+  const staleLogins = hasNonLoginPartner
+    ? partnerTabs.filter(t => /\/web\/prp/i.test(t.url || ''))
+    : partnerTabs.filter(t => /\/web\/prp/i.test(t.url || '')).slice(1);
+  let closedAny = false;
+  for (const dup of staleLogins) {
+    if (!dup.id) continue;
+    try {
+      await closePageTarget(dup.id);
+      closedAny = true;
+    } catch (_) {}
+  }
+  return closedAny;
+}
+
+async function _closeTabList(tabs, reason) {
+  for (const tab of tabs || []) {
+    if (!tab?.id) continue;
+    console.warn(`🧹 [${reason}] Closing stale OCA tab [${tab.id}] ${safeNavigationLabel(tab.title || tab.url)}`);
+    try { await closePageTarget(tab.id); } catch (_) {}
+  }
+}
+
+const OCA_HANDOFF_READY_PREDICATE = `(() => {
+  if (document.querySelector('#searchProductInput, #search-config, #extended_overview_menu')) return true;
+  const text = (document.body?.innerText || '').trim();
+  if (/you are logged out|session expired|login failed|encountered a problem|an unexpected error|exception occurred|internal server error|weblogic bridge message/i.test(text)) return true;
+  const busy = Array.from(document.querySelectorAll('.loading_div, .maui-loading-div, .toolbar_loading, .dqe-loading'))
+    .filter(el => !el.closest('.blockMsg, .blockUI'))
+    .some(el => el.offsetWidth > 0 && el.offsetHeight > 0);
+  if (!busy && document.readyState === 'complete' && text.length === 0) {
+    window.__ocaBlankSince = window.__ocaBlankSince || Date.now();
+    if (Date.now() - window.__ocaBlankSince >= 4000) return true;
+  } else {
+    window.__ocaBlankSince = 0;
+  }
+  return false;
+})()`;
+
+async function _awaitOcaLoginHandoff(ocaTarget, ocaUrlLower) {
+  if (!ocaUrlLower.includes('ocainternallogin')) return;
+  const handoffWs = await connectWS(ocaTarget.webSocketDebuggerUrl);
+  handoffWs._isOcaTarget = true;
+  try {
+    await waitForDOMPredicate(handoffWs, OCA_HANDOFF_READY_PREDICATE, 90000, 1000);
+  } finally {
+    handoffWs.close();
+  }
+}
+
+async function _navigateExistingOcaTarget(ocaTarget, query, options) {
+  const ocaUrlLower = (ocaTarget.url || '').toLowerCase();
+  if (_isClearlyDeadOcaUrl(ocaUrlLower)) {
+    console.warn(`🚨 [STALE_SESSION] OCA tab [${ocaTarget.id}] is at logged-out/error URL: ${safeNavigationLabel(ocaTarget.url)}. As OCA cannot be reloaded in-place, closing tab and recovering via Partner Portal...`);
+    try { await closePageTarget(ocaTarget.id); } catch (_) {}
+    await new Promise(r => setTimeout(r, 1000));
+    return options.skipRecoveryOnStale ? { __staleTabClosed: true } : recoverAndLaunchFreshOCA(query, options);
+  }
+
+  console.log(`✅ Found active OCA tab: [${ocaTarget.id}] ${safeNavigationLabel(ocaTarget.title)}`);
+  try {
+    await _awaitOcaLoginHandoff(ocaTarget, ocaUrlLower);
+    const menuCheck = await checkActiveMenuTab(ocaTarget, query, options);
+    if (menuCheck.handled) {
+      if (menuCheck.isStaleOrLoggedOut) {
+        return options.skipRecoveryOnStale ? { __staleTabClosed: true } : recoverAndLaunchFreshOCA(query, options);
+      }
+      if (menuCheck.reopen) return navigateToOCAChassis(query, options);
+      return menuCheck.result;
+    }
+    return await searchAndConfigureChassis(menuCheck.ws, query, ocaTarget, options);
+  } catch (ocaErr) {
+    return _recoverNavigationInteraction(ocaErr, ocaTarget, query, options);
+  }
+}
+
+async function _triageAndNavigateOcaTargets(pages, query, options) {
+  const { deadUrlTabs, healthyCandidates, pendingLoginTabs } = _partitionOcaTargets(pages);
+  if (deadUrlTabs.length === 0 && healthyCandidates.length === 0 && pendingLoginTabs.length === 0) {
+    return null;
+  }
+
+  await _closeTabList(deadUrlTabs, 'DEAD_OCA_URL');
+  let orderedCandidates;
+  if (healthyCandidates.length > 0) {
+    await _closeTabList(pendingLoginTabs, 'STALE_OCA_LOGIN');
+    orderedCandidates = healthyCandidates;
+  } else {
+    if (pendingLoginTabs.length > 1) {
+      await _closeTabList(pendingLoginTabs.slice(0, -1), 'DUPLICATE_OCA_LOGIN');
+    }
+    orderedCandidates = pendingLoginTabs.slice(-1);
+  }
+
+  for (let i = 0; i < orderedCandidates.length; i++) {
+    const hasNext = i < orderedCandidates.length - 1;
+    const res = await _navigateExistingOcaTarget(orderedCandidates[i], query, { ...options, skipRecoveryOnStale: hasNext });
+    if (!res?.__staleTabClosed) return res;
+  }
+
+  return deadUrlTabs.length > 0 ? recoverAndLaunchFreshOCA(query, options) : null;
 }
 
 /**
@@ -1569,53 +1758,17 @@ async function navigateToOCAChassis(chassisQuery, options = {}) {
     await openPartnerPortalAnchorTab('Unable to open Partner Portal for session recovery.');
     pages = await getPageTargets();
   }
+  if (await _pruneDuplicatePartnerLoginTabs(pages)) {
+    pages = await getPageTargets();
+  }
 
-  const ocaTarget = !options.forceFreshSession ? pages.find(t => !isSeismicTarget(t) && t.url && t.url.includes('oca.ext.hpe.com')) : null;
-  if (ocaTarget) {
-    const ocaUrlLower = (ocaTarget.url || '').toLowerCase();
-    const isLoggedOutUrl = ocaUrlLower.includes('/logout') ||
-      ocaUrlLower.includes('login_error') ||
-      ocaUrlLower.includes('session_expired');
-    if (isLoggedOutUrl) {
-      console.warn(`🚨 [STALE_SESSION] OCA tab [${ocaTarget.id}] is at logged-out/error URL: ${safeNavigationLabel(ocaTarget.url)}. As OCA cannot be reloaded in-place, closing tab and recovering via Partner Portal...`);
-      try { await closePageTarget(ocaTarget.id); } catch (_) {}
-      await new Promise(r => setTimeout(r, 1000));
-      return recoverAndLaunchFreshOCA(query, options);
-    }
-
-    console.log(`✅ Found active OCA tab: [${ocaTarget.id}] ${safeNavigationLabel(ocaTarget.title)}`);
-    try {
-      if (ocaUrlLower.includes('ocainternallogin')) {
-        const handoffWs = await connectWS(ocaTarget.webSocketDebuggerUrl);
-        handoffWs._isOcaTarget = true;
-        try {
-          await waitForDOMPredicate(handoffWs, `Boolean(document.querySelector('#searchProductInput, #search-config, #extended_overview_menu')) || /you are logged out|session expired|login failed/i.test(document.body?.innerText || '')`, 90000, 1000);
-        } finally { handoffWs.close(); }
-      }
-      const menuCheck = await checkActiveMenuTab(ocaTarget, query, options);
-      if (menuCheck.handled) {
-        if (menuCheck.isStaleOrLoggedOut) {
-          return recoverAndLaunchFreshOCA(query, options);
-        }
-        if (menuCheck.reopen) {
-          return navigateToOCAChassis(query, options);
-        }
-        return menuCheck.result;
-      }
-      return await searchAndConfigureChassis(menuCheck.ws, query, ocaTarget, options);
-    } catch (ocaErr) {
-      return _recoverNavigationInteraction(ocaErr, ocaTarget, query, options);
-    }
+  if (!options.forceFreshSession) {
+    const ocaResult = await _triageAndNavigateOcaTargets(pages, query, options);
+    if (ocaResult) return ocaResult;
   }
 
   // 2. Check if Partner Portal (partner.hpe.com) is open (strictly excluding Seismic)
-  const partnerTarget = pages.find(t => {
-    if (isSeismicTarget(t)) return false;
-    const url = (t.url || '').toLowerCase();
-    if (url.includes('partner.hpe.com')) return true;
-    if ((url.includes('login') || url.includes('sso') || url.includes('auth')) && url.includes('hpe.com')) return true;
-    return false;
-  });
+  const partnerTarget = _selectBestPartnerTarget(pages);
   if (partnerTarget) {
     return handlePartnerPortalLaunch(partnerTarget, query, options);
   }
@@ -1626,8 +1779,11 @@ async function navigateToOCAChassis(chassisQuery, options = {}) {
 
 async function _closeStaleOcaTabs(pages) {
   await pruneSeismicTabs(pages);
-  if (!pages.some(page => /^https:\/\/partner\.hpe\.com\//i.test(page.url || ''))) {
+  const partnerTabs = pages.filter(page => /^https:\/\/partner\.hpe\.com\//i.test(page.url || ''));
+  if (partnerTabs.length === 0) {
     await openPartnerPortalAnchorTab('Unable to keep Partner Portal alive during recovery.');
+  } else {
+    await _pruneDuplicatePartnerLoginTabs(pages);
   }
   for (const t of pages) {
     if (t.url && t.url.includes('oca.ext.hpe.com')) {
@@ -1871,12 +2027,14 @@ if (require.main === module) {
         selectedBaseSku: res.selectedCandidate?.sku || null,
         vendorAcceptance: 'NOT_EVALUATED', cloudSync: 'NOT_EVALUATED' });
       console.log('🎉 OCA Navigation Complete:', res);
+      try { require('./cdp.js').disconnectDebuggerSockets(); } catch (_) {}
       process.exit(0);
     })
     .catch(err => {
       saveReceipt({ status: 'FAILED', code: err.code || 'OCA_NAVIGATION_FAILED', error: safeNavigationLabel(err.message),
         vendorAcceptance: 'NOT_EVALUATED', cloudSync: 'NOT_EVALUATED' });
       console.error('❌ OCA Navigation Error:', err.message);
+      try { require('./cdp.js').disconnectDebuggerSockets(); } catch (_) {}
       process.exit(1);
     });
 }
@@ -1896,5 +2054,10 @@ module.exports = {
   activeConfigurationMatches,
   waitForDOMPredicate,
   inspectAndEnableToolsMenu,
-  buildSelectAndClickExpression
+  buildSelectAndClickExpression,
+  buildDiscoveryExpression,
+  CHECK_ACTIVE_MENU_TAB_SCRIPT,
+  _partitionOcaTargets,
+  _selectBestPartnerTarget,
+  _waitForOcaTabOrLoginRedirect
 };

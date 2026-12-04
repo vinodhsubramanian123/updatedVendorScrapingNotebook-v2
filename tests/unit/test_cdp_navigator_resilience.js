@@ -661,5 +661,165 @@ test('CDP Navigator Resilience Test Suite', async (t) => {
       mockServer.close();
     }
   });
+
+  await t.test('Test 13: CHECK_ACTIVE_MENU_TAB_SCRIPT detects fatal OCA body errors and blank OCAInternalLogin shells', () => {
+    const { CHECK_ACTIVE_MENU_TAB_SCRIPT } = require('../../scripts/lib/scraper/navigate_oca.js');
+    assert.match(CHECK_ACTIVE_MENU_TAB_SCRIPT, /has encountered a problem/i);
+    assert.match(CHECK_ACTIVE_MENU_TAB_SCRIPT, /isBlankDeadLogin/);
+    assert.match(CHECK_ACTIVE_MENU_TAB_SCRIPT, /ocainternallogin/i);
+  });
+
+  await t.test('Test 14: _partitionOcaTargets and _selectBestPartnerTarget prioritize active sessions over stale login tabs', () => {
+    const { _partitionOcaTargets, _selectBestPartnerTarget } = require('../../scripts/lib/scraper/navigate_oca.js');
+    const partitioned = _partitionOcaTargets([
+      { id: 'dead-logout', url: 'https://oca.ext.hpe.com/oca/logout', title: 'Logged Out' },
+      { id: 'dead-expired', url: 'https://oca.ext.hpe.com/oca/session_expired', title: 'Expired' },
+      { id: 'pending-login', url: 'https://oca.ext.hpe.com/oca/OCAInternalLogin', title: 'OneConfig Advanced' },
+      { id: 'healthy-oca', url: 'https://oca.ext.hpe.com/dqe', title: 'External OCA | Hewlett Packard Enterprise' }
+    ]);
+    assert.deepStrictEqual(partitioned.deadUrlTabs.map(x => x.id), ['dead-logout', 'dead-expired']);
+    assert.deepStrictEqual(partitioned.pendingLoginTabs.map(x => x.id), ['pending-login']);
+    assert.deepStrictEqual(partitioned.healthyCandidates.map(x => x.id), ['healthy-oca']);
+
+    const bestPartner = _selectBestPartnerTarget([
+      { id: 'login-prp', url: 'https://partner.hpe.com/web/prp', title: 'Sign in - HPE Partner Portal' },
+      { id: 'home-prp', url: 'https://partner.hpe.com/group/prp', title: 'Home - HPE Partner Portal' }
+    ]);
+    assert.strictEqual(bestPartner?.id, 'home-prp');
+  });
+
+  await t.test('Test 15: navigateToOCAChassis prunes stale login OCA tab while keeping and reusing active healthy OCA session', async () => {
+    let portalRelaunchCalled = false;
+    mockTargets = [
+      {
+        type: 'page',
+        id: 'stale-login-oca',
+        url: 'https://oca.ext.hpe.com/oca/OCAInternalLogin',
+        title: 'OneConfig Advanced',
+        webSocketDebuggerUrl: 'ws://localhost:18999'
+      },
+      {
+        type: 'page',
+        id: 'active-oca',
+        url: 'https://oca.ext.hpe.com/dqe',
+        title: 'External OCA | Hewlett Packard Enterprise',
+        webSocketDebuggerUrl: 'ws://localhost:18999'
+      },
+      {
+        type: 'page',
+        id: 'partner-home',
+        url: 'https://partner.hpe.com/group/prp',
+        title: 'Home - HPE Partner Portal',
+        webSocketDebuggerUrl: 'ws://localhost:18999'
+      }
+    ];
+
+    wss.removeAllListeners('connection');
+    wss.on('connection', ws => {
+      activeConnections.push(ws);
+      ws.on('message', msg => {
+        const req = JSON.parse(msg);
+        if (req.method === 'Runtime.evaluate') {
+          const expr = req.params?.expression || '';
+          if (expr.includes('isLoggedOut')) {
+            ws.send(JSON.stringify({
+              id: req.id,
+              result: {
+                result: {
+                  value: {
+                    hasMenu: true,
+                    hasSearch: false,
+                    isLoggedOut: false,
+                    hasException: false,
+                    pageText: 'HPE ProLiant DL380 Gen11 Configure-to-order Server'
+                  }
+                }
+              }
+            }));
+          } else if (expr.toLowerCase().includes('one config advanced') || expr.includes('187402')) {
+            portalRelaunchCalled = true;
+            ws.send(JSON.stringify({ id: req.id, result: { result: { value: { clicked: true } } } }));
+          } else {
+            ws.send(JSON.stringify({ id: req.id, result: { result: { value: getMockEvaluateValue(expr, 'DL380 Gen11') } } }));
+          }
+        } else {
+          ws.send(JSON.stringify({ id: req.id, result: {} }));
+        }
+      });
+      ws.on('close', () => {
+        activeConnections = activeConnections.filter(c => c !== ws);
+      });
+    });
+
+    const res = await navigateToOCAChassis('DL380 Gen11', {});
+    assert.strictEqual(res.status, 'READY_AT_MENU_TAB');
+    assert.strictEqual(res.pageId, 'active-oca');
+    assert.strictEqual(mockTargets.some(x => x.id === 'stale-login-oca'), false, 'Stale OCAInternalLogin tab must be closed');
+    assert.strictEqual(mockTargets.some(x => x.id === 'active-oca'), true, 'Healthy active OCA tab must stay open');
+    assert.strictEqual(portalRelaunchCalled, false, 'Partner Portal relaunch must not run when healthy OCA session is active');
+  });
+
+  await t.test('Test 16: _waitForOcaTabOrLoginRedirect immediately catches Partner Portal redirect to sign-in', async () => {
+    const { _waitForOcaTabOrLoginRedirect } = require('../../scripts/lib/scraper/navigate_oca.js');
+    mockTargets = [
+      {
+        type: 'page',
+        id: 'portal-tab-1',
+        url: 'https://partner.hpe.com/web/prp',
+        title: 'Sign in - HPE Partner Portal'
+      }
+    ];
+    const previousTimeout = global.setTimeout;
+    global.setTimeout = (fn, ms) => previousTimeout(fn, ms === 1000 ? 1 : ms);
+    try {
+      const waitRes = await _waitForOcaTabOrLoginRedirect(5000, 'portal-tab-1');
+      assert.strictEqual(waitRes.ocaTarget, null);
+      assert.strictEqual(waitRes.redirectedToLogin, true);
+      assert.strictEqual(waitRes.loginTarget?.id, 'portal-tab-1');
+    } finally {
+      global.setTimeout = previousTimeout;
+    }
+  });
 });
 
+
+test('CLI teardown disconnects owned debugger transports while the browser remains available', async () => {
+  const { once } = require('node:events');
+  const server = new WebSocket.Server({ port: 0, host: '127.0.0.1' });
+  await once(server, 'listening');
+  try {
+    const endpoint = `ws://127.0.0.1:${server.address().port}`;
+    const peers = await Promise.all([cdp.connectWS(endpoint), cdp.connectWS(endpoint)]);
+    const closed = peers.map(ws => once(ws, 'close'));
+    cdp.disconnectDebuggerSockets();
+    await Promise.all(closed);
+    const next = await cdp.connectWS(endpoint);
+    const finished = once(next, 'close');
+    next.close();
+    await finished;
+  } finally {
+    for (const ws of server.clients) ws.terminate();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('reuses a visible exact SKU in rendered OCA search results', async () => {
+  const { runInNewContext } = require('node:vm');
+  const { buildDiscoveryExpression } = require('../../scripts/lib/scraper/navigate_oca.js');
+  const card = {
+    innerText: 'P51174-B21 HPE Synergy 12000 Configure-to-order Frame',
+    getClientRects: () => [1],
+    setAttribute() {},
+    querySelector: selector => /select[.[]/.test(selector) ? null : {}
+  };
+  const document = {
+    querySelector: () => card,
+    querySelectorAll: selector => {
+      assert.match(selector, /dqe-card/);
+      return [card];
+    }
+  };
+  const result = await runInNewContext(buildDiscoveryExpression('Synergy 12000', 'P51174-B21'), { document });
+  assert.equal(result.action, 'CANDIDATES_COLLECTED');
+  assert.equal(result.candidates[0].sku, 'P51174-B21');
+});

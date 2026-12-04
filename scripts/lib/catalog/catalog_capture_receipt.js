@@ -378,6 +378,22 @@ function finalizeCaptureReceipt(dir, receipt, sync) {
   require('./capture_query_replay.js').replayPromotedCatalogProbes(dir, completed);
   return completed;
 }
+function reconcileCapturePublication(dir, productId, result) {
+  if (result?.success !== true || result.readbackVerified !== true || result.canaryVerified !== true || !result.newSourceId) return false;
+  const receiptPath = path.join(dir, 'capture_receipt.json');
+  if (!fs.existsSync(receiptPath)) return false;
+  const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+  if (receipt.product !== productId || receipt.status !== 'LOCAL_PROMOTED') return false;
+  const completed = { ...receipt, cloud: {
+    status: 'CLOUD_VERIFIED', success: true, sourceId: result.newSourceId,
+    consolidationVerified: result.consolidationVerified === true, error: null
+  } };
+  const filename = `${receipt.auditedAt.replace(/[:.]/g, '-')}.json`;
+  safeWriteJsonAtomic(path.join(dir, 'history', 'capture_receipts', filename), completed);
+  safeWriteJsonAtomic(receiptPath, completed);
+  return true;
+}
+
 function _deriveColumnCoverageFromRaw(raw, existingCoverage) {
   if (existingCoverage?.verified === true) return existingCoverage;
   const headerTexts = [];
@@ -460,4 +476,4 @@ function reconcileRebuiltCaptureReceipt(dir, product) {
   }
 }
 
-module.exports = { createCaptureReceipt, finalizeCaptureReceipt, reconcileRebuiltCaptureReceipt, compareSkus, currentRows, skuSet };
+module.exports = { createCaptureReceipt, finalizeCaptureReceipt, reconcileCapturePublication, reconcileRebuiltCaptureReceipt, compareSkus, currentRows, skuSet };

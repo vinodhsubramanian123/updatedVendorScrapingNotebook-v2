@@ -972,9 +972,10 @@ function _buildAmbientConditionalItems(hidden, discovered) {
   }));
 }
 
-async function _runConditionalVisibilityAndBomPriceSweep(ws, tables) {
+async function _runConditionalVisibilityAndBomPriceSweep(ws, tables, productId) {
   let conditionalSkus = [];
   let backplaneSelectors = [];
+  let gpuSelector = null;
   try {
     const hidden = await extractHiddenElements(ws, sendCommand);
     const seenTables = new Set(tables.map(table => JSON.stringify(table)));
@@ -987,6 +988,13 @@ async function _runConditionalVisibilityAndBomPriceSweep(ws, tables) {
     }, { restoreMenu: () => restoreAmbientCatalogMenu(ws) });
     conditionalSkus.push(..._buildAmbientConditionalItems(hidden, new Set(conditionalSkus.map(i => i.sku))));
     backplaneSelectors = await _appendBackplaneSelectorSkus(ws, tables, conditionalSkus, sendCommand, expandSections);
+    if (productId === 'DL380a_Gen12') {
+      const { probeDl380aGpuSkus } = require('../lib/scraper/gpu_selector_probe.js');
+      const probe = await probeDl380aGpuSkus(ws, sendCommand);
+      conditionalSkus.push(...probe.conditionalSkus);
+      gpuSelector = probe.observedSelector;
+      console.log(`  [GPU SELECTOR] Captured ${probe.conditionalSkus.length} accelerator rows and restored both selector quantities.`);
+    }
   } catch (sweepErr) {
     throw new Error(`Conditional discovery failed; staging cannot be promoted: ${sweepErr.message}`);
   }
@@ -998,7 +1006,7 @@ async function _runConditionalVisibilityAndBomPriceSweep(ws, tables) {
   } catch (bomErr) {
     console.warn(`  ⚠️  BOM base price extraction skipped: ${bomErr.message}`);
   }
-  return { conditionalSkus, backplaneSelectors, unavailableRules, unavailableSkus, bomBasePrices };
+  return { conditionalSkus, backplaneSelectors, gpuSelector, unavailableRules, unavailableSkus, bomBasePrices };
 }
 
 async function extractPageDomPayload(ws, meta, profile) {
@@ -1035,7 +1043,7 @@ async function extractPageDomPayload(ws, meta, profile) {
   }
 
   const sections = await extractSectionHeaders(ws);
-  const sweep = await _runConditionalVisibilityAndBomPriceSweep(ws, tables);
+  const sweep = await _runConditionalVisibilityAndBomPriceSweep(ws, tables, meta.cleanName);
   const step5Result = verifyScrapingStep(5, { textLength: totalLen, rowsCount: tables.length });
   if (!step5Result.valid) {
     throw new AtomicStepAnomalyError(5, step5Result.stage, step5Result.failure.assertionId, step5Result.failure.message, step5Result.failure);
@@ -1116,7 +1124,8 @@ function _buildObservedSelectors(chassisDiscovery, domPayload) {
       .filter((step) => step.parentOption)
       .map((step) => ({ selector: 'parentOption', productId: step.productId, value: step.parentOption })),
     { selector: 'ambientTemperature', value: 'DEFAULT_AND_SWEEP_RESTORED' },
-    ...(domPayload.backplaneSelectors || [])
+    ...(domPayload.backplaneSelectors || []),
+    ...(domPayload.gpuSelector ? [domPayload.gpuSelector] : [])
   ];
 }
 
@@ -1162,7 +1171,9 @@ function _buildOcaRawDataRecord({
     tableCount: domPayload.tables.length,
     conditionalSkus: scopedConditionalSkus,
     conditionalSkusCount: scopedConditionalSkus.length,
-    conditionalDiscovery: domPayload.backplaneSelectors?.length
+    conditionalDiscovery: domPayload.gpuSelector
+      ? 'HIDDEN_DOM_AMBIENT_AND_SCOPED_GPU_SELECTORS_OTHER_MACROS_UNVERIFIED'
+      : domPayload.backplaneSelectors?.length
       ? 'HIDDEN_DOM_AMBIENT_AND_SCOPED_BACKPLANE_SELECTORS_OTHER_MACROS_UNVERIFIED'
       : 'HIDDEN_DOM_AND_AMBIENT_ONLY_OTHER_MACROS_UNVERIFIED',
     unavailableRules: domPayload.unavailableRules,
@@ -1578,7 +1589,10 @@ if (require.main === module) {
   Promise.resolve().then(() => {
     releasePortalLease = require('../lib/system/workflow_lease.js').acquireWorkflowLease('hpe-oca-scrape');
     return main();
-  }).finally(() => releasePortalLease?.()).catch(err => {
+  }).finally(() => {
+    try { require('../lib/scraper/cdp.js').disconnectDebuggerSockets(); }
+    finally { releasePortalLease?.(); }
+  }).catch(err => {
     _recordCliScrapeFailure(err);
     // Emit SSE error event so UI receives immediate notification and diagnostics
     try {

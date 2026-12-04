@@ -194,11 +194,11 @@ async function _selectQtyFromPopup(ws, sendCommand, rowId, targetQty, sleepFn) {
   }
 }
 
-async function _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn) {
+async function _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn, readQty) {
   let state = null;
   for (let attempt = 0; attempt < 30; attempt++) {
     await _waitForOcaIdle(ws, sendCommand, sleepFn, 10000);
-    const next = await _safeReadRowQty(ws, sendCommand, rowId);
+    const next = await readQty(ws, sendCommand, rowId, sleepFn);
     if (next) state = next;
     if (_isQuantity(state, targetQty)) break;
     await sleepFn(1000);
@@ -206,14 +206,14 @@ async function _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn) {
   return state;
 }
 
-async function _setSelectorRowQty(ws, sendCommand, rowId, targetQty, sleepFn) {
+async function _setSelectorRowQty(ws, sendCommand, rowId, targetQty, sleepFn, readQty = _safeReadRowQty) {
   await _waitForOcaIdle(ws, sendCommand, sleepFn, 15000);
-  const before = await _safeReadRowQty(ws, sendCommand, rowId);
+  const before = await readQty(ws, sendCommand, rowId, sleepFn);
   if (_isQuantity(before, targetQty) || (before && !before.present)) return before;
   const clicked = await _evaluate(ws, sendCommand, _buildSetQtyClickExpr(rowId), true, 15000);
   if (!clicked) return _safeReadRowQty(ws, sendCommand, rowId);
   await _selectQtyFromPopup(ws, sendCommand, rowId, targetQty, sleepFn);
-  return _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn);
+  return _pollUntilQtyMatch(ws, sendCommand, rowId, targetQty, sleepFn, readQty);
 }
 
 function _buildColMap(headers, cells) {
@@ -442,6 +442,9 @@ module.exports = {
   _restoreBackplane,
   _expandDriveSectionsOnly,
   _buildSetQtyClickExpr,
+  _setSelectorRowQty,
+  _safeReadRowQty,
+  _ensureMenuAndRowVisible,
   _parseRevealedDriveRow,
   _rankBackplaneCandidates
 };

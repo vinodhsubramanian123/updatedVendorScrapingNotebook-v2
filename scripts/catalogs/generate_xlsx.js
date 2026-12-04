@@ -434,7 +434,15 @@ const isSupportRow = (r) => {
   const cat = (r['Main Category'] || '').toLowerCase();
   const sub = (r['Sub-Category'] || '').toLowerCase();
   const desc = (r['Description'] || '').toLowerCase();
-  return (cat.includes('support') || cat.includes('service') || sub.includes('pointnext') || sub.includes('tech care') || desc.includes('tech care')) && !isSoftwareRow(r);
+  return (
+    cat.includes('support') ||
+    cat.includes('service') ||
+    cat.includes('pointnext') ||
+    cat.includes('tech care') ||
+    sub.includes('pointnext') ||
+    sub.includes('tech care') ||
+    desc.includes('tech care')
+  ) && !isSoftwareRow(r);
 };
 
 const swLicenses = [
@@ -442,7 +450,10 @@ const swLicenses = [
   ...servicesData.data.filter(isSoftwareRow)
 ];
 
-const supportServices = servicesData.data.filter(isSupportRow);
+const supportServices = [
+  ...servicesData.data.filter(isSupportRow),
+  ...skuData.data.filter(isSupportRow)
+];
 const hwAccessories   = servicesData.data.filter(r => !isSoftwareRow(r) && !isSupportRow(r));
 
 if (hwAccessories.length > 0) {
@@ -514,7 +525,15 @@ const orderedCategories = [
 const usedSheetNames = wb.SheetNames.slice();
 
 for (const cat of orderedCategories) {
-  if (cat.toLowerCase().includes('software') || cat.toLowerCase().includes('license')) continue; // Already consolidated into 'Software & Licenses'
+  const catLower = cat.toLowerCase();
+  if (
+    catLower.includes('software') ||
+    catLower.includes('license') ||
+    catLower.includes('support') ||
+    catLower.includes('pointnext') ||
+    catLower.includes('tech care') ||
+    catLower === 'services'
+  ) continue; // Already consolidated into 'Software & Licenses' or 'Support Services'
   const catSKUs = skuData.data.filter(r => r['Main Category'] === cat);
   if (catSKUs.length === 0) continue;
   const ws = createStyledSheet(catSKUs, SKU_COL_WIDTHS);

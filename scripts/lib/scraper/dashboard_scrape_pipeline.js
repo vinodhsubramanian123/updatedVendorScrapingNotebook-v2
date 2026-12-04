@@ -11,6 +11,7 @@
  *   5. Optionally trigger post-flow NotebookLM sync
  */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -104,7 +105,19 @@ function _cleanupHandoffFile(handoffFile) {
   } catch (_) {}
 }
 
-function _runNavAndScrapeStages(opts, productId) {
+function resolveNavigationOptions(opts, config) {
+  if (opts.mode === 'storage' || opts.skipNavigate) return opts;
+  const { resolveProductIdentity } = require('../catalog/product_scope.js');
+  const identity = resolveProductIdentity(opts.chassis, config);
+  if (!config.notebooks?.[identity?.productId]?.captureViaParent) return opts;
+  return { ...opts, skipNavigate: true };
+}
+
+function _runNavAndScrapeStages(requestedOpts, productId) {
+  const opts = resolveNavigationOptions(requestedOpts, require('../../config/notebooks.json'));
+  if (opts.skipNavigate && !requestedOpts.skipNavigate) {
+    emitProgress(2, 5, 'Resolving owned OCA catalog', 'in_progress', 'The scraper will navigate through the registered parent', { stage: 'OCA_NAVIGATE', percent: 25 });
+  }
   const handoffFile = !opts.skipNavigate ? _createHandoffFilePath(productId) : null;
   const navOpts = handoffFile ? { ...opts, handoffFile } : opts;
   try {
@@ -118,6 +131,62 @@ function _runNavAndScrapeStages(opts, productId) {
   } finally {
     _cleanupHandoffFile(handoffFile);
   }
+}
+
+function _computeManifestSha256(productId) {
+  if (!productId) return null;
+  const manifestPath = path.join(PROJECT_ROOT, 'scripts', 'config', 'products', `${productId}.json`);
+  if (!fs.existsSync(manifestPath)) return null;
+  return crypto.createHash('sha256').update(fs.readFileSync(manifestPath)).digest('hex');
+}
+
+function _readFreshCloudVerifiedReceipt(targetDir, runStartedAtMs, productId) {
+  if (!targetDir) return null;
+  const receiptPath = path.join(targetDir, 'scraping_verification_receipt.json');
+  if (!fs.existsSync(receiptPath)) return null;
+  try {
+    const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+    const post = receipt?.postflight;
+    if (
+      post?.pass !== true ||
+      post?.cloudSyncState !== 'CLOUD_VERIFIED' ||
+      post?.readbackVerified !== true ||
+      post?.canaryVerified !== true
+    ) {
+      return null;
+    }
+    if (!productId || receipt.productId !== productId || !post.verifiedSourceId || !post.payloadSha256) return null;
+    const payloadPath = path.join(targetDir, `notebook_sync_payload_${productId}.md`);
+    const payloadHash = crypto.createHash('sha256').update(fs.readFileSync(payloadPath)).digest('hex');
+    if (payloadHash !== post.payloadSha256) return null;
+    const verifiedMs = Date.parse(post.cloudVerifiedAt || receipt.verifiedAt || '');
+    if (!Number.isFinite(verifiedMs) || verifiedMs < Number(runStartedAtMs || 0)) {
+      return null;
+    }
+    return receipt;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function _resolveStep5KnowledgeSync(opts, productId, located, manifestChanged, runStartedAtMs, sync = null) {
+  if (!opts.syncKnowledge) return null;
+  const freshReceipt = !manifestChanged ? _readFreshCloudVerifiedReceipt(located.dir, runStartedAtMs, productId) : null;
+  if (freshReceipt) {
+    const srcId = freshReceipt.postflight?.verifiedSourceId || 'verified';
+    const msg = `Step 3 already completed CLOUD_VERIFIED sync (sourceId=${srcId}, readback=true, canary=true) and product manifest is unchanged; skipping redundant duplicate cloud upload.`;
+    console.log(`[SCRAPE_E2E] ${msg}`);
+    emitProgress(5, 5, 'Cloud Sync Already Verified in Step 3', 'in_progress', msg, { stage: 'KNOWLEDGE_SYNC', percent: 95 });
+    return 'CLOUD_VERIFIED';
+  }
+  emitProgress(5, 5, 'Syncing Knowledge Deltas', 'in_progress', 'Updating local RAG / NotebookLM queue', { stage: 'KNOWLEDGE_SYNC', percent: 95 });
+  const syncProduct = sync || require('../sync/post_flow_sync.js').triggerPostFlowSyncAsync;
+  const receipt = await syncProduct(located.productId || productId, 'SCRAPE_E2E', _buildE2eSyncOptions(located.productId || productId, located.dir));
+  if (receipt.success !== true || receipt.syncStatus !== 'CLOUD_VERIFIED' ||
+      receipt.readbackVerified !== true || receipt.canaryVerified !== true) {
+    throw new Error(receipt.error || `Knowledge sync did not verify cloud readback and canary: ${receipt.syncStatus}`);
+  }
+  return receipt.syncStatus;
 }
 
 async function runDashboardE2EScrape(opts) {
@@ -143,26 +212,24 @@ async function runDashboardE2EScrape(opts) {
     throw new Error(`VENDOR_SCRAPER_NOT_IMPLEMENTED: Portal opened for ${vendor} (${launchUrl || 'custom URL'}), but automated DOM extraction is currently only implemented for HPE OCA.`);
   }
 
+  const runStartedAtMs = Date.now();
   _runNavAndScrapeStages(opts, productId);
 
   emitProgress(4, 5, 'Onboarding Declarative Product Manifest', 'in_progress', `Inferring ${productId}.json`, { stage: 'ONBOARD_MANIFEST', percent: 85 });
   const located = _findCatalogJsonForChassis(opts.chassis);
-  const onboardArgs = ['--product-id', located.productId || productId];
+  const resolvedProductId = located.productId || productId;
+  const onboardArgs = ['--product-id', resolvedProductId];
   if (!located.catalogPath) throw new Error('Scrape did not produce a catalog for ' + opts.chassis);
   onboardArgs.push('--catalog-path', located.catalogPath);
+  const manifestHashBefore = _computeManifestSha256(resolvedProductId);
   runOnboarding(onboardArgs);
+  const manifestHashAfter = _computeManifestSha256(resolvedProductId);
+  const manifestChanged = manifestHashBefore === null || manifestHashBefore !== manifestHashAfter;
 
-  let syncStatus = null;
-  if (opts.syncKnowledge) {
-    emitProgress(5, 5, 'Syncing Knowledge Deltas', 'in_progress', 'Updating local RAG / NotebookLM queue', { stage: 'KNOWLEDGE_SYNC', percent: 95 });
-    const { triggerPostFlowSyncAsync } = require('../sync/post_flow_sync.js');
-    const receipt = await triggerPostFlowSyncAsync(located.productId, 'SCRAPE_E2E', _buildE2eSyncOptions(located.productId, located.dir));
-    if (!receipt.success) throw new Error(receipt.error || 'Knowledge sync failed: ' + receipt.syncStatus);
-    syncStatus = receipt.syncStatus;
-  }
+  const syncStatus = await _resolveStep5KnowledgeSync(opts, resolvedProductId, located, manifestChanged, runStartedAtMs);
 
-  emitProgress(5, 5, 'E2E Scrape & Manifest Onboarding Complete', 'completed', located.productId || productId, { stage: 'SCRAPE_E2E_COMPLETE', percent: 100 });
-  return { status: 'SUCCESS', syncStatus, productId: located.productId || productId, catalogPath: located.catalogPath };
+  emitProgress(5, 5, 'E2E Scrape & Manifest Onboarding Complete', 'completed', resolvedProductId, { stage: 'SCRAPE_E2E_COMPLETE', percent: 100 });
+  return { status: 'SUCCESS', syncStatus, productId: resolvedProductId, catalogPath: located.catalogPath };
 }
 
 if (require.main === module) {
@@ -191,5 +258,9 @@ module.exports = {
   parsePipelineArgs,
   buildNavigateArgs,
   buildScrapeArgs,
-  runDashboardE2EScrape
+  resolveNavigationOptions,
+  runDashboardE2EScrape,
+  _computeManifestSha256,
+  _readFreshCloudVerifiedReceipt,
+  _resolveStep5KnowledgeSync
 };

@@ -4,18 +4,33 @@ const cdp = require('./cdp.js');
 async function captureOwnedServiceTab(ws, href, api, tables, texts) {
   ws._unscopedServiceTables = await api.extractTablesAsRows(ws, href);
   const deepOwner = ws._captureDeepOwner;
-  const scoped = await api.sendCommand(ws, 'Runtime.evaluate', {
-    expression: `(() => {
+  const expression = `(() => {
       // COMPONENT_SERVICE_TREE
-      const data = Array.from(document.querySelectorAll('#sui-components-tree tr'))
-        .map(row => window.jQuery?.ui?.fancytree?.getNode(row)?.data).filter(row => row?.subConfId);
+      const root = document.querySelector('#sui-components-tree');
+      const fancytree = window.jQuery?.ui?.fancytree;
+      let tree;
+      if (root) {
+        try { tree = fancytree?.getTree(root); } catch (_) {}
+      }
+      const data = [];
+      if (tree?.visit) tree.visit(node => { if (node.data?.subConfId) data.push(node.data); });
+      if (!data.length) {
+        for (const row of root?.querySelectorAll('tr') || []) {
+          const owner = fancytree?.getNode(row)?.data;
+          if (owner?.subConfId) data.push(owner);
+        }
+      }
       return { treeRows: data.length, owners: data
         .filter(row => (row.product_number || row.productNumber || row.ucid) === ${JSON.stringify(ws._captureComponentSku)} &&
           (${!deepOwner} || row.subConfId === ${JSON.stringify(deepOwner?.ownerId || null)}))
         .map(row => ({ owner: row.subConfId, support: row.reactiveSupport, install: row.installService })) };
-    })()`, returnByValue: true
-  });
-  const evidence = scoped.result?.value;
+    })()`;
+  const read = async () => (await api.sendCommand(ws, 'Runtime.evaluate', { expression, returnByValue: true })).result?.value;
+  let evidence = await read();
+  if (!evidence?.treeRows) {
+    await api.waitForDOMPredicate(ws, `Boolean((${expression})?.treeRows)`, 25000, 500);
+    evidence = await read();
+  }
   if (!evidence?.treeRows) throw new Error('COMPONENT_SERVICE_TREE_NOT_LOADED');
   const { owners, treeRows } = evidence;
   const scope = owners.length ? 'OBSERVED_SELECTED_SERVICES_ONLY'

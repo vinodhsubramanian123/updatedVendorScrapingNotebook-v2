@@ -75,3 +75,18 @@ test('component capture fails closed when service tree is empty and preserves OW
   assert.equal(capture.tables.length, 1);
   assert.equal(ws._componentServiceEvidence.scope, 'OWNER_ABSENT_IN_OBSERVED_SERVICE_TREE');
 });
+
+test('owned services wait for a delayed tree instead of reading the generic service pane', async () => {
+  const { api } = fixture();
+  const original = api.sendCommand;
+  let treeReads = 0;
+  api.sendCommand = async (ws, method, params) => {
+    if (!params.expression.includes('COMPONENT_SERVICE_TREE')) return original(ws, method, params);
+    treeReads++;
+    return { result: { value: { treeRows: treeReads === 1 ? 0 : 3, owners: [] } } };
+  };
+  const ws = { _captureComponentSku: '876852-B21' };
+  await captureSupplementalCatalogTabs(ws, 'services', api);
+  assert.equal(treeReads, 2);
+  assert.equal(ws._componentServiceEvidence.scope, 'OWNER_ABSENT_IN_OBSERVED_SERVICE_TREE');
+});

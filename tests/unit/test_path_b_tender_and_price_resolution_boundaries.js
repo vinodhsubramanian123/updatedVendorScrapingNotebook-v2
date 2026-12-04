@@ -27,8 +27,10 @@ test('▶ [SUITE 1]: Dynamic GPL Price Baseline Preservation across Unbundled Vi
   _clearCatalogPriceCache();
 
   // Test 1: Historical price resolution for DL380 Gen11 Platinum CPU
-  const pricePlatinum = getHistoricalSkuPrice('P67088-B21', 'DL380_Gen11');
-  assert.equal(pricePlatinum.priceUsd, 23877, 'P67088-B21 list price must resolve to $23,877.00');
+  const pricePlatinum = getHistoricalSkuPrice('P67088-B21', '2026-11-20', 'DL380_Gen11');
+  assert.equal(pricePlatinum.priceUsd, 23877, 'P67088-B21 list price on 2026-11-20 must resolve to $23,877.00');
+  const latestPlatinum = getHistoricalSkuPrice('P67088-B21', 'DL380_Gen11');
+  assert.ok(latestPlatinum.priceUsd > 0, 'P67088-B21 latest list price must resolve to a positive price');
 
   // Test 2: Historical price resolution for DL380 Gen11 DDR5-5600 Smart FIO Memory
   const priceMemory = getHistoricalSkuPrice('P64707-F21', 'DL380_Gen11');
