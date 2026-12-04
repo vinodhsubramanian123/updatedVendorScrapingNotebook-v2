@@ -10,7 +10,7 @@
 - **Pending Proposals**: 1 (0 ready for promotion)
 - **Pending Observability / Telemetry Gaps**: 1
 - **Promoted Instructions / Rules**: 0
-- **Last Updated**: 2026-12-04T07:32:21.643Z
+- **Last Updated**: 2026-12-04T14:31:08.464Z
 
 ## Pending Reflection Proposals (Top 10)
 - `LEARN-D2E0645645` [DL380_Gen12] (1 obs): Continuous learning hook errored during post-analysis: Missing dependency has no reason or SKU
