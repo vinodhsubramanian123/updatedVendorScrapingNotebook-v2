@@ -249,12 +249,19 @@ function _evaluateDomainAudits(items, catalogData, chassisInfo, topology, mandat
   return { genericDomainAudit, domainAspectAudit, domainErrors, domainWarnings };
 }
 
+function _isPhysicalRailKitDesc(desc) {
+  const d = String(desc || '').toLowerCase();
+  if (!d) return false;
+  if (d.includes('cable management arm') || /\bcma\b/.test(d) || d.includes('for rail kit')) return false;
+  return /rail\s*(?:3\s*)?kit|easy\s*install\s*rail/i.test(d);
+}
+
 function _computeClusterSizing(serverCount, formFactorRU, power, catalogData, railKitCount) {
   let recRailSku = 'P52341-B21';
   let recRailDesc = 'HPE ProLiant Easy Install Rail Kit';
   if (catalogData?.entries) {
     for (const entry of catalogData.entries) {
-      const match = entry.skus?.find(s => /Rail\s*Kit/i.test(s.Description || s.description || ''));
+      const match = entry.skus?.find(s => _isPhysicalRailKitDesc(s.Description || s.description));
       if (match) { recRailSku = match.sku || match['Product #'] || recRailSku; recRailDesc = match.Description || match.description || recRailDesc; break; }
     }
   }

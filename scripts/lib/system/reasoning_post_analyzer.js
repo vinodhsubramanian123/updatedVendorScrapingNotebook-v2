@@ -136,7 +136,7 @@ function _runContinuousLearningHook(context, responseData, missingDeps, effectiv
         ['WORKFLOW_ADVISORY_ONLY', 'advisoryCount'], ['IGNORED_FOR_HARDWARE_RULES', 'incidentCount']
       ]);
       for (const dep of missingDeps) {
-        const depReason = typeof dep === 'string' ? dep : (dep?.reason || dep?.sku);
+        const depReason = typeof dep === 'string' ? dep : (dep?.reason || dep?.reasoning || dep?.description || dep?.rule || dep?.sku);
         if (!depReason) throw new Error('Missing dependency has no reason or SKU');
         const feedback = processPortalFeedback(depReason, chassisDir, {
           sourceAgent: 'AUTOMATED_REASONING_POST_ANALYSIS',
@@ -165,13 +165,25 @@ function _runContinuousLearningHook(context, responseData, missingDeps, effectiv
 /**
  * Helper to determine vendor, hardware domain, platform, generation, and form factor.
  */
+function _resolveContextPlatformName(responseData, context) {
+  const unresolvedCatalog = Boolean(
+    responseData?.catalogSearch?.filters?.unresolvedProducts?.length > 0 &&
+    !responseData?.catalogSearch?.results?.length
+  );
+  if (unresolvedCatalog || responseData?.status === 'AMBIGUOUS_PRODUCT' || responseData?.chassis === 'UNKNOWN_PRODUCT') {
+    return 'UNRESOLVED_PLATFORM';
+  }
+  return responseData.chassis || context.chassisName || responseData.chassisInfo?.model ||
+    (context.chassisDir ? path.basename(context.chassisDir) : 'GENERAL_INFRASTRUCTURE');
+}
+
 function _determineContextClassification(queryText, responseData, context) {
   const sampleContextText = `${queryText || ''} ${responseData.chassis || ''} ${context.chassisName || ''} ${context.chassisDir ? path.basename(context.chassisDir) : ''}`;
   const detectedVendor = detectVendor(sampleContextText, responseData.targetSku || '', context);
   const detectedDomain = responseData.solutionTopology?.domain ||
     (responseData.productType ? String(responseData.productType).toLowerCase() : null) ||
     detectHardwareDomain(sampleContextText, '', context);
-  const platformName = responseData.chassis || context.chassisName || responseData.chassisInfo?.model || (context.chassisDir ? path.basename(context.chassisDir) : 'GENERAL_INFRASTRUCTURE');
+  const platformName = _resolveContextPlatformName(responseData, context);
   const genMatch = String(platformName).match(/Gen(\d+)/i) || String(sampleContextText).match(/Gen(\d+)/i);
   const generation = genMatch ? `Gen${genMatch[1]}` : (responseData.chassisInfo?.gen || 'N/A');
   const formFactor = responseData.chassisInfo?.formFactor ||

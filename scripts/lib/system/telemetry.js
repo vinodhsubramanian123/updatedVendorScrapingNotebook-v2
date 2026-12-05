@@ -234,11 +234,14 @@ function _extractGroundingStatus(evalResults = {}) {
   const groundingIntegrity = notebookLmStatus?.isCloudGrounded
     ? '100%_CLOUD_GROUNDED'
     : (ragFallbackUsed ? 'LOCAL_SAFETY_NET' : 'DETERMINISTIC_RULES');
-  const silentFallbackDetected = Boolean(ragFallbackUsed && !notebookLmStatus?.diagnostic);
+  const fallbackReason = notebookLmStatus?.diagnostic || evalResults.notebookDegradedMode ||
+    (evalResults.offlineMode || evalResults.effectivePolicy?.offline ? 'OFFLINE_POLICY' : null);
+  const silentFallbackDetected = Boolean(ragFallbackUsed && !fallbackReason);
 
   return {
     ragFallbackUsed,
     notebookLmMode,
+    fallbackReason,
     notebookLmSourcesUsed,
     notebookLmCitationsCount,
     cloudGroundingConfirmed,
@@ -357,6 +360,31 @@ function recordEvaluationTelemetry(evalResults = {}, boqFile = '', durationMs = 
   return _persistTelemetryUpdate(data => {
     data.evaluationsCount = (data.evaluationsCount || 0) + 1;
     data.history.unshift(entry);
+    _updateRollingStatistics(data);
+    return entry;
+  }, options);
+}
+
+function updateEvaluationTelemetryPhase9(traceId, evalResults = {}, totalDurationMs = null, options = {}) {
+  if (!traceId) return null;
+  return _persistTelemetryUpdate(data => {
+    const entry = (data.history || []).find(item => item && (item.traceId === traceId || item.id === traceId));
+    if (!entry) return null;
+    const phaseDurationsMs = mapStageTimingsToCanonicalPhases(
+      evalResults.stageBreakdown || entry.stageBreakdown || {},
+      evalResults.evidenceLedger?.phases || null
+    );
+    entry.phaseDurationsMs = phaseDurationsMs;
+    const resolvedTotal = _finiteNonNegativeOrNull(totalDurationMs);
+    if (resolvedTotal !== null) entry.durationMs = resolvedTotal;
+    const counts = _extractLedgerLearningCounts(evalResults.evidenceLedger);
+    entry.activeRulesReachedCount = counts.activeRulesReachedCount;
+    entry.appliedRulesCount = counts.appliedRulesCount;
+    if (evalResults.postFlowSync?.masterRegistryRulesCount !== undefined) {
+      entry.learnedDeltasThisRun = evalResults.postFlowSync.masterRegistryRulesCount;
+    } else if (Number.isFinite(evalResults.newLearningsCount)) {
+      entry.learnedDeltasThisRun = evalResults.newLearningsCount;
+    }
     _updateRollingStatistics(data);
     return entry;
   }, options);
@@ -675,6 +703,7 @@ module.exports = {
   pruneTelemetry,
   MAX_TELEMETRY_ENTRIES,
   recordEvaluationTelemetry,
+  updateEvaluationTelemetryPhase9,
   recordFeedbackTelemetry,
   recordNotebookConsultationTelemetry,
   recordCleansingPreflightTelemetry,

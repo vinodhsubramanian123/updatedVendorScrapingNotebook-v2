@@ -145,8 +145,8 @@ function _evaluateThermalCoolingEnvelope(options = {}, maxCpuTdpWatts = 0, hasHi
   const needsHighPerfCooling = (maxCpuTdpWatts > 185 || isElevatedAmbient) && !hasHighPerfFans;
 
   const thermalEquationFormula = isElevatedAmbient
-    ? `ambientTemp (${ambientTemp}°C) > 30°C => needsHighPerfCooling = ${needsHighPerfCooling}`
-    : `maxCpuTdpWatts (${maxCpuTdpWatts}W) > 185W => needsHighPerfCooling = ${maxCpuTdpWatts > 185 && !hasHighPerfFans}`;
+    ? `ambientTemp (${ambientTemp}°C) > 30°C && !hasHighPerfFans (${hasHighPerfFans}) => needsHighPerfCooling = ${needsHighPerfCooling}`
+    : `maxCpuTdpWatts (${maxCpuTdpWatts}W) > 185W && !hasHighPerfFans (${hasHighPerfFans}) => needsHighPerfCooling = ${needsHighPerfCooling}`;
 
   return { ambientTemp, isElevatedAmbient, needsHighPerfCooling, thermalEquationFormula };
 }

@@ -132,16 +132,17 @@ class EvidenceLedger {
   /**
    * Start a named phase in the pipeline
    */
-  startPhase(phaseNum, phaseName, inputSummary = {}) {
+  startPhase(phaseNum, phaseName, inputSummary = {}, startedAtOverride = null) {
     if (this.phases[`phase_${phaseNum}`]) throw new Error(`Phase already started: ${phaseNum}`);
     const resolvedPhaseName = phaseName || getCanonicalPhaseDescriptor(phaseNum)?.name || `Phase ${phaseNum}`;
-    this.events.push({ sequence: this.events.length + 1, phaseNum, event: 'STARTED', timestamp: new Date().toISOString() });
+    const startedAt = startedAtOverride || new Date().toISOString();
+    this.events.push({ sequence: this.events.length + 1, phaseNum, event: 'STARTED', timestamp: startedAt });
     const key = `phase_${phaseNum}`;
     this.phases[key] = {
       phaseNumber: phaseNum,
       phaseName: resolvedPhaseName,
       status: 'RUNNING',
-      startedAt: new Date().toISOString(),
+      startedAt,
       completedAt: null,
       durationMs: 0,
       inputSummary,

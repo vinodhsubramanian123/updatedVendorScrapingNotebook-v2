@@ -1630,8 +1630,8 @@
         "name": "HPE ProLiant Tri-Mode Splitter Cable Kit"
       },
       "triModeBox12Cable": {
-        "sku": "P76453-B21",
-        "name": "HPE ProLiant Compute UMB PCIe Box 1/2 Cable Kit"
+        "sku": "P48831-B21",
+        "name": "HPE ProLiant DL380 Gen11 2U Tri-Mode Premium Cable Kit"
       },
       "primaryRiserCableKit": {
         "sku": "P56073-B21",
@@ -1708,8 +1708,8 @@
         "name": "HPE ProLiant DL380 Gen11 Tri-Mode Splitter Cable Kit"
       },
       "triModeBox12Cable": {
-        "sku": "P76453-B21",
-        "name": "HPE ProLiant Compute UMB PCIe Box 1/2 Cable Kit"
+        "sku": "P48831-B21",
+        "name": "HPE ProLiant DL380 Gen11 2U Tri-Mode Premium Cable Kit"
       },
       "primaryRiserCableKit": {
         "sku": "P56073-B21",
@@ -1805,15 +1805,15 @@
       },
       "triModeBox12Cable": {
         "sku": "P76453-B21",
-        "name": "HPE ProLiant DL380 Gen12 UMB PCIe Box 1/2 Cable Kit"
+        "name": "HPE ProLiant Compute DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit"
       },
       "primaryRiserCableKit": {
-        "sku": "P76453-B21",
-        "name": "HPE DL380 Gen12 Primary/Secondary Full PCIe x16 Riser Cable Kit"
+        "sku": "P76471-B21",
+        "name": "HPE ProLiant Compute DL380 Gen12 x8 Riser Enablement Cable Kit"
       },
       "secondaryRiserCableKit": {
-        "sku": "P76453-B21",
-        "name": "HPE DL380 Gen12 Primary/Secondary Full PCIe x16 Riser Cable Kit"
+        "sku": "P76471-B21",
+        "name": "HPE ProLiant Compute DL380 Gen12 x8 Riser Enablement Cable Kit"
       },
       "gpuPowerCableKit": {
         "sku": "P76450-B21",

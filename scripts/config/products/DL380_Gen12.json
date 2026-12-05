@@ -20,7 +20,7 @@
   },
   "riserSlots": {
     "primary": { "slots": 3, "requireCpu": 1, "sku": null },
-    "secondary": { "slots": 3, "requireCpu": 2, "sku": "P76453-B21" },
+    "secondary": { "slots": 3, "requireCpu": 2, "sku": "P51083-B21" },
     "tertiary": { "slots": 2, "requireCpu": 2, "sku": null }
   },
   "storageBays": { "maxFrontSffBays": 24, "baseSffBays": 8 },

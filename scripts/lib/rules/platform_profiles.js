@@ -147,7 +147,7 @@ const PLATFORM_PROFILES = {
       maxCentralizedCacheBattery: 1
     },
     enablementKits: {
-      secondaryRiser: { sku: 'P76453-B21', description: 'HPE ProLiant DL380 Gen12 2U x16/x16 Secondary Riser Kit' },
+      secondaryRiser: { sku: 'P51083-B21', description: 'HPE ProLiant DL380 2U x16/x16/x16 Secondary Riser Kit' },
       ocp2Networking: { sku: 'P72203-B21', description: 'HPE ProLiant DL380 Gen12 OCP2 Slot Enablement Cable Kit' },
       fanKit: { sku: 'P48820-B21', description: 'HPE ProLiant DL380/DL560 Gen11 2U High Performance Fan Kit', fansPerKit: 6 },
       heatsinkKit: { sku: 'P74792-B21', description: 'HPE ProLiant Compute DL380 Gen12 2U High Performance Heat Sink Kit', minSockets: 2 },

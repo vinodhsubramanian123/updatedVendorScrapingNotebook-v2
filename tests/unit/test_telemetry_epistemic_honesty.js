@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
 const {
   loadTelemetry,
   recordEvaluationTelemetry,
+  updateEvaluationTelemetryPhase9,
   recordFeedbackTelemetry,
   recordRoutedQueryTelemetry,
   getTelemetrySummary
@@ -130,5 +131,29 @@ describe('Telemetry Epistemic Honesty & Canonical 9-Phase Mapping (INV-278)', ()
     const loaded = loadTelemetry({ telemetryFile });
     assert.equal(loaded.evaluationsCount, 8);
     assert.equal(loaded.history.length, 8);
+  });
+
+  it('5) updates phase_9 duration and fallbackReason after Phase 9 reflection completes', t => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'telem-honest-5-'));
+    t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+    const telemetryFile = path.join(tmpDir, 'phase9.json');
+
+    const initial = recordEvaluationTelemetry({
+      provenanceTrace: { traceId: 'TRC-PHASE9-SYNC' },
+      ragFallbackUsed: true,
+      offlineMode: true,
+      stageBreakdown: { stage1ParsingMs: 10, stage2AspectMathMs: 25, stage3RAGConsultationMs: 5, stage4GeminiVerificationMs: 0, stage5ResolutionMatrixMs: 12 }
+    }, 'sample.xlsx', 60, { telemetryFile });
+    assert.equal(initial.phaseDurationsMs.phase_9, null);
+    assert.equal(initial.fallbackReason, 'OFFLINE_POLICY');
+    assert.equal(initial.silentFallbackDetected, false);
+
+    const updated = updateEvaluationTelemetryPhase9('TRC-PHASE9-SYNC', {
+      newLearningsCount: 1,
+      evidenceLedger: { phases: { phase_9: { durationMs: 18 } } }
+    }, 85, { telemetryFile });
+    assert.equal(updated.phaseDurationsMs.phase_9, 18);
+    assert.equal(updated.durationMs, 85);
+    assert.equal(updated.learnedDeltasThisRun, 1);
   });
 });

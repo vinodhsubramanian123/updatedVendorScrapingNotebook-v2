@@ -48,7 +48,8 @@ function _productsWithGaps(result) {
 }
 
 function enqueueCatalogProbe(result, options = {}) {
-  if (!result?.summary?.incompleteCatalogCoverage || result.filters?.unresolvedFilters?.length || result.filters?.unresolvedProducts?.length) return false;
+  const filters = (result?.filters && typeof result.filters === 'object' && !Array.isArray(result.filters)) ? result.filters : null;
+  if (!filters || !result?.summary?.incompleteCatalogCoverage || filters.unresolvedFilters?.length || filters.unresolvedProducts?.length) return false;
   const products = _productsWithGaps(result);
   if (!products.length) return false;
   const file = options.queuePath || DEFAULT_QUEUE;
@@ -56,7 +57,7 @@ function enqueueCatalogProbe(result, options = {}) {
   try {
     return updateQueue(file, items => {
       for (const product of products) {
-        const request = { ...result.filters, products: [product] };
+        const request = { ...filters, products: [product] };
         const id = createHash('sha256').update(JSON.stringify(request)).digest('hex');
         const previous = items.find(item => item.id === id);
         const traceIds = [...new Set([...(previous?.traceIds || []), options.traceId].filter(Boolean))].slice(-10);

@@ -257,31 +257,31 @@ const ConflictGraphSchema = z.object({
 }).passthrough();
 
 const BOQEvaluationResultSchema = z.object({
-  status: z.enum(['PASS', 'FAIL', 'WARN', 'SUCCESS', 'ACTION_REQUIRED', 'ERROR', 'CANCELLED']).default('WARN'),
-  confidenceScore: z.number().min(0).max(1).default(1.0),
-  boqName: z.string().default('Customer_BOQ'),
+  status: z.enum(['PASS', 'FAIL', 'WARN', 'SUCCESS', 'ACTION_REQUIRED', 'ERROR', 'CANCELLED']).optional(),
+  confidenceScore: z.number().min(0).max(1).nullable().optional(),
+  boqName: z.string().optional(),
   chassisInfo: z.object({
-    family: z.string().default('ProLiant'),
-    gen: z.string().default('Gen12'),
-    model: z.string().default(''),
-    formFactor: z.string().default('SFF'),
+    family: z.string().optional(),
+    gen: z.string().optional(),
+    model: z.string().optional(),
+    formFactor: z.string().optional(),
     baseSku: z.string().optional(),
-    chassisDir: z.string().default('')
-  }).default({}),
-  aspectMath: AspectMathSchema.default({}),
+    chassisDir: z.string().optional()
+  }).passthrough().optional(),
+  aspectMath: AspectMathSchema.optional(),
   workloadDna: z.object({
-    primaryWorkload: z.string().default('General Purpose Compute'),
-    computeTier: z.string().default('Standard'),
-    memoryRatioGBPerCore: z.number().default(8.0),
-    storageIopsTier: z.string().default('Standard IOPS')
-  }).default({}),
+    primaryWorkload: z.string().optional(),
+    computeTier: z.string().optional(),
+    memoryRatioGBPerCore: z.number().optional(),
+    storageIopsTier: z.string().optional()
+  }).passthrough().optional(),
   missingDependencies: z.array(z.object({
     key: z.string(),
-    sku: SkuString,
+    sku: SkuString.nullable().optional(),
     quantity: z.number().default(1),
-    unitPriceUsd: CoercedNumber.default(0),
+    unitPriceUsd: NullablePriceNumber.optional(),
     reasoning: z.string().default('')
-  })).default([]),
+  }).passthrough()).default([]),
   conflictGraph: ConflictGraphSchema.default({})
 }).passthrough();
 

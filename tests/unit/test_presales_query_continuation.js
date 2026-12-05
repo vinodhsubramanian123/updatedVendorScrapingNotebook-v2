@@ -120,3 +120,18 @@ test('CP9a — OCR_QUOTE_INGESTION returns READY_FOR_OCR when executeOcr is fals
   assert.strictEqual(res.classification.intent, 'OCR_QUOTE_INGESTION');
   assert.strictEqual(res.result.status, 'READY_FOR_OCR');
 });
+
+test('CP9b — Multi-node RFP sizing scales clusterSizing, RAM DIMMs, and support SKU', async () => {
+  const res = await executeRoutedQuery(
+    'Size 4 nodes of DL380 Gen12 with 64 cores, 512GB RAM, 4x 3.84TB NVMe SSDs, 25GbE networking, and 3yr Tech Care Basic',
+    { persistLedger: false }
+  );
+  assert.strictEqual(res.classification.intent, 'RFP_SIZING_TO_BOM');
+  assert.strictEqual(res.result.serverCount, 4);
+  assert.strictEqual(res.result.clusterSizing?.serverCount, 4);
+  assert.notStrictEqual(res.result.clusterSizing?.railKitCoverage?.recommendedSku, 'P22020-B21');
+  const memItem = res.result.candidateBOM.find(it => it.role === 'Memory');
+  assert.ok(memItem && memItem.perNodeQuantity >= 4, `Expected >= 4 DIMMs/node for 512GB RAM, got ${memItem?.perNodeQuantity}`);
+  const supItem = res.result.candidateBOM.find(it => it.role === 'Service & Support');
+  assert.ok(supItem && supItem.sku, 'Expected requested 3yr Tech Care Basic support SKU in candidateBOM');
+});

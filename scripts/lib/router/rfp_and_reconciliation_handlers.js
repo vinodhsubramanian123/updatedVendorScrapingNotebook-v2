@@ -38,10 +38,41 @@ function _parseRfpRawLines(queryText) {
   return rawLines;
 }
 
+function _inferMemoryDimmQuantity(r) {
+  const capMatch = String(r.input || '').match(/\b(\d+(?:\.\d+)?)\s*(tb|gb)\b/i);
+  if (!capMatch) return null;
+  const targetGb = capMatch[2].toUpperCase() === 'TB' ? Number(capMatch[1]) * 1024 : Number(capMatch[1]);
+  const dimmDesc = String(r.candidates?.[0]?.description || '');
+  const dimmMatch = dimmDesc.match(/\b(\d+)\s*gb\b/i);
+  const dimmGb = dimmMatch ? Number(dimmMatch[1]) : 0;
+  if (dimmGb > 0 && targetGb >= dimmGb && targetGb % dimmGb === 0) {
+    return Math.max(1, Math.round(targetGb / dimmGb));
+  }
+  return null;
+}
+
+function _inferProcessorQuantity(r) {
+  if (String(r.input || '').toLowerCase().includes('dual')) return 2;
+  const coreMatch = String(r.input || '').match(/\b(\d+)\s*cores?\b/i);
+  const cpuMatch = String(r.candidates?.[0]?.description || '').match(/\b(\d+)\s*-?\s*cores?\b/i);
+  if (coreMatch && cpuMatch) {
+    const reqCores = Number(coreMatch[1]);
+    const cpuCores = Number(cpuMatch[1]);
+    if (cpuCores > 0 && reqCores > cpuCores && reqCores % cpuCores === 0 && (reqCores / cpuCores) <= 2) {
+      return reqCores / cpuCores;
+    }
+  }
+  return 1;
+}
+
 function _inferResolutionQuantity(r) {
   const qtyMatch = r.input.match(/\b(\d+)\s*(?:x|units?|pcs?|processors?|cpus?|dimms?|drives?|ssds?|psus?)\b/i);
   if (qtyMatch) return parseInt(qtyMatch[1], 10) || 1;
-  if (r.expectedRole === 'Processor' && r.input.toLowerCase().includes('dual')) return 2;
+  if (r.expectedRole === 'Memory') {
+    const dimms = _inferMemoryDimmQuantity(r);
+    if (dimms !== null) return dimms;
+  }
+  if (r.expectedRole === 'Processor') return _inferProcessorQuantity(r);
   return 1;
 }
 
@@ -62,10 +93,26 @@ function _scaleCandidateItemForCluster(item, count, isBase = false) {
   };
 }
 
-function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount) {
+function _resolveRfpSupportItem(chassisInfo, queryText) {
+  const text = String(queryText || '');
+  if (!/\b(?:tech\s*care|foundation\s*care|support|warranty|service)\b/i.test(text)) return null;
+  const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
+  const manifest = resolveManifestForKey(chassisInfo?.chassisKey || '');
+  const supportSku = manifest?.defaultSupportPolicy?.hardwareSupportSku;
+  if (!supportSku) return null;
+  return {
+    sku: supportSku,
+    quantity: 1,
+    description: `HPE ${manifest.defaultSupportPolicy.durationYears || 3}-Year Tech Care Basic Service`,
+    role: 'Service & Support',
+    confidence: 0.95
+  };
+}
+
+function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount, queryText = '') {
   const unresolvedRequirements = rawLines.map(line => ({ line }));
   if (!chassisInfo.catalogData) {
-    return { sizingResult: null, candidateItems: [], evaluation: null };
+    return { sizingResult: null, candidateItems: [], evaluation: null, evalDurationMs: 0 };
   }
 
   const sizingResult = resolveRequirementIntent({
@@ -98,100 +145,95 @@ function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount) {
     }
   }
 
-  let evaluation = null;
-  if (singleNodeItems.length > 0) {
-    try {
-      evaluation = evaluateBOQMultiAspect(singleNodeItems, {
-        chassis: chassisInfo.chassisKey,
-        targetDir: chassisInfo.catalogDir || '',
-        catalogData: chassisInfo.catalogData,
-        productConfirmed: !chassisInfo.isAmbiguous,
-        serverCount
-      });
-    } catch (evalErr) {
-      evaluation = { error: evalErr.message };
-    }
+  const supportItem = _resolveRfpSupportItem(chassisInfo, queryText);
+  if (supportItem && !singleNodeItems.some(it => it.sku === supportItem.sku)) {
+    singleNodeItems.push(supportItem);
   }
 
   const count = (typeof serverCount === 'number' && serverCount > 0) ? serverCount : 1;
   const candidateItems = singleNodeItems.map((item, idx) =>
     _scaleCandidateItemForCluster(item, count, idx === 0 && Boolean(baseSku))
   );
-  return { sizingResult, candidateItems, evaluation };
+
+  let evaluation = null;
+  const evalStart = Date.now();
+  if (candidateItems.length > 0) {
+    try {
+      evaluation = evaluateBOQMultiAspect(candidateItems, {
+        chassis: chassisInfo.chassisKey,
+        targetDir: chassisInfo.catalogDir || '',
+        catalogData: chassisInfo.catalogData,
+        productConfirmed: !chassisInfo.isAmbiguous,
+        serverCount: count
+      });
+    } catch (evalErr) {
+      evaluation = { error: evalErr.message };
+    }
+  }
+  const evalDurationMs = Math.max(1, Date.now() - evalStart);
+
+  return { sizingResult, candidateItems, evaluation, evalDurationMs };
 }
 
-function _recordRfpSizingLedger(queryText, context, chassisInfo, serverCount, rawLines, candidateItems, sizingResult, evaluation) {
+function _recordTimedSizingPhase(ledger, num, name, input, status, output, measuredMs) {
+  const startedAt = Number.isFinite(measuredMs) && measuredMs > 0
+    ? new Date(Date.now() - measuredMs).toISOString()
+    : null;
+  ledger.startPhase(num, name, input, startedAt);
+  ledger.completePhase(num, status, output);
+}
+
+function _recordSizingSkuAudits(ledger, candidateItems, chassisInfo, rawLines, serverCount) {
+  if (candidateItems.length === 0) {
+    ledger.recordSkuAudit(
+      'UNRESOLVED_TARGET', 'UNRESOLVED_SIZING_TARGET',
+      chassisInfo.error || 'No candidate SKUs synthesized because target product catalog could not be resolved.',
+      null, 'Unresolved Sizing Target',
+      { chassisKey: chassisInfo.chassisKey, rawLineCount: rawLines.length, serverCount }
+    );
+    return;
+  }
+  for (const item of candidateItems) {
+    ledger.recordSkuAudit(
+      item.sku, 'SIZED_CANDIDATE_SKU',
+      item.description || 'Synthesized from natural language sizing specification',
+      null, item.role || item.category || 'Candidate Component',
+      { quantity: item.quantity, serverCount }
+    );
+  }
+}
+
+function _recordRfpSizingLedger(queryText, context, chassisInfo, serverCount, rawLines, candidateItems, sizingResult, evaluation, timings = {}) {
   try {
     const { createEvidenceLedger } = require('../system/evidence_ledger.js');
     const crypto = require('crypto');
     const ledger = createEvidenceLedger({
-      chassis: chassisInfo.chassisKey,
-      serverCount,
-      totalRequestedLines: rawLines.length,
-      query: queryText,
-      filePath: context.filePath || null
+      chassis: chassisInfo.chassisKey, serverCount,
+      totalRequestedLines: rawLines.length, query: queryText, filePath: context.filePath || null
     });
-    const traceId = ledger.traceId;
     ledger.customerInput.filePath = context.filePath || 'QUERY_INPUT_SIZING';
     ledger.customerInput.queryText = queryText;
-    ledger.recordArtifact('CUSTOMER_INPUT', null, {
-      queryText,
-      sha256: crypto.createHash('sha256').update(queryText).digest('hex'),
-      exists: true
-    });
+    ledger.recordArtifact('CUSTOMER_INPUT', null, { queryText, sha256: crypto.createHash('sha256').update(queryText).digest('hex'), exists: true });
 
-    ledger.startPhase(1, 'Presales Sizing Intake & Parsing', { query: queryText, serverCount });
-    ledger.completePhase(1, 'PASSED', { rawLineCount: rawLines.length, serverCount });
+    _recordTimedSizingPhase(ledger, 1, 'Presales Sizing Intake & Parsing', { query: queryText, serverCount }, 'PASSED', { rawLineCount: rawLines.length, serverCount }, timings.intakeMs);
+    _recordTimedSizingPhase(ledger, 2, 'Dynamic Catalog Resolution', { chassis: chassisInfo.chassisKey }, chassisInfo.catalogData ? 'PASSED' : 'ACTION_REQUIRED', { chassisKey: chassisInfo.chassisKey }, timings.catalogMs);
 
-    ledger.startPhase(2, 'Dynamic Catalog Resolution', { chassis: chassisInfo.chassisKey });
-    ledger.completePhase(2, chassisInfo.catalogData ? 'PASSED' : 'ACTION_REQUIRED', { chassisKey: chassisInfo.chassisKey });
-
-    ledger.startPhase(3, '7-Aspect Physical Evaluation of Sized Candidate BOM', { candidateItemCount: candidateItems.length });
-    if (candidateItems.length === 0) {
-      ledger.recordSkuAudit(
-        'UNRESOLVED_TARGET', 'UNRESOLVED_SIZING_TARGET',
-        chassisInfo.error || 'No candidate SKUs synthesized because target product catalog could not be resolved.',
-        null, 'Unresolved Sizing Target',
-        { chassisKey: chassisInfo.chassisKey, rawLineCount: rawLines.length, serverCount }
-      );
-    }
-    for (const item of candidateItems) {
-      ledger.recordSkuAudit(
-        item.sku, 'SIZED_CANDIDATE_SKU',
-        item.description || 'Synthesized from natural language sizing specification',
-        null, item.role || item.category || 'Candidate Component',
-        { quantity: item.quantity, serverCount }
-      );
-    }
+    const evalStartedAt = Number.isFinite(timings.evalMs) && timings.evalMs > 0 ? new Date(Date.now() - timings.evalMs).toISOString() : null;
+    ledger.startPhase(3, '7-Aspect Physical Evaluation of Sized Candidate BOM', { candidateItemCount: candidateItems.length }, evalStartedAt);
+    _recordSizingSkuAudits(ledger, candidateItems, chassisInfo, rawLines, serverCount);
     const phase3Pass = Boolean(evaluation && !evaluation.error && evaluation.mathFrameworkPass === true && !evaluation.errors?.length);
-    ledger.completePhase(3, phase3Pass ? 'PASSED' : 'ACTION_REQUIRED', {
-      errors: evaluation?.errors?.length || 0,
-      confidenceScore: evaluation?.confidence?.score || null
-    });
+    ledger.completePhase(3, phase3Pass ? 'PASSED' : 'ACTION_REQUIRED', { errors: evaluation?.errors?.length || 0, confidenceScore: evaluation?.confidence?.score || null });
 
     const isClarificationFree = Boolean(sizingResult && !sizingResult.requiresHumanClarification);
-    ledger.startPhase(4, 'Workload DNA & Construction Plan Analysis', { constructionPlan: sizingResult?.constructionPlan || [] });
-    ledger.completePhase(4, isClarificationFree ? 'PASSED' : 'ACTION_REQUIRED', { resolutionsCount: sizingResult?.resolutions?.length || 0 });
-
-    ledger.startPhase(5, 'Strategy Synthesis & Multi-Node Cluster Sizing', { serverCount });
-    ledger.completePhase(5, 'ACTION_REQUIRED', { clusterSizing: evaluation?.clusterSizing || null, reason: 'Sized candidates require full pipeline validation before ranking or delivery.' });
-
-    ledger.startPhase(6, 'Confidence Floor & Presales Clarification Scoring', { requiresClarification: sizingResult?.requiresHumanClarification });
-    ledger.completePhase(6, isClarificationFree ? 'PASSED' : 'ACTION_REQUIRED', {
-      requiresHumanClarification: sizingResult?.requiresHumanClarification
-    });
-
-    ledger.startPhase(7, 'QuickSpecs & Dynamic Catalog Verification', { chassisKey: chassisInfo.chassisKey });
-    ledger.completePhase(7, 'ACTION_REQUIRED', { catalogAvailable: Boolean(chassisInfo.catalogData), reason: 'QuickSpecs and whole-candidate NotebookLM review have not run in the sizing path.' });
-
-    ledger.startPhase(8, 'Presales Candidate BOM Generation', { itemCount: candidateItems.length });
-    ledger.completePhase(8, 'ACTION_REQUIRED', { candidateBOM: candidateItems, reason: 'Draft sizing output only; no validated portal workbook or Google Sheet delivery.' });
-
-    ledger.startPhase(9, 'Presales Evidence Trace Finalization', {});
-    ledger.completePhase(9, 'ACTION_REQUIRED', { status: 'SIZING_DRAFT', reason: 'Knowledge synchronization has not run in the sizing path.' });
+    _recordTimedSizingPhase(ledger, 4, 'Workload DNA & Construction Plan Analysis', { constructionPlan: sizingResult?.constructionPlan || [] }, isClarificationFree ? 'PASSED' : 'ACTION_REQUIRED', { resolutionsCount: sizingResult?.resolutions?.length || 0 }, timings.planMs);
+    _recordTimedSizingPhase(ledger, 5, 'Strategy Synthesis & Multi-Node Cluster Sizing', { serverCount }, 'ACTION_REQUIRED', { clusterSizing: evaluation?.clusterSizing || null, reason: 'Sized candidates require full pipeline validation before ranking or delivery.' }, timings.evalMs);
+    _recordTimedSizingPhase(ledger, 6, 'Confidence Floor & Presales Clarification Scoring', { requiresClarification: sizingResult?.requiresHumanClarification }, isClarificationFree ? 'PASSED' : 'ACTION_REQUIRED', { requiresHumanClarification: sizingResult?.requiresHumanClarification });
+    _recordTimedSizingPhase(ledger, 7, 'QuickSpecs & Dynamic Catalog Verification', { chassisKey: chassisInfo.chassisKey }, 'ACTION_REQUIRED', { catalogAvailable: Boolean(chassisInfo.catalogData), reason: 'QuickSpecs and whole-candidate NotebookLM review have not run in the sizing path.' });
+    _recordTimedSizingPhase(ledger, 8, 'Presales Candidate BOM Generation', { itemCount: candidateItems.length }, 'ACTION_REQUIRED', { candidateBOM: candidateItems, reason: 'Draft sizing output only; no validated portal workbook or Google Sheet delivery.' });
+    _recordTimedSizingPhase(ledger, 9, 'Presales Evidence Trace Finalization', {}, 'ACTION_REQUIRED', { status: 'SIZING_DRAFT', reason: 'Knowledge synchronization has not run in the sizing path.' });
 
     const exported = ledger.finalizeAndExport();
-    return { traceId, evidenceLogPath: exported.jsonPath };
+    return { traceId: ledger.traceId, evidenceLogPath: exported.jsonPath };
   } catch (err) {
     logger.warn('ROUTE_QUERY', 'Failed to finalize RFP sizing evidence ledger', err);
     return { traceId: null, evidenceLogPath: null };
@@ -339,13 +381,18 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
   if (ALLETRA_MP_CATALOGS.has(chassisInfo.chassisKey)) {
     return _buildAlletraMpSizingHandoff(queryText, chassisInfo);
   }
+  const tIntake = Date.now();
   const nodeMatch = queryText.match(/\b(\d+)\s*(?:nodes?|servers?|units?|appliances?|clusters?)\b/i);
   const serverCount = nodeMatch ? parseInt(nodeMatch[1], 10) : (context.serverCount || 1);
   const rawLines = _parseRfpRawLines(queryText);
+  const intakeMs = Math.max(1, Date.now() - tIntake);
 
-  const { sizingResult, candidateItems, evaluation } = _buildRfpCandidateItems(chassisInfo, rawLines, serverCount);
+  const tBuild = Date.now();
+  const { sizingResult, candidateItems, evaluation, evalDurationMs } = _buildRfpCandidateItems(chassisInfo, rawLines, serverCount, queryText);
+  const planMs = Math.max(1, Date.now() - tBuild - evalDurationMs);
   const { traceId, evidenceLogPath } = _recordRfpSizingLedger(
-    queryText, context, chassisInfo, serverCount, rawLines, candidateItems, sizingResult, evaluation
+    queryText, context, chassisInfo, serverCount, rawLines, candidateItems, sizingResult, evaluation,
+    { intakeMs, evalMs: evalDurationMs, planMs }
   );
   const evaluatedSolution = await _continueRfpEvaluationIfRequested(context, candidateItems, chassisInfo, serverCount, traceId, runEvaluationPipeline);
   const status = candidateItems.length === 0 ? 'REQUIRES_HUMAN_CLARIFICATION' : (evaluatedSolution?.status || (evaluatedSolution ? 'EVALUATION_COMPLETE' : 'SIZING_DRAFT'));

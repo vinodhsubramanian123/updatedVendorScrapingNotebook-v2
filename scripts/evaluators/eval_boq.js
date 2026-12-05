@@ -558,6 +558,18 @@ function _createOwnedPhaseHandlers(options, evidenceLedger, startTime) {
   };
 }
 
+async function _syncPhase9Telemetry(evalResults, evidenceLedger, startTime) {
+  try {
+    const { updateEvaluationTelemetryPhase9 } = require('../lib/system/telemetry.js');
+    const traceId = evalResults?.traceId || evalResults?.provenanceTrace?.traceId || evidenceLedger?.traceId;
+    if (!traceId) return;
+    if (!evalResults.evidenceLedger && evidenceLedger) evalResults.evidenceLedger = evidenceLedger;
+    updateEvaluationTelemetryPhase9(traceId, evalResults, Date.now() - startTime);
+  } catch {
+    // Non-blocking terminal telemetry update
+  }
+}
+
 async function _runLegacyEvaluationPipelineWithinTrace(options) {
   const startTime = Date.now();
   const evidenceLedger = _createOwnedEvaluationLedger(options);
@@ -571,6 +583,7 @@ async function _runLegacyEvaluationPipelineWithinTrace(options) {
     const lifecycleHealth = await lifecycleEngine.executePipelineDAG(dagContext, phaseHandlers, _createBoqQualificationReporter(lifecycleEngine));
     dagContext.evalResults.lifecycleEngine = lifecycleEngine;
     dagContext.evalResults.lifecycleHealth = lifecycleHealth;
+    await _syncPhase9Telemetry(dagContext.evalResults, evidenceLedger, startTime);
     return dagContext.evalResults;
   } catch (error) {
     _handlePipelineFailure(error, evidenceLedger, options);
@@ -601,15 +614,17 @@ function runEvaluationPipelineWithinTrace(options) {
   _resolvePipelineEffectivePolicy(options);
   return terminalOwner.selectPipeline(
     () => _runLegacyEvaluationPipelineWithinTrace(options),
-    () => {
+    async () => {
       const startTime = Date.now();
-      return terminalOwner.executeOwnedPipeline({
+      const result = await terminalOwner.executeOwnedPipeline({
         options,
         createLedger: () => _createOwnedEvaluationLedger(options),
         createEngine: () => new LifecycleEngine('canonical_boq_eval'),
         createContext: ledger => _createOwnedDagContext(options, ledger, startTime),
         createHandlers: ledger => _createOwnedPhaseHandlers(options, ledger, startTime)
       });
+      await _syncPhase9Telemetry(result, result?.evidenceLedger, startTime);
+      return result;
     });
 }
 

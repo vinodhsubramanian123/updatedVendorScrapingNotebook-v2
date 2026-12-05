@@ -152,3 +152,21 @@ test('reasoning_post_analyzer: non-destructive invariant preserves raw input ite
   assert.deepEqual(originalItems, itemsCopy, 'Input items must never be mutated');
   assert.deepEqual(responseData.items, itemsCopy, 'Response items must remain unmodified');
 });
+
+test('reasoning_post_analyzer: handles missingDependencies with reasoning (null sku) and unresolved catalog platform cleanly', () => {
+  const responseData = {
+    status: 'ACTION_REQUIRED',
+    catalogSearch: { filters: { unresolvedProducts: ['DL999 Gen12'] }, results: [] },
+    missingDependencies: [{ key: 'FC_32GB_TRANSCEIVER', sku: null, reasoning: '32Gb optical transceiver missing' }]
+  };
+  const analysis = performReasoningPostAnalysis({
+    queryText: 'List GPUs for DL999 Gen12 sorted by price',
+    context: { chassisName: 'DL380_Gen12', persistLedger: false },
+    classification: { intent: 'CATALOG_INTELLIGENCE', confidence: 0.95, rationale: 'Catalog query' },
+    responseData,
+    traceId: 'TRC-TEST-UNRESOLVED-CTX',
+    executionTimeMs: 12
+  });
+  assert.equal(analysis.contextClassification.platform, 'UNRESOLVED_PLATFORM');
+  assert.notEqual(analysis.learningHook?.hookStatus, 'HOOK_ERROR');
+});

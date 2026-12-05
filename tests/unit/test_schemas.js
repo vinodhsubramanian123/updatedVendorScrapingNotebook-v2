@@ -92,7 +92,12 @@ const sampleEval = {
 };
 const parsedEval = safeParseEvalResult(sampleEval);
 assert.strictEqual(parsedEval.success, true, `Evaluation result validation failed: ${JSON.stringify(parsedEval.errors)}`);
-console.log('✅ [3/5] BOQEvaluationResultSchema validates multi-tier matrix structure with default fallbacks.');
+assert.strictEqual(parsedEval.data.aspectMath, undefined, 'Omitted aspectMath must NOT be fabricated as default PASS');
+const modernEval = safeParseEvalResult({ status: 'ACTION_REQUIRED', aspectChecks: [{ id: 1, status: 'FAIL' }] });
+assert.strictEqual(modernEval.success, true);
+assert.strictEqual(modernEval.data.aspectMath, undefined);
+assert.strictEqual(modernEval.data.confidenceScore, undefined);
+console.log('✅ [3/5] BOQEvaluationResultSchema validates multi-tier matrix without fabricating PASS defaults.');
 
 // Test 4: Knowledge Delta Validation
 const sampleDelta = {

@@ -74,7 +74,7 @@ function validateNetworkingRules(ctx) {
       requirementTag: res32.requirementTag || 'REQUIREMENT_TRANSCEIVER_32GB',
       description: res32.description || '32Gb Short Wave SFP+ Transceiver Enablement Requirement',
       price: res32.hasPrice ? res32.price : null,
-      quantity: Math.max(0, network.fcHbaPortCount32Gb - network.transceiverCount32Gb), reasoning: reason
+      quantity: Math.max(0, network.fcHbaPortCount32Gb - network.transceiverCount32Gb), reason, reasoning: reason
     });
   }
   if (network.isMissing64GbTransceivers) {
@@ -86,7 +86,7 @@ function validateNetworkingRules(ctx) {
       requirementTag: res64.requirementTag || 'REQUIREMENT_TRANSCEIVER_64GB',
       description: res64.description || '64Gb Short Wave SFP56 Transceiver Enablement Requirement',
       price: res64.hasPrice ? res64.price : null,
-      quantity: Math.max(0, network.fcHbaPortCount64Gb - network.transceiverCount64Gb), reasoning: reason
+      quantity: Math.max(0, network.fcHbaPortCount64Gb - network.transceiverCount64Gb), reason, reasoning: reason
     });
   }
   if (network.isMissingOpticalPatchCables) {
