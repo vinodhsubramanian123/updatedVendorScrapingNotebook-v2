@@ -11,7 +11,7 @@
 - **Symmetric Channel Rule**: 8 memory channels per CPU socket; recommended population is 8 or 16 DIMMs per socket (1DPC / 2DPC).
 
 ### Aspect 3: Storage & Tri-Mode Interconnect Math
-- **Box 1/2 Cable Rule**: $\text{Tri-Mode Controller} + \text{Front Drive Box 1/2} \implies \text{Dedicated Cable Kit mandatory}$ (`P76453-B21`).
+- **UMB Storage Cable Rule**: $\text{Tri-Mode Controller} + \text{8SFF/2SFF Front Drive Cage} \implies \text{Dedicated UMB PCIe Cable Kit mandatory}$ (`P76453-B21` 1:1 x1 or `P76456-B21` 2-to-4 Y-cable).
 - **Smart Storage Battery Rule**: Storage controller write-cache requires Smart Battery (`P01366-B21`).
 
 ### Aspect 4: PCIe Slot Capacity & Riser Math

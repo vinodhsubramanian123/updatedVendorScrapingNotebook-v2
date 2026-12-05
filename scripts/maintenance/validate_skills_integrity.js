@@ -165,6 +165,19 @@ function checkSkus(body, knownSkus, issues) {
   }
 }
 
+function checkGenerationSkuDrift(body, issues) {
+  const lines = stripCodeAndComments(body).split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (/\bP48818-B21\b/.test(line) && /\bfor Gen12\b/i.test(line) && !/\bGen11\b/i.test(line)) {
+      issues.push(`line ${i + 1}: P48818-B21 is a Gen11 heatsink, not Gen12 (use P74792-B21)`);
+    }
+    if (/\bP76453-B21\b/.test(line) && /\brisers?\b/i.test(line) && !/\bstorage|umb|cable kit\b/i.test(line)) {
+      issues.push(`line ${i + 1}: P76453-B21 is an 8SFF/2SFF UMB storage cable kit, not a riser kit`);
+    }
+  }
+}
+
 function checkEncoding(content, issues) {
   if (/\uFFFD/.test(content) || /[\u00C2\u00C3\u00E2][\u0080-\u00BF\u201A-\u203A]/.test(content)) {
     issues.push('mojibake / replacement characters present');
@@ -220,9 +233,20 @@ function validateSkill(dirName, ctx) {
   if (!THIRD_PARTY.has(dirName)) {
     checkInvariants(body, ctx.invariants, issues);
     checkSkus(body, ctx.skus, issues);
+    checkGenerationSkuDrift(body, issues);
     checkNpmScripts(body, ctx.npmScripts, issues);
     checkCodePathRefs(body, issues);
     checkBanned(body, warnings);
+  }
+  const refDir = path.join(SKILLS_DIR, dirName, 'references');
+  if (!THIRD_PARTY.has(dirName) && fs.existsSync(refDir)) {
+    for (const refName of fs.readdirSync(refDir).filter(f => /\.md$/i.test(f))) {
+      const refBody = readSafe(path.join(refDir, refName));
+      checkEncoding(refBody, issues);
+      checkInvariants(refBody, ctx.invariants, issues);
+      checkSkus(refBody, ctx.skus, issues);
+      checkGenerationSkuDrift(refBody, issues);
+    }
   }
   return { dirName, issues, warnings };
 }

@@ -114,7 +114,7 @@ When migrating customer infrastructure from DL380 Gen11 to DL380 Gen12:
 | **2nd CPU Heatsink** | `P48818-B21` | `P74792-B21` | Gen-specific heatsink mounting (`INV-61`) |
 | **High-Perf Fan Kit**| `P48820-B21` | `P48820-B21` | Cross-generation fan form-factor |
 | **Tri-Mode Controller**| `MR416i-p Gen11` (`P47777-B21`) | `MR416i-p Gen11` (`P47777-B21`) | PCIe Gen4 x16 controller |
-| **Controller Cable** | `P56073-B21` / `P56074-B21` | `P76453-B21` / `P48832-B21` | Gen12 backplane cabling revision |
+| **Controller Cable** | `P48918-B21` / `P48832-B21` | `P76453-B21` / `P76456-B21` | Gen12 UMB x1 (`P76453-B21`) vs. 2-to-4 Y-cable (`P76456-B21`); Gen11 riser cables are `P56073-B21`/`P56074-B21` |
 | **Memory DIMMs** | DDR5-4800 / DDR5-5600 | DDR5-5600 / DDR5-6400 | Gen12 supports higher transfer MT/s |
 | **Power Supplies** | 800W / 1600W Flex Slot | 1000W / 1800W / 2200W Titanium | Higher TDP headroom for 350W CPUs |
 

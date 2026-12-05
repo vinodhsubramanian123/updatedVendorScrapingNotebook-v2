@@ -88,7 +88,7 @@ While the React Dashboard provides an exceptional visual interface for reviewing
      - Closest possible build to customer request with minimum changes needed to achieve 100% buildability.
      - **Parallel Sub-Paths (Rank 1A, 1B, 1C)**: When multiple valid buildable topologies solve a requirement (e.g. Path 1A: SAS Expander vs Path 1B: Dedicated 2nd Controller), they form parallel sub-paths within Rank 1. Rank 1A is the minimal disruption/lowest CapEx path.
      - **Rank 1L / Rank 1M (Least-Delta Functional Alternative — Cascade Pruned, `INV-74`)**:
-       - When a troublesome SKU causes massive cascading additions (e.g. 8-port controller with 16 drives requiring SAS expander, cables, and fans), the Least-Delta Combinator (`least_delta_combinator.js`) substitutes a direct functional alternative (e.g. 16-port Tri-Mode controller `P55415-B21`) and prunes the entire cascading dependency tree, delivering 100% buildability with the fewest net mutations.
+       - When a troublesome SKU causes massive cascading additions (e.g. 8-port controller with 16 drives requiring SAS expander, cables, and fans), the Least-Delta Combinator (`least_delta_combinator.js`) substitutes a direct functional alternative (e.g. 16-port Tri-Mode controller `P47777-B21`) and prunes the entire cascading dependency tree, delivering 100% buildability with the fewest net mutations.
      - **The Zero-Rank Invariant**: An unbuildable configuration receives ZERO rank and is discarded. Only 100% certified buildable configurations enter the matrix.
      - Never cuts down customer requirements unless physically impossible, and never bundles unsolicited software or startup services (`INV-32`).
      - **Lifecycle Status Checks & Obsolescence Risk Reasoning**:
@@ -260,7 +260,7 @@ graph TD
 - **Module**: [`scripts/lib/conflict/conflict_graph.js`](../../../../scripts/lib/conflict/conflict_graph.js) & [`scripts/lib/catalog/catalog_rules.js`](../../../../scripts/lib/catalog/catalog_rules.js)
 - **Functions**: `validateConflictGraph()`, `loadLearnedKnowledgeDeltas()`, `extractWorkloadDna()`, `synthesize5TierRankedSolutions()`, `analyzeCascadingImpact()`, `introspectSku()`
 - **Tender Base SKU Quantity Accumulation (`INV-60`)**: In `conflict_graph.js`, duplicate base hardware entries accumulate quantities (`fullBomMap.get(sku).quantity += qty`) rather than overwriting, preserving total tender hardware counts.
-- **Dynamic Generation-Aware Mandatory SKUs & SSOT (`INV-61`)**: `catalog_rules.js` serves as the Single Source of Truth (`DEFAULT_MANDATORY_SKUS`). Resolves heatsinks and riser cable kits dynamically by generation (`P48818-B21` / `P76453-B21` for Gen12; `P74792-B21` / `P56073-B21` / `P56074-B21` for Gen11) without hardcoded cross-generation pollution.
+- **Dynamic Generation-Aware Mandatory SKUs & SSOT (`INV-61`)**: `catalog_rules.js` serves as the Single Source of Truth (`DEFAULT_MANDATORY_SKUS`). Resolves heatsinks and riser cable kits dynamically by generation (`P74792-B21` / `P76471-B21` for Gen12; `P48818-B21` / `P56073-B21` / `P56074-B21` for Gen11) without hardcoded cross-generation pollution; `P76453-B21` is the Gen12 8SFF/2SFF UMB PCIe storage controller cable kit.
 - **Dynamic SKU Capability Introspection**: Introspects component capabilities across cores, GHz, TDP wattage, storage controller cache sizes, power supply capacity, and networking throughput directly from catalog descriptions without hardcoded strings.
 - **4-Degree Cascading Ripple Analysis (`analyzeCascadingImpact`)**:
   - *Degree 1 (Immediate Companions)*: Auto-detects required controller cables (`P48832-B21`), flash-backed write cache batteries (`P01366-B21`), and heatsinks when swapping controllers or CPUs.
@@ -371,7 +371,7 @@ node scripts/evaluators/eval_multi_boq.js /path/to/tender_rfq.xlsx
 node scripts/lib/boq/generate_boq_xlsx.js eval_output.json --partner-portal
 
 # Simulate partner portal rejection and log KnowledgeDelta
-npm run eval:boq tests/fixtures/test_boq_dl380_gen12.csv --simulate-portal-error "ERR_STORAGE_CABLE: Controller MR416i-p requires Cable Kit P76453-B21"
+npm run eval:boq tests/fixtures/test_boq_dl380_gen12.csv --simulate-portal-error "ERR_STORAGE_CABLE: Controller MR416i-p requires Storage UMB PCIe Cable Kit P76453-B21"
 ```
 
 ---
