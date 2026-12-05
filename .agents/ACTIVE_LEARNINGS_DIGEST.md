@@ -7,10 +7,7 @@
 - **Promotion Rule**: Only items with `>= 3` independent authoritative observations (`INV-225`) or verified portal/human receipts promote into `Catalog_Rules.json` and `master_knowledge_registry.json`, gated by `validate_skills_integrity.js` and `evaluate_solution_intelligence_quality.js`.
 
 ## Reflection Queue Status
-- **Pending Proposals**: 1 (0 ready for promotion)
-- **Pending Observability / Telemetry Gaps**: 1
+- **Pending Proposals**: 0 (0 ready for promotion)
+- **Pending Observability / Telemetry Gaps**: 0
 - **Promoted Instructions / Rules**: 0
-- **Last Updated**: 2026-12-04T14:31:08.464Z
-
-## Pending Reflection Proposals (Top 10)
-- `LEARN-D2E0645645` [DL380_Gen12] (1 obs): Continuous learning hook errored during post-analysis: Missing dependency has no reason or SKU
+- **Last Updated**: 2026-12-05T06:34:11.308Z
