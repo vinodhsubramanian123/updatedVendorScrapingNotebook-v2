@@ -78,7 +78,7 @@ function _resolveStorageAspectStatus(isServer, hasBaseChassis, storage, _storage
   if (isServer && hasBaseChassis && storage.driveCount === 0 && !storage.hasNoDriveKit) return 'FAIL';
   if (!isServer) return storage.hasIncompatibleYCable ? 'FAIL' : 'PASS';
   if (!_storagePresent) return 'UNKNOWN';
-  if (storage.hasIncompatibleYCable || storage.needsBackplaneSignalCable || (storage.hasStackingOrBackplaneKit && storage.needsCapacitorCable) || (storage.driveCount === 0 && !storage.hasNoDriveKit) || (storage.hasStorageController && !storage.hasSmartBattery)) return 'FAIL';
+  if (storage.hasIncompatibleYCable || storage.needsBackplaneSignalCable || (storage.hasStackingOrBackplaneKit && storage.needsCapacitorCable) || (storage.driveCount === 0 && !storage.hasNoDriveKit) || storage.needsSmartStorageBattery) return 'FAIL';
   return 'PASS';
 }
 
@@ -100,7 +100,7 @@ function _resolveStorageAspectDetail(isServer, hasBaseChassis, storage, hasDrive
   }
   if (!_storagePresent) return 'INV-105: Storage subsystem data absent — cannot evaluate controller/drive configuration.';
   if (blocking) return blocking;
-  if (storage.hasStorageController && !storage.hasSmartBattery) return 'Storage Math Failed: Storage controller requires Smart Storage Battery / Capacitor Kit.';
+  if (storage.needsSmartStorageBattery) return 'Storage Math Failed: Cached storage controller or sideband enablement cable requires a Smart Storage Battery / Capacitor Kit.';
   return `Verified ${storage.driveCount} drives (${storage.driveCount / serverCount}/node) and controller configuration.`;
 }
 

@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/COMPOSITE/Synergy/General/Synergy_12000_Frame`
 
-**Sync Timestamp**: 2026-12-04T07:29:19.237Z
+**Sync Timestamp**: 2026-12-07T07:39:58.479Z
 
 **Total Verified SKUs**: `320` (`256` Hardware + `64` Services)
 

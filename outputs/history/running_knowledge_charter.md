@@ -2,7 +2,7 @@
 
 **Document Classification:** Canonical Ground-Truth Architecture & Validation Charter<br>
 **Maintained By:** HPE ProLiant AI Studio Autonomous Knowledge Engine (Antigravity AI)<br>
-**Last Synchronized:** 2026-12-04T07:45:30.058Z<br>
+**Last Synchronized:** 2026-12-07T07:28:28.327Z<br>
 **Total Deduplicated Learned Rules:** 209<br>
 **Universal Invariant Compliance:** INV-1 through INV-38 Certified<br>
 **Google Drive Destination:** `shared_folder_id: 1YR0lBh-gg00amKHRxuOqp5Aea3iL5O7-`
@@ -218,7 +218,7 @@ Total verified rules indexed in this build: **209**.
 | 📦 CHASSIS | `DL380_Gen11` | `MANAGEMENT_UTILITY_COMPATIBILITY` | `P58335-B21` | `P58335-B21` | When ordering MegaRAID controller P58335-B21, MegaRAID Tools cannot be used to configure legacy SmartRAID arrays. | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `PHYSICAL_ATTACH_REQUIREMENT` | `P48832-B21` | `P48814-B21` | If P48832-B21 (Tri-Mode Splitter Cable) is selected, P48814-B21 (8SFF U.3 Premium Cage) is mandatory. | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `PHYSICAL_POWER_ENABLEMENT` | `P02377-B21` | `P48918-B21` | If P02377-B21 / P01366-B21 (Capacitor/Battery) is selected, P48918-B21 (Storage Controller Enablement Cable Kit) is mand | 1x |
-| 📦 CHASSIS | `DL380_Gen11` | `MUTUAL_EXCLUSIVITY` | `P51911-B21` | `P48830-B21` | P51911-B21 and P48830-B21 cannot be selected together. Retain P48830-B21. | 1x |
+| 📦 CHASSIS | `DL380_Gen11` | `MUTUAL_EXCLUSION` | `P51911-B21` | `—` | HPE CLIC Rule 81355854: P51911-B21 (CPU1 to OCP2 x8) and P48830-B21 (CPU2 to OCP2 x8) are mutually exclusive and cannot  | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `RISER_SLOT_ENABLEMENT` | `P48803-B21` | `P56073-B21` | When 5+ PCIe cards are installed, P56073-B21 Primary Cable Kit is mandatory for Primary Riser Slot 1. | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `REGULATORY_ENABLEMENT` | `P38997-B21` | `P35876-B21` | When ordering Platinum PSUs (P38997-B21) on high-draw dual-socket configurations, P35876-B21 (CE Mark Removal Kit) is re | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `DEPENDENCY_CHAIN` | `P02377-B21` | `P48918-B21` | P02377-B21` or `P01366-B21` **mandates the inclusion of `P48918-B21 | 1x |
@@ -228,6 +228,7 @@ Total verified rules indexed in this build: **209**.
 | 📦 CHASSIS | `DL380_Gen11` | `WORKFLOW_NLM_SYNC_RESILIENCE_ADVISORY` | `undefined` | `—` | Idempotent NotebookLM read RPCs (source list, source content, canary notebook query) MUST fail over from CDP to httpx vi | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `WORKFLOW_CAPTURE_RECEIPT_ADVISORY` | `undefined` | `—` | Local catalog rebuild scripts (build_catalog.js, generate_xlsx.js) MUST invoke reconcileRebuiltCaptureReceipt() to refre | 1x |
 | 📦 CHASSIS | `DL380_Gen11` | `WORKFLOW_QUARANTINE_GOVERNANCE_ADVISORY` | `undefined` | `—` | Quarantined knowledge deltas MUST pass _checkSemanticExtractionIntegrity() (rejecting inverted discontinued-SKU dependen | 1x |
+| 📦 CHASSIS | `DL380_Gen11` | `SKU_SUBSTITUTION` | `P65007-B21` | `P50227-B21` | HPE CLIC Error Rule 91001705 (UCID 5158913418-01, Production KB 2.0.0 8716): HPE actively steers 1.6TB NVMe Mainstream M | 1x |
 | 📦 CHASSIS | `DL385_Gen11` | `MANDATORY_SOFTWARE_ATTACH` | `P53921-B21` | `R7A11AAE` | All compatible NPI CTO base models for Gen11 DL and ML platforms (such as DL385 Gen11 P53921-B21) strictly mandate at le | 1x |
 | 📦 CHASSIS | `DL385_Gen11` | `THERMAL_COOLING_PACKAGING_RULE` | `P58464-B21` | `P58465-B21` | On AMD DL3X5 Gen11 platforms, Standard Fan Kit (P58464-B21, $157) is ordered as individual fan modules (4 for 1P = $628, | 1x |
 | 📦 CHASSIS | `DL385_Gen11` | `MANDATORY_THERMAL_AIR_BAFFLE` | `P53921-B21` | `P57886-B21` | P57886-B21 (HPE ProLiant DL385 Gen11 2U Standard/Performance FIO Air Baffle Kit, $41.00 USD, Qty 1) is physically and lo | 1x |
@@ -272,7 +273,6 @@ Total verified rules indexed in this build: **209**.
 | 📦 CHASSIS | `DL380_Gen12` | `undefined` | `P74573-B21` | `P74792-B21` | Intel Xeon 6730P 250W CPU requires HPE ProLiant Compute DL380 Gen12 Performance Heat Sink Kit (P74792-B21) due to exceed | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `undefined` | `P74573-B21` | `P48820-B21` | Intel Xeon 6730P 250W CPU requires HPE ProLiant High Performance Fan Kit (P48820-B21) because it exceeds the 240W system | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `OPTION_TYPE_SUBSTITUTION` | `P69728-B21` | `P69728-F21` | / **`P69728-B21`** / HPE 64GB (1x64GB) Dual Rank x4 DDR5-6400 Smart Memory Kit / Memory / RDIMM (BTO) / **❌ BLOCKED in C | 1x |
-| 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P75740-B21` | `873763-B21` | / **`P75740-B21`** / HPE DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit / Smart Chassis / Drive Cage / **✅ Valid Front  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P28586-B21` | `P75740-B21` | / **`P28586-B21`** / HPE 1.2TB SAS 12G 10K SFF BC 3yr Wty HDD / Storage / SFF SAS HDD / **✅ Valid SAS HDD** / 12G SAS 10 | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P47777-B21` | `P01366-B21` | / **`P47777-B21`** / HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Storage Controller / Storage Controller / Tri-Mode  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P76453-B21` | `P75740-B21` | 4.  **High-Speed Backplane Data Cable (`P76453-B21`):** Routing SAS/SATA/NVMe data lanes from Box 1 or Box 2 backplanes  | 1x |
@@ -284,7 +284,6 @@ Total verified rules indexed in this build: **209**.
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P74573-B21` | `P48820-B21` | • [DL380_Gen12 Catalog Rule] Category: Learned Feedback Rules > P74573-B21 / Constraint: learned (Intel Xeon 6730P 250W  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P74573-B21` | `P74792-B21` | • [DL380_Gen12 Catalog Rule] Category: Learned Feedback Rules > P74573-B21 / Constraint: learned (Intel Xeon 6730P 250W  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `undefined` | `P10180-B21` | `P51181-B21` | P10180-B21 is obsolete Gen11 SKU for DL380 Gen12; replaced by P51181-B21 with mandatory OCP rear cable kit P72203-B21. | 1x |
-| 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P76453-B21` | `P48918-B21` | 3.  **Storage Cable Integration:** The inclusion of `P76453-B21` is correct for routing PCIe lanes from SFF drive cages  | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `OPTION_TYPE_SUBSTITUTION` | `P81130-B21` | `P74787-B21` | When HPE ProLiant Compute DL380 Gen12 Cooling Upgrade Enablement Kit (P81130-B21) is selected, the only supported heatsi | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P81130-B21` | `P79555-B21` | HPE ProLiant Compute DL380 Gen12 Cooling Upgrade Enablement Kit (P81130-B21) supports processors up to 270W at 30C or up | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `DEPENDENCY_CHAIN` | `P10115-B21` | `P72203-B21` | Rear OCP Slot B on DL380 Gen12 NC chassis is unpowered and logically disconnected by default; configuring an OCP NIC req | 1x |
@@ -351,6 +350,7 @@ Total verified rules indexed in this build: **209**.
 | 📦 CHASSIS | `DL380_Gen12` | `SOFTWARE_BUNDLE_OPTIMIZATION_ADVISORY` | `E5Y36A` | `E5Y43A` | Live CLIC Rules 81322217/81212010: Replace E5Y36A + BD505A with E5Y43A to clear duplicate iLO Adv and AKA contract warni | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `SUPPLY_CONSTRAINT_ADVISORY` | `P69727-B21` | `—` | Live CLIC Rule 91001655: Standalone -B21 DDR5 memory (P43331-B21, P69727-B21, P69730-B21) is blocked in Ad-Hoc #1; stand | 1x |
 | 📦 CHASSIS | `DL380_Gen12` | `ARCHITECTURE_TOPOLOGY_DIAGNOSTIC` | `P75697-B21` | `—` | MR932i-p (P75697-B21) provides 4 x8 ports (32 lanes) on 1 Gen5 x16 slot (= 2x MR416i-p port ceiling, freeing 1 slot, no  | 1x |
+| 📦 CHASSIS | `DL380_Gen12` | `PERMANENT_PHYSICAL_DEPENDENCY` | `P75740-B21` | `P76453-B21` | CLIC Rule 81393806: DL380 Gen12 with 8SFF x1 Cage (P75740-B21) and MR216i-p (P47785-B21) requires 1x P76453-B21. | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `EXCLUSION_UNBUILDABLE` | `R3P67A` | `Q2E58AAE` | On HPE Synergy 12000 Frames (P51174-B21) populated solely with SY480 Gen12 compute nodes (P68217-B21), selecting Virtual | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `STANDALONE_ORDERING_TAXONOMY` | `R3P67A` | `R3P67AAE` | R3P67A is a Factory Integrated Option (FIO LTU) ending in 'A', which strictly requires sub-iteming under a factory CTO c | 1x |
 | 📦 CHASSIS | `SY480_Gen12` | `MULTI_ORDER_PARTITIONING_PATTERN` | `P51174-B21` | `Q2E58AAE` | When a multi-frame Synergy deployment (e.g. 2 frames, 24 nodes) is partitioned into separate commercial orders (Option B | 1x |

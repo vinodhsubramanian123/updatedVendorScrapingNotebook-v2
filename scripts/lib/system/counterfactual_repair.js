@@ -8,6 +8,7 @@ const {
   executeRepairSession,
   reconcileBlockers
 } = require('../conflict/repair_transactions.js');
+const { computeValidMemoryCountsForSockets } = require('../conflict/least_delta/memory_combinator_solver.js');
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0;
 
@@ -191,10 +192,14 @@ function memoryRepair(memory, scope, errors, proofs) {
     proofs.push(unresolved(type, 'CPU/channel counts and current DIMM population must be known.')); return;
   }
   const total = cpus * channels;
-  const delta = Math.max(total, Math.ceil(current / total) * total) - current;
+  const validCounts = computeValidMemoryCountsForSockets(cpus, channels);
+  const targetCount = memory.isSupportedPopulation === false
+    ? (validCounts.find(c => c > current) || Math.max(total, Math.ceil(current / total) * total))
+    : Math.max(total, Math.ceil(current / total) * total);
+  const delta = Math.max(1, targetCount - current);
   const sample = cleanBaseSKU(memory.memoryItems?.[0]?.sku);
   const candidates = scope.rows.filter(row => row.sku === sample);
-  proofs.push(proposal(type, `${current} DIMMs across ${total} channels; proposed increment ${delta}. Population rules and customer capacity limits require validation.`, candidates, delta, 'ADD', scope));
+  proofs.push(proposal(type, `${current} DIMMs across ${total} channels; proposed increment ${delta} (valid target ${targetCount}). Population rules and customer capacity limits require validation.`, candidates, delta, 'ADD', scope));
 }
 
 function otherRepairs(aspects, errors, proofs) {

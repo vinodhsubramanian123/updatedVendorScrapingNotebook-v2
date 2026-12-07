@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/ProLiant/Gen12/DL580_Gen12`
 
-**Sync Timestamp**: 2026-12-04T07:28:43.105Z
+**Sync Timestamp**: 2026-12-07T07:39:42.291Z
 
 **Total Verified SKUs**: `999` (`594` Hardware + `405` Services)
 

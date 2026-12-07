@@ -43,9 +43,9 @@ HALT-CLIC3: If CLIC response contains unbuildable errors:
 ## 2. Validation Procedure & Receipt Binding (`INV-201`)
 
 1. **Platform Scoping**: Verify vendor, domain, family, generation, and exact base CTO chassis (`INV-25`). Generic DL380 Gen12 must not default to OEM models.
-2. **Manifest Loading**: Apply the exact candidate SKU/quantity manifest, environmental state, and support requirements. Compare portal readback directly against the candidate manifest.
+2. **Manifest Loading**: Apply the exact candidate SKU/quantity manifest, environmental state, and support requirements. After each import and merge, compare the native BOM readback against the candidate by exact SKU, owning configuration, and extended quantity. Verify auto-generated FIO companions without adding their quantities twice. Resolve placement changes even when grand totals agree. [OCA import and readback procedure](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md#oca-import-and-readback)
 3. **Support Isolation**: Select product-qualified support at the owning component with apply-to-all controls OFF. The 3-year Tech Care Basic default applies only when support was unspecified.
-4. **Error Remediation**: Resolve build-breaking errors. Preserve divergent vendor remedies (e.g., expander vs. second controller) as separate candidate manifests.
+4. **Error Remediation**: Resolve build-breaking errors. Trace dependencies back to the selected trigger before adding parts. On DL380 Gen12 cacheless MR216i-p, check the sideband cable and battery chain while preserving the required signal cable. Preserve divergent vendor remedies (e.g., expander vs. second controller) as separate candidate manifests. [DL380 Gen12 case evidence](../../FORENSIC_LEARNINGS.md#22-dl380-gen12-cacheless-storage-and-oca-import-readback-2026-12-07)
 5. **Receipt Persistence (Gate B19)**:
    - Save complete BOM and configuration advice with timestamps and SHA-256 source hashes under `outputs/{Family}/{Gen}/{Model}/evidence/`.
    - `portal_receipt.js:receiptMatches(receipt, items)` requires a complete BOM, reconciled prices, owner consistency, overall OK status, zero unbuildables, capture within 15 minutes, and age $\le 24$ hours.

@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/Cray/General/GX5000_General_RACK`
 
-**Sync Timestamp**: 2026-12-04T07:27:15.303Z
+**Sync Timestamp**: 2026-12-07T07:38:48.876Z
 
 **Total Verified SKUs**: `2` (`2` Hardware + `0` Services)
 

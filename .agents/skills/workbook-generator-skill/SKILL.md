@@ -5,7 +5,8 @@ description: >-
   quote reconciliation, or Partner Portal / CLIC upload. Produces standardized 7-column vendor portal
   sheets with cluster subtotals and 2-line gaps, as well as multi-sheet executive evaluation reports
   with cell formatting and formula totals. **DO call for**: producing the analytical workbook or the
-  7-column Partner Portal upload sheet from an evaluated result. **DO NOT call for**: evaluating the
+  7-column Partner Portal upload sheet from an evaluated result, or formatting a customer LOM
+  as the four-column VendorSolution comparison input. **DO NOT call for**: evaluating the
   configuration (boq-eval-skill).
 ---
 
@@ -14,6 +15,28 @@ description: >-
 Read [Normative Language Standard](../../rules/normative_language.md). Enforces OCA export modifier and tracking row deduplication (`INV-209`).
 
 **Purpose**: Once a server configuration or tender is evaluated, the presales team requires physical spreadsheet deliverables: (1) an exportable **Partner Portal / CLIC Upload Workbook** that can be directly imported into HPE OCA / CLIC with zero syntax errors, and (2) a **Professional Executive Evaluation Workbook** with visual styling, currency formatting, aspect math audits, and RAG citations. This skill encapsulates all Excel generation logic using pure in-memory JavaScript (`xlsx-js-style`), guaranteeing 100% cross-platform compatibility without external binary dependencies (`INV-16`, `INV-32`, `INV-37`).
+
+---
+
+## VendorSolution comparison input
+
+Use this entry point when asked to prepare a customer LOM for BOQ-to-BOM comparison in VendorSolution. It runs before reconciliation, directly on the customer workbook. The result is a single-sheet XLSX with `Qty`, `Part Number`, `Description`, and `Set` in A1:D1. Preserve item order, duplicate part lines, description text and configuration breaks. Keep the original workbook as the requirements baseline.
+
+For the OCA Configuration **Import BOM** dialog, use the [four-column OCA upload layout](#4-standardized-4-column-multi-frame-hpe-oca-bom-upload-schema). Start at A1 and write a dense row for every part with numeric, extended `Qty` and a populated `Config Name`. An `ExcelCell.getCellType()` null warning warrants checking for cover rows, merged cells, blank separators, and repeated table headers in the submitted file.
+
+Run [the converter](../../../scripts/lib/boq/prepare_comparison_boq.mjs) from the repository root. It uses the repo's XLSX reader and the bundled Artifact Tool for export. Set `BOQ_ARTIFACT_NODE_MODULES` to the **Node.js packages** path returned by `load_workspace_dependencies`, and use the bundled Node executable.
+
+```powershell
+& $bundledNode scripts/lib/boq/prepare_comparison_boq.mjs 'customer.xlsx' 'onyx_customer.xlsx'
+```
+
+- Keep `Qty` per set. Apply a source `Set` merge only inside its span. A leading unmerged `Set` in a labelled configuration applies up to the next blank separator, repeated header or configuration label. Preserve explicit row values and default to `Set = 1` wherever no value applies.
+- Write one vertically merged `Set` cell for each multi-line configuration with a uniform multiplier. Write one cell for a single-line configuration. When a configuration contains row-level overrides, show each line's applicable `Set` so the comparison retains every quantity.
+- In a LOM with named configuration banners, preserve the name above its part lines and start the shared `Set` merge at the banner. Use a trailing item/description/quantity summary to cross-check the detail configurations. Only detail rows with part numbers enter the comparison.
+- Pass `--quantity-basis total` when source quantities are already extended. The converter divides each source quantity by its applicable `Set` and requires an exact whole-number result.
+- Use `--sheet <name>` for a workbook with multiple tabs. Verify the reported line count and spot-check `Qty × Set` for the chassis and a high-quantity component. The converter reopens the exported XLSX and checks all four columns and configuration merges before publishing it.
+- Use the source part-number field for comparison. VendorSolution can interpret a raw `Item #` sequence as the part identifier.
+- **HALT-WBG3** applies to incomplete part lines, unsupported columns or invalid quantities and sets. Resolve the cited row or quantity basis before converting. A separate quote and reconciliation are required for comparison results.
 
 ---
 
@@ -100,6 +123,7 @@ Generated automatically on every evaluation for direct executive review and Part
 ### 4. Standardized 4-Column Multi-Frame HPE OCA BOM Upload Schema
 Required when importing multi-frame composite configurations (such as HPE Synergy 12000 solutions) directly into HPE OCA without collapsing frames or scattering loose connectivity across spurious Ad-Hoc buckets:
 - **Columns (starting at `A1`, zero trailing blank rows)**: `['Product #', 'Product Description', 'Qty', 'Config Name']` with numeric `Qty` cells (`t: 'n'`) and exact HPE whitespace-padded modifier strings preserved (`0D1`, `B19`, `HU4B2A3     TE1`).
+- For an explicit C2B import rejection, create the affected configuration natively or import sizer JSON. Use a separate UCID for independently uploadable configurations if a merged upload fails, and verify the final merged BOM by owner. On the tested DL380 Gen12 cacheless configuration, uploading base lines for the tertiary riser and backplane signal cable was sufficient for OCA to generate their `0D1` companions. Verify the final readback before relying on automatic companions for other options. [OCA import and readback procedure](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md#oca-import-and-readback)
 - **Sequential `Config Name` Numbering**: Name frame and module containers strictly sequentially (`Synergy 12000 Frame #1..#N`, `4-port Frame Link Module #1..#N`, `Synergy 480 Gen12 #1..#N`, `50Gb Interconnect #1..#N`, `100Gb Virtual #1..#N`, `32Gb/20 4SFP+ FC #1..#N`). Never duplicate `#1` across role names (`Master 1 #1` / `Master 2 #1`) or skip indices (`#1/#3/#5`). Multi-frame Master1, Master2, and Satellite frame FIO role lines belong inside the sequential frame containers.
 - **Mandatory Parent-Child Integer Divisibility (`validateOcaContainerDivisibility()`)**: Every non-AdHoc CTO `Config Name` compiles as one template multiplied by `parentQty`. Every non-service child row MUST satisfy `childQty % parentQty === 0` (for example, `1× 453154-B21` under `2× 876852-B21` FLM = `0.5`/unit triggers OCA ejection into extra Ad-Hoc containers, whereas `2/2 = 1.0` stays inside the FLM). Consolidate indivisible sub-items under one container or place them directly in **`Ad-Hoc #1`** without `0D1`.
 - **Segregated Connectivity & Services Layout**:

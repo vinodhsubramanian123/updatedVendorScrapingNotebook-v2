@@ -6,6 +6,28 @@ const { evalStorageTriMode } = require('../../scripts/lib/aspects/storage_tri_mo
 const { evalPcieRiserSlots } = require('../../scripts/lib/aspects/pcie_riser.js');
 const { evalPowerEnvironment } = require('../../scripts/lib/aspects/power_environment.js');
 const { evalComputeThermal } = require('../../scripts/lib/aspects/compute_thermal.js');
+const { evaluatePhysicalMath } = require('../../scripts/lib/boq/boq_evaluator.js');
+
+it('DL380 Gen12 storage summary follows the cached-controller or sideband battery requirement', () => {
+  const base = [
+    ['P73282-B21', 'HPE ProLiant Compute DL380 Gen12 SFF NC Configure-to-Order Server'],
+    ['P75740-B21', 'HPE ProLiant Compute DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit'],
+    ['P76453-B21', 'HPE ProLiant Compute DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit'],
+    ['P40430-B21', 'HPE 300GB SAS 12G Mission Critical 10K SFF BC 3-year Warranty Multi Vendor HDD']
+  ];
+  const cacheless = ['P47785-B21', 'HPE MR216i-p Gen11 x16 Lanes without Cache PCI SPDM Plug-in Storage Controller'];
+  const cached = ['P47777-B21', 'HPE MR416i-p Gen11 SPDM Storage Cntlr'];
+  const sideband = ['P48918-B21', 'HPE ProLiant DL360 Gen11 Storage Controller Enablement Cable Kit'];
+  for (const [parts, expected] of [[[cacheless], 'PASS'], [[cacheless, sideband], 'FAIL'], [[cached], 'FAIL']]) {
+    const items = [...base, ...parts].map(([sku, description]) => ({ sku, description, quantity: 1 }));
+    const result = evaluatePhysicalMath(items, null, 'outputs/ProLiant/Gen12/DL380_Gen12', {
+      deferRag: true, offline: true, skipGraphValidation: true
+    });
+    const storage = result.aspectChecks.find(aspect => aspect.id === 3);
+    assert.strictEqual(storage.status, expected, storage.detail);
+    assert.strictEqual(/requires a Smart Storage Battery/.test(storage.detail), expected === 'FAIL');
+  }
+});
 
 describe('Cross-Product Composable & Storage Cluster Validation Matrix', () => {
 

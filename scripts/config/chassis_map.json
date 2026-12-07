@@ -1650,8 +1650,8 @@
         "name": "HPE CE Mark Removal FIO Enablement Kit"
       },
       "bootDeviceEnablement": {
-        "sku": "P54442-B21",
-        "name": "HPE ProLiant DL380 Gen11 NS204i-u Boot Device Enablement Kit"
+        "sku": "P52152-B21",
+        "name": "HPE ProLiant DL380 Gen11 NS204i-u Internal Cable Kit"
       },
       "sasExpander": {
         "sku": "P48835-B21",
@@ -1728,8 +1728,8 @@
         "name": "HPE CE Mark Removal FIO Enablement Kit"
       },
       "bootDeviceEnablement": {
-        "sku": "P54442-B21",
-        "name": "HPE ProLiant DL380 Gen11 NS204i-u Boot Device Enablement Kit"
+        "sku": "P52152-B21",
+        "name": "HPE ProLiant DL380 Gen11 NS204i-u Internal Cable Kit"
       },
       "sasExpander": {
         "sku": "P48835-B21",
@@ -1800,8 +1800,8 @@
         "name": "HPE ProLiant DL380 Gen12 Controller Cable Kit"
       },
       "triModeSplitterCable": {
-        "sku": "P76453-B21",
-        "name": "HPE ProLiant DL380 Gen12 UMB PCIe Box 1/2 Cable Kit"
+        "sku": "P48832-B21",
+        "name": "HPE ProLiant Tri-Mode Splitter Cable Kit"
       },
       "triModeBox12Cable": {
         "sku": "P76453-B21",

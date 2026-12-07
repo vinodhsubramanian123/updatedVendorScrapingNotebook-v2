@@ -45,36 +45,40 @@ function findValidSkuInText(text) {
   return null;
 }
 
-function _updateHeaderColumnIndex(c, cIdx, headerMap, state) {
-  if (c.includes('desc') && !c.includes('remark') && !c.includes('rationale')) headerMap.desc = cIdx;
-
+function _updateQtyHeaderColumn(c, cIdx, headerMap, state) {
   const isExactQty = c === 'qty' || c === 'quantity' || c === 'count' || c === 'units';
   const isPrefixQty = c.startsWith('rfp qty') || c.startsWith('customer qty') || c.startsWith('order qty') || c.endsWith('qty');
   const isGeneralQty = c.includes('qty') && !c.includes('split') && !c.includes('sku &') && !c.includes('diff');
+  if (isExactQty && state.qtyConfidence < 3) { headerMap.qty = cIdx; state.qtyConfidence = 3; return; }
+  if (isPrefixQty && state.qtyConfidence < 2) { headerMap.qty = cIdx; state.qtyConfidence = 2; return; }
+  if (isGeneralQty && state.qtyConfidence < 1) { headerMap.qty = cIdx; state.qtyConfidence = 1; }
+}
 
-  if (isExactQty && state.qtyConfidence < 3) {
-    headerMap.qty = cIdx;
-    state.qtyConfidence = 3;
-  } else if (isPrefixQty && state.qtyConfidence < 2) {
-    headerMap.qty = cIdx;
-    state.qtyConfidence = 2;
-  } else if (isGeneralQty && state.qtyConfidence < 1) {
-    headerMap.qty = cIdx;
-    state.qtyConfidence = 1;
-  }
-
+function _updateHeaderColumnIndex(c, cIdx, headerMap, state) {
+  if (c.includes('desc') && !c.includes('remark') && !c.includes('rationale')) headerMap.desc = cIdx;
+  if (/^(?:sku|part\s*(?:number|#)|product\s*(?:number|#))$/.test(c)) headerMap.sku = cIdx;
+  if (/^(?:sets?|no\.?\s*of\s*sets|cluster\s*multiplier)$/i.test(c)) headerMap.set = cIdx;
+  _updateQtyHeaderColumn(c, cIdx, headerMap, state);
   if (c.includes('category')) headerMap.cat = cIdx;
   if (c.includes('unit price') || c === 'price') headerMap.unitPrice = cIdx;
   if (c.includes('total price')) headerMap.totalPrice = cIdx;
 }
 
 function _isHeaderRow(row) {
-  const firstCell = String(row[0] || '').toLowerCase().trim();
-  return firstCell === 'no.' || firstCell === 'item' || firstCell === 'no' || firstCell === 'pos';
+  const cells = (row || []).map(c => String(c || '').toLowerCase().trim()).filter(Boolean);
+  if (cells.length < 2) return false;
+  const hasDescOrQty = cells.some(c => c.includes('desc') || c === 'qty' || c === 'quantity');
+  const hasKeyCol = cells.some(c => /^(?:no\.?|item|pos|sku|part\s*(?:number|#)|product\s*(?:number|#)|qty|quantity)$/.test(c));
+  return hasDescOrQty && hasKeyCol;
 }
 
 function _parseHeaderRow(row, headerMap) {
   const state = { qtyConfidence: 0 };
+  headerMap.sku = -1;
+  headerMap.set = -1;
+  headerMap.cat = -1;
+  headerMap.desc = -1;
+  headerMap.qty = -1;
   row.forEach((col, cIdx) => {
     const c = String(col || '').toLowerCase().trim();
     _updateHeaderColumnIndex(c, cIdx, headerMap, state);
@@ -129,45 +133,93 @@ function _extractItemsFromDescription(descCell, lineQty, currentCategory, rawIte
   }
 }
 
+function _isSummaryOnlySplitterHeader(row) {
+  const cells = (row || []).map(c => String(c || '').toLowerCase().trim()).filter(Boolean);
+  if (cells.length < 2) return false;
+  const hasSku = cells.some(c => c.includes('sku') || c.includes('part') || c.includes('product'));
+  if (hasSku) return false;
+  return cells.some(c => c === 'item' || c === 'no.' || c === 'no') &&
+    cells.some(c => c.includes('desc')) &&
+    cells.some(c => c === 'qty' || c === 'quantity');
+}
+
+function _parseCellInt(row, colIdx) {
+  if (colIdx < 0) return null;
+  const s = String(row[colIdx] || '').trim();
+  return /^\d+$/.test(s) ? parseInt(s, 10) : null;
+}
+
+function _tryHandleSplitterBannerRow(row, headerMap, explicitSku, descCell, rowSet, state) {
+  if (headerMap.sku === -1 || explicitSku || !descCell || /^(?:subtotal|total)$/i.test(descCell)) return false;
+  const firstInt = _parseCellInt(row, 0);
+  if (!firstInt && !(rowSet > 0)) return false;
+  state.currentCategory = descCell;
+  state.currentSetMultiplier = rowSet || 1;
+  return true;
+}
+
+function _extractTabularSplitterRow(row, headerMap, state, rawItems) {
+  const descCell = headerMap.desc >= 0 ? String(row[headerMap.desc] || '').trim() : '';
+  const skuCell = headerMap.sku >= 0 ? String(row[headerMap.sku] || '').trim() : '';
+  const explicitSku = skuCell ? findValidSkuInText(skuCell) : null;
+  const rowSet = _parseCellInt(row, headerMap.set);
+
+  if (_tryHandleSplitterBannerRow(row, headerMap, explicitSku, descCell, rowSet, state)) return true;
+
+  const effectiveSet = rowSet || state.currentSetMultiplier || 1;
+  const rawQty = headerMap.qty >= 0 ? String(row[headerMap.qty] || '').trim() : '';
+  const lineQty = _parseLineQuantity(rawQty);
+  if (explicitSku) {
+    rawItems.push({
+      sku: explicitSku,
+      description: descCell || explicitSku,
+      quantity: (lineQty || 1) * effectiveSet,
+      category: state.currentCategory,
+      configName: state.currentCategory,
+      rawLine: `${skuCell} ${descCell}`.trim()
+    });
+    return true;
+  }
+  if (descCell) {
+    _extractItemsFromDescription(descCell, lineQty ? lineQty * effectiveSet : null, state.currentCategory, rawItems);
+  }
+  return true;
+}
+
 /**
- * Extract all raw line items from an Excel workbook, supporting multi-line description cells.
+ * Extract all raw line items from an Excel workbook, supporting multi-line description cells
+ * and multi-section LOM tables with section-banner `set` multipliers.
  * @param {string} filePath 
  * @returns {Array<object>} Raw parsed line items
  */
 function extractRawItemsFromWorkbook(filePath) {
   const wb = XLSX.readFile(filePath);
-  // Use canonical non-BOM sheet filter (INV-63)
   const candidateSheets = wb.SheetNames.filter(name => !isNonBomSheet(name));
   const sheetName = candidateSheets.length > 0 ? candidateSheets[0] : wb.SheetNames[0];
-  const sheet = wb.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
 
   const rawItems = [];
-  const headerMap = { no: 0, cat: 1, desc: 2, qty: 3, unitPrice: 4, totalPrice: 5 };
-  let currentCategory = 'General';
+  const headerMap = { no: 0, cat: 1, desc: 2, qty: 3, sku: -1, set: -1, unitPrice: 4, totalPrice: 5 };
+  const state = { currentCategory: 'General', currentSetMultiplier: 1, inSummary: false };
 
   for (let rIdx = 0; rIdx < rows.length; rIdx++) {
     const row = rows[rIdx];
     if (!row || row.length === 0) continue;
-
-    if (_isHeaderRow(row)) {
-      _parseHeaderRow(row, headerMap);
+    if (_isSummaryOnlySplitterHeader(row)) {
+      state.inSummary = true;
       continue;
     }
-
-    const catCell = String(row[headerMap.cat] || '').trim();
-    if (catCell && catCell !== 'null' && catCell !== 'undefined') {
-      currentCategory = catCell;
+    if (_isHeaderRow(row)) {
+      _parseHeaderRow(row, headerMap);
+      state.inSummary = false;
+      state.currentSetMultiplier = 1;
+      continue;
     }
-
-    const descCell = String(row[headerMap.desc] || '').trim();
-    if (!descCell) continue;
-
-    const rawQtyCell = String(row[headerMap.qty] || '').trim();
-    const lineQty = _parseLineQuantity(rawQtyCell);
-    _extractItemsFromDescription(descCell, lineQty, currentCategory, rawItems);
+    if (state.inSummary) continue;
+    const catCell = headerMap.cat !== -1 ? String(row[headerMap.cat] || '').trim() : '';
+    if (catCell && catCell !== 'null' && catCell !== 'undefined') state.currentCategory = catCell;
+    _extractTabularSplitterRow(row, headerMap, state, rawItems);
   }
-
   return rawItems;
 }
 

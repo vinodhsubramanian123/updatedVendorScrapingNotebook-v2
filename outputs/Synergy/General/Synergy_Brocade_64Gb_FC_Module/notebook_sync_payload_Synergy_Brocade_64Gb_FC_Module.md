@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/NETWORKING/Synergy/General/Synergy_Brocade_64Gb_FC_Module`
 
-**Sync Timestamp**: 2026-12-04T07:29:35.082Z
+**Sync Timestamp**: 2026-12-07T07:40:05.624Z
 
 **Total Verified SKUs**: `41` (`24` Hardware + `17` Services)
 

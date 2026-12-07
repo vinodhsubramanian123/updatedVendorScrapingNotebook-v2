@@ -6,6 +6,7 @@
 const fs = require('fs');
 const xlsx = require('xlsx-js-style');
 const { parseSkuLines, isNonBomSheet, isBomSheet } = require('../boq_parser.js');
+const { detectSectionBanner } = require('../boq_header_columns.js');
 const { extractWorkbookCoverNotes } = require('../requirements/requirement_records.js');
 
 function emitProgress(step, total, label, status = 'in_progress', detail = '') {
@@ -25,6 +26,15 @@ function _selectWorkbookSheetNames(workbook, targetSheet) {
   return candidateSheets.length > 0 ? [candidateSheets[0]] : [workbook.SheetNames[0]];
 }
 
+function _extractUcidPreHeaderLines(rows, sliceStart) {
+  const preLines = [];
+  for (let i = 0; i < sliceStart; i++) {
+    const joined = (rows[i] || []).map(c => String(c ?? '').trim()).filter(Boolean).join(' ');
+    if (/\bUCID\s*:/i.test(joined)) preLines.push(joined);
+  }
+  return preLines;
+}
+
 function _readWorkbookWithCoverNotes(targetPath, targetSheet) {
   const lines = [];
   const coverNoteRecords = [];
@@ -35,7 +45,18 @@ function _readWorkbookWithCoverNotes(targetPath, targetSheet) {
     const rows = xlsx.utils.sheet_to_json(sheet, { header: 1, defval: '' });
     const headerRow = rows.findIndex(row => row.some(cell => /^(product\s*#|part\s*(?:no\.?|number|#)|sku|skus|option\s*id|item\s*#)$/i.test(String(cell).trim())) && row.some(cell => /^(qty|quantity|product\s*qty)$/i.test(String(cell).trim())));
     if (headerRow > 0) coverNoteRecords.push(...extractWorkbookCoverNotes(rows, sheetName, headerRow, targetPath));
-    const csvText = xlsx.utils.sheet_to_csv(headerRow >= 0 ? xlsx.utils.aoa_to_sheet(rows.slice(headerRow)) : sheet);
+    let sliceStart = headerRow >= 0 ? headerRow : 0;
+    if (headerRow > 0) {
+      for (let lookback = headerRow - 1; lookback >= Math.max(0, headerRow - 2); lookback--) {
+        const rawFirst = (rows[lookback] || []).map(c => String(c || '').trim()).filter(Boolean).join(' ');
+        if (rawFirst) {
+          if (detectSectionBanner(rawFirst)) sliceStart = lookback;
+          break;
+        }
+      }
+      lines.push(..._extractUcidPreHeaderLines(rows, sliceStart));
+    }
+    const csvText = xlsx.utils.sheet_to_csv(sliceStart > 0 || headerRow >= 0 ? xlsx.utils.aoa_to_sheet(rows.slice(sliceStart)) : sheet);
     lines.push(...csvText.split(/\r?\n/));
   });
   return { lines, coverNoteRecords };

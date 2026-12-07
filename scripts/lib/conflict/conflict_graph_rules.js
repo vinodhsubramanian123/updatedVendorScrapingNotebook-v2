@@ -76,11 +76,22 @@ function _validateMemoryCategoryRules(memoryItems, descriptions, conflicts, reco
   }
 }
 
+function _isPsuDescriptionRule(d) {
+  return d.includes('power supply') || d.includes('pwr sply') ||
+    d.includes('pwr supply') || d.includes('psu') ||
+    d.includes('flex slot') || /\bfs\s+(?:plat|tit)/i.test(d);
+}
+
+function _isPlatinumPsuRule(d) {
+  return d.includes('platinum') || d.includes('plat psu') || /\bfs\s+plat\b|\bplat\s+ht\s+plg\b/i.test(d);
+}
+
+function _isTitaniumPsuRule(d) {
+  return d.includes('titanium') || d.includes('titn psu') || /\bfs\s+tit/i.test(d);
+}
+
 function _validatePsuCategoryRules(fullBomList, descriptions, conflicts, recordAudit) {
-  const psus = fullBomList.filter(item => {
-    const description = descriptions(item);
-    return description.includes('power supply') || description.includes('psu') || description.includes('flex slot');
-  });
+  const psus = fullBomList.filter(item => _isPsuDescriptionRule(descriptions(item)));
   const hasDcPsu = psus.some(item => {
     const d = descriptions(item);
     return d.includes('-48vdc') || d.includes('48vdc') || d.includes('48v dc') || d.includes('dc power') || d.includes('hvdc');
@@ -103,8 +114,8 @@ function _validatePsuCategoryRules(fullBomList, descriptions, conflicts, recordA
   psus.forEach(item => {
     const d = descriptions(item);
     const qty = item.quantity || 1;
-    if (d.includes('platinum') || d.includes('plat psu')) platCount += qty;
-    if (d.includes('titanium') || d.includes('titn psu')) titnCount += qty;
+    if (_isPlatinumPsuRule(d)) platCount += qty;
+    if (_isTitaniumPsuRule(d)) titnCount += qty;
   });
   const hasPlat = platCount > 0;
   const hasTitn = titnCount > 0;
@@ -186,6 +197,10 @@ function validateCategoryRules(fullBomList, conflicts, recordAudit) {
   const descriptions = item => (item.description || '').toLowerCase();
   const memoryItems = fullBomList.filter(item => {
     const description = descriptions(item);
+    const sku = cleanBaseSKU(item.sku);
+    if (sku === 'P07818-B21' || description.includes('dimm blank') || description.includes('memory blank') || description.includes('blank kit')) {
+      return false;
+    }
     return description.includes('memory') || description.includes('rdimm') || description.includes('lrdimm') || description.includes('ddr5') || description.includes('ddr4');
   });
 

@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/NETWORKING/Synergy/General/SY100Gb_F32_Module`
 
-**Sync Timestamp**: 2026-12-04T07:29:07.053Z
+**Sync Timestamp**: 2026-12-07T07:39:55.478Z
 
 **Total Verified SKUs**: `143` (`141` Hardware + `2` Services)
 

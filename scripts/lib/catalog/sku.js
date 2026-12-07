@@ -43,8 +43,8 @@ function isValidHpeSKU(skuStr) {
   // Filter out internal DOM pattern IDs, selector controls, core count labels, and common words
   if (/^(?:cntr\d+|da\d+|dl\d+smtch|slot\w+)/i.test(clean) || /pat0|00300|core|recovery|simplified|rowcount|context/i.test(clean)) return false;
   if (COMMON_WORDS_FILTER.test(clean)) return false;
-  // Filter out server model family names (e.g. DL360, DL380, DL380a, DL145, DL580, ML350, SY480) which are not part numbers
-  if (/^(?:DL|ML|SY|GX|BL|XL|RL|SL|SN|CN)\d{2,4}[A-Z]?$/i.test(clean)) return false;
+  // Filter out server model family names (e.g. DL360, DL380, DL380a, DL145, DL580, ML350, SY480) and slug forms (dl380-g12) which are not part numbers
+  if (/^(?:DL|ML|SY|GX|BL|XL|RL|SL|SN|CN)\d{2,4}[A-Z]?(?:-G\d{1,2})?$/i.test(clean)) return false;
   if (!HPE_SKU_REGEX.test(clean)) return false;
 
   // Filter out spec strings (DDR5-6400, DDR4-3200, CAS-52, SFP-10G) and non-HPE vendor prefixes
@@ -106,14 +106,14 @@ function cleanBaseSKU(skuStr) {
       return m;
     }
     const prefix = full.substring(0, offset).trim();
-    if (/^[A-Z0-9]{3,8}-[A-Z0-9]{3,4}$/i.test(prefix) || /^[HURS][A-Z0-9]{4,8}$/i.test(prefix)) {
+    if (/^[A-Z0-9]{3,8}-[A-Z0-9]{3,4}$/i.test(prefix) || /^[HURS][A-Z0-9]{4,8}$/i.test(prefix) || /^[A-Z0-9]{5}[A-Z]$/i.test(prefix)) {
       return '';
     }
     return m;
   }).trim();
   str = str.replace(/(CTO|BTO|FIO)$/i, '');
-  // Strip leading option badges/prefixes and punctuation (e.g. "[P73282-B21]", "P49147-B21.")
-  return str.replace(/^[[({"'`<]+|[\])}"'`,;.:!?/>]+$/g, '').trim();
+  // Strip leading option badges/prefixes, markdown emphasis, and punctuation (e.g. "[P73282-B21]", "**P73300-B21**", "P49147-B21.")
+  return str.replace(/^[[({"'`<*]+|[\])}"'`,;.:!?/>*]+$/g, '').trim();
 }
 
 /**

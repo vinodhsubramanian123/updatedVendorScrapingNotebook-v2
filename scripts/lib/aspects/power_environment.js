@@ -125,13 +125,19 @@ function _tallyPsuWattageAndCurrent(tally, desc, it) {
   }
 }
 
+function _isPsuDescription(desc) {
+  return desc.includes('power supply') || desc.includes('pwr sply') ||
+    desc.includes('pwr supply') || desc.includes('flex slot') ||
+    desc.includes('psu') || /\bfs\s+(?:plat|tit)/i.test(desc);
+}
+
 function _tallyPsuEfficiency(tally, desc, it) {
   const qty = it.quantity || it.qty || 1;
-  if (desc.includes('platinum') || desc.includes('plat psu')) {
+  if (desc.includes('platinum') || desc.includes('plat psu') || /\bfs\s+plat\b|\bplat\s+ht\s+plg\b/i.test(desc)) {
     tally.hasPlatinumPsu = true;
     tally.platinumPsuCount = (tally.platinumPsuCount || 0) + qty;
   }
-  if (desc.includes('titanium') || desc.includes('titn psu')) {
+  if (desc.includes('titanium') || desc.includes('titn psu') || /\bfs\s+tit/i.test(desc)) {
     tally.hasTitaniumPsu = true;
     tally.titaniumPsuCount = (tally.titaniumPsuCount || 0) + qty;
   }
@@ -152,7 +158,7 @@ function _tallyPowerKits(tally, desc, sku, dcLugSku, mandatorySkus = {}) {
 }
 
 function tallyPsuAndCabling(tally, it, desc, sku, role, dcLugSku, mandatorySkus = {}) {
-  if (role === 'Power Supply' || desc.includes('power supply') || desc.includes('flex slot') || desc.includes('psu')) {
+  if (role === 'Power Supply' || _isPsuDescription(desc)) {
     _tallyPsuWattageAndCurrent(tally, desc, it);
     _tallyPsuEfficiency(tally, desc, it);
   }

@@ -4,11 +4,11 @@
 
 **Scope Identity**: `HPE/SERVER/ProLiant/Gen11/DL380_Gen11`
 
-**Sync Timestamp**: 2026-12-04T07:27:48.957Z
+**Sync Timestamp**: 2026-12-07T07:39:05.012Z
 
 **Total Verified SKUs**: `1645` (`974` Hardware + `671` Services)
 
-**Total Synced KnowledgeDeltas**: `40`
+**Total Synced KnowledgeDeltas**: `41`
 
 This source file ensures Gemini NotebookLM RAG reasoning stays 100% synchronized with local Antigravity AI physical pre-checks, catalog deltas, historical price trails, support service SLAs, and learned vendor portal feedback.
 
@@ -95,8 +95,8 @@ OBSERVED_CONFIGURED_CHILD_MENUS.  Other selector states require separate observa
    - **Affected SKU**: `P02377-B21` | **Required Dependency**: `P48918-B21`
 
 7. **[DELTA_CLIC_81355854_DL380_GEN11] DL380_Gen11** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen11 CTO Server`):
-   - **Rule**: P51911-B21 and P48830-B21 cannot be selected together. Retain P48830-B21.
-   - **Affected SKU**: `P51911-B21` | **Required Dependency**: `P48830-B21`
+   - **Rule**: HPE CLIC Rule 81355854: P51911-B21 (CPU1 to OCP2 x8) and P48830-B21 (CPU2 to OCP2 x8) are mutually exclusive and cannot be selected together on the same server; either kit alone is valid.
+   - **Affected SKU**: `P51911-B21` | **Required Dependency**: `N/A`
 
 8. **[DELTA_CLIC_81016755_DL380_GEN11] DL380_Gen11** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen11 CTO Server`):
    - **Rule**: When 5+ PCIe cards are installed, P56073-B21 Primary Cable Kit is mandatory for Primary Riser Slot 1.
@@ -133,6 +133,11 @@ OBSERVED_CONFIGURED_CHILD_MENUS.  Other selector states require separate observa
 16. **[LEARN_UNIVERSAL_QUARANTINE_SEMANTIC_REVALIDATION_20261114] DL380_Gen11** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen11 CTO Server`):
    - **Rule**: Quarantined knowledge deltas MUST pass _checkSemanticExtractionIntegrity() (rejecting inverted discontinued-SKU dependencies, slash/disjunctive pairs misparsed as dependencies, and corrupted 6-digit SKU-prefix quantities) before promotion eligibility. Legacy quarantined deltas failing INV-230 re-validation MUST be pruned with append-only AUTO_REJECTED_BY_INV230_REVALIDATION records in knowledge_decisions.json.
    - **Affected SKU**: `N/A` | **Required Dependency**: `N/A`
+
+17. **[DELTA_CLIC_91001705_DL380_GEN11] DL380_Gen11** (Taxonomy: `CHASSIS_SPECIFIC` | Solution: `DL380_Gen11 CTO Server`):
+   - **Rule**: HPE CLIC Error Rule 91001705 (UCID 5158913418-01, Production KB 2.0.0 8716): HPE actively steers 1.6TB NVMe Mainstream MU SFF U.3 SSD P65007-B21 ($23,985) toward surplus High Performance MU SFF U.3 SSD P50227-B21 ($10,937, 3d LT) for immediate availability and -$13,048/drive pricing advantage.
+   - **Affected SKU**: `P65007-B21` | **Required Dependency**: `P50227-B21`
+   - 💡 **Human Engineer Rationale**: *"Steered replacement P50227-B21 is identical 1.6TB NVMe SFF BC U.3 MU tier (PM1735a High Performance), 3-day fast-ship lead time vs 4 days, and $13,048/drive cheaper in catalog."*
 
 
 ## 🔒 3b. Physical & Architectural Gating Rules (DOM Unavailable Tables)

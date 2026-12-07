@@ -5308,9 +5308,9 @@
   "cloud": {
     "status": "CLOUD_VERIFIED",
     "success": true,
-    "sourceId": "3afcca61-96bd-4462-b927-1bbed33920dc",
-    "consolidationVerified": true,
-    "error": "Uploaded and canary-verified \"DL380_Gen11_OCA_Catalog_2026-12-03\" in NotebookLM (d37fa851-90cb-45b7-a8e1-78488a0bc6e6). Existing sources were preserved unless explicit retirement was confirmed."
+    "sourceId": "91526cfb-fe1a-49c6-be05-25e4fb0e07fb",
+    "consolidationVerified": false,
+    "error": null
   },
   "promotedAt": "2026-12-03T12:02:34.773Z"
 }

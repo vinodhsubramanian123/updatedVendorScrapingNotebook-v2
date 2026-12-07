@@ -119,20 +119,6 @@
     "ruleUpdate": "| **`P69728-B21`** | HPE 64GB (1x64GB) Dual Rank x4 DDR5-6400 Smart Memory Kit | Memory / RDIMM (BTO) | **❌ BLOCKED in CTO (CLIC Suffix Violation)** | Standalone retail Build-to-Order (BTO) SKU [9, 15, 16]. Factory Configure-to-Order sessions enforce the rule: *\"BTO products are not allowed in CTO B"
   },
   {
-    "deltaId": "DELTA_RAG_DEP_P75740-B21_873763-B21_1788145618089",
-    "chassis": "DL380 Gen12",
-    "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
-    "ruleType": "DEPENDENCY_CHAIN",
-    "affectedSku": "P75740-B21",
-    "requiredDependencySku": "873763-B21",
-    "reasoning": "Grounding Verification: Selecting P75740-B21 requires auxiliary component 873763-B21 to satisfy physical/telemetry routing.",
-    "rawMessage": "| **`P75740-B21`** | HPE DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit | Smart Chassis / Drive Cage | **✅ Valid Front Cage** | Installs an 8-bay SFF x1 U.3 Tri-Mode backplane into Box 1, 2, or 3 [19-23]. Installing this cage **clears the factory unbuildable drive-less chassis block** (which otherw",
-    "scopeTaxonomy": "FAMILY_GEN",
-    "source": "NOTEBOOKLM_GROUNDING",
-    "timestamp": "2026-08-31T03:06:58.089Z",
-    "ruleUpdate": "| **`P75740-B21`** | HPE DL3XX Gen12 8SFF x1 U.3 Tri-Mode Drive Cage Kit | Smart Chassis / Drive Cage | **✅ Valid Front Cage** | Installs an 8-bay SFF x1 U.3 Tri-Mode backplane into Box 1, 2, or 3 [19-23]. Installing this cage **clears the factory unbuildable drive-less chassis block** (which otherw"
-  },
-  {
     "deltaId": "DELTA_RAG_DEP_P28586-B21_P75740-B21_1788145618089",
     "chassis": "DL380 Gen12",
     "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
@@ -290,20 +276,6 @@
     "solutionType": "General Server",
     "status": "APPLIED_TO_PRECHECKS_AND_RAG",
     "scope": "FAMILY_GEN"
-  },
-  {
-    "deltaId": "DELTA_RAG_DEP_P76453-B21_P48918-B21_1788463665182",
-    "chassis": "DL380 Gen12",
-    "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
-    "ruleType": "DEPENDENCY_CHAIN",
-    "affectedSku": "P76453-B21",
-    "requiredDependencySku": "P48918-B21",
-    "reasoning": "Grounding Verification: Selecting P76453-B21 requires auxiliary component P48918-B21 to satisfy physical/telemetry routing.",
-    "rawMessage": "3.  **Storage Cable Integration:** The inclusion of `P76453-B21` is correct for routing PCIe lanes from SFF drive cages back to the PCIe slot [16]. However, the configurator will throw an error unless it sees the **Storage Controller Enablement Cable Kit (`P48918-B21`)** which is physically required",
-    "scopeTaxonomy": "CHASSIS_SPECIFIC",
-    "source": "NOTEBOOKLM_GROUNDING",
-    "timestamp": "2026-09-03T19:27:45.182Z",
-    "ruleUpdate": "3.  **Storage Cable Integration:** The inclusion of `P76453-B21` is correct for routing PCIe lanes from SFF drive cages back to the PCIe slot [16]. However, the configurator will throw an error unless it sees the **Storage Controller Enablement Cable Kit (`P48918-B21`)** which is physically required"
   },
   {
     "deltaId": "DELTA_RAG_DEP_P81130-B21_P74787-B21_1790182000001",
@@ -1465,5 +1437,29 @@
     "rawMessage": "DL380 Gen12 Controller & MCIO Architecture: (1) MR416i-p (P47777-B21, $7,649) takes 1x PCIe Gen4 x16 slot -> 2 internal x8 ports (16 lanes, 1:1) and requires P01366-B21 + P48918-B21. (2) MR932i-p (P75697-B21, $12,999) takes 1x PCIe Gen5 x16 slot -> 4 internal x8 MCIO ports (32 lanes via Gen5-to-Gen4/SAS switch) with integrated FBWC/no P01366-B21/no P48918-B21, using P83800-B21 (1x x4 cage), P83801-B21 (2x x2 cages), or P84481-B21 (3x x1 cages across Box 1-3). Merging 2x MR416i-p -> 1x MR932i-p keeps the exact same 4-port / 32-lane downstream ceiling while freeing 1 PCIe slot and saving ~$2.3k/node, still requiring 3x P75740-B21 (x1) for 24 front bays; 2x MR932i-p ($25,998/node) gives 8 ports/64 lanes, still insufficient for 3x P75741-B21 @ x4 (12 ports/96 lanes) and blocked by 3-cable catalog limit for Box 3 x2.",
     "ruleUpdate": "MR932i-p (P75697-B21) provides 4 x8 ports (32 lanes) on 1 Gen5 x16 slot (= 2x MR416i-p port ceiling, freeing 1 slot, no P01366/P48918); 24 front HW-RAID bays still require 3x P75740-B21 (x1) + 3x P84481-B21.",
     "timestamp": "2026-12-03T05:35:00.000Z"
+  },
+  {
+    "deltaId": "DELTA_CLIC_81393806_DL380_GEN12",
+    "ruleType": "PERMANENT_PHYSICAL_DEPENDENCY",
+    "errorType": "PERMANENT_PHYSICAL_DEPENDENCY",
+    "affectedSku": "P75740-B21",
+    "requiredDependencySku": "P76453-B21",
+    "vendorRuleId": "81393806",
+    "vendor": "HPE",
+    "pillar": "SERVER",
+    "family": "ProLiant",
+    "generation": "Gen12",
+    "productId": "DL380_Gen12",
+    "chassis": "DL380_Gen12",
+    "solutionType": "DL380_Gen12 CTO Server",
+    "scopeTaxonomy": "CHASSIS_SPECIFIC",
+    "governanceStatus": "ACTIVE",
+    "status": "APPLIED_TO_PRECHECKS_AND_RAG",
+    "evidenceType": "CLIC_WEBLOGIC_VALIDATION",
+    "hardwareCompatibilityCertified": true,
+    "source": "CLIC_Advice_5158913888-01.xlsx (UCID 5158913888-01)",
+    "rawMessage": "CLIC Rule 81393806 on DL380 Gen12 (P73282-B21): 8SFF x1 Cage (P75740-B21) without NVMe Trigger and 1 qty MR216i-p (P47785-B21) requires 1 qty P76453-B21 (2SFF B1/8SFF x1 PCIe Cable).",
+    "ruleUpdate": "CLIC Rule 81393806: DL380 Gen12 with 8SFF x1 Cage (P75740-B21) and MR216i-p (P47785-B21) requires 1x P76453-B21.",
+    "timestamp": "2026-12-06T18:57:14.651Z"
   }
 ]

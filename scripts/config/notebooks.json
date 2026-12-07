@@ -45,8 +45,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "1c9f7b40-d826-4974-8dcb-0e1e73bd6520",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:00.920Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:09.556Z",
       "lastSyncAttemptAt": "2026-11-22T08:45:29.911Z",
       "lastSyncError": null,
       "cloudSyncState": "VERIFIED",
@@ -120,8 +120,8 @@
       "driveSheetUrl": "https://docs.google.com/spreadsheets/d/1G6SKC2YlGIJZuRKXZkM_HYjggVn0c3FDVPEh2UQOy6s/edit",
       "lastSyncedSourceId": "43c58a7a-a270-41dc-9ad2-875ff0dfd27c",
       "runningKnowledgeSourceId": "1f109b65-6665-4e73-b56b-b6a908facfd5",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:45:48.208Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:47:54.029Z",
       "lastSyncAttemptAt": "2026-11-20T08:55:04.574Z"
     },
     "DL360_Gen11": {
@@ -182,8 +182,8 @@
         "combined": "dd761a6a58b3f1780eada5cb1e4bcaa758954762a7eebc1086e3c7e2a61d4bca"
       },
       "lastSyncAttemptAt": "2026-11-20T17:22:46.739Z",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:12.284Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:22.011Z",
       "lastSyncAttemptStatus": "VERIFIED"
     },
     "DL380_Gen11": {
@@ -200,21 +200,21 @@
       "driveFolderId": "1YR0lBh-gg00amKHRxuOqp5Aea3iL5O7-",
       "driveSourceId": "e196a0d5-1ba4-416a-a48b-8511d646bc08",
       "driveSheetUrl": "https://docs.google.com/spreadsheets/d/1PAMB27QkjYXTSViEjNKcnZteZ9rvvObnSBBkZAGfF3w/edit",
-      "lastSyncedAt": "2026-12-03T11:59:47.852Z",
+      "lastSyncedAt": "2026-12-06T11:47:24.198Z",
       "lastSyncDeltaCount": 40,
       "isolationLevel": "CHASSIS_SPECIFIC",
       "lastSyncedSourceName": "DL380_Gen11_OCA_Catalog_2026-12-03",
-      "lastSyncedSourceId": "3afcca61-96bd-4462-b927-1bbed33920dc",
+      "lastSyncedSourceId": "91526cfb-fe1a-49c6-be05-25e4fb0e07fb",
       "trustedSourceIds": [
         "9f40f089-3b5a-462e-8fad-c298c3c89a5a",
-        "3afcca61-96bd-4462-b927-1bbed33920dc",
+        "91526cfb-fe1a-49c6-be05-25e4fb0e07fb",
         "d97e7d3c-dd44-4a02-b9f2-021003c96016"
       ],
       "officialSourceIds": [
         "9f40f089-3b5a-462e-8fad-c298c3c89a5a"
       ],
       "certifiedCatalogSourceIds": [
-        "3afcca61-96bd-4462-b927-1bbed33920dc"
+        "91526cfb-fe1a-49c6-be05-25e4fb0e07fb"
       ],
       "quarantinedSourceIds": [
         "8e4d0b6a-9a91-41ee-b196-294d12607ce7",
@@ -224,10 +224,10 @@
       ],
       "queryEnabled": true,
       "canonicalKnowledgeSourceIds": [
-        "3afcca61-96bd-4462-b927-1bbed33920dc",
+        "91526cfb-fe1a-49c6-be05-25e4fb0e07fb",
         "d97e7d3c-dd44-4a02-b9f2-021003c96016"
       ],
-      "lastPayloadChecksum": "7ce18f0993aa16a0ae8fc5bd8efc8734af56b6e54abdb524e3f642de2760a761",
+      "lastPayloadChecksum": "f4e2cc2ea8a116655131148b76fc339de148e9a740c8b6eac1a1c03db6d3fa30",
       "lastContentFingerprints": {
         "catalog": "e83018cd9cbfe9cec285b4f3617b448e705dac3df54f17e2a37f461af5ffba56",
         "learnings": "017e4d2ad0f9b3e1dcb351be00b08327dda286608b7482a32162a43c26c12d76",
@@ -239,8 +239,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "d97e7d3c-dd44-4a02-b9f2-021003c96016",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:12.524Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:22.204Z",
       "lastCatalogSha256": "f9153f0927b6781a15960217bca3e7acf73aea54801ec996147e64191b86e547",
       "lastArtifactHashes": {
         "Catalog.json": "f9153f0927b6781a15960217bca3e7acf73aea54801ec996147e64191b86e547",
@@ -364,8 +364,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "d0b76b30-f540-4119-9f56-0283184fc9fe",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:24.213Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:34.262Z",
       "lastCatalogSha256": "e0f6eb2fc48f673b1f1b5a9bd970b99a6e0bac38d5e470c9e8a1921e76b5ad77",
       "lastArtifactHashes": {
         "Catalog.json": "e0f6eb2fc48f673b1f1b5a9bd970b99a6e0bac38d5e470c9e8a1921e76b5ad77",
@@ -478,8 +478,8 @@
       ],
       "runningKnowledgeSourceId": "e81109a0-bfc5-4051-b460-eba68e3542c2",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:23.921Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:34.258Z",
       "lastSyncAttemptStatus": "VERIFIED"
     },
     "Synergy_4Port_Frame_Link_Module": {
@@ -529,8 +529,8 @@
       "lastSyncedSourceId": "b0d1c4ad-9433-4575-8c1a-30bc203225d0",
       "runningKnowledgeSourceId": "9ebcfb6d-f258-402f-9232-55f666895f49",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:35.776Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:47.316Z",
       "lastSyncAttemptStatus": "VERIFIED"
     },
     "Synergy_Brocade_64Gb_FC_Module": {
@@ -580,8 +580,8 @@
       "lastSyncedSourceId": "3edfd3a2-cd92-4613-a12f-e5fe0823de3d",
       "runningKnowledgeSourceId": "2f2f939c-0111-4623-aca6-07ce3fa9a075",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:36.007Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:46.811Z",
       "lastSyncAttemptStatus": "VERIFIED"
     },
     "SY100Gb_F32_Module": {
@@ -623,8 +623,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "e442c3f2-dfc9-4b16-997f-867dc4d05448",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:47.598Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:59.205Z",
       "publishDriveWorkbook": true,
       "lastSyncAttemptAt": "2026-11-11T18:49:39.050Z",
       "lastSyncError": null,
@@ -708,8 +708,8 @@
       "driveSheetUrl": "https://docs.google.com/spreadsheets/d/1ukT4-pUQukZ9FUnzl5KJI-BVSk5zPye_1yvvS4nK3iY/edit",
       "driveSourceId": "fbef4c8a-9ee6-48a4-99e3-b0e1af4f5fe6",
       "lastSyncedSourceId": "3c26c65b-7115-4304-b7e9-19dc7d1e8bec",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:47.465Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:48:59.685Z",
       "publishDriveWorkbook": true,
       "lastCatalogSha256": "13c8bcdb627610b73b1c0afe5082bfe633bf0d34a963433eff9a22624098f330",
       "lastArtifactHashes": {
@@ -766,8 +766,8 @@
       "runningKnowledgeSourceId": "3c75e029-2864-4833-b7b1-f992f0d20232",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
       "cloudSyncState": "VERIFIED",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:58.882Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:12.365Z",
       "lastCatalogSha256": "6f7b30c2861d096a8ae4688b5acd45e1ab0514091f18aa3b73613165dd84330d",
       "lastArtifactHashes": {
         "Catalog.json": "6f7b30c2861d096a8ae4688b5acd45e1ab0514091f18aa3b73613165dd84330d",
@@ -829,8 +829,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "dbd6ab4a-9793-49f7-8756-9a35f5919c2e",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:46:59.179Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:12.267Z",
       "lastCatalogSha256": "b8cc41c5a81441af185e1fea8d2757efbdc60acb8920f7a33f033ed1420d3d26",
       "lastArtifactHashes": {
         "Catalog.json": "b8cc41c5a81441af185e1fea8d2757efbdc60acb8920f7a33f033ed1420d3d26",
@@ -893,8 +893,8 @@
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
       "runningKnowledgeSourceId": "5113e36d-0364-4b00-bc94-02521ab224e0",
       "runningKnowledgeDocUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:47:11.122Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:30.563Z",
       "lastCatalogSha256": "0ba18818bde097624010e5fdec8d38ffbb48939859b01424def24937ec4c47ca",
       "lastArtifactHashes": {
         "Catalog.json": "0ba18818bde097624010e5fdec8d38ffbb48939859b01424def24937ec4c47ca",
@@ -941,8 +941,8 @@
       "lastSyncedSourceId": "9496c748-a8d8-4fcc-8c36-f1966fd3bb30",
       "runningKnowledgeSourceId": "0de1f8f6-396b-4da5-95d9-f4f01a82cd15",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:47:10.904Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:30.279Z",
       "lastSyncAttemptAt": "2026-11-21T13:09:07.545Z",
       "lastCatalogSha256": "8a93cf10ab413a228765cffd3527f209048eabdc7d3ce0d7e07b1b200f77a992",
       "lastArtifactHashes": {
@@ -1009,8 +1009,8 @@
       "lastPayloadChecksum": "acd46817f2942a91ffc793d99a650270e5b00ec2110a98e4414c8e15b66f8e04",
       "lastSyncedSourceId": "d1a74001-b49a-40a6-8739-4d81846ec9d5",
       "runningKnowledgeSourceId": "7ab0fa77-e619-4956-9a39-deff777e34d0",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:47:24.511Z",
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:45.649Z",
       "lastContentFingerprints": {
         "catalog": "bf24c26e69c9e4dd6c6f2acd288176ed262b4b334a17739db548d4c72f636feb",
         "learnings": "22babd782fc5080b92cde20a5084610947f7b97c5848de432ade02d161563281",
@@ -1069,8 +1069,8 @@
       "lastSyncedSourceId": "eb3226ec-1b9e-45f8-8da9-87ce4cbdc08a",
       "runningKnowledgeSourceId": "cc8228ae-abb0-4c5c-9f3c-878ec8c1ddea",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:47:24.827Z"
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:45.904Z"
     },
     "Alletra_MP_X10000": {
       "notebookId": "c5eb1d0b-1410-4cfc-bb7d-0e33cd15cf7e",
@@ -1119,8 +1119,8 @@
       "lastSyncedSourceId": "037c814c-adb5-4214-a44f-fcc7b9ff862f",
       "runningKnowledgeSourceId": "60cda6f9-e4ac-4de9-bab9-8e14aa10b936",
       "runningKnowledgeDocId": "1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M",
-      "runningKnowledgeVerifiedRevision": "6c7c96b1f16629d22225288e2e0f02e1728c0e5ea5b338ae60a737e3905d72c3",
-      "runningKnowledgeVerifiedAt": "2026-12-04T07:47:36.265Z"
+      "runningKnowledgeVerifiedRevision": "40e5be4b04a9c1885166c6b7b3235445c6f77279d4b2a68c63285bbb5205391c",
+      "runningKnowledgeVerifiedAt": "2026-12-06T11:49:59.052Z"
     }
   },
   "runningKnowledgeDoc": {
@@ -1128,7 +1128,7 @@
     "documentUrl": "https://docs.google.com/document/d/1TNdR_1A-IH7UQo8gAqQ2c3HEN7f8FTgPizozvolpf6M/edit",
     "title": "HPE AI Studio — Master Running Knowledge & Learnings Charter",
     "folderId": "1YR0lBh-gg00amKHRxuOqp5Aea3iL5O7-",
-    "lastSyncedAt": "2026-12-04T07:45:34.621Z",
+    "lastSyncedAt": "2026-12-06T11:47:41.878Z",
     "totalDeduplicatedRules": 209,
     "universalRuleCount": 24,
     "chassisRuleCount": 185

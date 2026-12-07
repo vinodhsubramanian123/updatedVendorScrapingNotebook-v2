@@ -88,7 +88,7 @@ test('export rejects a contract-invalid envelope before selecting its nested eva
 
 test('evaluation schema does not fabricate PASS when result status is absent', () => {
   const { BOQEvaluationResultSchema } = require('../../scripts/lib/system/schemas');
-  assert.equal(BOQEvaluationResultSchema.parse({}).status, 'WARN');
+  assert.equal(BOQEvaluationResultSchema.parse({}).status, undefined);
   assert.equal(BOQEvaluationResultSchema.parse({ status: 'ACTION_REQUIRED' }).status, 'ACTION_REQUIRED');
   assert.equal(BOQEvaluationResultSchema.parse({ status: 'CANCELLED' }).status, 'CANCELLED');
 });

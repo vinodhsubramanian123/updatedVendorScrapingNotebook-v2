@@ -100,20 +100,8 @@ function validateNetworkingRules(ctx) {
   }
 }
 
-function validatePCIeRules(ctx) {
-  const { pcie, serverCount, compute, errors, mathDeductions, warnings, missingDependencies, mandatorySkus } = ctx;
-  const pcieSlotsClusterMax = pcie.totalSlotsAvailable * serverCount;
-  const activePcieSlotsClusterMax = pcie.activeSlotsAvailable * serverCount;
-  if (pcie.requiredPcieCards > activePcieSlotsClusterMax) {
-    const reason = `PCIe Active Slot Math Failed (CLIC Rule 81016755 / 81354683): ${pcie.requiredPcieCards} cards exceeds ${activePcieSlotsClusterMax} electrically active slots across ${serverCount} server(s). Slot 1 and/or Slot 4 require Riser Cable Kits to be enabled.`;
-    errors.push(reason);
-    mathDeductions.push(reason);
-  } else if (pcie.requiredPcieCards > pcieSlotsClusterMax) {
-    const reason = `PCIe Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} total mechanical slots across ${serverCount} server(s).`;
-    warnings.push(reason);
-    mathDeductions.push(reason);
-  }
-
+function _checkPcieRiserCableKits(ctx) {
+  const { pcie, serverCount, warnings, missingDependencies, mandatorySkus } = ctx;
   if (pcie.needsPrimaryCableKit) {
     const primaryCableSku = mandatorySkus?.PRIMARY_CABLE_KIT?.sku || 'P56073-B21';
     const reason = `CLIC Rule 81356091: Enabling Slot 1 on Primary 3x16 Riser requires Primary Cable Kit (${primaryCableSku}).`;
@@ -134,6 +122,53 @@ function validatePCIeRules(ctx) {
       quantity: serverCount, reasoning: reason
     });
   }
+}
+
+function _checkMissingPcieRiserKits(ctx) {
+  const { pcie, serverCount, errors, missingDependencies, mandatorySkus } = ctx;
+  if (pcie.needsSecondaryRiser) {
+    const secRiserSku = mandatorySkus?.SECONDARY_RISER?.sku || 'P48802-B21';
+    missingDependencies.push({
+      key: 'SECONDARY_RISER_KIT',
+      rule: 'PCIe Secondary Riser Slot Expansion Rule',
+      sku: secRiserSku,
+      description: mandatorySkus?.SECONDARY_RISER?.name || 'HPE ProLiant DL380 2U x8/x16/x8 Secondary Riser Kit',
+      quantity: serverCount,
+      reasoning: `PCIe demand (${pcie.requiredPcieCards} cards across ${serverCount} server(s)) exceeds primary riser capacity.`
+    });
+  }
+  if (pcie.needsTertiaryRiser) {
+    const isGen12 = resolveGenerationProfile(ctx.chassisInfo, ctx.items).isGen12;
+    const tertRiserSku = mandatorySkus?.TERTIARY_RISER?.sku || (isGen12 ? 'P76451-B21' : 'P48804-B21');
+    const reason = `CLIC Rule 81392345: PCIe demand (${pcie.requiredPcieCards} cards) exceeds Primary + Secondary capacity across ${serverCount} server(s). Requires Tertiary Riser Kit (${tertRiserSku}).`;
+    if (!errors.some(e => e.includes('81392345') || e.includes('81016755'))) errors.push(reason);
+    missingDependencies.push({
+      key: 'TERTIARY_RISER_KIT',
+      rule: 'CLIC Rule 81392345: Tertiary PCIe Riser Slot Expansion',
+      sku: tertRiserSku,
+      description: mandatorySkus?.TERTIARY_RISER?.name || (isGen12 ? 'HPE ProLiant Compute DL380 Gen12 2U 2x16 Tertiary Riser Kit' : 'HPE ProLiant DL380 Gen11 2U 2x16 Tertiary Riser Kit'),
+      quantity: serverCount,
+      reasoning: reason
+    });
+  }
+}
+
+function validatePCIeRules(ctx) {
+  const { pcie, serverCount, compute, errors, mathDeductions, warnings } = ctx;
+  const pcieSlotsClusterMax = pcie.totalSlotsAvailable * serverCount;
+  const activePcieSlotsClusterMax = pcie.activeSlotsAvailable * serverCount;
+  if (pcie.requiredPcieCards > activePcieSlotsClusterMax) {
+    const reason = `PCIe Active Slot Math Failed (CLIC Rule 81016755 / 81354683): ${pcie.requiredPcieCards} cards exceeds ${activePcieSlotsClusterMax} electrically active slots across ${serverCount} server(s). Slot 1 and/or Slot 4 require Riser Cable Kits to be enabled.`;
+    errors.push(reason);
+    mathDeductions.push(reason);
+  } else if (pcie.requiredPcieCards > pcieSlotsClusterMax) {
+    const reason = `PCIe Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} total mechanical slots across ${serverCount} server(s).`;
+    warnings.push(reason);
+    mathDeductions.push(reason);
+  }
+
+  _checkPcieRiserCableKits(ctx);
+  _checkMissingPcieRiserKits(ctx);
 
   const cpusPerServer = compute.cpuCount / serverCount;
   if ((pcie.secondaryRiserCount > 0 || pcie.tertiaryRiserCount > 0) && cpusPerServer < 2) {
@@ -263,42 +298,101 @@ function _checkDriveCageAndCables(ctx, isServer, isGen12) {
   );
 }
 
-function _checkNs204BootEnablement(ctx, isGen12) {
-  const { items, serverCount, mandatorySkus, warnings, missingDependencies } = ctx;
-  const hasNs204BootDevice = items.some(it => { const d = (it.description || '').toLowerCase(); return d.includes('ns204') || d.includes('boot device') || (it.sku && it.sku.toLowerCase().includes('ns204')); });
-  const hasNs204Enablement = items.some(it => {
-    const d = (it.description || '').toLowerCase();
-    const clean = ctx.cleanBaseSKU(it.sku);
-    return (d.includes('ns204') && (d.includes('enablement') || d.includes('rear mount') || d.includes('front cage'))) ||
-      clean === 'P75284-B21' || clean === 'P74755-B21' || clean === 'P54442-B21' ||
-      (mandatorySkus?.BOOT_DEVICE_ENABLEMENT?.sku && clean === ctx.cleanBaseSKU(mandatorySkus.BOOT_DEVICE_ENABLEMENT.sku));
+const VALID_NS204_ENABLEMENT_SKUS = new Set([
+  'P52152-B21', 'P54542-B21', 'P48920-B21', 'P54702-B21', 'P75284-B21', 'P74755-B21'
+]);
+
+const NS204_ENABLEMENT_DESC_RE = /\b(?:enablement|rear mount|front cage|cable kit|internal cable|rear cable|fio bundle)\b/i;
+
+function _hasNs204BootDevice(items) {
+  return items.some(it => {
+    const d = String(it.description || '').toLowerCase();
+    const s = String(it.sku || '').toLowerCase();
+    return d.includes('ns204') || d.includes('boot device') || s.includes('ns204');
   });
-  if (hasNs204BootDevice && !hasNs204Enablement) {
-    const enablementSku = mandatorySkus.BOOT_DEVICE_ENABLEMENT?.sku || (isGen12 ? 'P74755-B21' : 'P54442-B21');
-    const reason = `INV-87: NS204i-u Boot Storage Device requires physical Rear Mount Enablement Kit (${enablementSku}).`;
-    warnings.push(reason);
-    missingDependencies.push({ key: 'NS204_ENABLEMENT_KIT', rule: 'INV-87: NS204 Rear Boot Enablement Rule', sku: enablementSku, description: mandatorySkus.BOOT_DEVICE_ENABLEMENT?.name || 'HPE ProLiant NS204i-u Rear Mount Enablement Kit', quantity: serverCount, reasoning: reason });
+}
+
+function _hasNs204EnablementKit(items, mandatorySkus, cleanFn) {
+  const mandatorySku = mandatorySkus?.BOOT_DEVICE_ENABLEMENT?.sku ? cleanFn(mandatorySkus.BOOT_DEVICE_ENABLEMENT.sku) : '';
+  return items.some(it => {
+    const d = String(it.description || '').toLowerCase();
+    const clean = cleanFn(it.sku);
+    return (d.includes('ns204') && NS204_ENABLEMENT_DESC_RE.test(d)) ||
+      VALID_NS204_ENABLEMENT_SKUS.has(clean) ||
+      (mandatorySku && clean === mandatorySku);
+  });
+}
+
+function _checkNs204BootEnablement(ctx, isGen12) {
+  const { items, serverCount, mandatorySkus, warnings, missingDependencies, chassisInfo } = ctx;
+  const modelUpper = `${chassisInfo?.model || ''} ${chassisInfo?.id || ''}`.toUpperCase();
+  if (modelUpper.includes('DL560') || items.some(it => ctx.cleanBaseSKU(it.sku) === 'P55181-B21')) return;
+  if (!_hasNs204BootDevice(items) || _hasNs204EnablementKit(items, mandatorySkus, ctx.cleanBaseSKU)) return;
+
+  const is1U = modelUpper.includes('DL360');
+  const fallbackSku = isGen12 ? 'P74755-B21' : (is1U ? 'P48920-B21' : 'P52152-B21');
+  const enablementSku = mandatorySkus.BOOT_DEVICE_ENABLEMENT?.sku || fallbackSku;
+  const reason = `INV-87: NS204i-u Boot Storage Device requires NS204i-u Enablement / Cable Kit (${enablementSku}).`;
+  warnings.push(reason);
+  missingDependencies.push({
+    key: 'NS204_ENABLEMENT_KIT',
+    rule: 'INV-87: NS204 Boot Enablement Rule',
+    sku: enablementSku,
+    description: mandatorySkus.BOOT_DEVICE_ENABLEMENT?.name || 'HPE ProLiant NS204i-u Cable / Enablement Kit',
+    quantity: serverCount,
+    reasoning: reason
+  });
+}
+
+function _checkStorageCardinalityLimits(ctx) {
+  const { storage, serverCount, errors, mathDeductions } = ctx;
+  const nodes = Math.max(1, serverCount || 1);
+  if ((storage.sidebandEnablementQty || 0) > nodes) {
+    const reason = `CLIC Rule 81354647 Failed: Storage Controller Enablement Cable Kit (P48918-B21) is capped at maximum 1 per server (${storage.sidebandEnablementQty} ordered for ${nodes} server(s)).`;
+    errors.push(reason);
+    mathDeductions.push(reason);
+  }
+  if ((storage.smartBatteryQty || 0) > nodes) {
+    const reason = `CLIC Rule 81354647 Failed: Smart Storage Battery / Hybrid Capacitor is capped at maximum 1 per server (${storage.smartBatteryQty} ordered for ${nodes} server(s)).`;
+    errors.push(reason);
+    mathDeductions.push(reason);
+  }
+  if ((storage.dimmBlankKitQty || 0) > nodes) {
+    const reason = `DIMM Blank Kit Cardinality Exceeded: P07818-B21 (DIMM Blank Kit) is capped at maximum 1 kit per server (${storage.dimmBlankKitQty} ordered for ${nodes} server(s)).`;
+    errors.push(reason);
+    mathDeductions.push(reason);
   }
 }
 
-function _checkEnablementAndBatteryDependencies(ctx) {
-  const { items, storage, serverCount, mandatorySkus, warnings, mathDeductions, missingDependencies } = ctx;
-  if (storage.hasStorageController && !storage.hasSmartBattery) {
-    const reason = 'Storage Math Failed: Storage controller requires Smart Storage Battery to protect write cache.';
-    warnings.push(reason);
-    mathDeductions.push(reason);
-    missingDependencies.push({ key: 'SMART_STORAGE_BATTERY', rule: 'Controller Cache Protection Rule', sku: mandatorySkus.SMART_STORAGE_BATTERY.sku, description: mandatorySkus.SMART_STORAGE_BATTERY.name, quantity: serverCount, reasoning: reason });
-  }
-  const controllerCableSku = mandatorySkus.CONTROLLER_CABLE_KIT?.sku || DEFAULT_MANDATORY_SKUS.CONTROLLER_CABLE_KIT.sku;
-  const controllerCableName = mandatorySkus.CONTROLLER_CABLE_KIT?.name || DEFAULT_MANDATORY_SKUS.CONTROLLER_CABLE_KIT.name;
-  const roleSets = getStorageRoleSets(mandatorySkus);
-  const hasEnablementCable = storage.hasSidebandEnablementCable || (!storage.hasStackingOrBackplaneKit && storage.hasOcpCable) || items.some(it => {
-    const clean = ctx.cleanBaseSKU(it.sku);
+function _hasStorageSidebandCable(ctx, roleSets) {
+  const { items, storage, cleanBaseSKU } = ctx;
+  if (storage.hasSidebandEnablementCable || (!storage.hasStackingOrBackplaneKit && storage.hasOcpCable)) return true;
+  return items.some(it => {
+    const clean = cleanBaseSKU(it.sku);
     const d = (it.description || '').toLowerCase();
     if (roleSets.smartStorageBatterySkus.has(clean) || d.includes('battery') || d.includes('capacitor')) return false;
     return roleSets.sidebandEnablementSkus.has(clean) || d.includes('storage controller enablement cable') || d.includes('tri-mode pcie fio cable kit');
   });
-  if (storage.needsCapacitorCable || (storage.hasStorageController && !hasEnablementCable)) {
+}
+
+function _checkEnablementAndBatteryDependencies(ctx) {
+  const { storage, serverCount, mandatorySkus, warnings, mathDeductions, missingDependencies } = ctx;
+  _checkStorageCardinalityLimits(ctx);
+  const needsBatteryForCtrl = storage.hasCachedStorageController ?? storage.hasStorageController;
+  if ((needsBatteryForCtrl || storage.hasSidebandEnablementCable) && !storage.hasSmartBattery) {
+    const isCableRule = !needsBatteryForCtrl && storage.hasSidebandEnablementCable;
+    const reason = isCableRule
+      ? 'CLIC Rule 81392247: Storage Controller Enablement Cable Kit (P48918-B21) requires a Smart Storage Battery (P01366-B21) or Hybrid Capacitor (P02377-B21 / P65038-B21).'
+      : 'Storage Math Failed: Storage controller requires Smart Storage Battery to protect write cache.';
+    warnings.push(reason);
+    mathDeductions.push(reason);
+    missingDependencies.push({ key: 'SMART_STORAGE_BATTERY', rule: isCableRule ? 'CLIC Rule 81392247: Enablement Cable Battery Requirement' : 'Controller Cache Protection Rule', sku: mandatorySkus.SMART_STORAGE_BATTERY.sku, description: mandatorySkus.SMART_STORAGE_BATTERY.name, quantity: serverCount, reasoning: reason });
+  }
+  const controllerCableSku = mandatorySkus.CONTROLLER_CABLE_KIT?.sku || DEFAULT_MANDATORY_SKUS.CONTROLLER_CABLE_KIT.sku;
+  const controllerCableName = mandatorySkus.CONTROLLER_CABLE_KIT?.name || DEFAULT_MANDATORY_SKUS.CONTROLLER_CABLE_KIT.name;
+  const roleSets = getStorageRoleSets(mandatorySkus);
+  const needsSidebandForCtrl = storage.hasCachedStorageController ?? storage.hasStorageController;
+  if (storage.needsCapacitorCable || (needsSidebandForCtrl && !_hasStorageSidebandCable(ctx, roleSets))) {
     const reason = `CLIC Rule 81354652: Smart Storage Hybrid Capacitor / Battery and Controller require Storage Controller Enablement Cable Kit (${controllerCableSku}) to connect power and sideband telemetry.`;
     warnings.push(reason);
     missingDependencies.push({ key: 'STORAGE_CONTROLLER_ENABLEMENT_CABLE', rule: 'CLIC Rule 81354652: Capacitor Power Link Requirement', sku: controllerCableSku, description: controllerCableName, quantity: serverCount, reasoning: reason });
@@ -317,7 +411,27 @@ function _checkBackplaneSignalCableDependency(ctx) {
   missingDependencies.push({ key: 'CONTROLLER_DRIVE_CABLE_KIT', rule: 'Backplane-to-Controller Signal Cable Requirement', sku: signalCableSku, description: signalCableDesc, quantity: serverCount, reasoning: signalReason });
 }
 
-function _checkControllerCablesAndBatteries(ctx) {
+function _checkGen12X1CagePcieCable(ctx, isServer, isGen12) {
+  const { items, storage, serverCount, warnings, missingDependencies, cleanBaseSKU } = ctx;
+  if (!isServer || !isGen12 || !storage?.hasPcieController || storage?.hasDirectConnectCage) return;
+  const has8SffX1Cage = items.some(it => cleanBaseSKU(it.sku) === 'P75740-B21');
+  if (!has8SffX1Cage) return;
+  const pcieCableSkus = new Set(['P76453-B21', 'P76456-B21', 'P84481-B21', 'P72602-B21', 'P72604-B21', 'P77961-B21']);
+  const hasCable = items.some(it => pcieCableSkus.has(cleanBaseSKU(it.sku)) || /\b8sff\s*x1\s*(?:pcie|umb).*cable\b/i.test(String(it.description || '')));
+  if (hasCable) return;
+  const reason = 'CLIC Rule 81393806: DL380 Gen12 with 8SFF x1 U.3 Cage (P75740-B21) and PCIe storage controller requires P76453-B21 (2SFF B1/8SFF x1 PCIe Cable).';
+  warnings.push(reason);
+  missingDependencies.push({
+    key: 'CONTROLLER_DRIVE_CABLE_KIT',
+    rule: 'CLIC Rule 81393806: Gen12 8SFF x1 PCIe Controller Signal Cable',
+    sku: 'P76453-B21',
+    description: 'HPE ProLiant Compute DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit',
+    quantity: serverCount || 1,
+    reasoning: reason
+  });
+}
+
+function _checkControllerCablesAndBatteries(ctx, isServer = true, isGen12 = false) {
   const { storage, mandatorySkus, errors, mathDeductions } = ctx;
   if (storage.hasIncompatibleYCable) {
     const splitterCableSku = mandatorySkus.TRI_MODE_SPLITTER_CABLE?.sku || 'TRI_MODE_SPLITTER';
@@ -327,6 +441,7 @@ function _checkControllerCablesAndBatteries(ctx) {
     mathDeductions.push(reason);
   }
   _checkEnablementAndBatteryDependencies(ctx);
+  _checkGen12X1CagePcieCable(ctx, isServer, isGen12);
   _checkBackplaneSignalCableDependency(ctx);
 }
 
@@ -392,7 +507,7 @@ function validateStorageRules(ctx) {
     missingDependencies.push({ key: 'STORAGE_CONTROLLER_FOR_CAGE', rule: 'Drive Cage Topology Storage Controller Mandate', sku, isResolved: Boolean(ctrl.isResolved && ctrl.sku), description: ctrl.description || 'HPE Tri-Mode / SAS Storage Controller', quantity: serverCount, reasoning: reason });
   }
   _checkNs204BootEnablement(ctx, isGen12);
-  _checkControllerCablesAndBatteries(ctx);
+  _checkControllerCablesAndBatteries(ctx, isServer, isGen12);
   _checkSasExpanderAndRaidTranspilation(storage, serverCount, mandatorySkus, warnings, missingDependencies);
 }
 

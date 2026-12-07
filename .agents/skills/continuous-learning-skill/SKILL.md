@@ -63,6 +63,7 @@ description: >-
   - Action: Halt evaluation until reachability is restored via `npm run sync:knowledge` and `npm run sync:running-knowledge` or taxonomy fix. Never proceed with evaluation in a degraded state where learned rules are silently dropped.
 
 ### 3. Chronological Evidence Logging
+- Capture OCA import outcome, native BOM ownership readback, and manifest-bound CLIC status independently. A case can teach a scoped storage or workbook repair before the final UCID passes. Preserve the triggering advice, exact chassis and option IDs, and the observed readback before proposing rule promotion. [OCA import and readback procedure](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md#oca-import-and-readback)
 - Every production BOQ evaluation must export:
   - `outputs/history/evidence_logs/evidence_log_{traceId}.json` (machine-readable shared state across all 9 phases).
   - `outputs/history/evidence_logs/evidence_summary_{traceId}.md` (human-readable table of phases, active rules reached, and SKU audit decisions).

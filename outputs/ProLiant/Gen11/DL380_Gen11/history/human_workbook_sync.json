@@ -1,7 +1,7 @@
 {
   "success": true,
   "spreadsheetId": "1PAMB27QkjYXTSViEjNKcnZteZ9rvvObnSBBkZAGfF3w",
-  "backupFile": "outputs/history/drive_backups/drive_backup_56091495-b071-4c9a-b401-f0e4f8be9a28.json",
+  "backupFile": "outputs/history/drive_backups/drive_backup_7803cffd-b26c-4488-94e4-999c11f89f91.json",
   "tabsWritten": [
     {
       "title": "Certified Catalog",
@@ -13,7 +13,7 @@
     },
     {
       "title": "Change Log",
-      "rows": 16818
+      "rows": 16821
     },
     {
       "title": "Sync Metadata",
@@ -128,8 +128,8 @@
   "readbackFingerprints": {
     "Certified Catalog": "261d7d20302d2da16c357ccb31e7becf5f44412a916b97b0f831bda40e84afe4",
     "Verified Learnings": "d4f28baf1738d313405f9504234706ac88d0c082771bb249eab470e0af527129",
-    "Change Log": "5fc30a2ca669137a21ef762e661c9d87012ea6d1bf514e72b27874b8c9d749d5",
-    "Sync Metadata": "935d3dfd60add08ef58d41e369c648de953513265260af760207b8e3dbacc18f",
+    "Change Log": "a617c836ac2d960de660a03bad1d027db0e1f5ee4391e6c1b041ea54096b5430",
+    "Sync Metadata": "63be3f8169b0cfcc7eede7816f8266069a1e5604b3663a9f1097f8b602bf86a7",
     "Category Summary": "3bd14714d485cbd4032c1e39e6e8c398e357437c1b237a1380775c12d92d53b9",
     "All SKUs": "3c39ae3362ed4ad42f31264aaaed5feaecaaf4d50d10e284e2aeb7eb4bb7242d",
     "Chassis Variants": "ef72028aae6ccf753550dfc46b06d1274fbaffddcbf7b5034926f36b56a05f8e",
@@ -157,12 +157,12 @@
     "Supply Chain & Lead Times": "1cbdf4e02ef6613b6c22358e0d56c6ad32277b7ef06af56d29dc6746f1988ce0",
     "Metadata": "ad5e6b8a1b3c07faee365ae7c3af6bfd69b34dbccde658d43364888a3976d041"
   },
-  "verifiedAt": "2026-12-03T11:58:25.976Z",
+  "verifiedAt": "2026-12-06T11:46:07.070Z",
   "fingerprints": {
     "catalog": "261d7d20302d2da16c357ccb31e7becf5f44412a916b97b0f831bda40e84afe4",
     "learnings": "77d6f173a12a4187c157fd946cb6ffdda862d9f18a1458c7e803cc0b589dfcab",
-    "changes": "5fc30a2ca669137a21ef762e661c9d87012ea6d1bf514e72b27874b8c9d749d5",
+    "changes": "a617c836ac2d960de660a03bad1d027db0e1f5ee4391e6c1b041ea54096b5430",
     "workbook": "784d1bacfb844927806a4d9aa6ea1d1306ce194b3bf79d697df92aa679a11cf1",
-    "combined": "5e0c5eb7bd2b7c50e5accdfc30486d685f368def0c60ab9030864e17101c1020"
+    "combined": "acbb8cbe601d1cf9ca20dc473bab99ea897e5ef295c8b1cc1cfd3137e58f5840"
   }
 }

@@ -7,7 +7,14 @@
   "formFactor": "2U+ Multi-Node",
   "maxPsuBays": 2,
   "variants": {
-    "B10100": { "chassisSku": "S0B84A", "switchless": true, "maxInternalDrives": 24, "minJbofs": 0, "maxJbofs": 3 },
+    "B10100": {
+      "chassisSku": "S0B84A",
+      "switchless": true,
+      "maxInternalDrives": 24,
+      "minJbofs": 0,
+      "maxJbofs": 2,
+      "maxJbofsByNodeModel": { "B10120": 0, "B10130": 2, "B10140": 2 }
+    },
     "B10200": { "chassisSku": "S1R06A", "switchless": false, "maxInternalDrives": 0, "minJbofs": 1, "maxJbofs": 8, "requiresNvmeOfSwitches": true }
   },
   "defaultSupportPolicy": { "tier": "TECH_CARE_BASIC", "durationYears": 3 },

@@ -216,4 +216,4 @@ function applyConfigurationContext(result, context) {
   return result;
 }
 
-module.exports = { normalizeConfiguration, outputQuantities, applyConfigurationContext, isGlobalItem };
+module.exports = { normalizeConfiguration, outputQuantities, applyConfigurationContext, isGlobalItem, isCtoBaseChassis };

@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/Synergy/Gen12/SY480_Gen12`
 
-**Sync Timestamp**: 2026-12-04T07:29:01.584Z
+**Sync Timestamp**: 2026-12-07T07:39:53.190Z
 
 **Total Verified SKUs**: `649` (`364` Hardware + `285` Services)
 

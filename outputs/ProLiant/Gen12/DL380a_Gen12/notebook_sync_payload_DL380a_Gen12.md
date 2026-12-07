@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/ProLiant/Gen12/DL380a_Gen12`
 
-**Sync Timestamp**: 2026-12-04T07:28:35.836Z
+**Sync Timestamp**: 2026-12-07T07:39:36.954Z
 
 **Total Verified SKUs**: `810` (`531` Hardware + `279` Services)
 

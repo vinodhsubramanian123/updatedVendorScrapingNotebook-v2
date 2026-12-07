@@ -19,6 +19,12 @@ const { parseAndConsolidateBOQDetailed } = require('./boq_evaluator.js');
 const { processPortalFeedback } = require('../feedback/feedback_loop.js');
 const { isValidHpeSKU, cleanBaseSKU } = require('../catalog/sku.js');
 const { normalizeSku } = require('./portal_receipt');
+const {
+  parseClicAdviceWorkbook,
+  crossCheckClicAdviceAgainstBom,
+  auditPlacementOwnership,
+  summarizeSplitPricingIntegrity
+} = require('./reconciliation_auditors.js');
 
 function _loadCatalogFileIntoMaps(jsonPath, catalogSkus, catalogPriceMap) {
   if (!fs.existsSync(jsonPath)) return;
@@ -67,7 +73,7 @@ function _buildItemIdentity(it, exact) {
     throw new Error('BOM audit requires a positive integer configuration multiplier.');
   }
   return JSON.stringify([
-    exact, it.configurationId || null, it.configurationName || null,
+    exact, it.configurationId || null, it.configurationName || it.configName || null,
     it.ownerId || null, it.parentId || null, it.subParentId || null,
     it.quantityScope || 'configuration', Number(multiplier),
     it.quantityBasis || 'base', Boolean(it.isClusterPreMultiplied)
@@ -606,38 +612,37 @@ function reconcileCrossVendorBOMs(customerItems, vendorItems, options = {}) {
   };
 }
 
-function _parseCliArgs(args) {
-  let customerFile = null;
-  let vendorFile = null;
-  let catalogDir = null;
-  let jsonOutput = false;
-  let nodeMultiplier = 1;
-  let skipQuarantine = false;
-
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--customer' && args[i + 1]) {
-      customerFile = args[++i];
-    } else if (args[i] === '--vendor' && args[i + 1]) {
-      vendorFile = args[++i];
-    } else if (args[i] === '--catalog' && args[i + 1]) {
-      catalogDir = args[++i];
-    } else if ((args[i] === '--nodes' || args[i] === '--multiplier') && args[i + 1]) {
-      const parsedMult = parseInt(args[++i], 10);
-      if (Number.isInteger(parsedMult) && parsedMult > 1) nodeMultiplier = parsedMult;
-    } else if (args[i] === '--no-quarantine') {
-      skipQuarantine = true;
-    } else if (args[i] === '--json') {
-      jsonOutput = true;
-    } else if (!vendorFile && !args[i].startsWith('--')) {
-      vendorFile = args[i];
-    } else if (!customerFile && !args[i].startsWith('--')) {
-      customerFile = args[i];
-    } else if (!catalogDir && !args[i].startsWith('--')) {
-      catalogDir = args[i];
-    }
+function _consumeCliToken(args, idx, state) {
+  const flag = args[idx];
+  const val = args[idx + 1];
+  const valueFlags = { '--customer': 'customerFile', '--clic-advice': 'clicAdviceFile', '--catalog': 'catalogDir' };
+  if (valueFlags[flag] && val) { state[valueFlags[flag]] = val; return 1; }
+  if (flag === '--vendor' && val) {
+    val.split(',').map(s => s.trim()).filter(Boolean).forEach(f => state.vendorFiles.push(f));
+    return 1;
   }
+  if ((flag === '--nodes' || flag === '--multiplier') && val) {
+    const mult = parseInt(val, 10);
+    if (Number.isInteger(mult) && mult > 1) state.nodeMultiplier = mult;
+    return 1;
+  }
+  if (flag === '--no-quarantine') { state.skipQuarantine = true; return 0; }
+  if (flag === '--json') { state.jsonOutput = true; return 0; }
+  if (!flag.startsWith('--')) {
+    if (state.vendorFiles.length === 0) state.vendorFiles.push(flag);
+    else if (!state.customerFile) state.customerFile = flag;
+    else if (!state.catalogDir) state.catalogDir = flag;
+  }
+  return 0;
+}
 
-  return { customerFile, vendorFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine };
+function _parseCliArgs(args) {
+  const state = {
+    customerFile: null, vendorFiles: [], clicAdviceFile: null,
+    catalogDir: null, jsonOutput: false, nodeMultiplier: 1, skipQuarantine: false
+  };
+  for (let i = 0; i < args.length; i++) i += _consumeCliToken(args, i, state);
+  return { ...state, vendorFile: state.vendorFiles[0] || null };
 }
 
 function _resolveChassisCatalogDir(candidateName) {
@@ -782,19 +787,163 @@ function _printReconciliationReport(report) {
   console.log('===============================================================\n');
 }
 
+function _tallyFlatByBaseSku(items = []) {
+  const map = new Map();
+  for (const it of items) {
+    const sku = cleanBaseSKU(it.sku || it['Product #'] || '');
+    if (!sku) continue;
+    const qty = Number(it.quantity ?? it.qty ?? 1) || 0;
+    if (qty <= 0) continue;
+    const entry = map.get(sku) || { sku, description: it.description || '', quantity: 0, ucids: new Set() };
+    entry.quantity += qty;
+    if (it.ucid) entry.ucids.add(it.ucid);
+    if (!entry.description && it.description) entry.description = it.description;
+    map.set(sku, entry);
+  }
+  return map;
+}
+
+function _buildFioEquivalenceMap(vendMap) {
+  const map = new Map();
+  for (const [vSku, vEntry] of vendMap.entries()) {
+    if (/-F21$/i.test(vSku)) {
+      const b21 = vSku.replace(/-F21$/i, '-B21');
+      if (!map.has(b21)) map.set(b21, []);
+      map.get(b21).push(vEntry);
+    }
+  }
+  return map;
+}
+
+function _reconcileSplitSkuTotals(customerItems, vendorItems) {
+  const custMap = _tallyFlatByBaseSku(customerItems);
+  const vendMap = _tallyFlatByBaseSku(vendorItems);
+  const fioMap = _buildFioEquivalenceMap(vendMap);
+  const matched = [];
+  const quantityDeltas = [];
+  const missingInVendor = [];
+  const accountedVendorSkus = new Set();
+
+  for (const [sku, c] of custMap.entries()) {
+    const direct = vendMap.get(sku);
+    const fioEq = fioMap.get(sku) || [];
+    const totalVendorQty = (direct?.quantity || 0) + fioEq.reduce((s, e) => s + e.quantity, 0);
+    if (direct) accountedVendorSkus.add(sku);
+    fioEq.forEach(e => accountedVendorSkus.add(e.sku));
+
+    if (totalVendorQty === 0) {
+      missingInVendor.push({ sku, customerQty: c.quantity, description: c.description });
+    } else if (totalVendorQty === c.quantity) {
+      matched.push({ sku, qty: c.quantity, viaFioSubstitution: fioEq.map(e => e.sku) });
+    } else {
+      quantityDeltas.push({
+        sku,
+        customerQty: c.quantity,
+        vendorQty: totalVendorQty,
+        delta: totalVendorQty - c.quantity,
+        description: c.description
+      });
+    }
+  }
+
+  const vendorExtras = [];
+  for (const [sku, v] of vendMap.entries()) {
+    if (!accountedVendorSkus.has(sku)) {
+      vendorExtras.push({ sku, vendorQty: v.quantity, description: v.description, ucids: [...v.ucids] });
+    }
+  }
+  return { matched, quantityDeltas, missingInVendor, vendorExtras };
+}
+
+function _mergeSplitClicSummaries(parsedVendors) {
+  const ucids = parsedVendors.map(v => v.clicSummary?.ucid).filter(Boolean);
+  const allValidated = parsedVendors.length > 0 && parsedVendors.every(v => v.clicSummary?.portalValidatedFromBom);
+  const hasFailures = parsedVendors.some(v => v.clicSummary?.status === 'PORTAL_VALIDATION_FAILED');
+  return {
+    ucids,
+    status: hasFailures ? 'PORTAL_VALIDATION_FAILED' : (allValidated ? 'PORTAL_VALIDATED' : 'PORTAL VALIDATION PENDING'),
+    perFile: parsedVendors.map(v => ({ file: path.basename(v.filePath), ucid: v.clicSummary?.ucid || null, status: v.clicSummary?.status || 'PORTAL VALIDATION PENDING' }))
+  };
+}
+
+function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, options = {}) {
+  const vendorList = (Array.isArray(vendorFilePaths) ? vendorFilePaths : [vendorFilePaths]).filter(Boolean);
+  if (vendorList.length === 0) throw new Error('verifySplitVendorBOMs requires at least one vendor BOM file.');
+
+  const parsedVendors = vendorList.map(fp => {
+    const abs = path.resolve(fp);
+    const parsed = parseAndConsolidateBOQDetailed('', abs);
+    const ucid = parsed.clicStatusSummary?.ucid || null;
+    const taggedItems = (parsed.items || []).map(it => ({ ...it, sourceFile: path.basename(abs), ucid }));
+    return { filePath: abs, clicSummary: parsed.clicStatusSummary, items: taggedItems };
+  });
+
+  const allVendorItems = parsedVendors.flatMap(v => v.items);
+  const customerParsed = customerFilePath ? parseAndConsolidateBOQDetailed('', path.resolve(customerFilePath)) : { items: [] };
+  const customerItems = customerParsed.items || [];
+
+  const totalsReconciliation = _reconcileSplitSkuTotals(customerItems, allVendorItems);
+  const placementOwnershipAudit = auditPlacementOwnership(customerItems, allVendorItems);
+  const pricingIntegrity = summarizeSplitPricingIntegrity(allVendorItems);
+  const clicAdvice = options.clicAdviceFile ? parseClicAdviceWorkbook(path.resolve(options.clicAdviceFile)) : null;
+  const clicAdviceCrossCheck = clicAdvice ? crossCheckClicAdviceAgainstBom(clicAdvice, allVendorItems) : null;
+  const clicStatusSummary = _mergeSplitClicSummaries(parsedVendors);
+
+  return {
+    mode: 'SPLIT_UCID_RECONCILIATION',
+    customerFile: customerFilePath ? path.resolve(customerFilePath) : null,
+    vendorFiles: parsedVendors.map(v => v.filePath),
+    clicStatusSummary,
+    pricingIntegrity,
+    totalsReconciliation,
+    placementOwnershipAudit,
+    clicAdviceCrossCheck,
+    isCleanSignOffReady: Boolean(
+      clicStatusSummary.status === 'PORTAL_VALIDATED' &&
+      pricingIntegrity.pricingComplete &&
+      totalsReconciliation.missingInVendor.length === 0 &&
+      totalsReconciliation.quantityDeltas.length === 0 &&
+      placementOwnershipAudit.passed &&
+      (!clicAdviceCrossCheck || clicAdviceCrossCheck.survivingFindings.length === 0)
+    ),
+    timestamp: new Date().toISOString()
+  };
+}
+
+function _printSplitReconciliationReport(report) {
+  console.log('\n===============================================================');
+  console.log('📊 SPLIT-UCID VENDOR BOM RECONCILIATION');
+  console.log('===============================================================');
+  console.log(`- UCIDs: ${report.clicStatusSummary.ucids.join(', ') || 'UNKNOWN'} (${report.clicStatusSummary.status})`);
+  console.log(`- Known Subtotal: $${report.pricingIntegrity.knownSubtotalUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })} | Pricing Complete: ${report.pricingIntegrity.pricingComplete ? 'YES' : `NO (${report.pricingIntegrity.unpricedSkus.join(', ')})`}`);
+  console.log(`- Missing SKUs: ${report.totalsReconciliation.missingInVendor.length} | Qty Deltas: ${report.totalsReconciliation.quantityDeltas.length} | Vendor Extras: ${report.totalsReconciliation.vendorExtras.length}`);
+  console.log(`- Placement & UOM Findings: ${report.placementOwnershipAudit.findingCount}`);
+  if (report.clicAdviceCrossCheck) {
+    console.log(`- CLIC Advice Cross-Check (${report.clicAdviceCrossCheck.sourceUcid}): ${report.clicAdviceCrossCheck.survivingFindings.length} surviving finding(s)`);
+  }
+  console.log('===============================================================\n');
+}
+
 // ── CLI Runner ─────────────────────────────────────────────────────────────
 async function runCli(args = process.argv.slice(2)) {
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
-    console.log('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--customer <customer_boq.xlsx>] [--catalog <catalog_dir>] [--json]');
+    console.log('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--catalog <catalog_dir>] [--json]');
     console.log('       node scripts/lib/boq/vendor_bom_verifier.js <vendor_quote.xlsx> [customer_boq.xlsx] [catalog_dir] [--json]');
     process.exit(0);
   }
 
-  const { customerFile, vendorFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine } = _parseCliArgs(args);
+  const { customerFile, vendorFile, vendorFiles, clicAdviceFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine } = _parseCliArgs(args);
 
-  if (!vendorFile) {
-    console.error('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--customer <customer_boq.xlsx>] [--catalog <catalog_dir>] [--nodes <n>] [--json]');
+  if (vendorFiles.length === 0) {
+    console.error('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--catalog <catalog_dir>] [--nodes <n>] [--json]');
     process.exit(1);
+  }
+
+  if (vendorFiles.length > 1 || clicAdviceFile) {
+    const splitReport = verifySplitVendorBOMs(vendorFiles, customerFile, { clicAdviceFile });
+    if (jsonOutput) console.log(JSON.stringify(splitReport, null, 2));
+    else _printSplitReconciliationReport(splitReport);
+    return;
   }
 
   let resolvedCatalogDir = catalogDir ? path.resolve(catalogDir) : null;
@@ -835,6 +984,7 @@ if (require.main === module) {
 
 module.exports = {
   verifyVendorBOM,
+  verifySplitVendorBOMs,
   auditSingleVendorBOM,
   reconcileCrossVendorBOMs,
   runCli

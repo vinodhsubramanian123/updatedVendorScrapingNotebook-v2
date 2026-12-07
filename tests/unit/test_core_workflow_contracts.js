@@ -16,6 +16,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
+const xlsx = require('xlsx-js-style');
 
 const {
   StageResultSchema,
@@ -518,6 +519,34 @@ test('Reconciliation rejects malformed quantities and preserves owner and exact 
       assert.throws(() => verifyVendorBOM(malformed, proposed, chassisDir), /positive integer quantity/);
       assert.throws(() => auditSingleVendorBOM(malformed, chassisDir), /positive integer quantity/);
     }
+  } finally { fs.rmSync(tempDir, { recursive: true, force: true }); }
+});
+
+test('OCA workbook reconciliation flags unchanged total quantity moved across Config Name owners', () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reconciliation-oca-owners-'));
+  const vendorPath = path.join(tempDir, 'readback.xlsx');
+  const sku = 'R2E08A';
+  const server = 'DL380 Gen12 #1';
+  const spares = 'Ad-Hoc #1';
+  const proposed = { skuList: [
+    { sku, quantity: 6, configName: server, quantityBasis: 'total' },
+    { sku, quantity: 3, configName: spares, quantityBasis: 'total' }
+  ] };
+  const compareWorkbook = rows => {
+    const workbook = xlsx.utils.book_new();
+    xlsx.utils.book_append_sheet(workbook, xlsx.utils.aoa_to_sheet([
+      ['Product #', 'Product Description', 'Qty', 'Config Name'],
+      ...rows.map(([quantity, configName]) => [sku, 'Fibre Channel Host Bus Adapter', quantity, configName])
+    ]), 'BOM');
+    xlsx.writeFile(workbook, vendorPath);
+    return verifyVendorBOM(vendorPath, proposed, tempDir, { skipQuarantine: true });
+  };
+  try {
+    assert.strictEqual(compareWorkbook([[6, server], [3, spares]]).isStructuralMatch, true);
+    const moved = compareWorkbook([[9, spares]]);
+    assert.strictEqual(moved.isStructuralMatch, false);
+    assert.ok(moved.discrepancies.removedByVendor.some(row => row.scopeIdentity.includes(server) && row.quantity === 6));
+    assert.strictEqual(moved.discrepancies.quantityDeltas.length, 1);
   } finally { fs.rmSync(tempDir, { recursive: true, force: true }); }
 });
 

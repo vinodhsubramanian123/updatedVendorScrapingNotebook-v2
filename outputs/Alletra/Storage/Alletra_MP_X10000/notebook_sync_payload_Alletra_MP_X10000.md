@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/STORAGE/Alletra/Storage/Alletra_MP_X10000`
 
-**Sync Timestamp**: 2026-12-04T07:27:04.065Z
+**Sync Timestamp**: 2026-12-07T07:38:44.148Z
 
 **Total Verified SKUs**: `83` (`80` Hardware + `3` Services)
 

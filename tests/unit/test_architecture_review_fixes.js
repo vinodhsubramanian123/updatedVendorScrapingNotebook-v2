@@ -88,7 +88,8 @@ test('🛠️ DEEP ARCHITECTURAL REVIEW REMEDIATION SUITE', async (t) => {
     // Gen12
     const gen12Skus = getMandatorySkusForChassis({ family: 'ProLiant', model: 'DL380 Gen12', gen: 'Gen12' });
     assert.strictEqual(gen12Skus.HIGH_PERF_HEATSINK.sku, 'P74792-B21', 'Gen12 heatsink must be P74792-B21');
-    assert.strictEqual(gen12Skus.PRIMARY_CABLE_KIT.sku, 'P76453-B21', 'Gen12 riser cable must be P76453-B21');
+    assert.strictEqual(gen12Skus.PRIMARY_CABLE_KIT.sku, 'P76471-B21', 'Gen12 riser cable must be P76471-B21');
+    assert.strictEqual(gen12Skus.TRI_MODE_BOX12_CABLE.sku, 'P76453-B21', 'Gen12 8SFF/2SFF UMB PCIe cable must be P76453-B21');
 
     // Gen11
     const gen11Skus = getMandatorySkusForChassis({ family: 'ProLiant', model: 'DL380 Gen11', gen: 'Gen11' });

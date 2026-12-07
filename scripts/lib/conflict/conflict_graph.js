@@ -72,22 +72,31 @@ function _buildUnifiedBomMap(boqItems, missingDependencies) {
   return { fullBomMap, fullBomList: Array.from(fullBomMap.values()), depsList };
 }
 
+function _normalizeChassisMatchToken(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function _isDeltaApplicableToTarget(delta, targetChassis) {
   const deltaScope = (delta.scopeTaxonomy || delta.scope || 'CHASSIS_SPECIFIC').toUpperCase();
   if (deltaScope === 'UNIVERSAL_VENDOR' || deltaScope === 'UNIVERSAL') {
     return true;
   }
-  const deltaChassis = (delta.chassis || '').toLowerCase();
-  const isGen12Target = targetChassis.includes('gen12') || targetChassis.includes('g12');
-  const isGen11Target = targetChassis.includes('gen11') || targetChassis.includes('g11');
+  const normalizedTarget = _normalizeChassisMatchToken(targetChassis);
+  const deltaChassis = _normalizeChassisMatchToken(delta.chassis || '');
+  const isGen12Target = normalizedTarget.includes('gen12') || normalizedTarget.includes('g12');
+  const isGen11Target = normalizedTarget.includes('gen11') || normalizedTarget.includes('g11');
   const isGen12Delta = deltaChassis.includes('gen12') || deltaChassis.includes('g12');
   const isGen11Delta = deltaChassis.includes('gen11') || deltaChassis.includes('g11');
 
   if (isGen12Target && isGen11Delta) return false;
   if (isGen11Target && isGen12Delta) return false;
 
-  if (deltaScope === 'CHASSIS_SPECIFIC' && targetChassis && deltaChassis) {
-    if (!targetChassis.includes(deltaChassis) && !deltaChassis.includes(targetChassis)) {
+  if (deltaScope === 'CHASSIS_SPECIFIC' && normalizedTarget && deltaChassis) {
+    if (!normalizedTarget.includes(deltaChassis) && !deltaChassis.includes(normalizedTarget)) {
       return false;
     }
   }
@@ -105,7 +114,11 @@ function _isValidLearnedDeltaSku(affectedSku, requiredSku) {
 }
 
 function _isLearnedSubstitution(delta) {
-  return delta.ruleType === 'SKU_SUBSTITUTION' || delta.ruleType === 'OPTION_TYPE_SUBSTITUTION' || delta.ruleType === 'GENERATIONAL_MODERNIZATION';
+  const rt = String(delta?.ruleType || '').toUpperCase();
+  const et = String(delta?.errorType || '').toUpperCase();
+  return rt === 'SKU_SUBSTITUTION' || rt === 'OPTION_TYPE_SUBSTITUTION' ||
+    rt === 'GENERATIONAL_MODERNIZATION' || rt === 'SUPPLY_CONSTRAINT_SUBSTITUTION' ||
+    rt.endsWith('_SUBSTITUTION') || et.endsWith('_SUBSTITUTION');
 }
 
 function _isLearnedStrategy(delta) {
@@ -161,14 +174,30 @@ function _evaluateLearnedDependency(delta, affectedSku, requiredSku, msg, fullBo
   }
 }
 
-function _evaluateLearnedMutualExclusion(delta, affectedSku, msg, fullBomMap, recordAudit, conflicts) {
-  const isMutualExclusion = delta.ruleType === 'MUTUAL_EXCLUSION' || delta.errorType === 'MUTUAL_EXCLUSION' || delta.ruleType === 'STORAGE_COLLISION' || /cannot be populated simultaneously|prohibits mixing|cannot mix|mutually exclusive/i.test(msg);
+const MUTUAL_EXCLUSION_RULE_TYPES = new Set([
+  'MUTUAL_EXCLUSION',
+  'MUTUAL_EXCLUSIVITY',
+  'MUTUALLY_EXCLUSIVE_CONFLICT',
+  'STORAGE_COLLISION'
+]);
+
+function _isLearnedMutualExclusion(delta, msg = '') {
+  const rt = String(delta?.ruleType || '').toUpperCase();
+  const et = String(delta?.errorType || '').toUpperCase();
+  if (MUTUAL_EXCLUSION_RULE_TYPES.has(rt) || MUTUAL_EXCLUSION_RULE_TYPES.has(et)) return true;
+  return /cannot be (?:populated|selected) (?:simultaneously|together)|prohibits mixing|cannot mix|mutually exclusive/i.test(msg);
+}
+
+function _evaluateLearnedMutualExclusion(delta, affectedSku, peerSku, msg, fullBomMap, recordAudit, conflicts) {
+  const isMutualExclusion = _isLearnedMutualExclusion(delta, msg);
   let conflictDetected = false;
   if (isMutualExclusion) {
     const matches = (msg.match(new RegExp(HPE_SKU_EXTRACT_REGEX.source, 'gi')) || [])
       .map(cleanBaseSKU)
       .filter(s => s && s !== affectedSku && isValidHpeSKU(s));
-    const presentConflicts = matches.filter(s => {
+    const candidatePeers = [...new Set([peerSku, cleanBaseSKU(delta?.mutuallyExclusiveWithSku || ''), ...matches])]
+      .filter(s => s && s !== affectedSku && isValidHpeSKU(s));
+    const presentConflicts = candidatePeers.filter(s => {
       const part = fullBomMap.get(s);
       return part && !part.isFix;
     });
@@ -188,7 +217,11 @@ function _evaluateLearnedMutualExclusion(delta, affectedSku, msg, fullBomMap, re
     }
   }
   if (!conflictDetected) {
-    _recordLearnedAudit(recordAudit, delta, `Learned Restriction on ${affectedSku}`, 'WARNING', `Portal Rejection History: ${msg}`, affectedSku, false);
+    const status = isMutualExclusion ? 'PASS' : 'WARNING';
+    const note = isMutualExclusion
+      ? `Satisfied: mutually exclusive peer not present alongside ${affectedSku}.`
+      : `Portal Rejection History: ${msg}`;
+    _recordLearnedAudit(recordAudit, delta, `Learned Restriction on ${affectedSku}`, status, note, affectedSku, isMutualExclusion);
   }
 }
 
@@ -330,6 +363,26 @@ function _evaluateLearnedQuantityCeiling(delta, primarySku, msg, fullBomMap, rec
   return matchedAny;
 }
 
+function _dispatchLearnedSkuDelta(delta, affectedSku, requiredSku, msg, fullBomMap, dependencyEdges, recordAudit, conflicts, learnedSubstitutions) {
+  if (_isLearnedMutualExclusion(delta, msg)) {
+    _evaluateLearnedMutualExclusion(delta, affectedSku, requiredSku, msg, fullBomMap, recordAudit, conflicts);
+    return;
+  }
+  if (!requiredSku) {
+    if (msg) _evaluateLearnedMutualExclusion(delta, affectedSku, requiredSku, msg, fullBomMap, recordAudit, conflicts);
+    return;
+  }
+  if (_isLearnedSubstitution(delta)) {
+    _applyLearnedSubstitution(delta, affectedSku, requiredSku, msg, recordAudit, learnedSubstitutions);
+    return;
+  }
+  if (_isLearnedStrategy(delta)) {
+    _recordLearnedAudit(recordAudit, delta, `Learned Strategy: ${delta.ruleId}`, 'INFO', msg, affectedSku, false);
+    return;
+  }
+  _evaluateLearnedDependency(delta, affectedSku, requiredSku, msg, fullBomMap, dependencyEdges, recordAudit, conflicts);
+}
+
 function _evaluateLearnedDeltas(fullBomMap, learnedDeltas, targetChassis, recordAudit, conflicts, learnedSubstitutions = []) {
   const dependencyEdges = new Set();
 
@@ -338,38 +391,22 @@ function _evaluateLearnedDeltas(fullBomMap, learnedDeltas, targetChassis, record
     const requiredSku = cleanBaseSKU(delta.requiredDependencySku || delta.requiredSku || '');
     const msg = delta.rawMessage || delta.errorMessage || delta.ruleUpdate || delta.description || '';
 
-    // Gate 2 first for universal policy rules without specific SKU
     if (!_isDeltaApplicableToTarget(delta, targetChassis)) return;
 
     if (!affectedSku && delta.ruleType === 'COMPATIBILITY_AND_FULFILLMENT_BOUNDARY') {
       _recordLearnedAudit(recordAudit, delta, `Universal Fulfillment Policy: ${delta.ruleId}`, 'INFO', msg, '', false);
       return;
     }
-
     if (delta.ruleType === 'QUANTITY_CEILING') {
       _evaluateLearnedQuantityCeiling(delta, affectedSku, msg, fullBomMap, recordAudit, conflicts);
       return;
     }
-
-    // Gate 1: SKU validity & Blacklist token check
     if (!_isValidLearnedDeltaSku(affectedSku, requiredSku)) return;
 
     const affectedPart = fullBomMap.get(affectedSku);
     if (!affectedPart || affectedPart.isFix) return;
 
-    if (requiredSku) {
-      if (_isLearnedSubstitution(delta)) {
-        _applyLearnedSubstitution(delta, affectedSku, requiredSku, msg, recordAudit, learnedSubstitutions);
-        return;
-      }
-      if (_isLearnedStrategy(delta)) {
-        _recordLearnedAudit(recordAudit, delta, `Learned Strategy: ${delta.ruleId}`, 'INFO', msg, affectedSku, false);
-        return;
-      }
-      _evaluateLearnedDependency(delta, affectedSku, requiredSku, msg, fullBomMap, dependencyEdges, recordAudit, conflicts);
-    } else if (msg) {
-      _evaluateLearnedMutualExclusion(delta, affectedSku, msg, fullBomMap, recordAudit, conflicts);
-    }
+    _dispatchLearnedSkuDelta(delta, affectedSku, requiredSku, msg, fullBomMap, dependencyEdges, recordAudit, conflicts, learnedSubstitutions);
   });
 }
 

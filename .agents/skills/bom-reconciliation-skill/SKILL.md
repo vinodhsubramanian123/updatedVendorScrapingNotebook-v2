@@ -46,6 +46,7 @@ graph TD
 ```
 
 ### 1. Direct Part Number & Quantity Alignment (`INV-117`)
+- For OCA readback, use the native BOM sheet and compare extended physical quantities by exact SKU and `Config Name`. Match renamed Ad-Hoc containers to their documented owners before resolving discrepancies. A move between CTO and Ad-Hoc fails ownership reconciliation even if both workbook totals agree. Check again after any UCID merge. [OCA import and readback procedure](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md#oca-import-and-readback)
 - **Quantity as Physical Anchor (Rule 6)**: The CTO base chassis quantity serves as the cluster node multiplier anchor ($N = \text{serverCount}$).
 - **Pre-Multiplied BOQ Normalization (Rule 38)**: Decomposes pre-multiplied cluster tenders into single-node base configurations ($Q_{\text{node}} = Q_{\text{total}} / N$) to enable 1-to-1 reconciliation against vendor per-node quotes.
 - **Hardware Spec Neutralization (Rules 5 & 43)**: Neutralizes embedded hardware specification strings (`x8`, `x16`, `4x`, `#`, `Gen5`) so regex extractors do not misinterpret them as quantity multipliers.
@@ -93,6 +94,9 @@ graph TD
 ```bash
 # Reconcile two BOMs (customer request vs vendor quote) — primary entry point
 node scripts/lib/boq/vendor_bom_verifier.js --customer customer_boq.xlsx --vendor vendor_quote.xlsx --catalog outputs/ProLiant/Gen12/DL380_Gen12
+
+# Reconcile split multi-UCID vendor exports (e.g. Main UCID + Alletra Ad-Hoc UCID) + CLIC Advice cross-check (INV-293)
+node scripts/lib/boq/vendor_bom_verifier.js --customer customer_lom.xlsx --vendor main_ucid.xlsx --vendor adhoc_ucid.xlsx --clic-advice CLIC_Advice.xlsx --json
 
 # Programmatic reconciliation via Node.js
 node -e "
@@ -167,7 +171,8 @@ Exact matches require actual row-level equality; unresolved rows must say NOT EV
 ---
 
 ## 💻 Implementation Engine & Direct Execution
-- **Core Verifier**: [`vendor_bom_verifier.js`](../../../scripts/lib/boq/vendor_bom_verifier.js) (`verifyVendorBOM()`)
+- **Core Verifier**: [`vendor_bom_verifier.js`](../../../scripts/lib/boq/vendor_bom_verifier.js) (`verifyVendorBOM()`, `verifySplitVendorBOMs()`)
+- **Split-UCID, `0D1` Placement, UOM & CLIC Advice Auditors**: [`reconciliation_auditors.js`](../../../scripts/lib/boq/reconciliation_auditors.js) (`auditPlacementOwnership()`, `crossCheckClicAdviceAgainstBom()`, `summarizeSplitPricingIntegrity()`)
 - **Remarks Annotator**: [`commercial_remarks.js`](../../../scripts/lib/boq/commercial_remarks.js)
 - **Workbook Generator**: [`generate_boq_xlsx.js`](../../../scripts/lib/boq/generate_boq_xlsx.js)
 - **Presales Router**: [`route_query.js`](../../../scripts/evaluators/route_query.js) (`_handleBomReconciliation()`)

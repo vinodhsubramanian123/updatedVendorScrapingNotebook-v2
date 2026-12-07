@@ -10,15 +10,42 @@ const normalize = text => String(text || '').toLowerCase().replace(/[^a-z0-9]/g,
 
 function loadProductDefinitions() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/config/notebooks.json'), 'utf8'));
-  return Object.entries(cfg.notebooks).map(([product, entry]) => ({ product, vendor: entry.vendor || 'HPE',
-    baseSku: entry.baseSku || null, parentProductId: entry.parentProductId, captureViaParent: entry.captureViaParent === true,
-    requireExactOcaBase: entry.requireExactOcaBase === true || entry.captureViaParent === true }));
+  const cmapPath = path.join(ROOT, 'scripts/config/chassis_map.json');
+  const aliasMap = new Map();
+  if (fs.existsSync(cmapPath)) {
+    const cmap = JSON.parse(fs.readFileSync(cmapPath, 'utf8'));
+    for (const group of Object.values(cmap.chassis_base_skus_by_family_gen || {})) {
+      if (!group?.catalogProductId || !group?.skus) continue;
+      if (!aliasMap.has(group.catalogProductId)) aliasMap.set(group.catalogProductId, new Set());
+      for (const sku of Object.keys(group.skus)) aliasMap.get(group.catalogProductId).add(sku);
+    }
+  }
+  return Object.entries(cfg.notebooks).map(([product, entry]) => {
+    const extraAliases = aliasMap.has(product) ? [...aliasMap.get(product)] : [];
+    return {
+      product, vendor: entry.vendor || 'HPE',
+      baseSku: entry.baseSku || null,
+      skuAliases: [...new Set([entry.baseSku, ...extraAliases].filter(Boolean))],
+      parentProductId: entry.parentProductId, captureViaParent: entry.captureViaParent === true,
+      requireExactOcaBase: entry.requireExactOcaBase === true || entry.captureViaParent === true
+    };
+  });
 }
 
 function matchExplicitProduct(text, definitions) {
   const exact = normalize(text);
-  return definitions.filter(entry => normalize(entry.product) === exact || (entry.baseSku && normalize(entry.baseSku) === exact))
-    .map(entry => entry.product);
+  return definitions.filter(entry =>
+    normalize(entry.product) === exact ||
+    (entry.baseSku && normalize(entry.baseSku) === exact) ||
+    (Array.isArray(entry.skuAliases) && entry.skuAliases.some(alias => normalize(alias) === exact))
+  ).map(entry => entry.product);
+}
+
+function _isSharedOptionComponentRow(baseSku, description) {
+  if (!baseSku) return false;
+  const desc = String(description || '');
+  if (/\b(?:configure[ -]+to[ -]+order|\bcto\b\s+(?:server|frame|enclosure|chassis|array)|(?:server|frame)\s+cto)\b/i.test(desc)) return false;
+  return /\b(?:enablement\s+kit|cable\s+kit|heat\s*sink\s+kit|fan\s+kit|rail\s+.*kit|drive\s+cage|cage\s+kit|riser(?:\s+enablement)?\s+kit|backplane\s+kit|fio\s+(?:kit|enablement|setting)|adapter|controller|transceiver|memory|ssd|hdd|power\s+supply|battery|heatsink)\b/i.test(desc);
 }
 
 function findProducts(text, definitions) {
@@ -50,7 +77,10 @@ function getSheetLayout(rows) {
 }
 
 function isUnmappedBase(row, layout) {
+  const sku = String(layout.sku >= 0 ? row[layout.sku] ?? '' : '').trim();
+  const baseSku = sku.split(/\s+/)[0];
   const description = String(layout.description >= 0 ? row[layout.description] ?? '' : row.join(' '));
+  if (_isSharedOptionComponentRow(baseSku, description)) return false;
   if (/\b(?:(?:cto|configure[ -]+to[ -]+order)\s+(?:server|base|frame|rack|enclosure|chassis|compute module)|(?:DL|ML|RL)\s*\d{3}[a-z]?\b.*\bGen\s*\d+|poweredge|cisco\s+ucs)\b/i.test(description)) return true;
   const ownerLabel = String(row[layout.owner] || '');
   const owner = ownerLabel.replace(/\s*#\d+\s*$/, '');
@@ -74,7 +104,7 @@ function inspectWorkbookSheet(name, inputRows, definitions, add, unresolved, exp
     }
     const description = layout.description >= 0 ? row[layout.description] : row.join(' ');
     const eligibleDefinitions = baseSku ? definitions.filter(entry => !entry.requireExactOcaBase) : definitions;
-    const inferred = exact.length ? [] : findProducts(description, eligibleDefinitions);
+    const inferred = (exact.length || _isSharedOptionComponentRow(baseSku, description)) ? [] : findProducts(description, eligibleDefinitions);
     const matches = exact.length ? add(baseSku, origin, true) : inferred.flatMap(product => add(product, origin, true));
     matches.forEach(product => products.add(product));
     if (!matches.length && isUnmappedBase(row, layout)) {

@@ -452,6 +452,15 @@ function _classifyStandaloneSpareRow(item) {
   }
   const ddr5Hit = _classifyDdr5SpareRow(sku, desc, qty);
   if (ddr5Hit) return ddr5Hit;
+  if (sku === 'P01366-B21') {
+    return {
+      bucket: 'removedClicErrors',
+      entry: {
+        sku, description: desc, qty, clicRules: ['81356113', '81395565'], suggestedReplacement: 'P68039-B21',
+        reason: 'CLIC Rules 81356113 & 81395565: P01366-B21 cannot be added as a standalone option; order P68039-B21 if standalone 96W battery spare is required.'
+      }
+    };
+  }
   if (sku === 'P40508-B21') {
     return {
       bucket: 'removedClicErrors',

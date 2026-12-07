@@ -47,21 +47,35 @@ function _isBackplaneStorageCableDesc(desc) {
     /\bbox\s*\d/i.test(desc);
 }
 
-function _matchesOcpEnablementCable(desc, sku, mandatoryCable, slotKeywords) {
-  if (mandatoryCable?.sku && sku === cleanBaseSKU(mandatoryCable.sku)) return true;
+function _hasAnyKeyword(desc, keywords) {
+  return keywords.some(kw => desc.includes(kw));
+}
+
+function _matchesOcpEnablementDesc(desc, slotKeywords, excludedKeywords) {
   if (!desc.includes('ocp') || _isBackplaneStorageCableDesc(desc)) return false;
+  if (_hasAnyKeyword(desc, excludedKeywords)) return false;
   const hasEnablementOrCpuCable = desc.includes('enablement') ||
-    (desc.includes('cable') && (desc.includes('cpu1') || desc.includes('cpu2') || desc.includes('slotb') || desc.includes('slot b') || desc.includes('ocp2')));
-  return hasEnablementOrCpuCable && slotKeywords.some(kw => desc.includes(kw));
+    (desc.includes('cable') && _hasAnyKeyword(desc, ['cpu1', 'cpu2', 'slotb', 'slot b', 'ocp2']));
+  return hasEnablementOrCpuCable && _hasAnyKeyword(desc, slotKeywords);
+}
+
+function _classifyOcpEnablementSlot(desc, sku, mandatorySkus = {}) {
+  const cpu1Sku = mandatorySkus?.CPU1_OCP_CABLE?.sku ? cleanBaseSKU(mandatorySkus.CPU1_OCP_CABLE.sku) : null;
+  const cpu2Sku = mandatorySkus?.CPU2_OCP_CABLE?.sku ? cleanBaseSKU(mandatorySkus.CPU2_OCP_CABLE.sku) : null;
+  if (cpu1Sku && sku === cpu1Sku) return 'CPU1';
+  if (cpu2Sku && sku === cpu2Sku) return 'CPU2';
+  const cpu1Keywords = ['pri', 'primary', 'cpu1', 'slotb', 'slot b'];
+  if (_matchesOcpEnablementDesc(desc, cpu1Keywords, ['cpu2', 'secondary'])) return 'CPU1';
+  if (_matchesOcpEnablementDesc(desc, ['sec', 'secondary', 'cpu2', 'ocp2'], cpu1Keywords)) return 'CPU2';
+  return null;
 }
 
 function tallyOcpAndCables(tally, it, desc, sku, qty, role, mandatorySkus = {}) {
-  if (_matchesOcpEnablementCable(desc, sku, mandatorySkus?.CPU1_OCP_CABLE, ['pri', 'primary', 'cpu1', 'slotb', 'slot b'])) {
+  const ocpCableSlot = _classifyOcpEnablementSlot(desc, sku, mandatorySkus);
+  if (ocpCableSlot === 'CPU1') {
     tally.hasCpu1Ocp2Cable = true;
     tally.ocpCableItems.push(it);
-  }
-
-  if (_matchesOcpEnablementCable(desc, sku, mandatorySkus?.CPU2_OCP_CABLE, ['sec', 'secondary', 'cpu2', 'ocp2'])) {
+  } else if (ocpCableSlot === 'CPU2') {
     tally.hasCpu2Ocp2Cable = true;
     tally.ocpCableItems.push(it);
   }

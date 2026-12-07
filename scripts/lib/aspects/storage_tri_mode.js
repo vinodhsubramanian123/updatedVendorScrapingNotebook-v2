@@ -144,11 +144,11 @@ function _tallyRaidFioSettings(tally, desc, sku, roleSets = getStorageRoleSets()
   }
 }
 
-function _isHardwareStorageController(desc, sku, tally, roleSets = getStorageRoleSets()) {
-  const isBootController = tally.hasBootController || desc.includes('ns204i') || desc.includes('boot optimized') || desc.includes('nvme boot') || roleSets.bootControllerSkus.has(sku);
-  const isVroc = tally.hasVroc || desc.includes('vroc') || desc.includes('virtual raid on cpu') || roleSets.vrocLicenseSkus.has(sku);
+function _isHardwareStorageController(desc, sku, _tally, roleSets = getStorageRoleSets()) {
+  const isBootController = desc.includes('ns204i') || desc.includes('boot optimized') || desc.includes('nvme boot') || roleSets.bootControllerSkus.has(sku);
+  const isVroc = desc.includes('vroc') || desc.includes('virtual raid on cpu') || roleSets.vrocLicenseSkus.has(sku);
 
-  return ((desc.includes('controller') || /\b(mr|sr)\d{3}i/i.test(desc) || desc.includes('smart array')) &&
+  return ((desc.includes('controller') || desc.includes('cntlr') || desc.includes('ctrl') || /\b(mr|sr)\d{3}i/i.test(desc) || desc.includes('smart array')) &&
     !isBootController &&
     !isVroc &&
     !desc.includes('cable') &&
@@ -180,6 +180,9 @@ function _tallyHardwareStorageController(tally, desc, sku, roleSets = getStorage
   if (!_isHardwareStorageController(desc, sku, tally, roleSets)) return;
 
   tally.hasStorageController = true;
+  const isCacheless = desc.includes('without cache') || /\b(?:mr216i|e208i|h240)\b/i.test(desc);
+  if (isCacheless) tally.hasCachelessController = true;
+  else tally.hasCachedStorageController = true;
   const spec = _resolveControllerLaneAndPorts(desc);
   if (spec.is16Plus) tally.has16PortController = true;
   tally.controllerPortCapacity = (tally.controllerPortCapacity || 0) + (spec.lanes * qty);
@@ -220,15 +223,26 @@ function _classifyBackplaneSignalCable(desc, sku, mandatorySkus = {}, roleSets =
   return 'GENERIC';
 }
 
+function _itemQty(it) {
+  return Number(it?.quantity ?? it?.qty ?? 1) || 1;
+}
+
+function _isSplitterCable(desc, sku, mandatorySkus = {}) {
+  if (desc.includes('splitter cable') || desc.includes('tm y-cbl') || desc.includes('tri-mode splitter') || desc.includes('y-cable')) {
+    return true;
+  }
+  return Boolean(mandatorySkus?.TRI_MODE_SPLITTER_CABLE?.sku && sku === cleanBaseSKU(mandatorySkus.TRI_MODE_SPLITTER_CABLE.sku));
+}
+
 function _tallyStorageCabling(tally, it, desc, sku, mandatorySkus = {}, roleSets = getStorageRoleSets(mandatorySkus)) {
-  if (desc.includes('splitter cable') || desc.includes('tm y-cbl') || desc.includes('tri-mode splitter') || desc.includes('y-cable') ||
-      (mandatorySkus?.TRI_MODE_SPLITTER_CABLE?.sku && sku === cleanBaseSKU(mandatorySkus.TRI_MODE_SPLITTER_CABLE.sku))) {
+  if (_isSplitterCable(desc, sku, mandatorySkus)) {
     tally.hasYCable = true;
     tally.conflictingCableItems.push(it);
   }
   if (_isSidebandEnablementCable(desc, sku, mandatorySkus, roleSets)) {
     tally.hasSidebandEnablementCable = true;
     tally.hasOcpCable = true;
+    tally.sidebandEnablementQty += _itemQty(it);
   }
   const signalKind = _classifyBackplaneSignalCable(desc, sku, mandatorySkus, roleSets);
   if (signalKind) {
@@ -237,20 +251,19 @@ function _tallyStorageCabling(tally, it, desc, sku, mandatorySkus = {}, roleSets
     if (signalKind === 'OCP') tally.hasBackplaneOcpSignalCable = true;
     if (signalKind === 'PCIE') tally.hasBackplanePcieSignalCable = true;
   }
-  if (desc.includes('sas expander') || desc.includes('expander card') ||
-      (mandatorySkus?.SAS_EXPANDER?.sku && sku === cleanBaseSKU(mandatorySkus.SAS_EXPANDER.sku))) {
+  if (desc.includes('sas expander') || desc.includes('expander card') || (mandatorySkus?.SAS_EXPANDER?.sku && sku === cleanBaseSKU(mandatorySkus.SAS_EXPANDER.sku))) {
     tally.hasSasExpander = true;
   }
-  if (desc.includes('tri-mode switch') || desc.includes('switch card') ||
-      (mandatorySkus?.TRI_MODE_SWITCH?.sku && sku === cleanBaseSKU(mandatorySkus.TRI_MODE_SWITCH.sku))) {
+  if (desc.includes('tri-mode switch') || desc.includes('switch card') || (mandatorySkus?.TRI_MODE_SWITCH?.sku && sku === cleanBaseSKU(mandatorySkus.TRI_MODE_SWITCH.sku))) {
     tally.hasTriModeSwitch = true;
   }
 }
 
-function _tallyBatteryAndNoDrive(tally, desc, sku, role, batterySku, noDriveSku, mandatorySkus = {}, roleSets = getStorageRoleSets(mandatorySkus)) {
+function _tallyBatteryAndNoDrive(tally, desc, sku, qty, role, batterySku, noDriveSku, mandatorySkus = {}, roleSets = getStorageRoleSets(mandatorySkus)) {
   if (role === 'Storage Battery' || (batterySku && sku === batterySku) || roleSets.smartStorageBatterySkus.has(sku) || (desc.includes('smart storage') && desc.includes('battery')) || desc.includes('lithium-ion battery') || desc.includes('hybrid capacitor') || desc.includes('bbu') ||
       (mandatorySkus?.SMART_STORAGE_BATTERY?.sku && sku === cleanBaseSKU(mandatorySkus.SMART_STORAGE_BATTERY.sku))) {
     tally.hasSmartBattery = true;
+    tally.smartBatteryQty = (tally.smartBatteryQty || 0) + qty;
   }
   if ((noDriveSku && sku === noDriveSku) || desc.includes('no drive') || desc.includes('diskless') ||
       (mandatorySkus?.NO_DRIVE_FIO_KIT?.sku && sku === cleanBaseSKU(mandatorySkus.NO_DRIVE_FIO_KIT.sku))) {
@@ -259,8 +272,9 @@ function _tallyBatteryAndNoDrive(tally, desc, sku, role, batterySku, noDriveSku,
 }
 
 function tallyStorageCablingAndBatteries(tally, it, desc, sku, role, batterySku, noDriveSku, mandatorySkus = {}, roleSets = getStorageRoleSets(mandatorySkus)) {
+  const qty = it?.quantity || it?.qty || 1;
   _tallyStorageCabling(tally, it, desc, sku, mandatorySkus, roleSets);
-  _tallyBatteryAndNoDrive(tally, desc, sku, role, batterySku, noDriveSku, mandatorySkus, roleSets);
+  _tallyBatteryAndNoDrive(tally, desc, sku, qty, role, batterySku, noDriveSku, mandatorySkus, roleSets);
 }
 
 function tallyAlletraStorage(tally, desc, sku, qty) {
@@ -315,67 +329,29 @@ function tallyModularAndTapeStorage(tally, desc, sku, qty) {
   tallyStoreEverTapeStorage(tally, desc, sku, qty);
 }
 
-function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus = {}) {
-  const tally = {
-    driveCount: 0,
-    hasStorageController: false,
-    has16PortController: false,
-    hasOcpController: false,
-    hasPcieController: false,
-    hasSmartBattery: false,
-    hasNoDriveKit: false,
-    hasDriveCage: false,
-    hasPremiumCage: false,
-    hasYCable: false,
-    hasOcpCable: false,
-    hasSidebandEnablementCable: false,
-    hasBackplaneSignalCable: false,
-    hasBackplaneOcpSignalCable: false,
-    hasBackplanePcieSignalCable: false,
-    hasStackingOrBackplaneKit: false,
-    hasSasExpander: false,
-    hasTriModeSwitch: false,
-    isAlletraArray: false,
-    controllerNodeCount: 0,
-    hbaCount: 0,
-    expansionShelfCount: 0,
-    sasDaisyChainCableCount: 0,
-    ssdCount: 0,
-    hasRaid6: false,
-    hasRaid10: false,
-    conflictingCableItems: [],
-    hasD3940: false,
-    hasSynergyCompute: false,
-    hasSasMezzanine: false,
-    hasSasConnectionModule: false,
-    ltoSasDriveCount: 0,
-    ltoFcDriveCount: 0,
-    miniSasHdCableCount: 0,
-    fcTransceiverCount: 0,
-    msl3040BaseModuleCount: 0,
-    msl3040ExpansionModuleCount: 0,
-    dataCartridgeCount: 0,
-    lffDriveCount: 0,
-    sffDriveCount: 0,
-    has4SffCage: false,
-    has4EdsffCage: false,
-    hasMr216iO: false,
-    isLffChassis: false,
-    hasVroc: false,
-    hasBootController: false,
-    hasRaid1FioSetting: false,
-    hasCustomerDefinedRaidSetting: false,
-    hasRaid5FioSetting: false,
-    hasRaid5SpFioSetting: false,
-    hasExplicitFrontCageKit: false,
-    hasDirectConnectCage: false,
-    hasControllerRoutedCage: false,
-    x4CageBayCount: 0,
-    x1CageBayCount: 0,
-    controllerX8PortCount: 0,
-    hasSasOrSataDrive: false,
-    hasNvmeDrive: false
+function _createEmptyStorageTally() {
+  return {
+    driveCount: 0, hasStorageController: false, hasCachedStorageController: false, hasCachelessController: false,
+    sidebandEnablementQty: 0, smartBatteryQty: 0, dimmBlankKitQty: 0, has16PortController: false,
+    hasOcpController: false, hasPcieController: false, hasSmartBattery: false, hasNoDriveKit: false,
+    hasDriveCage: false, hasPremiumCage: false, hasYCable: false, hasOcpCable: false,
+    hasSidebandEnablementCable: false, hasBackplaneSignalCable: false, hasBackplaneOcpSignalCable: false, hasBackplanePcieSignalCable: false,
+    hasStackingOrBackplaneKit: false, hasSasExpander: false, hasTriModeSwitch: false, isAlletraArray: false,
+    controllerNodeCount: 0, hbaCount: 0, expansionShelfCount: 0, sasDaisyChainCableCount: 0,
+    ssdCount: 0, hasRaid6: false, hasRaid10: false, conflictingCableItems: [],
+    hasD3940: false, hasSynergyCompute: false, hasSasMezzanine: false, hasSasConnectionModule: false,
+    ltoSasDriveCount: 0, ltoFcDriveCount: 0, miniSasHdCableCount: 0, fcTransceiverCount: 0,
+    msl3040BaseModuleCount: 0, msl3040ExpansionModuleCount: 0, dataCartridgeCount: 0, lffDriveCount: 0,
+    sffDriveCount: 0, has4SffCage: false, has4EdsffCage: false, hasMr216iO: false,
+    isLffChassis: false, hasVroc: false, hasBootController: false, hasRaid1FioSetting: false,
+    hasCustomerDefinedRaidSetting: false, hasRaid5FioSetting: false, hasRaid5SpFioSetting: false, hasExplicitFrontCageKit: false,
+    hasDirectConnectCage: false, hasControllerRoutedCage: false, x4CageBayCount: 0, x1CageBayCount: 0,
+    controllerX8PortCount: 0, hasSasOrSataDrive: false, hasNvmeDrive: false
   };
+}
+
+function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus = {}) {
+  const tally = _createEmptyStorageTally();
 
   const roleSets = getStorageRoleSets(mandatorySkus);
 
@@ -387,6 +363,9 @@ function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandat
     const mappedCategory = skuCategoryMap.get(sku) || '';
     const role = classifyComponentRole(mappedCategory, desc);
 
+    if (sku === 'P07818-B21' || desc.includes('dimm blank') || desc.includes('memory blank')) {
+      tally.dimmBlankKitQty += qty;
+    }
     tallyCagesAndDrives(tally, desc, sku, qty, role, mandatorySkus, roleSets);
     tallyControllersAndCables(tally, it, desc, sku, role, batterySku, noDriveSku, mandatorySkus, roleSets);
     tallyModularAndTapeStorage(tally, desc, sku, qty);
@@ -549,82 +528,44 @@ function checkChassisDriveCompatibility(t, perNodeDrives = 0) {
   };
 }
 
+function _buildModularStorageSummary(t, alletra, storeEver, compat) {
+  return {
+    conflictingCableItems: t.conflictingCableItems, isAlletraArray: t.isAlletraArray, controllerNodeCount: t.controllerNodeCount,
+    hbaCount: t.hbaCount, expansionShelfCount: t.expansionShelfCount, sasDaisyChainCableCount: t.sasDaisyChainCableCount,
+    ssdCount: t.ssdCount, hasRaid6: t.hasRaid6, hasRaid10: t.hasRaid10,
+    hasMissingControllerNode: alletra.hasMissingControllerNode, hasAsymmetricHbas: alletra.hasAsymmetricHbas, missingDaisyChainCables: alletra.missingDaisyChainCables,
+    insufficientRaid6Drives: alletra.insufficientRaid6Drives, insufficientRaid10Drives: alletra.insufficientRaid10Drives, hasD3940ConnectivityError: compat.hasD3940ConnectivityError,
+    ltoSasDriveCount: t.ltoSasDriveCount, ltoFcDriveCount: t.ltoFcDriveCount, needsMiniSasHdCable: storeEver.needsMiniSasHdCable,
+    needsFcTransceiver: storeEver.needsFcTransceiver, totalMsl3040Slots: storeEver.totalMsl3040Slots, exceedsMaxMsl3040Slots: storeEver.exceedsMaxMsl3040Slots,
+    exceedsSlotCapacity: storeEver.exceedsSlotCapacity, lffDriveCount: t.lffDriveCount, sffDriveCount: t.sffDriveCount,
+    hasLffDrivesInSffChassis: compat.hasLffDrivesInSffChassis, hasDriveCageMixingConflict: compat.hasDriveCageMixingConflict, hasMr216iORaid56Risk: compat.hasMr216iORaid56Risk,
+    hasVroc: t.hasVroc, hasBootController: t.hasBootController, hasRaid1FioSetting: t.hasRaid1FioSetting,
+    hasCustomerDefinedRaidSetting: t.hasCustomerDefinedRaidSetting, hasRaid5FioSetting: t.hasRaid5FioSetting, hasRaid5SpFioSetting: t.hasRaid5SpFioSetting,
+    hasExplicitFrontCageKit: t.hasExplicitFrontCageKit, hasDirectConnectCage: t.hasDirectConnectCage, hasControllerRoutedCage: t.hasControllerRoutedCage,
+    hasRaid1MultiDriveConflict: compat.hasRaid1MultiDriveConflict, needsRaid1FioPruning: compat.needsRaid1FioPruning, needsCustomerDefinedRaidTranspilation: compat.needsCustomerDefinedRaidTranspilation
+  };
+}
+
 function _buildStorageEvalResult(t, alletra, storeEver, cabling, compat) {
   return {
-    driveCount: t.driveCount,
-    hasStorageController: t.hasStorageController,
-    hasOcpController: t.hasOcpController,
-    hasPcieController: t.hasPcieController,
-    hasSmartBattery: t.hasSmartBattery,
-    hasNoDriveKit: t.hasNoDriveKit,
-    hasDriveCage: t.hasDriveCage,
-    hasPremiumCage: t.hasPremiumCage,
-    isLffChassis: t.isLffChassis,
-    hasYCable: t.hasYCable,
-    hasIncompatibleYCable: cabling.hasIncompatibleYCable,
-    hasOcpCable: t.hasOcpCable,
-    hasSasExpander: t.hasSasExpander,
-    hasTriModeSwitch: t.hasTriModeSwitch,
-    needsSasExpander: cabling.needsSasExpander,
-    needsDriveCageForController: cabling.needsDriveCageForController,
-    hasControllerNoDriveConflict: cabling.hasControllerNoDriveConflict,
-    needsSmartStorageBattery: Boolean(cabling.isServerChassis && t.hasStorageController && !t.hasSmartBattery),
-    needsCapacitorCable: cabling.needsCapacitorCable,
-    needsCableKit: cabling.needsCableKit,
-    needsBackplaneSignalCable: cabling.needsBackplaneSignalCable,
-    missingSignalReason: cabling.missingSignalReason,
-    hasSidebandEnablementCable: t.hasSidebandEnablementCable,
-    hasBackplaneSignalCable: t.hasBackplaneSignalCable,
-    hasBackplaneOcpSignalCable: t.hasBackplaneOcpSignalCable,
-    hasBackplanePcieSignalCable: t.hasBackplanePcieSignalCable,
-    hasStackingOrBackplaneKit: t.hasStackingOrBackplaneKit,
-    hasCageLaneOverflow: cabling.hasCageLaneOverflow,
-    x4CageBayCount: t.x4CageBayCount, x1CageBayCount: t.x1CageBayCount,
+    driveCount: t.driveCount, hasStorageController: t.hasStorageController, hasCachedStorageController: t.hasCachedStorageController,
+    hasCachelessController: t.hasCachelessController, sidebandEnablementQty: t.sidebandEnablementQty || 0,
+    smartBatteryQty: t.smartBatteryQty || 0, dimmBlankKitQty: t.dimmBlankKitQty || 0,
+    hasOcpController: t.hasOcpController, hasPcieController: t.hasPcieController, hasSmartBattery: t.hasSmartBattery,
+    hasNoDriveKit: t.hasNoDriveKit, hasDriveCage: t.hasDriveCage, hasPremiumCage: t.hasPremiumCage, isLffChassis: t.isLffChassis,
+    hasYCable: t.hasYCable, hasIncompatibleYCable: cabling.hasIncompatibleYCable, hasOcpCable: t.hasOcpCable,
+    hasSasExpander: t.hasSasExpander, hasTriModeSwitch: t.hasTriModeSwitch, needsSasExpander: cabling.needsSasExpander,
+    needsDriveCageForController: cabling.needsDriveCageForController, hasControllerNoDriveConflict: cabling.hasControllerNoDriveConflict,
+    needsSmartStorageBattery: Boolean(cabling.isServerChassis && (t.hasCachedStorageController || t.hasSidebandEnablementCable) && !t.hasSmartBattery),
+    needsCapacitorCable: cabling.needsCapacitorCable, needsCableKit: cabling.needsCableKit, needsBackplaneSignalCable: cabling.needsBackplaneSignalCable,
+    missingSignalReason: cabling.missingSignalReason, hasSidebandEnablementCable: t.hasSidebandEnablementCable, hasBackplaneSignalCable: t.hasBackplaneSignalCable,
+    hasBackplaneOcpSignalCable: t.hasBackplaneOcpSignalCable, hasBackplanePcieSignalCable: t.hasBackplanePcieSignalCable, hasStackingOrBackplaneKit: t.hasStackingOrBackplaneKit,
+    hasCageLaneOverflow: cabling.hasCageLaneOverflow, x4CageBayCount: t.x4CageBayCount, x1CageBayCount: t.x1CageBayCount,
     controllerX8PortCount: t.controllerX8PortCount || 0, minControllerX8PortsRequired: cabling.minControllerX8PortsRequired,
     minCageLanesRequired: cabling.minCageLanesRequired, cageLaneOverflowReason: cabling.cageLaneOverflowReason,
-    isBackplaneCapacityExceeded: cabling.isBackplaneCapacityExceeded,
-    backplaneCapacity: cabling.backplaneCapacity,
-    controllerDirectCapacity: cabling.controllerDirectCapacity,
-    conflictingCableItems: t.conflictingCableItems,
-    isAlletraArray: t.isAlletraArray,
-    controllerNodeCount: t.controllerNodeCount,
-    hbaCount: t.hbaCount,
-    expansionShelfCount: t.expansionShelfCount,
-    sasDaisyChainCableCount: t.sasDaisyChainCableCount,
-    ssdCount: t.ssdCount,
-    hasRaid6: t.hasRaid6,
-    hasRaid10: t.hasRaid10,
-    hasMissingControllerNode: alletra.hasMissingControllerNode,
-    hasAsymmetricHbas: alletra.hasAsymmetricHbas,
-    missingDaisyChainCables: alletra.missingDaisyChainCables,
-    insufficientRaid6Drives: alletra.insufficientRaid6Drives,
-    insufficientRaid10Drives: alletra.insufficientRaid10Drives,
-    hasD3940ConnectivityError: compat.hasD3940ConnectivityError,
-    ltoSasDriveCount: t.ltoSasDriveCount,
-    ltoFcDriveCount: t.ltoFcDriveCount,
-    needsMiniSasHdCable: storeEver.needsMiniSasHdCable,
-    needsFcTransceiver: storeEver.needsFcTransceiver,
-    totalMsl3040Slots: storeEver.totalMsl3040Slots,
-    exceedsMaxMsl3040Slots: storeEver.exceedsMaxMsl3040Slots,
-    exceedsSlotCapacity: storeEver.exceedsSlotCapacity,
-    lffDriveCount: t.lffDriveCount,
-    sffDriveCount: t.sffDriveCount,
-    hasLffDrivesInSffChassis: compat.hasLffDrivesInSffChassis,
-    hasDriveCageMixingConflict: compat.hasDriveCageMixingConflict,
-    hasMr216iORaid56Risk: compat.hasMr216iORaid56Risk,
-    hasVroc: t.hasVroc,
-    hasBootController: t.hasBootController,
-    hasRaid1FioSetting: t.hasRaid1FioSetting,
-    hasCustomerDefinedRaidSetting: t.hasCustomerDefinedRaidSetting,
-    hasRaid5FioSetting: t.hasRaid5FioSetting,
-    hasRaid5SpFioSetting: t.hasRaid5SpFioSetting,
-    hasExplicitFrontCageKit: t.hasExplicitFrontCageKit,
-    hasDirectConnectCage: t.hasDirectConnectCage,
-    hasControllerRoutedCage: t.hasControllerRoutedCage,
-    needsStorageControllerForCage: cabling.needsStorageControllerForCage,
-    hasRaid1MultiDriveConflict: compat.hasRaid1MultiDriveConflict,
-    needsRaid1FioPruning: compat.needsRaid1FioPruning,
-    needsCustomerDefinedRaidTranspilation: compat.needsCustomerDefinedRaidTranspilation
+    isBackplaneCapacityExceeded: cabling.isBackplaneCapacityExceeded, backplaneCapacity: cabling.backplaneCapacity,
+    controllerDirectCapacity: cabling.controllerDirectCapacity, needsStorageControllerForCage: cabling.needsStorageControllerForCage,
+    ..._buildModularStorageSummary(t, alletra, storeEver, compat)
   };
 }
 

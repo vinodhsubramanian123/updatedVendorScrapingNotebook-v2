@@ -10,6 +10,78 @@ const XLSX = require('xlsx-js-style');
 const { parseSkuLines } = require('../../scripts/lib/boq/boq_parser.js');
 const { generateProfessionalBOQ } = require('../../scripts/lib/boq/generate_boq_xlsx.js');
 
+const LOM_HEADERS = ['Item #', 'Part Number', 'Product Description', 'Qty', 'Set'];
+
+test('VendorSolution comparison keeps Set merged within each configuration and defaults to one', async () => {
+  const { prepareComparisonLayout } = await import('../../scripts/lib/boq/prepare_comparison_boq.mjs');
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ['List No.1'], LOM_HEADERS, [1, '00017', 'Compute', 1, 4], [2, 'CPU-01', 'Processor', 2],
+    ['List No.2'], LOM_HEADERS, [1, '00017', 'Compute', 1, 4], [2, 'SSD-01', 'Drive', 3],
+    ['List No.3'], LOM_HEADERS.slice(0, 4), [1, 'NIC-01', 'Adapter', 7], [2, 'NIC-02', 'Cable', 1]
+  ]);
+  sheet['!merges'] = [XLSX.utils.decode_range('E3:E4')];
+  const { matrix, merges, lineCount, extendedQuantitySum } = prepareComparisonLayout(sheet, 'LOM');
+
+  assert.deepStrictEqual(matrix, [
+    ['Qty', 'Part Number', 'Description', 'Set'],
+    [1, '00017', 'Compute', 4],
+    [2, 'CPU-01', 'Processor', null],
+    [null, null, null, null],
+    [1, '00017', 'Compute', 4],
+    [3, 'SSD-01', 'Drive', null],
+    [null, null, null, null],
+    [7, 'NIC-01', 'Adapter', 1],
+    [1, 'NIC-02', 'Cable', null]
+  ]);
+  assert.deepStrictEqual(merges.map(XLSX.utils.encode_range), ['D2:D3', 'D5:D6', 'D8:D9']);
+  assert.strictEqual(lineCount, 6);
+  assert.strictEqual(extendedQuantitySum, 36);
+});
+
+test('VendorSolution comparison keeps explicit overrides and preserves known extended quantities', async () => {
+  const { prepareComparisonLayout } = await import('../../scripts/lib/boq/prepare_comparison_boq.mjs');
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ['List No.1'], LOM_HEADERS, [1, 'BASE-01', 'Base', 4, 4],
+    [2, 'PART-01', 'Override', 2, 1], [3, 'PART-02', 'Component', 8],
+    ['List No.2'], LOM_HEADERS, [1, 'SPARE-01', 'Loose spare', 3]
+  ]);
+  const layout = prepareComparisonLayout(sheet, 'LOM', 'total');
+  assert.deepStrictEqual(layout.merges, []);
+  assert.deepStrictEqual(layout.matrix.slice(1).map(([qty, , , set]) => [qty, set]), [
+    [1, 4], [2, 1], [2, 4], [null, null], [3, 1]
+  ]);
+  assert.strictEqual(layout.extendedQuantitySum, 17);
+
+  sheet.D5.v = 7;
+  assert.throws(() => prepareComparisonLayout(sheet, 'LOM', 'total'), /not divisible by Set 4/);
+});
+
+test('VendorSolution comparison keeps named configurations and checks the repeated summary', async () => {
+  const { prepareComparisonLayout } = await import('../../scripts/lib/boq/prepare_comparison_boq.mjs');
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ['Hewlett Packard Enterprise'], ['Quantity', 'SKU', 'Description'],
+    [1, 'BASE-01', 'Compute'], [2, 'PART-01', 'Processor'],
+    [], ['LOM BTS'], LOM_HEADERS,
+    [1, null, 'Primary storage', null, 3],
+    [1, 'BASE-02', 'Appliance', 1], [2, 'PART-02', 'Drive', 4], ['Total'],
+    [2, null, 'Spare parts', null, 2],
+    [1, 'PART-02', 'Spare drive', 1], ['Total'],
+    [], ['LOM'], ['Item', 'Description', null, 'Qty'],
+    [1, 'Primary storage', null, 3], [2, 'Spare parts', null, 2], [null, 'Total']
+  ]);
+  sheet['!merges'] = ['A1:C1', 'E8:E11', 'E12:E14'].map(XLSX.utils.decode_range);
+  const { matrix, merges, lineCount, extendedQuantitySum } = prepareComparisonLayout(sheet, 'LOM');
+  assert.deepStrictEqual(merges.map(XLSX.utils.encode_range), ['D2:D3', 'D5:D7']);
+  assert.deepStrictEqual(matrix[4], [null, null, 'Primary storage', 3]);
+  assert.deepStrictEqual(matrix[8], [null, null, 'Spare parts', null]);
+  assert.deepStrictEqual(matrix[9], [1, 'PART-02', 'Spare drive', 2]);
+  assert.strictEqual(lineCount, 5);
+  assert.strictEqual(extendedQuantitySum, 20);
+
+  sheet.D18.v = 4;
+  assert.throws(() => prepareComparisonLayout(sheet, 'LOM'), /does not match a detail configuration/);
+});
+
 test('BOQ Parser & Excel Generator Robustness Tests', async (t) => {
   // 1. Tests for boq_parser.js
   

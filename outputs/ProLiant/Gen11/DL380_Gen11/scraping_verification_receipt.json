@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-03T12:02:37.177Z",
+  "verifiedAt": "2026-12-06T11:47:24.227Z",
   "productId": "DL380_Gen11",
   "family": "ProLiant",
   "generation": "Gen11",
@@ -61,11 +61,12 @@
     },
     "cloudSyncState": "CLOUD_VERIFIED",
     "notebookId": "d37fa851-90cb-45b7-a8e1-78488a0bc6e6",
-    "verifiedSourceId": "3afcca61-96bd-4462-b927-1bbed33920dc",
+    "verifiedSourceId": "91526cfb-fe1a-49c6-be05-25e4fb0e07fb",
     "verifiedSourceName": "DL380_Gen11_OCA_Catalog_2026-12-03",
-    "payloadSha256": "76c48989c0a7be6b917b3bd4e49450b55e5f4eafa9ea48dd61a4f32563f4c04d",
-    "cloudVerifiedAt": "2026-12-03T12:02:37.177Z",
+    "payloadSha256": "4f0a0cf974d984fbb79fe3725505351acfa2db61097f27de5241cc5c6c493fcd",
+    "cloudVerifiedAt": "2026-12-06T11:47:24.227Z",
     "readbackVerified": true,
     "canaryVerified": true
-  }
+  },
+  "overallPass": true
 }

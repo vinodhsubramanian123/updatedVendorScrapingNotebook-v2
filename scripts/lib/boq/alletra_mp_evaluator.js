@@ -35,7 +35,12 @@ const X10000_NODE_SKUS = new Set(['R7C71A', 'R7C71B']);
 const CHASSIS_2U_SKUS = new Set(['R7C75A', 'S0U32A', 'S3V93A', 'S3V94A']);
 const JBOF_SKUS = new Set(['S1J10A', 'S0S46A']);
 const BACKEND_SWITCH_BUNDLE_SKUS = new Set(['S1R08A', 'S6L90A', 'S1S69A']);
-const SWITCH_INSTALL_KIT_SKUS = new Set(['S0A95A']);
+const SWITCH_INSTALL_KIT_SKUS = new Set(['S0A95A', 'S3V78A', 'S4Q37A']);
+const STOREMORE_TRACKING_SKUS = new Set(['H52PMAS', 'H52PLAS', 'H52PQAS']);
+const NON_ALLETRA_HARDWARE_SKUS = new Set([
+  'P52534-B21', 'P73282-B21', 'P71437-B21', 'P40511-B21', 'P40430-B21', 'P61059-B21',
+  'P38997-B21', 'P44712-B21', 'P67240-B21', 'R2J62A', 'R2E08A', 'R6B05A', 'R6B09A'
+]);
 const HBA_SKUS = new Set(['S2S64A', 'R7C90A', 'S4V68A', 'R7C82A', 'S2A68A']);
 const AC_PSU_SKUS = new Set(['R7C76A', 'R9Z97A', 'R7C77A']);
 const DC_PSU_SKUS = new Set(['R7C78A']);
@@ -242,26 +247,79 @@ function _tallyDrivesHbasPsusAndSupport(sku, desc, qty, ninja, tally) {
   _tallyPsusOpticsAndSupport(sku, desc, qty, tally);
 }
 
-function _tallyAlletraMpItems(items, ninja) {
-  const tally = {
+function _isAdHocOrSpareItem(item) {
+  const cfg = String(item?.configName || item?.configurationName || item?.purpose || item?.sourceFile || '');
+  return item?.quantityScope === 'spare' || item?.isSpareAllocation === true || /(?:ad-?hoc|adhoc|\bspare\b)/i.test(cfg);
+}
+
+function _isSupportOrServiceSku(sku, desc) {
+  if (STOREMORE_TRACKING_SKUS.has(sku)) return false;
+  return /^H[A-Z0-9]{5,12}(?:#|$)/i.test(sku) || /\b(?:tech\s*care|pointnext|complete\s*care|foundation\s*care|support\s+svc|hardware\s+support|supp)\b/i.test(desc);
+}
+
+function _isNonAlletraDomainItem(sku, desc, configName) {
+  if (NON_ALLETRA_HARDWARE_SKUS.has(sku)) return true;
+  const ctx = `${desc} ${configName || ''}`;
+  if (/\b(?:proliant|dl\d{3}[a-z]?|synergy|sy\d{3}|msl\d+|storeever|sn\d{4}b|brocade)\b/i.test(ctx)) {
+    return !/\balletra\b/i.test(desc);
+  }
+  return false;
+}
+
+function _createEmptyTally() {
+  return {
     b10100BaseCount: 0, b10200BaseCount: 0, x10000BaseCount: 0,
     b10100NodeCount: 0, b10200NodeCount: 0, x10000NodeCount: 0,
     hasB10120Node: false, nodeCount: 0,
     chassis2uCount: 0, jbofCount: 0,
-    backendSwitchBundleCount: 0, backendSwitchCount: 0, hasSwitchInstallKit: false,
+    backendSwitchBundleCount: 0, backendSwitchCount: 0,
+    hasSwitchInstallKit: false, switchInstallKits: [], adHocSwitchInstallKits: [],
     driveCount: 0, tlcDriveCount: 0, qlcDriveCount: 0,
     hbaCount: 0, fcHbaCount: 0, ethHbaCount: 0,
     acPsuCount: 0, dcPsuCount: 0,
     opticAndCableCount: 0,
-    hardwareSupportLines: 0, saasLicenseLines: 0
+    hardwareSupportLines: 0, saasLicenseLines: 0,
+    storeMoreMainCount: 0, storeMoreAdHocCount: 0,
+    spareCounts: { nodes: 0, drives: 0, hbas: 0, psus: 0, optics: 0 }
   };
+}
+
+function _tallyAdHocSpare(sku, desc, qty, ninja, tally) {
+  if (SWITCH_INSTALL_KIT_SKUS.has(sku)) tally.adHocSwitchInstallKits.push(sku);
+  if (STOREMORE_TRACKING_SKUS.has(sku)) tally.storeMoreAdHocCount += qty;
+  if (B10100_NODE_SKUS.has(sku) || B10200_NODE_SKUS.has(sku) || X10000_NODE_SKUS.has(sku)) tally.spareCounts.nodes += qty;
+  else if (QLC_DRIVE_SKUS.has(sku) || TLC_DRIVE_SKUS.has(sku) || ninja.driveMap.has(sku)) tally.spareCounts.drives += qty;
+  else if (HBA_SKUS.has(sku)) tally.spareCounts.hbas += qty;
+  else if (AC_PSU_SKUS.has(sku) || DC_PSU_SKUS.has(sku)) tally.spareCounts.psus += qty;
+  else if (OPTIC_OR_CABLE_SKUS.has(sku)) tally.spareCounts.optics += qty;
+}
+
+function _tallyAlletraMpItems(items, ninja) {
+  const tally = _createEmptyTally();
 
   for (const item of (items || [])) {
     const sku = cleanBaseSKU(item.sku);
     const desc = String(item.description || '');
     const qty = Math.max(0, Number(item.quantity ?? 1) || 0);
-    if (qty === 0) continue;
+    if (qty === 0 || _isNonAlletraDomainItem(sku, desc, item.configName)) continue;
 
+    if (_isSupportOrServiceSku(sku, desc)) {
+      tally.hardwareSupportLines += qty;
+      continue;
+    }
+    if (_isAdHocOrSpareItem(item)) {
+      _tallyAdHocSpare(sku, desc, qty, ninja, tally);
+      continue;
+    }
+    if (STOREMORE_TRACKING_SKUS.has(sku)) {
+      tally.storeMoreMainCount += qty;
+      continue;
+    }
+    if (SWITCH_INSTALL_KIT_SKUS.has(sku)) {
+      tally.hasSwitchInstallKit = true;
+      tally.switchInstallKits.push(sku);
+      continue;
+    }
     if (_tallyBaseAndNodes(sku, desc, qty, ninja, tally)) continue;
     if (_tallyEnclosuresAndSwitches(sku, desc, qty, tally)) continue;
     _tallyDrivesHbasPsusAndSupport(sku, desc, qty, ninja, tally);
@@ -293,22 +351,37 @@ function _detectAlletraMpVariant(tally, targetDir, chassisInfo) {
   return { productKey: 'Alletra_MP_B10000', variant: 'B10000_UNSPECIFIED', hasMixedVariants: false };
 }
 
+function _resolveArrayCount(variantInfo, tally) {
+  if (variantInfo.variant !== 'B10100_SWITCHLESS') return 1;
+  return Math.max(1, tally.b10100BaseCount || tally.chassis2uCount || 1);
+}
+
+function _checkSwitchlessB10100Topology(tally, arrayCount, errors, warnings) {
+  const jbofsPerArray = tally.jbofCount / arrayCount;
+  if (tally.backendSwitchCount > 0 || tally.hasSwitchInstallKit) {
+    const kitNote = tally.switchInstallKits.length ? ` and switched kit(s) ${tally.switchInstallKits.join(', ')}` : '';
+    errors.push(`INV-266 Switchless B10100 Violation: Switchless B10100 (S0B84A) forbids backend NVMe-oF switches (found ${tally.backendSwitchCount} switch(es)${kitNote}). Upgrade to Switched B10200 (S1R06A) for switched topologies.`);
+  }
+  if (tally.adHocSwitchInstallKits.length > 0) {
+    warnings.push(`SWITCHED_ONLY_KIT_IN_ADHOC: Switched-backend kit(s) [${tally.adHocSwitchInstallKits.join(', ')}] present in Ad-Hoc for a Switchless B10100 configuration; confirm removal with customer.`);
+  }
+  const maxExternalJbof = tally.hasB10120Node ? 0 : 2;
+  if (jbofsPerArray > maxExternalJbof) {
+    errors.push(`INV-266 Switchless B10100 JBOF Limit Exceeded: ${tally.hasB10120Node ? 'B10120' : 'B10100'} supports 0-${maxExternalJbof} external JBOF expansion shelf(s) per array; found ${tally.jbofCount} across ${arrayCount} array(s).`);
+  }
+}
+
 function _checkTopologySeparation(variantInfo, tally, ninja) {
   const errors = [];
   const warnings = [];
   const { variant, hasMixedVariants } = variantInfo;
+  const arrayCount = _resolveArrayCount(variantInfo, tally);
 
   if (hasMixedVariants) {
     errors.push(`INV-266 Mutual Exclusion Violation: Cannot mix Switchless B10100 (S0B84A), Switched B10200 (S1R06A), or X10000 (S3L12A) components in the same Alletra MP array (${variant}).`);
   }
   if (variant === 'B10100_SWITCHLESS') {
-    if (tally.backendSwitchCount > 0 || tally.hasSwitchInstallKit) {
-      errors.push(`INV-266 Switchless B10100 Violation: Switchless B10100 (S0B84A) forbids backend NVMe-oF switches (found ${tally.backendSwitchCount} switch(es)). Upgrade to Switched B10200 (S1R06A) for switched topologies.`);
-    }
-    const maxJbof = tally.hasB10120Node ? 1 : 3;
-    if (tally.jbofCount > maxJbof) {
-      errors.push(`INV-266 Switchless B10100 JBOF Limit Exceeded: ${tally.hasB10120Node ? 'B10120' : 'B10100'} supports 0-${maxJbof} JBOF expansion shelf(s); found ${tally.jbofCount}.`);
-    }
+    _checkSwitchlessB10100Topology(tally, arrayCount, errors, warnings);
   } else if (variant === 'B10200_SWITCHED') {
     if (tally.jbofCount < 1 || tally.jbofCount > 8) {
       errors.push(`INV-266 Switched B10200 JBOF Mandate: Switched B10200 (S1R06A) has 0 internal drives and mandates 1-8 JBOF expansion shelves (S1J10A); found ${tally.jbofCount}.`);
@@ -346,6 +419,8 @@ function _checkControllerRedundancy(variantInfo, tally, ninja) {
   const errors = [];
   const warnings = [];
   const { variant } = variantInfo;
+  const arrayCount = _resolveArrayCount(variantInfo, tally);
+  const nodesPerArray = tally.nodeCount / arrayCount;
 
   if (variant === 'X10000') {
     const maxNodesStd = ninja.x10kMaxBounds?.nodes || 8;
@@ -361,10 +436,10 @@ function _checkControllerRedundancy(variantInfo, tally, ninja) {
       errors.push(`INV-267 Alletra MP Controller Pair Mandate: Active-active storage requires controller node pairs (2/4/6/8 nodes); found ${tally.nodeCount}.`);
     } else if (tally.nodeCount % 2 !== 0) {
       errors.push(`INV-267 Alletra MP Controller Pair Violation: Controller nodes must be configured in symmetric pairs (2/4/6/8); found odd count ${tally.nodeCount}.`);
-    } else if (variant === 'B10100_SWITCHLESS' && tally.nodeCount > 2) {
-      errors.push(`INV-266 Switchless B10100 Node Limit: Switchless B10100 supports exactly 2 controller nodes in 1 base chassis; found ${tally.nodeCount}. Use Switched B10200 (S1R06A) for 4-8 nodes.`);
-    } else if (tally.nodeCount > 8) {
-      errors.push(`INV-267 Alletra MP B10000 Node Ceiling: Maximum 8 controller nodes (4 pairs) supported; found ${tally.nodeCount}.`);
+    } else if (variant === 'B10100_SWITCHLESS' && nodesPerArray > 2) {
+      errors.push(`INV-266 Switchless B10100 Node Limit: Switchless B10100 supports exactly 2 controller nodes per base array; found ${tally.nodeCount} across ${arrayCount} array(s). Use Switched B10200 (S1R06A) for 4-8 nodes per array.`);
+    } else if (nodesPerArray > 8) {
+      errors.push(`INV-267 Alletra MP B10000 Node Ceiling: Maximum 8 controller nodes (4 pairs) supported per array; found ${nodesPerArray}.`);
     }
   }
 
@@ -374,7 +449,7 @@ function _checkControllerRedundancy(variantInfo, tally, ninja) {
     status: errors.length ? 'FAIL' : (warnings.length ? 'WARN' : 'PASS'),
     errors,
     warnings,
-    detail: errors[0] || warnings[0] || `Verified ${tally.nodeCount} redundant controller node(s) for ${variant}.`
+    detail: errors[0] || warnings[0] || `Verified ${tally.nodeCount} redundant controller node(s) across ${arrayCount} ${variant} array(s).`
   };
 }
 
@@ -382,32 +457,28 @@ function _checkDriveMediaEnvelope(variantInfo, tally) {
   const errors = [];
   const warnings = [];
   const { variant } = variantInfo;
+  const arrayCount = _resolveArrayCount(variantInfo, tally);
 
-  let internalSlots = 0;
-  let maxDrives = 384;
+  let internalSlotsPerArray = 0;
+  let maxDrivesPerArray = 384;
   if (variant === 'B10100_SWITCHLESS') {
-    internalSlots = 24;
-    maxDrives = tally.hasB10120Node ? 24 : 72;
-  } else if (variant === 'B10200_SWITCHED') {
-    internalSlots = 0;
-    maxDrives = 384;
-  } else if (variant === 'X10000') {
-    internalSlots = 0;
-    maxDrives = 384;
+    internalSlotsPerArray = 24;
+    maxDrivesPerArray = tally.hasB10120Node ? 24 : 72;
   }
 
-  const physicalBayCapacity = internalSlots + (tally.jbofCount * 24);
+  const physicalBayCapacity = (internalSlotsPerArray * arrayCount) + (tally.jbofCount * 24);
+  const maxDrivesTotal = maxDrivesPerArray * arrayCount;
   if (tally.driveCount === 0) {
     warnings.push('No NVMe SSD drive SKUs detected in Alletra MP BOM; confirm whether this is a controller-only upgrade or missing storage media.');
   } else {
-    if (tally.driveCount > maxDrives) {
-      errors.push(`INV-266 Drive Limit Exceeded: ${tally.driveCount} NVMe drives exceed ${variant} maximum (${maxDrives} drives).`);
+    if (tally.driveCount > maxDrivesTotal) {
+      errors.push(`INV-266 Drive Limit Exceeded: ${tally.driveCount} NVMe drives exceed ${variant} maximum (${maxDrivesTotal} across ${arrayCount} array(s)).`);
     }
     if (tally.driveCount > physicalBayCapacity) {
-      errors.push(`Physical Drive Bay Overflow: ${tally.driveCount} NVMe drives exceed available bay capacity (${physicalBayCapacity} bays = ${internalSlots} internal + ${tally.jbofCount}x24 JBOF bays).`);
+      errors.push(`Physical Drive Bay Overflow: ${tally.driveCount} NVMe drives exceed available bay capacity (${physicalBayCapacity} bays = ${internalSlotsPerArray * arrayCount} internal + ${tally.jbofCount}x24 JBOF bays).`);
     }
-    if (tally.driveCount < 8) {
-      errors.push(`Alletra MP Minimum Drive Increment: Base array requires at least 8 NVMe SSDs; found ${tally.driveCount}.`);
+    if (tally.driveCount < 8 * arrayCount) {
+      errors.push(`Alletra MP Minimum Drive Increment: Each base array requires at least 8 NVMe SSDs; found ${tally.driveCount} across ${arrayCount} array(s).`);
     } else if (tally.driveCount % 2 !== 0) {
       errors.push(`Alletra MP Drive Increment Violation: NVMe drives must be populated in even increments (2-drive or 4-drive packs); found odd count ${tally.driveCount}.`);
     }
@@ -428,7 +499,7 @@ function _checkDriveMediaEnvelope(variantInfo, tally) {
     warnings,
     mediaClass,
     physicalBayCapacity,
-    detail: errors[0] || warnings[0] || `Verified ${tally.driveCount} ${mediaClass} NVMe drive(s) within ${physicalBayCapacity} bay capacity (max ${maxDrives}).`
+    detail: errors[0] || warnings[0] || `Verified ${tally.driveCount} ${mediaClass} NVMe drive(s) within ${physicalBayCapacity} bay capacity across ${arrayCount} array(s) (max ${maxDrivesTotal}).`
   };
 }
 
@@ -496,6 +567,9 @@ function _checkSupportAndPortalGate(variantInfo, tally, ninjaResult) {
   const warnings = [];
   if (tally.hardwareSupportLines === 0) {
     warnings.push('Missing HPE Tech Care / Pointnext hardware support SKU (default policy: product-qualified 3-year Tech Care Basic via OCA Services -> Edit). GreenLake OS LTUs do not substitute for hardware support.');
+  }
+  if (tally.storeMoreAdHocCount > 0 && tally.storeMoreMainCount === 0) {
+    warnings.push('STOREMORE_TRACKING_IN_ADHOC: StoreMore DRR/NRD/ORR tracking SKUs (H52PMAS/H52PLAS/H52PQAS) are on an Ad-Hoc/spare container rather than the Main array UCID; move them to the array configuration if StoreMore guarantee enrollment applies.');
   }
   const ninjaNote = ninjaResult.loaded
     ? `Ninja Online telemetry loaded (${variantInfo.productKey}).`

@@ -220,6 +220,16 @@ function parseRiserSlotCount(description) {
   return { slots: desc.includes('tertiary') ? 2 : 3, evidence: 'LEGACY_POSITION_FALLBACK' };
 }
 
+function _isCtoServerBaseEntry(sku, desc, role, catalogItem) {
+  if (!desc || desc.includes('synergy') || desc.includes('compute module')) return false;
+  if (role === 'Chassis Infrastructure' || role === 'Cable Kit') return false;
+  if (desc.includes('drive cage') || desc.includes('riser') || desc.includes('adapter') || desc.includes('processor')) return false;
+  const optType = String(catalogItem?.skuData?.['Option Type'] || '').toUpperCase();
+  const catRole = String(catalogItem?.skuData?.['Component Role'] || '').toLowerCase();
+  if (optType === 'CTO' || catRole.includes('base chassis') || catRole.includes('server chassis')) return true;
+  return /configure-to-order|\b(?:nc\s*)?cto\s*server\b|\bnc\s+cto\b|\bcto\s*\d+u\b/i.test(desc);
+}
+
 function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
   const skuIndex = buildCatalogSkuIndex(catalogData);
   const tally = {
@@ -229,6 +239,7 @@ function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
     primaryRiserCount: 0,
     secondaryRiserCount: 0,
     tertiaryRiserCount: 0,
+    hasCtoServerBase: false,
     hasPrimaryCableKit: false,
     hasSecondaryCableKit: false,
     hasRiserX16FioTrigger: false,
@@ -265,6 +276,7 @@ function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
         : (catalogItem.skuData?.['Component Role'] || classifyComponentRole(catalogItem.parentCategory, desc));
     }
 
+    if (_isCtoServerBaseEntry(sku, desc, role, catalogItem)) tally.hasCtoServerBase = true;
     tallyPcieCablesAndGpus(tally, desc, sku, qty, role, mandatorySkus);
     _tallyGen12McioRiserAndDaTriggers(tally, desc);
     tallyPcieCardDemand(tally, desc, qty, role, isDl380a);
@@ -274,13 +286,50 @@ function tallyPcieItems(items, catalogData, mandatorySkus = {}) {
   return tally;
 }
 
-function _resolveActiveSlotEnvelope(t, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser) {
+function _isNativeActiveX8X16X8Secondary(t) {
+  if ((t.secondaryRiserCount || 0) <= 0) return false;
+  const secRisers = (t.riserEvidence || []).filter(r => r.position === 'SECONDARY');
+  if (secRisers.length === 0) return false;
+  return secRisers.every(r =>
+    r.sku === 'P48802-B21' ||
+    (/\bx8\s*\/\s*x16\s*\/\s*x8\b/i.test(r.description || '') && !/\b3\s*x\s*16\b|\bx16\s*\/\s*x16\s*\/\s*x16\b/i.test(r.description || ''))
+  );
+}
+
+function _resolveTertiaryX16Lanes(t, perNodeTertiaryRiser) {
+  if (perNodeTertiaryRiser <= 0) return 0;
+  const has2x16 = (t.riserEvidence || []).some(r =>
+    r.position === 'TERTIARY' && (r.sku === 'P76451-B21' || /\b2\s*x\s*16\b|\bx16\s*\/\s*x16\b/i.test(r.description || ''))
+  );
+  return has2x16 ? 2 : 1;
+}
+
+function _resolveX16LanesAvailable(t, isDl380a, hasEmbeddedDefaultPrimary, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser) {
+  let primaryX16Lanes = 0;
+  if (perNodePrimaryRiser > 0) {
+    primaryX16Lanes = t.hasPrimaryCableKit ? 2 : 1;
+  } else if (isDl380a || hasEmbeddedDefaultPrimary) {
+    primaryX16Lanes = 1;
+  }
+  const nativeX8X16X8Sec = _isNativeActiveX8X16X8Secondary(t);
+  const secondaryX16 = perNodeSecondaryRiser > 0 ? ((nativeX8X16X8Sec || !t.hasSecondaryCableKit) ? 1 : 2) : 0;
+  const tertiaryX16 = _resolveTertiaryX16Lanes(t, perNodeTertiaryRiser);
+  return primaryX16Lanes + secondaryX16 + tertiaryX16;
+}
+
+function _resolveActiveSlotEnvelope(t, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser, baseMechanicalSlots) {
   const isDl380a = t.isDl380a || t.riserEvidence.some(r => r.sku === 'P74690-B21' || (r.description && r.description.includes('dl380a')));
-  const activePrimarySlots = isDl380a ? 3 : (perNodePrimaryRiser > 0 ? (t.hasPrimaryCableKit ? 3 : 2) : 0);
-  const activeSecondarySlots = perNodeSecondaryRiser > 0 ? (t.hasSecondaryCableKit ? 3 : 2) : 0;
+  const hasEmbeddedDefaultPrimary = !isDl380a && Boolean(t.hasCtoServerBase) && perNodePrimaryRiser === 0 && !t.hasPrimaryCableKit && baseMechanicalSlots > 0;
+  const embeddedSlots = baseMechanicalSlots >= 6 ? baseMechanicalSlots : Math.min(3, baseMechanicalSlots);
+  let activePrimarySlots = hasEmbeddedDefaultPrimary ? embeddedSlots : 0;
+  if (isDl380a) activePrimarySlots = 3;
+  else if (perNodePrimaryRiser > 0) activePrimarySlots = t.hasPrimaryCableKit ? 3 : 2;
+  const nativeX8X16X8Sec = _isNativeActiveX8X16X8Secondary(t);
+  const activeSecondarySlots = perNodeSecondaryRiser > 0 ? (nativeX8X16X8Sec || t.hasSecondaryCableKit ? 3 : 2) : 0;
   const activeTertiarySlots = perNodeTertiaryRiser > 0 ? 2 : 0;
   const activeSlotsAvailable = activePrimarySlots + activeSecondarySlots + activeTertiarySlots;
-  return { isDl380a, activePrimarySlots, activeSecondarySlots, activeTertiarySlots, activeSlotsAvailable };
+  const x16LanesAvailable = _resolveX16LanesAvailable(t, isDl380a, hasEmbeddedDefaultPrimary, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser);
+  return { isDl380a, hasEmbeddedDefaultPrimary, nativeX8X16X8Sec, activePrimarySlots, activeSecondarySlots, activeTertiarySlots, activeSlotsAvailable, x16LanesAvailable };
 }
 
 function calculatePcieSlots(t, serverCount = 1) {
@@ -290,33 +339,30 @@ function calculatePcieSlots(t, serverCount = 1) {
   const perNodeSecondaryRiser = t.secondaryRiserCount / nodes;
   const perNodeTertiaryRiser = t.tertiaryRiserCount / nodes;
 
-  const { isDl380a, activePrimarySlots, activeSecondarySlots, activeTertiarySlots, activeSlotsAvailable } =
-    _resolveActiveSlotEnvelope(t, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser);
-
   const baseMechanicalSlots = Number.isFinite(t.platformBaseMechanicalSlots) ? t.platformBaseMechanicalSlots : 3;
+  const envelope = _resolveActiveSlotEnvelope(t, perNodePrimaryRiser, perNodeSecondaryRiser, perNodeTertiaryRiser, baseMechanicalSlots);
+  const { isDl380a, hasEmbeddedDefaultPrimary, nativeX8X16X8Sec, activePrimarySlots, activeSecondarySlots, activeTertiarySlots, activeSlotsAvailable, x16LanesAvailable } = envelope;
+
   const installedRiserSlots = t.riserEvidence.reduce((sum, riser) => sum + (riser.slotsPerRiser * (riser.quantity / nodes)), 0);
   const totalPhysicalSlots = baseMechanicalSlots + installedRiserSlots;
 
   const isExceedingTotalSlots = perNodeCards > totalPhysicalSlots && totalPhysicalSlots > 0;
   const isExceedingActiveSlots = perNodeCards > activeSlotsAvailable;
 
-  const needsPrimaryRiser = !isDl380a && perNodeCards > 0 && perNodePrimaryRiser === 0;
+  const needsPrimaryRiser = !isDl380a && !hasEmbeddedDefaultPrimary && perNodeCards > 0 && perNodePrimaryRiser === 0;
   const needsPrimaryCableKit = !isDl380a && perNodePrimaryRiser > 0 && !t.hasPrimaryCableKit &&
     (perNodeCards >= 5 || perNodeCards > (2 + activeSecondarySlots + activeTertiarySlots));
-  const needsSecondaryCableKit = perNodeSecondaryRiser > 0 && !t.hasSecondaryCableKit &&
+  const needsSecondaryCableKit = !nativeX8X16X8Sec && perNodeSecondaryRiser > 0 && !t.hasSecondaryCableKit &&
     (perNodeCards >= 5 || perNodeCards > (activePrimarySlots + 2 + activeTertiarySlots) || perNodeCards > 4);
   const needsSecondaryRiser = perNodeCards > (baseMechanicalSlots + (perNodePrimaryRiser * 3)) && perNodeSecondaryRiser === 0;
   const needsTertiaryRiser = !isDl380a && perNodeCards > (baseMechanicalSlots + (perNodePrimaryRiser * 3) + (perNodeSecondaryRiser * 3)) && perNodeTertiaryRiser === 0;
   const needsGpuPowerCableKit = (t.gpuCount / nodes) > (t.gpuPowerCableKitCount / nodes);
 
-  const x16LanesAvailable = (perNodePrimaryRiser > 0 ? (t.hasPrimaryCableKit ? 2 : 1) : (isDl380a ? 1 : 0)) +
-                            (perNodeSecondaryRiser > 0 ? (t.hasSecondaryCableKit ? 2 : 1) : 0) +
-                            (perNodeTertiaryRiser > 0 ? 1 : 0);
-
   return {
     baseMechanicalSlots,
     totalPhysicalSlots,
     activeSlotsAvailable,
+    hasEmbeddedDefaultPrimary,
     isExceedingTotalSlots,
     isExceedingActiveSlots,
     needsPrimaryRiser,

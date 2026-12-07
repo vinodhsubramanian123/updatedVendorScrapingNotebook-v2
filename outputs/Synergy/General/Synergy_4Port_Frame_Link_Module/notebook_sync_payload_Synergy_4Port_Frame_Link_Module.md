@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/NETWORKING/Synergy/General/Synergy_4Port_Frame_Link_Module`
 
-**Sync Timestamp**: 2026-12-04T07:29:27.996Z
+**Sync Timestamp**: 2026-12-07T07:40:01.819Z
 
 **Total Verified SKUs**: `62` (`62` Hardware + `0` Services)
 

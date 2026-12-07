@@ -16,7 +16,7 @@ const { resolveRequirementIntent } = require('./requirement_intent_resolver.js')
 const { extractRequirementRecords } = require('./requirements/requirement_records.js');
 const { attachCandidateDispositions } = require('./requirements/coverage.js');
 const { resolveSolutionTopology, evaluateUnprofiledTopology } = require('./solution_topology');
-const { normalizeConfiguration, applyConfigurationContext } = require('./configuration_context');
+const { normalizeConfiguration, applyConfigurationContext, isCtoBaseChassis } = require('./configuration_context');
 const { evaluateBundleComposition } = require('./bundle_composition');
 const { buildRuntimeDiscoveryPlan } = require('./runtime_discovery_plan');
 const { evaluateSanSwitch } = require('./san_switch_evaluator');
@@ -137,10 +137,59 @@ function validatePowerRules(ctx) {
   }
 }
 
+function _isStandaloneSpareBatch(items) {
+  if (!Array.isArray(items) || items.length === 0) return false;
+  if (items.some(it => isCtoBaseChassis(it))) return false;
+  return items.every(it =>
+    /^ad[-_\s]*hoc\b/i.test(String(it.configName || '').trim()) ||
+    String(it.quantityScope || '').trim().toLowerCase() === 'spare'
+  );
+}
+
+function _evaluateExplicitStandaloneSpares(items, topology, chassisInfo, options) {
+  const { HeterogeneousTenderModernizer } = require('./heterogeneous_tender_modernizer.js');
+  const audit = HeterogeneousTenderModernizer.prototype.auditStandaloneSparesForOcaUpload(items);
+  const errors = audit.removedClicErrors.map(e => `${e.sku}: ${e.reason}`);
+  const warnings = [
+    ...audit.removedInstallation.map(e => `${e.sku}: ${e.reason}`),
+    ...audit.leadTimeSplitAdvisories.map(e => `${e.sku}: ${e.reason}`)
+  ];
+  const portalState = _resolvePortalValidationState(options);
+  return {
+    isStandaloneAdHoc: true,
+    isMathClean: errors.length === 0,
+    isGraphClean: errors.length === 0,
+    criticalViolationsCount: errors.length,
+    confidence: errors.length === 0 ? 0.95 : 0.4,
+    portalValidationStatus: portalState.portalValidationStatus,
+    solutionTopology: topology,
+    chassisInfo,
+    errors,
+    warnings,
+    missingDependencies: [],
+    mathDeductions: [...errors],
+    aspectChecks: [],
+    evalSummary: { errors, warnings, missingDependencies: [], mathDeductions: [...errors], standaloneSparesAudit: audit },
+    conflictGraph: { isWholeSolutionValid: errors.length === 0, conflicts: [], resolvedFixes: [], unresolvedConflicts: [], rankedSolutions: [] }
+  };
+}
+
+function _applyNormalizedMultiplierStats(applied, multiplier) {
+  if (!applied.evalSummary || !applied.clusterSizing || multiplier <= 1) return;
+  const es = applied.evalSummary;
+  if (Number.isFinite(es.cpuCount)) es.cpuCount = es.cpuCount * multiplier;
+  if (Number.isFinite(es.memoryCount)) es.memoryCount = es.memoryCount * multiplier;
+  if (Number.isFinite(es.totalMemoryGb)) es.totalMemoryGb = es.totalMemoryGb * multiplier;
+  es.clusterSizing = applied.clusterSizing;
+}
+
 function _handleTopologyAndScaling(items, catalogData, targetDir, options) {
   const topologyItems = Array.isArray(items) ? items : [];
   const detectedChassis = detectChassisVariant(topologyItems);
   const topology = resolveSolutionTopology(topologyItems, detectedChassis, catalogData);
+  if (_isStandaloneSpareBatch(topologyItems)) {
+    return { isHandled: true, result: _evaluateExplicitStandaloneSpares(topologyItems, topology, detectedChassis, options) };
+  }
   if (topologyItems.length && (topology.domain !== 'server' && !(topology.domain === 'networking' && detectedChassis.family === 'SAN'))) {
     const specialized = _dispatchSpecializedDomainEvaluator(topologyItems, catalogData, targetDir, topology, detectedChassis, options);
     return { isHandled: true, result: specialized || evaluateUnprofiledTopology(items, topology, detectedChassis) };
@@ -155,14 +204,7 @@ function _handleTopologyAndScaling(items, catalogData, targetDir, options) {
           ...options, baseConfigurationOnly: true, availabilityGlobalItems: context.items.filter(it => it.quantityScope === 'global')
         });
         const applied = applyConfigurationContext(result, context);
-        if (applied.evalSummary && applied.clusterSizing && context.multiplier > 1) {
-          const m = context.multiplier;
-          const es = applied.evalSummary;
-          if (Number.isFinite(es.cpuCount)) es.cpuCount = es.cpuCount * m;
-          if (Number.isFinite(es.memoryCount)) es.memoryCount = es.memoryCount * m;
-          if (Number.isFinite(es.totalMemoryGb)) es.totalMemoryGb = es.totalMemoryGb * m;
-          es.clusterSizing = applied.clusterSizing;
-        }
+        _applyNormalizedMultiplierStats(applied, context.multiplier);
         return { isHandled: true, result: applied };
       } catch (err) {
         if (err.code !== 'CONFIGURATION_OWNERSHIP_AMBIGUOUS') throw err;
@@ -374,6 +416,25 @@ function _resolvePortalValidationState(options = {}) {
   return { portalValidationStatus, liveClicValidation: liveClic, clicStatusSummary: bomClic };
 }
 
+function _safeDirBasename(targetDir) {
+  return typeof targetDir === 'string' && targetDir ? path.basename(targetDir) : '';
+}
+
+function _buildGraphValidationOpts(options, aspectChecks, errors, warnings) {
+  const opts = {
+    skipSynthesis: options.skipSynthesis === true,
+    aspectChecks,
+    errors,
+    warnings,
+    useNumericStep: true,
+    availabilityGlobalItems: options.availabilityGlobalItems
+  };
+  for (const k of ['prioritizeFastShipAsRank2', 'liveSolutionEdt', 'liveClicValidation', 'clicStatusSummary', 'preserveRoles', 'allowFcHbaSubstitution']) {
+    if (options[k] !== undefined) opts[k] = options[k];
+  }
+  return opts;
+}
+
 function evaluatePhysicalMath(items, catalogData = null, targetDir = '', options = {}) {
   const scaled = _handleTopologyAndScaling(items, catalogData, targetDir, options);
   if (scaled.isHandled) return scaled.result;
@@ -413,7 +474,7 @@ function evaluatePhysicalMath(items, catalogData = null, targetDir = '', options
 
   _runAllAspectRules(ctx);
   const aspectChecks = buildAspectChecks(ctx);
-  const bundleComposition = evaluateBundleComposition(items, getCachedChassisMap().product_bundle_compositions || [], path.basename(targetDir));
+  const bundleComposition = evaluateBundleComposition(items, getCachedChassisMap().product_bundle_compositions || [], _safeDirBasename(targetDir));
   const architecturalRationale = buildArchitecturalRationale(ctx);
   const clusterSizing = _computeClusterSizing(serverCount, _determineChassisFormFactorRU(chassisInfo), power, catalogData, railKitCount);
   const evalSummary = {
@@ -431,16 +492,7 @@ function evaluatePhysicalMath(items, catalogData = null, targetDir = '', options
   if (!options.skipGraphValidation) {
     emitProgress(7, 10, 'Validating Conflict Graph', 'in_progress', 'Resolving dependencies and checking for architectural conflicts.');
     const resolvedDir = targetDir || autoDetectChassisDir(items);
-    conflictGraphResults = validateConflictGraph(items, missingDependencies, resolvedDir, '', {
-      skipSynthesis: options.skipSynthesis === true, aspectChecks, errors, warnings, useNumericStep: true,
-      availabilityGlobalItems: options.availabilityGlobalItems,
-      ...(options.prioritizeFastShipAsRank2 !== undefined ? { prioritizeFastShipAsRank2: options.prioritizeFastShipAsRank2 } : {}),
-      ...(options.liveSolutionEdt ? { liveSolutionEdt: options.liveSolutionEdt } : {}),
-      ...(options.liveClicValidation ? { liveClicValidation: options.liveClicValidation } : {}),
-      ...(options.clicStatusSummary ? { clicStatusSummary: options.clicStatusSummary } : {}),
-      ...(options.preserveRoles ? { preserveRoles: options.preserveRoles } : {}),
-      ...(options.allowFcHbaSubstitution !== undefined ? { allowFcHbaSubstitution: options.allowFcHbaSubstitution } : {})
-    });
+    conflictGraphResults = validateConflictGraph(items, missingDependencies, resolvedDir, '', _buildGraphValidationOpts(options, aspectChecks, errors, warnings));
   }
 
   const { isMathClean, isGraphClean, criticalViolationsCount, confidence } = _assessConfidenceAndCleanliness(errors, warnings, topology, aspectChecks, domainAspectAudit, conflictGraphResults);

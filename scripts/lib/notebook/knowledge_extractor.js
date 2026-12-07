@@ -128,16 +128,22 @@ function _extractCarryOverValidation(unit, pLower, validSkus, chassisName, addDe
 }
 
 const SUBSTITUTION_RE = /\b(instead\s+of|replaced\s+by|superseded\s+by|invalid\s+sku[\s\S]*?\bvalid\b[\s\S]*?\bsku\s+is)\b/i;
-const NEGATIVE_DEPENDENCY_RE = /\b(instead\s+of|replaced\s+by|superseded\s+by|capped\s+at|capped|cannot\s+be\s+used|not\s+supported|incompatible|while\s+acceptable|optional|prohibited|barred|forbidden|not\s+allowed|disallowed|invalid\s+sku)\b/i;
+const NEGATIVE_DEPENDENCY_RE = /\b(instead\s+of|replaced\s+by|superseded\s+by|capped\s+at|capped|cannot\s+be\s+used|not\s+supported|incompatible|while\s+acceptable|optional|prohibited|barred|forbidden|not\s+allowed|disallowed|invalid\s+sku|mixing\s+of|rather\s+than|alternatively|(?:which\s+)?otherwise\s+requires?)\b/i;
 const REQUIREMENT_VERB_RE = /\b(requires?|mandates?|must\s+configure|must\s+be\s+selected)\b/i;
+const CONTRASTIVE_SPLIT_RE = /,\s*(?:configurations\s+with|whereas|however|conversely)\b|;\s*(?:however|whereas|conversely)\b/i;
 
 function _hasValidDependencySpan(unit, parentSku, childSku) {
   const upper = unit.toUpperCase();
   const parentIdx = upper.indexOf(parentSku.toUpperCase());
   if (parentIdx < 0) return false;
+  const beforeParent = unit.slice(0, parentIdx);
+  if (/^\s*\*?\s*(?:while|whereas|although|unlike|instead\s+of)\b/i.test(beforeParent) && /,/.test(unit.slice(parentIdx))) {
+    return false;
+  }
   const childIdx = upper.indexOf(childSku.toUpperCase(), parentIdx + parentSku.length);
   if (childIdx < 0) return false;
   const between = unit.slice(parentIdx + parentSku.length, childIdx);
+  if (CONTRASTIVE_SPLIT_RE.test(between) || /\botherwise\b/i.test(between)) return false;
   if (/\bor\b/i.test(between) && !REQUIREMENT_VERB_RE.test(between)) return false;
   return REQUIREMENT_VERB_RE.test(between);
 }

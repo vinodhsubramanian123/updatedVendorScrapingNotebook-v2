@@ -15,6 +15,16 @@
 
 const { cleanBaseSKU, isValidHpeSKU, HPE_SKU_EXTRACT_REGEX, classifyLifecycleState } = require('../catalog/sku.js');
 const { isGlobalItem } = require('./configuration_context');
+const {
+  detectSectionBanner,
+  detectTabularSectionBanner,
+  isSummaryOnlyHeader,
+  detectHeaderColumnMap: _detectHeaderColumnMapFromColumns
+} = require('./boq_header_columns.js');
+
+function detectHeaderColumnMap(line, delimiter) {
+  return _detectHeaderColumnMapFromColumns(line, delimiter, splitStructuredRow);
+}
 
 /**
  * Canonical non-BOM sheet filter keywords (INV-63).
@@ -169,119 +179,22 @@ function isMetadataOrDisclaimerLine(lowerLine) {
   );
 }
 
-function _matchesSkuHeaderCandidate(c) {
-  return c.includes('product') || c.includes('part') || c.includes('sku') || c.includes('item #') || c.includes('pos') || c.includes('option id') || c === 'pid' || c.includes('pid');
-}
-
-function _matchesDescOrQtyCandidate(c) {
-  return c.includes('description') || c.includes('qty') || c.includes('quantity') || c.includes('price') || c.includes('units') || c.includes('option name');
-}
-
-function _isSkuHeader(col) {
-  return col.includes('product number') || col.includes('part number') || col.includes('product #') || col.includes('part #') || col.includes('sku') || col === 'pn' || col === 'p/n' || col === 'material' || col === 'pid' || col.includes('pid') || col.includes('product id');
-}
-
-function _isDescHeader(col) {
-  return col.includes('description') || col.includes('product name') || col.includes('item description') || col === 'bezeichnung' || col === 'text' || col.includes('option name');
-}
-
-function _isQtyHeader(col) {
-  if (col === 'quantity scope' || col === 'quantity basis') return false;
-  return col === 'qty' || col === 'quantity' || col === 'menge' || col === 'count' || col === 'units' || col.includes('quantity') || col.includes('qty');
-}
-
-function _isExtendedOrTotalPriceHeader(col) {
-  return col.includes('extended') || col.includes('total price') || col.includes('ext price') || col.includes('ext. price') || col.includes('ext list');
-}
-
-function _isPriceHeader(col) {
-  if (_isExtendedOrTotalPriceHeader(col)) return false;
-  return col.includes('unit price') || col.includes('einzelpreis') || col.includes('net price') || col.includes('list price') || col === 'price' || col === 'preis' || col.includes('option list price');
-}
-
-function _isConfirmedZeroHeader(col) {
-  return col.includes('confirmed zero') || col === 'is_confirmed_zero' || col === 'price provenance' || col.includes('provenance');
-}
-
-function _assignColumnRole(col, idx, map) {
-  if (_isSkuHeader(col)) {
-    map.sku = idx;
-  } else if (map.sku === -1 && (col === 'product' || col === 'part')) {
-    map.sku = idx;
-  }
-  if (col === 'option id' || col.includes('option id')) {
-    map.optionId = idx;
-    map.vendor = 'Dell';
-    if (map.sku === -1) map.sku = idx;
-  }
-  if (col.includes('cisco') || col.includes('smartnet') || col === 'pid' || col.includes('pid') || col === 'product id') {
-    map.vendor = 'Cisco';
-  }
-  if (_isDescHeader(col)) {
-    map.desc = idx;
-  }
-  if (_isQtyHeader(col)) {
-    map.qty = idx;
-  }
-  if (_isPriceHeader(col)) {
-    map.price = idx;
-  }
-  if (_isConfirmedZeroHeader(col)) {
-    map.confirmedZero = idx;
-  }
-  if (col.includes('lead time') || col.includes('estimated delivery') || col.includes('edt')) {
-    map.leadTime = idx;
-  }
-  if (col.includes('clic status') || col.includes('validation status')) {
-    map.clicStatus = idx;
-  }
-  if (col === 'lifecycle status' || col === 'lifecycle') map.lifecycleStatus = idx;
-  const ownershipColumns = { 'configuration id': 'configurationId', 'parent id': 'parentId', 'sub-parent id': 'subParentId', 'quantity scope': 'quantityScope', 'quantity basis': 'quantityBasis' };
-  if (ownershipColumns[col]) map[ownershipColumns[col]] = idx;
-  if (/^(?:purpose|allocation|notes|status\s*\/\s*notes)$/.test(col)) map.purpose = idx;
-}
-
-/**
- * Detects whether a delimited line is a table header row and generates a column map.
- */
-function detectHeaderColumnMap(line, delimiter) {
-  const headerCandidates = splitStructuredRow(line, delimiter).map(c => c.toLowerCase());
-  const hasSkuHeader = headerCandidates.some(_matchesSkuHeaderCandidate);
-  const hasDescOrQtyHeader = headerCandidates.some(_matchesDescOrQtyCandidate);
-
-  if (!hasSkuHeader || !hasDescOrQtyHeader) return null;
-
-  const map = { sku: -1, desc: -1, qty: -1, price: -1, optionId: -1 };
-  headerCandidates.forEach((col, idx) => {
-    _assignColumnRole(col, idx, map);
-  });
-
-  return (map.sku !== -1 || map.desc !== -1 || map.qty !== -1) ? map : null;
-}
-
-/**
- * Validate SKU candidates across vendor ecosystems.
- * Strict HPE rules by default; seamlessly expands to Dell Option-IDs / SKUs and Cisco PIDs when detected.
- */
 function isValidCandidateSku(rawStr, activeColumnMap = null) {
   if (!rawStr) return false;
   const clean = cleanBaseSKU(String(rawStr).replace(/^(H[A-Z0-9]+)\s+[A-Z0-9]{3,}$/i, '$1')).trim();
   if (!clean || !/\d/.test(clean) || /^\d+$/.test(clean)) return false;
 
-  // 1. Authoritative HPE SKU validation
   if (isValidHpeSKU(clean)) return true;
 
-  // 2. Dell Option-ID or Dell SKU validation
   const isDellContext = Boolean(activeColumnMap && (
     (activeColumnMap.optionId !== undefined && activeColumnMap.optionId !== -1) ||
     activeColumnMap.vendor === 'Dell'
   ));
-  if (/^\d{3}-[A-Z0-9]{4}$/i.test(clean)) return true; // Dell SKU e.g. 210-BDBX, 400-BGGP (unambiguous format)
+  if (/^\d{3}-[A-Z0-9]{4}$/i.test(clean)) return true;
   if (isDellContext && /^[A-Z0-9]{7}$/i.test(clean) && /[A-Z]/.test(clean) && /\d/.test(clean)) {
-    return true; // Dell Option-ID e.g. GEYJA1G (requires Dell context so HPE non-orderable tokens e.g. SN1610Q/cntr123 are preserved as unresolved)
+    return true;
   }
 
-  // 3. Cisco PID validation
   const isCiscoContext = Boolean(activeColumnMap && (
     activeColumnMap.vendor === 'Cisco' ||
     /^UCS/i.test(clean) ||
@@ -306,13 +219,14 @@ function _resolveSkuColumn(parts, activeColumnMap, lookupSku) {
   return skuIndex;
 }
 
-function _resolveQuantityColumn(parts, qtyIndex, skuIndex, descIndex, priceIndex) {
+function _resolveQuantityColumn(parts, qtyIndex, skuIndex, descIndex, priceIndex, activeColumnMap = null) {
   if (qtyIndex !== -1 && parts[qtyIndex]) {
     const parsedQ = parseInt(parts[qtyIndex].replace(/[^\d]/g, ''), 10);
     if (!isNaN(parsedQ) && parsedQ > 0) return parsedQ;
   }
+  const skip = new Set([skuIndex, descIndex, priceIndex, activeColumnMap?.lineNum ?? -1, activeColumnMap?.setMultiplier ?? -1]);
   for (let i = 0; i < parts.length; i++) {
-    if (i === skuIndex || i === descIndex || i === priceIndex) continue;
+    if (skip.has(i)) continue;
     const p = parts[i];
     if (/^\d+$/.test(p)) {
       const q = parseInt(p, 10);
@@ -335,7 +249,22 @@ function _resolveDescriptionColumn(parts, descIndex, skuIndex) {
   return longest;
 }
 
-function _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, isConfirmedZero) {
+function _scanUnmappedPriceCell(parts, excludedIndices, hasHeaderMap) {
+  const strictCurrencyRe = /(?:\$\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.\d{2})?|[0-9]+(?:\.\d{2})?)\b|\b([0-9]{1,3}(?:,[0-9]{3})*(?:\.\d{2})?)\s*usd\b)/i;
+  const legacyDecimalRe = /\$?\s*([0-9]{1,3}(?:,[0-9]{3})*\.\d{2}|[0-9]+\.\d{2})\b/;
+  for (let i = 0; i < parts.length; i++) {
+    if (excludedIndices.has(i)) continue;
+    const cell = String(parts[i] || '');
+    const m = hasHeaderMap ? cell.match(strictCurrencyRe) : (cell.match(strictCurrencyRe) || cell.match(legacyDecimalRe));
+    if (m) {
+      const num = parseFloat(String(m[1] || m[2] || '').replace(/,/g, ''));
+      if (!isNaN(num) && num > 0) return num;
+    }
+  }
+  return null;
+}
+
+function _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, isConfirmedZero, activeColumnMap = null) {
   const { parseObservedUnitPrice, CONFIRMED_ZERO_PARENT_CONTRACTS } = require('./pricing_presence.js');
   let unitPriceUsd = null;
   let isConfirmedZeroPrice = isConfirmedZero;
@@ -349,17 +278,8 @@ function _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyInde
       }
     }
   } else {
-    for (let i = 0; i < parts.length; i++) {
-      if (i === skuIndex || i === descIndex || i === qtyIndex) continue;
-      const priceMatch = parts[i].match(/\$?\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?|[0-9]+\.[0-9]{2})\b/);
-      if (priceMatch) {
-        const num = parseFloat(priceMatch[1].replace(/,/g, ''));
-        if (!isNaN(num) && num > 0) {
-          unitPriceUsd = num;
-          break;
-        }
-      }
-    }
+    const excluded = new Set([skuIndex, descIndex, qtyIndex, activeColumnMap?.lineNum ?? -1, activeColumnMap?.setMultiplier ?? -1]);
+    unitPriceUsd = _scanUnmappedPriceCell(parts, excluded, Boolean(activeColumnMap));
   }
 
   if (unitPriceUsd === 0 && CONFIRMED_ZERO_PARENT_CONTRACTS.has(cleanSku)) {
@@ -419,6 +339,13 @@ function _isFioModifierCompanionRow(rawSkuPart, rawDescPart, unitPriceUsd, isCon
   );
 }
 
+function _parseOptionalSetMultiplier(parts, activeColumnMap) {
+  const setMultIdx = _optionalColumnIndex(activeColumnMap, 'setMultiplier');
+  if (setMultIdx === -1) return null;
+  const rawSetMult = parseInt(String(parts[setMultIdx] || '').replace(/[^\d]/g, ''), 10);
+  return Number.isSafeInteger(rawSetMult) && rawSetMult > 0 ? rawSetMult : null;
+}
+
 /**
  * Extracts SKU, quantity, description, and price from a structured delimited row.
  */
@@ -435,11 +362,12 @@ function extractStructuredSkuRow(parts, activeColumnMap) {
   const qtyIndex = _optionalColumnIndex(activeColumnMap, 'qty');
   const priceIndex = _optionalColumnIndex(activeColumnMap, 'price');
 
-  const lineQty = _resolveQuantityColumn(parts, qtyIndex, skuIndex, descIndex, priceIndex);
+  const lineQty = _resolveQuantityColumn(parts, qtyIndex, skuIndex, descIndex, priceIndex, activeColumnMap);
   const rawDescPart = _resolveDescriptionColumn(parts, descIndex, skuIndex);
 
-  const priceResult = _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, _resolveConfirmedZero(parts, activeColumnMap));
+  const priceResult = _resolveUnitPriceColumn(parts, priceIndex, skuIndex, descIndex, qtyIndex, cleanSku, _resolveConfirmedZero(parts, activeColumnMap), activeColumnMap);
   const { unitPriceUsd, isConfirmedZeroPrice } = priceResult;
+  const setMultiplier = _parseOptionalSetMultiplier(parts, activeColumnMap);
 
   const isFioLine = rawSkuPart.includes('0D1') || rawSkuPart.includes('B19') || rawDescPart.toLowerCase().includes('factory integrated');
   const optionId = _resolveOptionId(parts, activeColumnMap, cleanSku);
@@ -449,8 +377,10 @@ function extractStructuredSkuRow(parts, activeColumnMap) {
   const lifecycle = classifyLifecycleState(parts[activeColumnMap?.lifecycleStatus] || rawClicStatus, undefined, rawSkuPart, rawDescPart);
   const isFioModifierCompanion = _isFioModifierCompanionRow(rawSkuPart, rawDescPart, unitPriceUsd, isConfirmedZeroPrice);
 
+  const rawConfigName = _optionalTrimmedCell(parts, activeColumnMap, 'configName');
   return {
     ..._extractOwnershipEntries(parts, activeColumnMap),
+    ...(rawConfigName ? { configName: rawConfigName } : {}),
     sku: /^H[A-Z0-9]+\s+[A-Z0-9]{3,}$/i.test(rawSkuPart.trim()) ? rawSkuPart.trim() : cleanSku,
     optionId: optionId || null,
     description: rawDescPart && !rawDescPart.toLowerCase().includes('factory integrated') ? rawDescPart : cleanSku,
@@ -462,7 +392,8 @@ function extractStructuredSkuRow(parts, activeColumnMap) {
     ...(lifecycle.isNonActive ? { lifecycleStatus: lifecycle.canonicalStatus } : {}),
     isConfirmedZeroPrice,
     isFactoryIntegrated: isFioLine,
-    isFioModifierCompanion
+    isFioModifierCompanion,
+    ...(setMultiplier ? { setMultiplier } : {})
   };
 }
 
@@ -595,10 +526,19 @@ function _updateExistingItemPricing(existing, item, totalQty) {
 }
 
 function _mergeParsedItemIntoMap(item, itemMap, currentMultiplier, currentCluster) {
-  if (isGlobalItem(item, currentMultiplier)) item.quantityScope = 'global';
+  const isPerSetRow = Boolean(currentCluster?.fromTabularSetBanner);
+  if (!isPerSetRow && isGlobalItem(item, currentMultiplier)) item.quantityScope = 'global';
+  if (!item.configName && currentCluster?.name) item.configName = currentCluster.name;
+  if (currentCluster?.isSpareSection && (!item.quantityScope || item.quantityScope === 'configuration')) {
+    item.quantityScope = 'spare';
+    item.isSpareAllocation = true;
+  }
   const totalQty = item.quantity * (item.quantityScope === 'global' ? 1 : currentMultiplier);
   const configurationId = item.configurationId || (currentCluster ? `configuration-${currentCluster.configIndex}` : undefined);
-  const itemKey = `${configurationId || ''}:${item.parentId || ''}:${item.subParentId || ''}:${item.quantityScope || ''}:${item.optionId ? `${item.sku}#${item.optionId}` : item.sku}`;
+  const itemKey = JSON.stringify([
+    configurationId, item.configName, item.parentId, item.subParentId, item.quantityScope,
+    item.optionId ? `${item.sku}#${item.optionId}` : item.sku
+  ]);
   if (currentCluster) {
     currentCluster.items.push({ ...item });
   }
@@ -636,19 +576,25 @@ function _detectLineMultiplier(line) {
   return null;
 }
 
-function _extractLineRows(line, delimiter, activeColumnMap, allLineSkus) {
-  let extractedRows = [];
-  if (delimiter && (activeColumnMap || allLineSkus.length <= 1)) {
+function _extractLineRows(line, delimiter, activeColumnMap) {
+  if (delimiter && activeColumnMap) {
     const parts = splitStructuredRow(line, delimiter);
     if (parts.length >= 2) {
       const row = extractStructuredSkuRow(parts, activeColumnMap);
-      if (row) extractedRows.push(row);
+      if (row) return [row];
+    }
+    if (activeColumnMap.sku !== -1) return [];
+  }
+  if (delimiter) {
+    const parts = splitStructuredRow(line, delimiter);
+    const allLineSkus = (line.match(new RegExp(HPE_SKU_EXTRACT_REGEX.source, 'gi')) || [])
+      .map(m => cleanBaseSKU(m)).filter(s => s && isValidHpeSKU(s));
+    if (parts.length >= 2 && allLineSkus.length <= 1) {
+      const row = extractStructuredSkuRow(parts, activeColumnMap);
+      if (row) return [row];
     }
   }
-  if (extractedRows.length === 0) {
-    extractedRows = extractFreeFormSkuRows(line);
-  }
-  return extractedRows;
+  return extractFreeFormSkuRows(line);
 }
 
 function _captureUnmatchedTokens(line, unmatchedSkus) {
@@ -693,7 +639,7 @@ function _buildClicStatusSummary(hasClicStatusColumn, ucid, clicTotals) {
   const hasValidatedEvidence = Boolean(
     hasClicStatusColumn &&
     !hasFailures &&
-    (clicTotals.warningCount > 0 || clicTotals.okCount > 0 || Boolean(ucid))
+    (clicTotals.warningCount > 0 || clicTotals.okCount > 0)
   );
   let status = 'PORTAL VALIDATION PENDING';
   if (hasClicStatusColumn && hasFailures) {
@@ -738,6 +684,65 @@ function _createParseSkuState() {
   };
 }
 
+function _detectLineDelimiter(line) {
+  if (line.includes('\t')) return '\t';
+  if (line.includes(',')) return ',';
+  if (line.includes('|')) return '|';
+  if (line.includes(';')) return ';';
+  return null;
+}
+
+function _applyExtractedLineItems(extractedRows, state) {
+  for (const item of extractedRows) {
+    if (item.setMultiplier && Number.isSafeInteger(item.setMultiplier) && item.setMultiplier > 0) {
+      state.currentMultiplier = item.setMultiplier;
+      if (state.currentCluster) state.currentCluster.multiplier = state.currentMultiplier;
+    }
+    _recordClicRowStatus(state.clicTotals, item.sku, item.clicStatus);
+    _mergeParsedItemIntoMap(item, state.itemMap, state.currentMultiplier, state.currentCluster);
+  }
+}
+
+function _flushCurrentCluster(state, nextCluster = null, nextMult = 1) {
+  if (state.currentCluster && state.currentCluster.items.length > 0) {
+    state.clusters.push(state.currentCluster);
+  }
+  state.currentCluster = nextCluster;
+  state.currentMultiplier = nextMult;
+}
+
+function _handleBannerOrHeaderLine(line, delimiter, parts, state) {
+  const clusterBanner = detectSectionBanner(line);
+  if (clusterBanner) {
+    state.inSummarySection = false;
+    const nextMult = clusterBanner.hasExplicitMultiplier ? clusterBanner.multiplier : 1;
+    _flushCurrentCluster(state, { configIndex: clusterBanner.configIndex, multiplier: nextMult, name: clusterBanner.name, items: [] }, nextMult);
+    return true;
+  }
+  if (parts && isSummaryOnlyHeader(parts)) {
+    _flushCurrentCluster(state, null, 1);
+    state.activeColumnMap = null;
+    state.inSummarySection = true;
+    return true;
+  }
+  const headerMap = delimiter ? detectHeaderColumnMap(line, delimiter) : null;
+  if (headerMap) {
+    state.inSummarySection = false;
+    if (state.currentCluster && state.currentCluster.items.length > 0) _flushCurrentCluster(state, null, 1);
+    state.activeColumnMap = headerMap;
+    if (headerMap.clicStatus !== undefined && headerMap.clicStatus !== -1) state.hasClicStatusColumn = true;
+    return true;
+  }
+  if (state.inSummarySection) return true;
+  const tabBanner = parts && state.activeColumnMap ? detectTabularSectionBanner(parts, state.activeColumnMap) : null;
+  if (tabBanner) {
+    const nextMult = tabBanner.hasExplicitMultiplier ? tabBanner.multiplier : 1;
+    _flushCurrentCluster(state, { ...tabBanner, multiplier: nextMult, items: [] }, nextMult);
+    return true;
+  }
+  return false;
+}
+
 function _processParsedLine(line, state) {
   if (!state.ucid) {
     const ucidMatch = line.match(/\bUCID:\s*([A-Z0-9-]+)/i);
@@ -747,23 +752,9 @@ function _processParsedLine(line, state) {
   if (line.startsWith('[OCR_NOTICE]')) { state.ocrNotice = line.replace('[OCR_NOTICE]', '').trim(); return; }
   if (isMetadataOrDisclaimerLine(line.toLowerCase())) return;
 
-  const clusterMatch = line.match(/^CONFIGURATION\s*#?(\d+):\s*(\d+)\s*x\s*(.+)$/i);
-  if (clusterMatch) {
-    if (state.currentCluster && state.currentCluster.items.length > 0) state.clusters.push(state.currentCluster);
-    state.currentMultiplier = parseInt(clusterMatch[2], 10) || 1;
-    state.currentCluster = { configIndex: parseInt(clusterMatch[1], 10), multiplier: state.currentMultiplier, name: clusterMatch[3].trim(), items: [] };
-    return;
-  }
-
-  const delimiter = line.includes('\t') ? '\t' : (line.includes(',') ? ',' : (line.includes('|') ? '|' : (line.includes(';') ? ';' : null)));
-  if (delimiter) {
-    const headerMap = detectHeaderColumnMap(line, delimiter);
-    if (headerMap) {
-      state.activeColumnMap = headerMap;
-      if (headerMap.clicStatus !== undefined && headerMap.clicStatus !== -1) state.hasClicStatusColumn = true;
-      return;
-    }
-  }
+  const delimiter = _detectLineDelimiter(line);
+  const parts = delimiter ? splitStructuredRow(line, delimiter) : null;
+  if (_handleBannerOrHeaderLine(line, delimiter, parts, state)) return;
 
   const detectedMult = _detectLineMultiplier(line);
   if (detectedMult !== null) {
@@ -772,8 +763,7 @@ function _processParsedLine(line, state) {
     return;
   }
 
-  const allLineSkus = (line.match(new RegExp(HPE_SKU_EXTRACT_REGEX.source, 'gi')) || []).map(m => cleanBaseSKU(m)).filter(s => s && isValidHpeSKU(s));
-  const extractedRows = _extractLineRows(line, delimiter, state.activeColumnMap, allLineSkus);
+  const extractedRows = _extractLineRows(line, delimiter, state.activeColumnMap);
   if (extractedRows.length === 0) {
     if (REQUIREMENT_SIGNAL_PATTERN.test(line)) {
       state.unresolvedRequirements.push({ line, suspectedPartTokens: extractSuspectedPartTokens(line), reason: 'NO_VALID_CATALOG_PART_PARSED' });
@@ -781,11 +771,7 @@ function _processParsedLine(line, state) {
     _captureUnmatchedTokens(line, state.unmatchedSkus);
     return;
   }
-
-  for (const item of extractedRows) {
-    _recordClicRowStatus(state.clicTotals, item.sku, item.clicStatus);
-    _mergeParsedItemIntoMap(item, state.itemMap, state.currentMultiplier, state.currentCluster);
-  }
+  _applyExtractedLineItems(extractedRows, state);
 }
 
 function parseSkuLines(lines) {

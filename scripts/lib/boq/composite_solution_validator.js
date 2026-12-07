@@ -21,6 +21,10 @@ function _flattenSolutionItems(solutionInput = {}) {
       items.push({ ...raw, domainHint: raw.domain || raw.domainHint || domainHint });
     }
   };
+  if (Array.isArray(solutionInput)) {
+    pushList(solutionInput);
+    return items;
+  }
   pushList(solutionInput.items);
   pushList(solutionInput.skuList);
   pushList(solutionInput.skuPartsList);
@@ -34,14 +38,28 @@ function _flattenSolutionItems(solutionInput = {}) {
   return items;
 }
 
+function _isAdHocOrSpareItem(item) {
+  const ctx = `${item.configName || item.configurationName || ''} ${item.purpose || ''} ${item.sourceFile || ''}`;
+  return item.quantityScope === 'spare' || item.isSpareAllocation === true || /(?:ad-?hoc|adhoc|\bspare\b)/i.test(ctx);
+}
+
+const DOMAIN_RULES = [
+  ['SUPPORT', (t, s) => /^H[A-Z0-9]{5,12}(?:#|$)/i.test(s) || /\b(?:tech\s*care|support\s+svc|startup\s+svc|virtual\s+rack\s+service|supp)\b/i.test(t)],
+  ['SAN_PORT_LICENSE', (t, s) => /\bpod\b.*(?:upgrade|license)|ports?\s*on\s*demand/i.test(t) || s === 'R6B09A'],
+  ['SAN_FABRIC', (t, s, h) => h === 'SAN_FABRIC' || /\b(?:sn3600b|sn4000b|sn6600b|sn6650b|sn6700b|brocade|san\s*switch|fibre\s*channel\s*switch|fc\s*switch|mds)\b/i.test(t) || s === 'R6B05A'],
+  ['ARCHIVE_TAPE', (t, _s, h) => h === 'ARCHIVE_TAPE' || /\b(?:storeever|msl\d+|lto-\d|tape\s*library)\b/i.test(t)]
+];
+
 function _classifyDomain(item) {
-  const text = `${item.description || ''} ${item.desc || ''} ${item.category || ''} ${item.role || ''} ${item.domainHint || ''}`.toLowerCase();
-  const sku = cleanBaseSKU(item.sku || item.pn || item['Product #'] || '');
-  if (item.domainHint === 'SAN_FABRIC' || /\b(?:sn3600b|brocade|san\s*switch|fibre\s*channel\s*switch|fc\s*switch|mds)\b/i.test(text)) return 'SAN_FABRIC';
-  if (item.domainHint === 'ARCHIVE_TAPE' || /\b(?:storeever|msl\d+|lto-\d|tape\s*library)\b/i.test(text)) return 'ARCHIVE_TAPE';
-  if (item.domainHint === 'STORAGE' || /\b(?:alletra|nimble|storeonce|jbof|storage\s*array)\b/i.test(text) || /^S[01][A-Z]\d+/i.test(sku)) return 'STORAGE';
-  if (/\b(?:transceiver|optic|sfp28|sfp\+|qsfp|fc\s*transceiver|dac\b|aoc\b|om4|om3|single[- ]mode|multimode|patch\s*cord)\b/i.test(text)) return 'OPTICS_CABLING';
-  if (/\b(?:proliant|dl\d{3}|sy\d{3}|cto\s*server|hba|host\s*bus|ethernet\s*adapter|nic\b|xeon|epyc)\b/i.test(text)) return 'COMPUTE';
+  const t = `${item.description || ''} ${item.desc || ''} ${item.category || ''} ${item.role || ''} ${item.domainHint || ''}`.toLowerCase();
+  const s = cleanBaseSKU(item.sku || item.pn || item['Product #'] || '');
+  for (const [dom, pred] of DOMAIN_RULES) {
+    if (pred(t, s, item.domainHint)) return dom;
+  }
+  const isAdapter = /\b(?:ethernet.*adapter|network\s*adapter|host\s*bus\s*adapter|ocp3?\s*adapter|\bnic\b|\bhba\b)\b/i.test(t);
+  if (!isAdapter && /\b(?:transceiver|optic|sfp28|sfp\+|qsfp|fc\s*transceiver|dac\b|aoc\b|om4|om3|single[- ]mode|multimode|patch\s*cord|fiber.*cable)\b/i.test(t)) return 'OPTICS_CABLING';
+  if (item.domainHint === 'STORAGE' || /\b(?:alletra|nimble|storeonce|jbof|storage\s*array)\b/i.test(t) || /^S[01][A-Z]\d+/i.test(s)) return 'STORAGE';
+  if (/\b(?:proliant|dl\d{3}|sy\d{3}|cto\s*server|hba|host\s*bus|ethernet\s*adapter|nic\b|xeon|epyc)\b/i.test(t) || isAdapter) return 'COMPUTE';
   return item.domainHint || 'GENERAL';
 }
 
@@ -58,7 +76,7 @@ function _extractPortsPerSwitch(item) {
   return m ? parseInt(m[1], 10) : null;
 }
 
-function _computeSanSupplyPorts(sanSwitches, options) {
+function _computeSanSupplyPorts(sanSwitches, podLicenses, options) {
   let supplyPorts = 0;
   for (const sw of sanSwitches) {
     const perUnit = _extractPortsPerSwitch(sw) ?? options.sanSwitchPortsPerUnit ?? null;
@@ -70,7 +88,22 @@ function _computeSanSupplyPorts(sanSwitches, options) {
     }
     supplyPorts += perUnit * sw._qty;
   }
+  for (const pod of podLicenses) {
+    const podPorts = _extractPortsPerSwitch(pod);
+    if (podPorts !== null) supplyPorts += podPorts * pod._qty;
+  }
   return { supplyPorts, error: null };
+}
+
+function _extractEndpointPortCount(ep) {
+  if (typeof ep.ports === 'number' && ep.ports > 0) return ep.ports;
+  const desc = ep.description || '';
+  const m = desc.match(/\b(\d{1,2})\s*(?:-?\s*ports?|p\b)/i);
+  if (m) return parseInt(m[1], 10);
+  if (/\bsingle[- ]?port\b/i.test(desc)) return 1;
+  if (/\bdual[- ]?port\b/i.test(desc)) return 2;
+  if (/\bquad[- ]?port\b/i.test(desc)) return 4;
+  return null;
 }
 
 function _computeSanDemandPorts(fcEndpoints, options) {
@@ -82,10 +115,9 @@ function _computeSanDemandPorts(fcEndpoints, options) {
   }
   let computed = 0;
   for (const ep of fcEndpoints) {
-    const desc = ep.description || '';
-    const perUnit = typeof ep.ports === 'number' && ep.ports > 0 ? ep.ports : (/dual[- ]?port|2p\b/i.test(desc) ? 2 : null);
+    const perUnit = _extractEndpointPortCount(ep);
     if (perUnit === null) {
-      return { demandPorts: null, error: `FC port count unavailable for endpoint ${ep.sku || desc}.` };
+      return { demandPorts: null, error: `FC port count unavailable for endpoint ${ep.sku || ep.description || ''}.` };
     }
     computed += perUnit * ep._qty;
   }
@@ -94,8 +126,13 @@ function _computeSanDemandPorts(fcEndpoints, options) {
 
 function _checkSanFabricPortBudget(items, domainsPresent, options = {}) {
   const requireDualFabric = options.requireDualFabric !== false;
-  const sanSwitches = items.filter(it => it._domain === 'SAN_FABRIC');
-  const fcEndpoints = items.filter(it => /\b(?:fc\s*hba|fibre\s*channel|sn1[126]00e|lpe3\d+|qle\d+|fc\s*target|lto-\d.*fc|alletra.*fc)\b/i.test(`${it.description || ''} ${it.category || ''} ${it.role || ''}`));
+  const sanSwitches = items.filter(it => it._domain === 'SAN_FABRIC' && !it._isSpare);
+  const podLicenses = items.filter(it => it._domain === 'SAN_PORT_LICENSE' && !it._isSpare);
+  const fcEndpoints = items.filter(it =>
+    !it._isSpare &&
+    !['SAN_FABRIC', 'SAN_PORT_LICENSE', 'OPTICS_CABLING', 'SUPPORT'].includes(it._domain) &&
+    /\b(?:fc\s*hba|fibre\s*channel|sn1[126]00[eq]|lpe3\d+|qle\d+|fc\s*target|lto-\d.*fc|alletra.*fc)\b/i.test(`${it.description || ''} ${it.category || ''} ${it.role || ''}`)
+  );
 
   if (sanSwitches.length === 0 && fcEndpoints.length === 0 && !options.requireSanContainment) {
     return { id: 'SAN_FABRIC_PORT_BUDGET', status: 'NOT_APPLICABLE', detail: 'No SAN switch or Fibre Channel endpoints in solution.', supplyPorts: 0, demandPorts: 0 };
@@ -108,7 +145,7 @@ function _checkSanFabricPortBudget(items, domainsPresent, options = {}) {
     return { id: 'SAN_FABRIC_PORT_BUDGET', status: 'FAIL', detail: 'FC storage/host endpoints present without SAN fabric switches.', supplyPorts: 0, demandPorts: null };
   }
 
-  const supply = _computeSanSupplyPorts(sanSwitches, options);
+  const supply = _computeSanSupplyPorts(sanSwitches, podLicenses, options);
   if (supply.error) {
     return { id: 'SAN_FABRIC_PORT_BUDGET', status: 'UNKNOWN', detail: supply.error, supplyPorts: null, demandPorts: null };
   }
@@ -124,14 +161,16 @@ function _checkSanFabricPortBudget(items, domainsPresent, options = {}) {
 
 function _parseOpticalTraits(text = '') {
   const lower = String(text || '').toLowerCase();
-  const protocol = /\b(?:fc|fibre\s*channel|swl?|lwl?|16gfc|32gfc|64gfc)\b/i.test(lower)
+  const isEthSpeed = /\b(?:10gbe|25gbe|10\/25gb|40gbe|50gbe|100gbe|200gbe|400gbe|eth|ethernet|sr\d*|lr\d*)\b/i.test(lower);
+  const isFcSignal = /\b(?:fc|fibre\s*channel|short\s*wave|long\s*wave|swl?|lwl?|16gfc|32gfc|64gfc|16gb|32gb|64gb)\b/i.test(lower);
+  const protocol = isFcSignal && !isEthSpeed
     ? 'FC'
-    : (/\b(?:eth|ethernet|sfp28|qsfp28|qsfp-dd|10gbe|25gbe|100gbe|400gbe|sr\d*|lr\d*)\b/i.test(lower) ? 'ETH' : null);
+    : ((isEthSpeed || /\b(?:sfp28|qsfp28|qsfp-dd)\b/i.test(lower)) ? 'ETH' : null);
   const speedMatch = lower.match(/\b(400|200|100|64|50|40|32|25|16|10)\s*g(?:b|be|fc)?\b/i);
   const speedGb = speedMatch ? parseInt(speedMatch[1], 10) : null;
-  const media = /\b(?:om3|om4|om5|mmf|multimode|swl?|sr\d*)\b/i.test(lower)
+  const media = /\b(?:om3|om4|om5|mmf|multimode|short\s*wave|swl?|sr\d*)\b/i.test(lower)
     ? 'MM'
-    : (/\b(?:smf|single[- ]?mode|os2|lwl?|lr\d*|er\d*)\b/i.test(lower) ? 'SM' : null);
+    : (/\b(?:smf|single[- ]?mode|os2|long\s*wave|lwl?|lr\d*|er\d*)\b/i.test(lower) ? 'SM' : null);
   return { protocol, speedGb, media };
 }
 
@@ -179,21 +218,28 @@ function _resolveManifestRackUnits(item) {
   return /blade|compute module/i.test(ff) ? 0 : null;
 }
 
-function _estimateItemRackUnits(item) {
-  if (typeof item.rackUnits === 'number' && Number.isFinite(item.rackUnits)) return item.rackUnits;
-  if (item._domain === 'OPTICS_CABLING') return 0;
-  const manifestU = _resolveManifestRackUnits(item);
-  if (manifestU !== null) return manifestU;
-  const text = String(item.description || item.desc || '').toLowerCase();
-  const uMatch = text.match(/\b([1-8])u\b/);
-  if (uMatch) return parseInt(uMatch[1], 10);
-  if (item._domain === 'SAN_FABRIC') return 1;
-  if (item._domain === 'ARCHIVE_TAPE') return 3;
-  if (item._domain === 'STORAGE') return /\b4u\b/.test(text) ? 4 : 2;
-  if (item._domain === 'COMPUTE' && /\b(?:dl\d{3}|cto\s*server|server\s*chassis)\b/i.test(text)) {
-    return /\bdl360\b|\bdl325\b|\bdl145\b/.test(text) ? 1 : (/\bdl580\b/.test(text) ? 4 : 2);
+const ZERO_U_ITEM_RE = /\b(?:ssd|hdd|drive|psu|power\s*supply|cord|hba|adapter|ltu|e-ltu|saas|license|software|tracking|controller\s+node|kit\b|riser|bezel|rail|heatsink|heat\s*sink|fan|cage|backplane|battery|cable|controller|processor|xeon|epyc|memory|dimm)\b/i;
+
+function _estimateRackDomainUnits(domain, text) {
+  if (domain === 'SAN_FABRIC') return 1;
+  if (domain === 'ARCHIVE_TAPE') return 3;
+  if (domain === 'STORAGE' && /\b(?:chassis|enclosure|shelf|jbof|array|storage\s+mp)\b/i.test(text)) return /\b4u\b/.test(text) ? 4 : 2;
+  if (domain === 'COMPUTE' && /\b(?:dl\d{3}|cto\s*server|server\s*chassis)\b/i.test(text)) {
+    return /\bdl360\b|\bdl325\b|\bdl320\b|\bdl145\b/.test(text) ? 1 : (/\bdl580\b/.test(text) ? 4 : 2);
   }
   return 0;
+}
+
+function _estimateItemRackUnits(item, hasPhysicalStorageChassis = false) {
+  if (typeof item.rackUnits === 'number' && Number.isFinite(item.rackUnits)) return item.rackUnits;
+  if (['OPTICS_CABLING', 'SUPPORT', 'SAN_PORT_LICENSE'].includes(item._domain)) return 0;
+  const text = String(item.description || item.desc || '').toLowerCase();
+  if (ZERO_U_ITEM_RE.test(text) || (/\bbase\s+configuration\b/i.test(text) && hasPhysicalStorageChassis)) return 0;
+  const manifestU = _resolveManifestRackUnits(item);
+  if (manifestU !== null) return manifestU;
+  const uMatch = text.match(/\b([1-8])u\b/);
+  if (uMatch && /\b(?:chassis|enclosure|shelf|jbof|frame|server)\b/i.test(text)) return parseInt(uMatch[1], 10);
+  return _estimateRackDomainUnits(item._domain, text);
 }
 
 function _estimateItemWatts(item) {
@@ -207,19 +253,32 @@ function _estimateItemWatts(item) {
   return null;
 }
 
+function _evaluateRackPowerStatus(totalRackUnits, rackCount42U, wattageObserved, isLowLine, lowLineKw, highLineKw, rackLimitKw, options, maxRackU) {
+  if (options.singleRackRequired && totalRackUnits > maxRackU) {
+    return { status: 'FAIL', detail: `Rack U-height overflow: ${totalRackUnits}U exceeds single ${maxRackU}U rack ceiling.` };
+  }
+  if (!wattageObserved) {
+    return { status: 'UNKNOWN', detail: `Rack footprint ${totalRackUnits}U calculated, but component wattage denominators unavailable (power envelope UNKNOWN).` };
+  }
+  const effectiveKw = isLowLine ? lowLineKw : highLineKw;
+  const perRackKw = rackCount42U ? effectiveKw / rackCount42U : effectiveKw;
+  if (perRackKw > rackLimitKw) {
+    return { status: 'FAIL', detail: `Power density overflow (${isLowLine ? 'low-line derated' : 'high-line'}): ${perRackKw.toFixed(2)} kW/rack exceeds ${rackLimitKw} kW ceiling.` };
+  }
+  return { status: 'PASS', detail: `Rack footprint: ${totalRackUnits}U (${rackCount42U ?? 0} x ${maxRackU}U rack); power ${highLineKw} kW high-line / ${lowLineKw} kW low-line.` };
+}
+
 function _checkRackPowerEnvelope(items, options = {}) {
   const maxRackU = options.maxRackU || DEFAULT_MAX_RACK_U;
+  const hasPhysicalStorageChassis = items.some(it => /\b(?:2u\s+chassis|expansion\s+shelf|jbof)\b/i.test(it.description || ''));
   let totalRackUnits = 0;
   let totalWatts = 0;
   let wattageObserved = false;
 
   for (const it of items) {
-    totalRackUnits += _estimateItemRackUnits(it) * it._qty;
+    totalRackUnits += _estimateItemRackUnits(it, hasPhysicalStorageChassis) * it._qty;
     const w = _estimateItemWatts(it);
-    if (w !== null) {
-      totalWatts += w * it._qty;
-      wattageObserved = true;
-    }
+    if (w !== null) { totalWatts += w * it._qty; wattageObserved = true; }
   }
   if (typeof options.totalWattsOverride === 'number' && Number.isFinite(options.totalWattsOverride)) {
     totalWatts = options.totalWattsOverride;
@@ -231,48 +290,52 @@ function _checkRackPowerEnvelope(items, options = {}) {
   const lowLineKw = wattageObserved ? Number(((totalWatts / 1000) / LOW_LINE_DERATING_FACTOR).toFixed(2)) : null;
   const isLowLine = String(options.utilityLineVoltage || '').toUpperCase().includes('LOW') || Number(options.voltage) <= 120;
   const rackLimitKw = options.maxRackKw || (isLowLine ? DEFAULT_MAX_RACK_KW_LOW_LINE : DEFAULT_MAX_RACK_KW_HIGH_LINE);
+  const { status, detail } = _evaluateRackPowerStatus(totalRackUnits, rackCount42U, wattageObserved, isLowLine, lowLineKw, highLineKw, rackLimitKw, options, maxRackU);
 
-  let status = 'PASS';
-  let detail = `Rack footprint: ${totalRackUnits}U (${rackCount42U ?? 0} x ${maxRackU}U rack); power ${highLineKw ?? 'UNKNOWN'} kW high-line / ${lowLineKw ?? 'UNKNOWN'} kW low-line.`;
-  if (options.singleRackRequired && totalRackUnits > maxRackU) {
-    status = 'FAIL';
-    detail = `Rack U-height overflow: ${totalRackUnits}U exceeds single ${maxRackU}U rack ceiling.`;
-  } else if (wattageObserved) {
-    const effectiveKw = isLowLine ? lowLineKw : highLineKw;
-    const perRackKw = rackCount42U ? effectiveKw / rackCount42U : effectiveKw;
-    if (perRackKw > rackLimitKw) {
-      status = 'FAIL';
-      detail = `Power density overflow (${isLowLine ? 'low-line derated' : 'high-line'}): ${perRackKw.toFixed(2)} kW/rack exceeds ${rackLimitKw} kW ceiling.`;
-    }
-  } else {
-    status = 'UNKNOWN';
-    detail = `Rack footprint ${totalRackUnits}U calculated, but component wattage denominators unavailable (power envelope UNKNOWN).`;
+  return { id: 'RACK_POWER_THERMAL_ENVELOPE', status, detail, totalRackUnits, rackCount42U, highLineKw, lowLineKw, rackLimitKw };
+}
+
+function _collectFabricAndOpticAdvisories(items, sanCheck) {
+  const advisories = [];
+  const demandPorts = sanCheck.demandPorts || 0;
+  const fcPatchCables = items
+    .filter(it => !it._isSpare && it._domain === 'OPTICS_CABLING' && /\b(?:om[345]|lc\/lc|premier\s*flex|fiber.*cable)\b/i.test(it.description || ''))
+    .reduce((sum, it) => sum + it._qty, 0);
+  if (demandPorts > 0 && fcPatchCables > demandPorts) {
+    advisories.push({
+      id: 'FC_PATCH_CABLE_OVERPROVISIONED',
+      detail: `Quoted ${fcPatchCables} FC OM4 patch cables vs ${demandPorts} active FC host/storage ports (${fcPatchCables - demandPorts} excess cables).`
+    });
   }
-
-  return {
-    id: 'RACK_POWER_THERMAL_ENVELOPE',
-    status,
-    detail,
-    totalRackUnits,
-    rackCount42U,
-    highLineKw,
-    lowLineKw,
-    rackLimitKw
-  };
+  const sfp28EthPorts = items
+    .filter(it => !it._isSpare && it._domain === 'COMPUTE' && /\b(?:sfp28|10\/25gb|25gbe)\b/i.test(it.description || '') && !/base-t|rj45/i.test(it.description || ''))
+    .reduce((sum, it) => sum + (_extractEndpointPortCount(it) || 2) * it._qty, 0);
+  const ethOptics = items
+    .filter(it => !it._isSpare && it._domain === 'OPTICS_CABLING' && _parseOpticalTraits(it.description || '').protocol === 'ETH')
+    .reduce((sum, it) => sum + it._qty, 0);
+  if (sfp28EthPorts > 0 && ethOptics === 0) {
+    advisories.push({
+      id: 'MISSING_ETHERNET_SFP28_OPTICS',
+      detail: `${sfp28EthPorts} installed 10/25GbE SFP28 Ethernet NIC ports have 0 Ethernet transceivers or DACs quoted; verify customer-supplied optics.`
+    });
+  }
+  return advisories;
 }
 
 function validateCompositeSolutionContainment(solutionInput = {}, options = {}) {
   const flatItems = _flattenSolutionItems(solutionInput).map(it => ({
     ...it,
     _domain: _classifyDomain(it),
+    _isSpare: _isAdHocOrSpareItem(it),
     _qty: _extractQuantity(it)
   }));
-  const domainsPresent = [...new Set(flatItems.map(it => it._domain).filter(d => d !== 'GENERAL' && d !== 'OPTICS_CABLING'))];
+  const domainsPresent = [...new Set(flatItems.map(it => it._domain).filter(d => !['GENERAL', 'OPTICS_CABLING', 'SUPPORT', 'SAN_PORT_LICENSE'].includes(d)))];
 
   const sanCheck = _checkSanFabricPortBudget(flatItems, domainsPresent, options);
-  const opticsCheck = _checkTransceiverOpticalCompatibility(flatItems);
-  const rackCheck = _checkRackPowerEnvelope(flatItems, options);
+  const opticsCheck = _checkTransceiverOpticalCompatibility(flatItems.filter(it => !it._isSpare && it._domain !== 'SUPPORT'));
+  const rackCheck = _checkRackPowerEnvelope(flatItems.filter(it => !it._isSpare && it._domain !== 'SUPPORT'), options);
   const checks = [sanCheck, opticsCheck, rackCheck];
+  const advisories = _collectFabricAndOpticAdvisories(flatItems, sanCheck);
 
   const blockers = checks.filter(c => c.status === 'FAIL').map(c => ({ id: c.id, detail: c.detail }));
   const unknowns = checks.filter(c => c.status === 'UNKNOWN').map(c => ({ id: c.id, detail: c.detail }));
@@ -290,6 +353,7 @@ function validateCompositeSolutionContainment(solutionInput = {}, options = {}) 
     lowLineKw: rackCheck.lowLineKw,
     blockers,
     unknowns,
+    advisories,
     checks
   };
 }

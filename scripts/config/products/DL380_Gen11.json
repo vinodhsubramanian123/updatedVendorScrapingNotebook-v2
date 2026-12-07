@@ -29,5 +29,5 @@
     "durationYears": 3,
     "hardwareSupportSku": "HU4B2A3"
   },
-  "skuAliases": ["DL380_Gen11", "DL380 Gen11", "HPE_PROLIANT_DL380_GEN11", "P52534-B21", "P52535-B21"]
+  "skuAliases": ["DL380_Gen11", "DL380 Gen11", "HPE_PROLIANT_DL380_GEN11", "P52532-B21", "P52533-B21", "P52534-B21", "P52535-B21", "P52536-B21", "P52537-B21"]
 }

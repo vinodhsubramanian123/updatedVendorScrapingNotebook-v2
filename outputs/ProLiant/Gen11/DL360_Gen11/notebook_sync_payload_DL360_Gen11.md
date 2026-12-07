@@ -4,7 +4,7 @@
 
 **Scope Identity**: `HPE/SERVER/ProLiant/Gen11/DL360_Gen11`
 
-**Sync Timestamp**: 2026-12-04T07:27:38.283Z
+**Sync Timestamp**: 2026-12-07T07:38:57.435Z
 
 **Total Verified SKUs**: `1484` (`803` Hardware + `681` Services)
 

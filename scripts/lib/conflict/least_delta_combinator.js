@@ -23,6 +23,12 @@ const {
   findBestAlternativeInCatalog
 } = require('./least_delta/catalog_alternative_finder.js');
 const {
+  computeValidMemoryCountsForSockets,
+  solveExactCapacityMemoryCombinator,
+  findBeneficialSupplySteeringSubstitutions
+} = require('./least_delta/memory_combinator_solver.js');
+const { loadLearnedKnowledgeDeltas } = require('./conflict_graph_rules.js');
+const {
   extractDriveOrComponentAttrs: _extractDriveOrComponentAttrs,
   scoreActiveReplacementCandidate: _scoreActiveReplacementCandidate,
   compareAvailabilityReplacement,
@@ -150,18 +156,28 @@ function _checkMemoryBusSpeedBottleneck(items, compute, catalogData, chassisInfo
   };
 }
 
-function _checkGenerationalCpuUpgradeItem(items, chassisInfo, catalogData) {
-  const isGen11Platform = (chassisInfo?.gen || '').includes('11') || (chassisInfo?.model || '').includes('Gen11') ||
-    items.some(it => (it.description || '').toLowerCase().includes('gen11') || (it.sku || '').toLowerCase().includes('p52533') || (it.sku || '').toLowerCase().includes('p52534'));
-
-  const gen4CpuItem = items.find(it => {
-    const d = (it.description || '').toLowerCase();
-    const sku = cleanBaseSKU(it.sku);
-    return (d.includes('processor') || d.includes('xeon') || sku.startsWith('P')) &&
-      (/intel\s+xeon[^\d]+(\d)4\d{2}([a-z+]?)/i.test(d) || d.includes('6414u') || d.includes('8480+'));
+function _isGen11NonDl560Target(items, chassisInfo) {
+  const modelText = `${chassisInfo?.model || ''} ${chassisInfo?.chassis || ''}`.toLowerCase();
+  if (modelText.includes('dl560') || items.some(it => cleanBaseSKU(it.sku) === 'P55181-B21')) return false;
+  if (String(chassisInfo?.gen || '').includes('11') || String(chassisInfo?.model || '').includes('Gen11')) return true;
+  return items.some(it => {
+    const d = String(it.description || '').toLowerCase();
+    const s = String(it.sku || '').toLowerCase();
+    return d.includes('gen11') || s.includes('p52533') || s.includes('p52534');
   });
+}
 
-  if (!isGen11Platform || !gen4CpuItem) return null;
+function _isGen4XeonCpuItem(it) {
+  const d = String(it.description || '').toLowerCase();
+  const sku = cleanBaseSKU(it.sku);
+  if (!(d.includes('processor') || d.includes('xeon') || sku.startsWith('P'))) return false;
+  return /intel\s+xeon[^\d]+(\d)4\d{2}([a-z+]?)/i.test(d) || d.includes('6414u') || d.includes('8480+');
+}
+
+function _checkGenerationalCpuUpgradeItem(items, chassisInfo, catalogData) {
+  if (!_isGen11NonDl560Target(items, chassisInfo)) return null;
+  const gen4CpuItem = items.find(_isGen4XeonCpuItem);
+  if (!gen4CpuItem) return null;
 
   const altCpu = findBestAlternativeInCatalog('GENERATIONAL_CPU_OBSOLESCENCE', gen4CpuItem.sku, { originalDesc: gen4CpuItem.description }, catalogData, chassisInfo);
   if (!altCpu) return null;
@@ -342,6 +358,35 @@ function _checkRuleGraphCascadingTroublemakers(items = [], evalResults = {}, cha
   return results;
 }
 
+function _checkBeneficialSupplySteeringSubstitutions(items, catalogData, chassisInfo, occupiedSkus) {
+  if (!catalogData || !Array.isArray(catalogData.entries) || catalogData.entries.length === 0) return [];
+  const deltas = loadLearnedKnowledgeDeltas(chassisInfo?.catalogDir || chassisInfo?.chassisDir || null, chassisInfo?.model || chassisInfo?.id || '');
+  const subRules = deltas.filter(d => d.ruleType === 'SKU_SUBSTITUTION' || d.errorType === 'TEMPORARY_SUPPLY_CONSTRAINT');
+  return findBeneficialSupplySteeringSubstitutions(items, subRules, catalogData, occupiedSkus);
+}
+
+function _checkExactCapacityMemoryCombinator(items, evalResults, catalogData, chassisInfo) {
+  const sol = solveExactCapacityMemoryCombinator({ items, evalResults, catalogData, chassisInfo });
+  if (!sol || !sol.exactCapacityCombo) return null;
+  const combo = sol.exactCapacityCombo;
+  const step = sol.sameSkuStepUp;
+  return {
+    type: 'EXACT_CAPACITY_MEMORY_COMBINATOR',
+    originalSku: combo.originalSku,
+    originalDesc: combo.originalDesc,
+    troublesomeReason: `${sol.customerBaseline.perNodeQty} x ${sol.customerBaseline.dimmGb}GB DIMMs/node (${sol.customerBaseline.totalCapacityGbPerNode}GB) violates valid memory population counts [${sol.validCounts.join('/')}].`,
+    alternativeSku: combo.targetSku,
+    alternativeDesc: combo.targetDesc,
+    replacementQuantity: combo.totalClusterQty,
+    perNodeReplacementQuantity: combo.perNodeQty,
+    sameSkuStepUpAlternative: step,
+    action: 'SUBSTITUTE_EXACT_CAPACITY_DIMM_COMBINATOR',
+    functionalEquivalence: `${combo.perNodeQty} x ${combo.dimmGb}GB (${combo.targetSku}) delivers exact ${combo.totalCapacityGbPerNode}GB/node on a valid CLIC memory count${combo.isChannelBalanced ? ' (channel-balanced)' : ''}.`,
+    cascadingSkusEliminated: [],
+    presalesValuePitch: `Exact-capacity combinatory match (${combo.perNodeQty}x ${combo.dimmGb}GB = ${combo.totalCapacityGbPerNode}GB/node) resolves the ${sol.customerBaseline.perNodeQty}-DIMM unbuildable rule without over-provisioning.`
+  };
+}
+
 function identifyTroublesomeSkus(items = [], evalResults = {}, catalogData = null, chassisInfo = {}) {
   const troublesome = [];
   const missing = evalResults.missingDependencies || [];
@@ -365,10 +410,16 @@ function identifyTroublesomeSkus(items = [], evalResults = {}, catalogData = nul
 
   troublesome.push(..._checkGenerationalCpuAndMemory(items, missing, chassisInfo, catalogData));
 
+  const memCombinator = _checkExactCapacityMemoryCombinator(items, evalResults, catalogData, chassisInfo);
+  if (memCombinator) troublesome.push(memCombinator);
+
   const lifecycleRecommendations = evalResults.lifecycleRecommendations || evalResults.evalSummary?.lifecycleRecommendations || [];
   const lifecycleActions = _checkDiscontinuedAndObsoleteSkus(items, catalogData, chassisInfo, lifecycleRecommendations);
   const occupiedSkus = new Set(troublesome.map(action => action.originalSku));
   troublesome.push(...lifecycleActions.filter(action => !occupiedSkus.has(action.originalSku)));
+  lifecycleActions.forEach(action => occupiedSkus.add(action.originalSku));
+
+  troublesome.push(..._checkBeneficialSupplySteeringSubstitutions(items, catalogData, chassisInfo, occupiedSkus));
 
   const raid1Geometry = _checkRaid1FactoryArrayGeometry(items, storage, missing, catalogData, chassisInfo);
   if (raid1Geometry) troublesome.push(raid1Geometry);
@@ -390,6 +441,13 @@ function identifyTroublesomeSkus(items = [], evalResults = {}, catalogData = nul
  * @param {Function} getPrice 
  * @returns {object|null} Least-delta alternative candidate
  */
+function _resolveReplacementQuantity(p, trouble) {
+  if (Number.isSafeInteger(trouble.replacementQuantity) && trouble.replacementQuantity > 0) {
+    return trouble.replacementQuantity;
+  }
+  return p.quantity || 1;
+}
+
 function _processTroublePartItem(p, trouble, chassisInfo, getPrice, deltaCounts, trackers) {
   const clean = cleanBaseSKU(p.sku);
   if (clean !== trouble.originalSku) {
@@ -422,12 +480,13 @@ function _processTroublePartItem(p, trouble, chassisInfo, getPrice, deltaCounts,
     } catch (_) {}
   }
   const altPrice = getPrice(trouble.alternativeSku);
+  const outQty = _resolveReplacementQuantity(p, trouble);
   const repPart = {
     sku: trouble.alternativeSku,
     description: trouble.alternativeDesc,
-    quantity: p.quantity || 1,
+    quantity: outQty,
     unitPriceUsd: altPrice,
-    extendedPriceUsd: altPrice == null ? null : altPrice * (p.quantity || 1),
+    extendedPriceUsd: altPrice == null ? null : altPrice * outQty,
     isFixInjected: false,
     isStrategyAddon: true,
     isLeastDeltaSubstitution: true,
@@ -484,6 +543,8 @@ function _filterAndAppendFixParts(candidateParts, fixParts, allCascadingEliminat
 function _resolveLeastDeltaStrategyNaming(appliedActions, primaryTrouble, allCascadingEliminated, totalDeltaOperations) {
   const hasGenerationalUpgrade = appliedActions.some(a => a.type === 'GENERATIONAL_CPU_OBSOLESCENCE');
   const hasDiscontinuedUpgrade = appliedActions.some(a => a.type === 'DISCONTINUED_SKU_SUPERSEDED');
+  const hasExactCombinator = appliedActions.some(a => a.type === 'EXACT_CAPACITY_MEMORY_COMBINATOR');
+  const hasSupplySteering = appliedActions.some(a => a.type === 'BENEFICIAL_SUPPLY_STEERING_SUBSTITUTION');
   const lifecycleActions = appliedActions.filter(a => a.type === 'LIFECYCLE_SKU_SUBSTITUTION');
 
   const summaryPitches = appliedActions.map(a => a.presalesValuePitch).filter(Boolean);
@@ -494,9 +555,15 @@ function _resolveLeastDeltaStrategyNaming(appliedActions, primaryTrouble, allCas
   if (hasGenerationalUpgrade) {
     tierTitle = 'Rank 2: Modernized 5th Gen Platform & High-Speed DDR5-5600 Architecture';
     strategyName = 'MODERNIZED_5TH_GEN_PLATFORM';
+  } else if (hasExactCombinator) {
+    tierTitle = 'Rank 2: Least-Delta Exact-Capacity Combinatory Alternative (1L)';
+    strategyName = 'LEAST_DELTA_EXACT_CAPACITY_COMBINATOR';
   } else if (hasDiscontinuedUpgrade) {
     tierTitle = 'Rank 2: Modernized Active Baseline (Discontinued SKUs Replaced)';
     strategyName = 'MODERNIZED_ACTIVE_BASELINE';
+  } else if (hasSupplySteering) {
+    tierTitle = 'Rank 2: Least-Delta HPE Supply-Steering Optimization (1L)';
+    strategyName = 'LEAST_DELTA_SUPPLY_STEERING';
   } else if (lifecycleActions.length) {
     tierTitle = 'Rank 2: Active Production Alternatives';
     strategyName = 'MODERNIZED_ACTIVE_BASELINE';
@@ -615,7 +682,9 @@ module.exports = {
   extractComponentAttributes: _extractDriveOrComponentAttrs,
   scoreReplacementCandidate: _scoreActiveReplacementCandidate,
   compareAvailabilityReplacement,
-  isActiveCatalogOption: _isActiveCatalogOption
+  isActiveCatalogOption: _isActiveCatalogOption,
+  computeValidMemoryCountsForSockets,
+  solveExactCapacityMemoryCombinator
 };
 
 // ── CLI Runner ─────────────────────────────────────────────────────────────

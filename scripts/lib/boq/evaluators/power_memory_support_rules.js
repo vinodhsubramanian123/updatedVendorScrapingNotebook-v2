@@ -57,7 +57,10 @@ function _checkPsuRedundancy(power, serverCount, mandatorySkus, warnings, missin
 
   const reason = 'Power Redundancy Warning: Single power supply configured per node. Dual-socket enterprise nodes recommend 2x redundant PSUs.';
   warnings.push(reason);
-  const existingPsu = items.find(it => { const d = (it.description || '').toLowerCase(); return d.includes('power supply') || d.includes('flex slot') || d.includes('psu'); });
+  const existingPsu = items.find(it => {
+    const d = (it.description || '').toLowerCase();
+    return d.includes('power supply') || d.includes('pwr sply') || d.includes('pwr supply') || d.includes('flex slot') || d.includes('psu');
+  });
   missingDependencies.push({
     key: 'POWER_SUPPLY_REDUNDANCY', rule: 'Power Supply N+1 Redundancy Rule',
     sku: existingPsu ? cleanBaseFn(existingPsu.sku) : (mandatorySkus?.POWER_SUPPLY?.sku || 'P38997-B21'),

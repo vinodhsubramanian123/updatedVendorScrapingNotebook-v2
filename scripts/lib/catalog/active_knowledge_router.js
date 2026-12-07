@@ -189,6 +189,22 @@ function _inferFamilyName(chassis) {
   return 'proliant';
 }
 
+function _normalizeChassisToken(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function _resolveTargetIdentity(chassisDir, targetChassis) {
+  if (chassisDir) {
+    const fromDir = resolveProductIdentity(path.basename(chassisDir), notebookConfig);
+    if (fromDir) return fromDir;
+  }
+  return resolveProductIdentity(targetChassis, notebookConfig);
+}
+
 function _isDeltaScopePermitted(delta, targetIdentity, targetChassis, scope, isGen12Target, isGen11Target) {
   if (targetIdentity) {
     return ruleAppliesToProduct(delta, targetIdentity, notebookConfig);
@@ -196,21 +212,22 @@ function _isDeltaScopePermitted(delta, targetIdentity, targetChassis, scope, isG
   if (scope === 'UNIVERSAL_VENDOR' || scope === 'UNIVERSAL') {
     return true;
   }
-  const deltaChassis = String(delta.chassis || '').toLowerCase();
+  const normalizedTarget = _normalizeChassisToken(targetChassis);
+  const deltaChassis = _normalizeChassisToken(delta.chassis || '');
   const isGen12Delta = deltaChassis.includes('gen12') || deltaChassis.includes('g12');
   const isGen11Delta = deltaChassis.includes('gen11') || deltaChassis.includes('g11');
 
   if (isGen12Target && isGen11Delta) return false;
   if (isGen11Target && isGen12Delta) return false;
 
-  const targetFamily = _inferFamilyName(targetChassis);
+  const targetFamily = _inferFamilyName(normalizedTarget);
   const deltaFamily = deltaChassis ? _inferFamilyName(deltaChassis) : '';
   if (deltaFamily && targetFamily && deltaFamily !== targetFamily) {
     return false;
   }
 
-  if (scope === 'CHASSIS_SPECIFIC' && targetChassis && deltaChassis) {
-    if (!targetChassis.includes(deltaChassis) && !deltaChassis.includes(targetChassis)) {
+  if (scope === 'CHASSIS_SPECIFIC' && normalizedTarget && deltaChassis) {
+    if (!normalizedTarget.includes(deltaChassis) && !deltaChassis.includes(normalizedTarget)) {
       return false;
     }
   }
@@ -266,10 +283,14 @@ function _matchesHint(lowerMsg, hints) {
 }
 
 function _resolveRuleCategoryBucket(ruleType, lowerMsg) {
+  const rtUpper = String(ruleType || '').toUpperCase();
+  if (rtUpper.includes('MUTUAL_EXCLUS') || lowerMsg.includes('mutually exclusive') || lowerMsg.includes('cannot be selected together')) {
+    return 'advisories';
+  }
   if (ruleType === 'GENERATIONAL_MODERNIZATION' || _matchesHint(lowerMsg, MODERNIZE_HINTS)) {
     return 'generationalModernizations';
   }
-  if (ruleType === 'SKU_SUBSTITUTION' || ruleType === 'OPTION_TYPE_SUBSTITUTION' || _matchesHint(lowerMsg, SUBST_HINTS)) {
+  if (ruleType === 'SKU_SUBSTITUTION' || ruleType === 'OPTION_TYPE_SUBSTITUTION' || rtUpper.endsWith('_SUBSTITUTION') || _matchesHint(lowerMsg, SUBST_HINTS)) {
     return 'substitutions';
   }
   if (ruleType === 'DEPENDENCY_CHAIN' || ruleType === 'PERMANENT_PHYSICAL_DEPENDENCY' || _matchesHint(lowerMsg, DEP_HINTS)) {
@@ -444,7 +465,7 @@ function loadActiveKnowledgeRules(chassisVariant = '', chassisDir = '', options 
   const dependencyBoundary = _resolveDependencyContext(options, revokedSet);
 
   const targetChassis = String(chassisVariant || (chassisDir ? path.basename(chassisDir) : '')).toLowerCase();
-  const targetIdentity = resolveProductIdentity(chassisDir ? path.basename(chassisDir) : targetChassis, notebookConfig);
+  const targetIdentity = _resolveTargetIdentity(chassisDir, targetChassis);
   const ctx = {
     chassisVariant,
     revokedSet,
