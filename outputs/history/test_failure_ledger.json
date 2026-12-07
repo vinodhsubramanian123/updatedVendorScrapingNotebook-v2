@@ -1,8 +1,18 @@
 {
-  "lastRun": "2026-12-07T07:43:40.222Z",
-  "totalRun": 3,
-  "totalPassed": 3,
-  "totalFailed": 0,
-  "totalDurationMs": 4331,
-  "failures": []
+  "lastRun": "2026-12-07T08:08:37.990Z",
+  "totalRun": 40,
+  "totalPassed": 39,
+  "totalFailed": 1,
+  "totalDurationMs": 496325,
+  "failures": [
+    {
+      "testFile": "tests/e2e/test_e2e_downloads_boq_and_vendor_bom.js",
+      "durationMs": 35926,
+      "exitCode": 1,
+      "errorSummary": "❌ E2E Error: page.textContent: Timeout 30000ms exceeded.\n    at runE2ETest \u001b[90m(C:\\Users\\latha\\.gemini\\antigravity\\scratch\\antigravityProjects\\updatedVendorScrapingNotebook-v2\\\u001b[39mtests\\e2e\\test_e2e_downloads_boq_and_vendor_bom.js:155:33\u001b[90m)\u001b[39m {",
+      "rerunCommand": "node tests/e2e/test_e2e_downloads_boq_and_vendor_bom.js",
+      "isolatedTestCommand": "npm run test:isolated -- tests/e2e/test_e2e_downloads_boq_and_vendor_bom.js",
+      "timestamp": "2026-12-07T08:08:37.973Z"
+    }
+  ]
 }
