@@ -29,6 +29,10 @@ function _readSheetRows(wb, name) {
   return ws ? XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' }) : [];
 }
 
+function _cellText(value) {
+  return String(value ?? '').trim();
+}
+
 function parseClicAdviceWorkbook(filePath) {
   if (!filePath || !fs.existsSync(filePath)) return null;
   const wb = XLSX.readFile(filePath);
@@ -36,23 +40,26 @@ function parseClicAdviceWorkbook(filePath) {
   let ucid = null;
   let overallStatus = null;
   for (const r of infoRows) {
-    const k = String(r[0] || '').trim().toLowerCase();
-    const v = String(r[1] || '').trim();
+    const k = _cellText(r[0]).toLowerCase();
+    const v = _cellText(r[1]);
     if (k === 'ucid' && v) ucid = v;
     if (k === 'overall status' && v) overallStatus = v;
   }
   const adviceRows = _readSheetRows(wb, 'Advice_Text');
+  const configColumn = (adviceRows[0] || []).findIndex(label => /^config(?:uration)? name$/i.test(String(label).trim()));
+  if (!adviceRows.length) throw new Error('Missing Advice_Text table in ' + filePath);
   const rules = [];
   for (let i = 1; i < adviceRows.length; i++) {
     const r = adviceRows[i];
     if (!r || r.every(c => String(c || '').trim() === '')) continue;
     rules.push({
-      item: String(r[0] || '').trim(),
-      subitem: String(r[1] || '').trim(),
-      severity: String(r[2] || '').trim(),
-      ruleNumber: String(r[3] || '').trim(),
-      sku: cleanBaseSKU(String(r[4] || '').trim()),
-      adviceText: String(r[5] || '').trim()
+      configName: _cellText(r[configColumn]),
+      item: _cellText(r[0]),
+      subitem: _cellText(r[1]),
+      severity: _cellText(r[2]),
+      ruleNumber: _cellText(r[3]),
+      sku: cleanBaseSKU(_cellText(r[4])),
+      adviceText: _cellText(r[5])
     });
   }
   return { filePath: path.resolve(filePath), ucid, overallStatus, rules };
@@ -63,7 +70,7 @@ function _isStandaloneMemoryRuleMatch(rule, item) {
   if (cleanBaseSKU(rawSku) !== rule.sku) return false;
   if (/-F21\b/i.test(rawSku)) return false;
   const cfg = String(item.configName || item.sourceFile || '');
-  return !item.isFactoryIntegrated || /(?:ad-?hoc|adhoc|\bspare\b)/i.test(cfg);
+  return !item.isFactoryIntegrated || /(?:ad-?hoc|adhoc|\bspares?\b)/i.test(cfg);
 }
 
 function _ruleSurvivesInBom(rule, vendorItems) {
@@ -80,24 +87,34 @@ function _ruleSurvivesInBom(rule, vendorItems) {
     return vendorItems.filter(it => cleanBaseSKU(it.sku) === 'P48918-B21' && /DL380\s*Gen12/i.test(it.configName || ''));
   }
   if (rule.ruleNumber === '81322276') {
-    const hasCom = vendorItems.some(it => /^(?:R7A11AAE|R7A12AAE|S2E10AAE|S5E59AAE|E5Y43A|P8B31A)$/i.test(cleanBaseSKU(it.sku)));
-    return hasCom ? [] : vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku);
+    const subscriptions = vendorItems.filter(it => /^(?:R7A11AAE|R7A12AAE|S2E10AAE|S5E59AAE|E5Y43A|P8B31A)$/i.test(cleanBaseSKU(it.sku)));
+    return vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku &&
+      !subscriptions.some(sub => sub.configName && sub.configName === it.configName));
   }
   if (rule.ruleNumber === '81356113' || rule.ruleNumber === '81395565') {
     return vendorItems.filter(it => cleanBaseSKU(it.sku) === 'P01366-B21' && /(?:ad-?hoc|adhoc)/i.test(it.configName || ''));
   }
-  return [];
+  return null;
 }
 
 function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
   if (!clicAdvice || !Array.isArray(clicAdvice.rules)) return null;
   const survivingFindings = [];
+  const unevaluatedRules = [];
+  const scopedItems = vendorItems.filter(it => clicAdvice.ucid && it.ucid === clicAdvice.ucid);
   let blockingRulesChecked = 0;
 
   for (const rule of clicAdvice.rules) {
     if (!/(error|unbuildable|process control|p\+)/i.test(rule.severity)) continue;
     blockingRulesChecked++;
-    const hits = _ruleSurvivesInBom(rule, vendorItems);
+    const scope = rule.configName
+      ? scopedItems.filter(it => it.configName === rule.configName)
+      : scopedItems;
+    const hits = scope.length && rule.sku ? _ruleSurvivesInBom(rule, scope) : null;
+    if (hits === null) {
+      unevaluatedRules.push({ ...rule, reason: scope.length ? 'NO_APPLICABLE_RULE_CHECK' : 'UNMATCHED_ADVICE_SCOPE' });
+      continue;
+    }
     if (hits.length > 0) {
       const affectedQty = hits.reduce((s, h) => s + (h.quantity || 1), 0);
       const affectedValueUsd = hits.reduce((s, h) => s + (h.extendedPriceUsd || 0), 0);
@@ -114,23 +131,25 @@ function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
   }
   return {
     sourceUcid: clicAdvice.ucid,
+    scopeMatched: scopedItems.length > 0,
     overallStatus: clicAdvice.overallStatus,
     blockingRulesChecked,
-    resolvedCount: Math.max(0, blockingRulesChecked - survivingFindings.length),
+    resolvedCount: blockingRulesChecked - survivingFindings.length - unevaluatedRules.length,
+    unevaluatedRules,
     survivingFindings
   };
 }
 
 function _isLooseAllocation(item) {
-  const ctx = `${item.configName || ''} ${item.purpose || ''} ${item.sourceFile || ''}`;
+  const ctx = `${item.configName || item.sourceFile || ''} ${item.purpose || ''}`;
   if (item.quantityScope === 'spare' || item.isSpareAllocation === true) return true;
-  return /(?:ad-?hoc|adhoc|\bspare\b)/i.test(ctx);
+  return /(?:ad-?hoc|adhoc|\bspares?\b)/i.test(ctx);
 }
 
 function _tallyInstalledVsLoose(items = []) {
   const map = new Map();
   for (const it of items) {
-    const sku = cleanBaseSKU(it.sku);
+    const sku = cleanBaseSKU(it.sku).replace(/-F21$/i, '-B21');
     if (!sku) continue;
     const qty = Number(it.quantity ?? it.qty ?? 1) || 0;
     if (qty <= 0) continue;
@@ -228,17 +247,69 @@ function _checkStoreMoreAndSupportConsistency(vendorItems, findings) {
   }
 }
 
-function auditPlacementOwnership(customerItems = [], vendorItems = []) {
+function _ownerName(item, aliases) {
+  const name = String(item.configName || item.configurationId || '').trim();
+  const qualified = item.ucid && aliases[item.ucid];
+  return (qualified && Object.hasOwn(qualified, name) ? qualified[name] : name);
+}
+
+function _groupByOwner(items, aliases) {
+  const groups = new Map();
+  for (const item of items) {
+    const owner = _ownerName(item, aliases);
+    if (!owner) continue;
+    if (!groups.has(owner)) groups.set(owner, []);
+    groups.get(owner).push(item);
+  }
+  return groups;
+}
+
+function _auditOwnerAllocations(customerItems, vendorItems, aliases, findings) {
+  const requested = _groupByOwner(customerItems, {});
+  const supplied = _groupByOwner(vendorItems, aliases);
+  for (const [owner, rows] of requested) {
+    if (!supplied.has(owner)) {
+      findings.push({ type: 'OWNER_MAPPING_REQUIRED', owner, skus: [...new Set(rows.map(it => it.sku))] });
+      continue;
+    }
+    const actual = _tallyInstalledVsLoose(supplied.get(owner));
+    for (const [sku, expected] of _tallyInstalledVsLoose(rows)) {
+      const quoted = actual.get(sku);
+      if (expected.installed <= (quoted?.installed || 0) && expected.loose <= (quoted?.loose || 0)) continue;
+      findings.push({ type: 'OWNER_ALLOCATION_SHORTFALL', owner, sku,
+        customerInstalled: expected.installed, customerLoose: expected.loose,
+        vendorInstalled: quoted?.installed || 0, vendorLoose: quoted?.loose || 0 });
+    }
+  }
+}
+
+function _reportDeviation(note, customerItems, vendorItems) {
+  const { sku, reason, remainingAction, customerConfigs, vendorLocations } = note;
+  if (!sku || !reason || !remainingAction || !Array.isArray(customerConfigs) || !Array.isArray(vendorLocations)) {
+    throw new Error('A deviation requires sku, reason, remainingAction, customerConfigs and vendorLocations.');
+  }
+  const requested = customerItems.filter(it => customerConfigs.includes(it.configName || ''));
+  const quoted = vendorItems.filter(it => vendorLocations.some(loc => loc.ucid && loc.ucid === it.ucid && loc.configName === it.configName));
+  function counts(items) {
+    const record = _tallyInstalledVsLoose(items).get(cleanBaseSKU(sku).replace(/-F21$/i, '-B21'));
+    return { installed: record?.installed || 0, loose: record?.loose || 0 };
+  }
+  return { ...note, requested: counts(requested), quoted: counts(quoted) };
+}
+
+function auditPlacementOwnership(customerItems = [], vendorItems = [], context = {}) {
   const custMap = _tallyInstalledVsLoose(customerItems);
   const vendMap = _tallyInstalledVsLoose(vendorItems);
   const findings = [];
 
+  _auditOwnerAllocations(customerItems, vendorItems, context.ownerAliases || {}, findings);
   _checkPlacementShifts(custMap, vendMap, findings);
   _checkKitUomAnomalies(vendorItems, vendMap, findings);
   _checkStoreMoreAndSupportConsistency(vendorItems, findings);
 
   return {
     passed: findings.length === 0,
+    deviations: (context.deviations || []).map(note => _reportDeviation(note, customerItems, vendorItems)),
     findingCount: findings.length,
     findings
   };

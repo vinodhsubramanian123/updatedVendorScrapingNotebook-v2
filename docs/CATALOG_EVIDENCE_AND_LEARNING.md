@@ -39,3 +39,20 @@ Use these checks when changing OCA capture, product catalog queries, learned rul
 - Show phase qualifications from the evaluator's events. In browser tests, wait for the classification response before checking the next control, then require the evaluation's own terminal result and reported phase reasons. Check the Pipeline with populated portfolio controls at mobile widths.
 - Preserve lifecycle markers from both the source BOQ and the scoped catalog. Offer replacements with comparable specifications in the same product and exclude hidden, unselectable, and restricted options. Keep missing prices and lead times null.
 - Reopen the exact publication receipt and check the payload hash, source binding, and readback. The Alletra MP B10000 receipt records the replacement source and a pending legacy-source retirement. Keep its shelf-node observation quarantined pending independent review. The shared revision is recorded for 17 notebooks, and the active master registry still contains 190 rules.
+
+### Documenting deviations in a split BOM
+
+Pass `--reconciliation-context context.json` to the split vendor verifier. Map the exact exported configuration name under its UCID to the customer section it belongs to. Unmapped customer owners require review. Each deviation identifies the customer sections and exported locations to count, the stated reason, and the remaining action. The report recomputes installed and loose quantities from those rows and retains the underlying findings. Use an empty customer configuration name for unlabelled source rows. For an excluded spare, select the spare section and the intended loose location. Only a current matching UCID can establish that a CLIC rule survives or clears.
+
+```json
+{
+  "ownerAliases": { "example-01": { "Server #1": "Compute" } },
+  "deviations": [{
+    "sku": "P40430-B21",
+    "customerConfigs": ["Compute", "Server spares"],
+    "vendorLocations": [{ "ucid": "example-01", "configName": "Server #1" }],
+    "reason": "Three spare drives were priced inside the configured server.",
+    "remainingAction": "Confirm that three drives ship loose."
+  }]
+}
+```

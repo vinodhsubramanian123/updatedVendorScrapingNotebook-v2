@@ -225,7 +225,7 @@ describe('INV-293: Multi-section LOM parsing, Split-UCID reconciliation, CLIC ad
       ]
     });
     const adviceFile = writeWorkbook('clic_advice.xlsx', {
-      Information: [['Overall Status', 'Unbuildable'], ['UCID', '5158913888-01']],
+      Information: [['Overall Status', 'Unbuildable'], ['UCID', '5158914841-01']],
       Advice_Text: [
         ['Item', 'Subitem', 'Severity', 'Rule Number', 'Product Number', 'Advice Text'],
         ['0400', '0100', 'Error', '91001655', 'P69728-B21', 'Standalone P69728-B21 unavailable due to global memory supply constraints.']
@@ -246,4 +246,50 @@ describe('INV-293: Multi-section LOM parsing, Split-UCID reconciliation, CLIC ad
     assert.equal(report.clicAdviceCrossCheck.survivingFindings[0].affectedQty, 12);
     assert.equal(report.clicAdviceCrossCheck.survivingFindings[0].affectedValueUsd, 342384);
   });
+});
+const { auditPlacementOwnership, crossCheckClicAdviceAgainstBom } = require('../../scripts/lib/boq/reconciliation_auditors.js');
+
+it('keeps unknown and unmatched advice unevaluated and isolates prerequisites by configuration and UCID', () => {
+  const rule = { ruleNumber: '81322276', severity: 'Error', sku: 'P52534-B21', adviceText: 'Requires subscription' };
+  const rows = [
+    { ucid: 'A', configName: 'Server 1', sku: rule.sku, quantity: 1 },
+    { ucid: 'B', configName: 'Server 1', sku: 'R7A11AAE' },
+    { ucid: 'A', configName: 'Server 2', sku: 'R7A11AAE' }
+  ];
+  const check = (ucid, rules) => crossCheckClicAdviceAgainstBom({ ucid, rules }, rows);
+  assert.equal(check('C', [rule]).unevaluatedRules.length, 1);
+  assert.equal(check('A', [{ ...rule, configName: 'Missing' }]).resolvedCount, 0);
+  const result = check('A', [rule, { ...rule, ruleNumber: '99999999' }]);
+  assert.equal(result.survivingFindings.length, 1);
+  assert.equal(result.unevaluatedRules.length, 1);
+  assert.equal(result.resolvedCount, 0);
+  rows.push({ ucid: 'A', configName: 'Server 1', sku: 'R7A11AAE' });
+  assert.equal(check('A', [rule]).resolvedCount, 1);
+});
+
+it('checks identical SKUs per owner and accepts explicit UCID-specific container aliases', () => {
+  const sku = 'R9H66A';
+  const ask = ['Array A', 'Array B'].map(configName => ({ configName, sku, quantity: 2 }));
+  const quote = ['A', 'B'].map(ucid => ({ ucid, configName: 'Chassis 1', sku, quantity: 2 }));
+  const context = { ownerAliases: { A: { 'Chassis 1': 'Array A' }, B: { 'Chassis 1': 'Array B' } } };
+  assert.equal(auditPlacementOwnership(ask, quote, context).passed, true);
+  quote[0].quantity = 4;
+  quote[1].quantity = 0;
+  assert.equal(auditPlacementOwnership(ask, quote, context).findings[0].owner, 'Array B');
+  const cable = { sku: 'P48918-B21', quantity: 1 };
+  assert.equal(auditPlacementOwnership([{ ...cable, configName: 'Gen11' }],
+    [{ ...cable, configName: 'Gen12' }]).passed, false);
+});
+
+it('reports the pricing rationale with actual requested and quoted placement while preserving findings', () => {
+  const sku = 'P40430-B21';
+  const ask = [{ sku, quantity: 6, configName: 'Server' }, { sku, quantity: 3, configName: 'Spares' }];
+  const quoted = [{ sku, quantity: 9, configName: 'Server', ucid: 'A' }];
+  const context = { deviations: [{ sku, customerConfigs: ['Server', 'Spares'],
+    vendorLocations: [{ ucid: 'A', configName: 'Server' }],
+    reason: 'Loose drives had no price', remainingAction: 'Confirm three drives ship loose' }] };
+  const audit = auditPlacementOwnership(ask, quoted, context);
+  assert.equal(audit.passed, false);
+  assert.deepEqual(audit.deviations[0].requested, { installed: 6, loose: 3 });
+  assert.deepEqual(audit.deviations[0].quoted, { installed: 9, loose: 0 });
 });

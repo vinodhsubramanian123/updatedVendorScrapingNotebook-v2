@@ -615,7 +615,7 @@ function reconcileCrossVendorBOMs(customerItems, vendorItems, options = {}) {
 function _consumeCliToken(args, idx, state) {
   const flag = args[idx];
   const val = args[idx + 1];
-  const valueFlags = { '--customer': 'customerFile', '--clic-advice': 'clicAdviceFile', '--catalog': 'catalogDir' };
+  const valueFlags = { '--customer': 'customerFile', '--clic-advice': 'clicAdviceFile', '--reconciliation-context': 'contextFile', '--catalog': 'catalogDir' };
   if (valueFlags[flag] && val) { state[valueFlags[flag]] = val; return 1; }
   if (flag === '--vendor' && val) {
     val.split(',').map(s => s.trim()).filter(Boolean).forEach(f => state.vendorFiles.push(f));
@@ -883,9 +883,10 @@ function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, op
   const customerItems = customerParsed.items || [];
 
   const totalsReconciliation = _reconcileSplitSkuTotals(customerItems, allVendorItems);
-  const placementOwnershipAudit = auditPlacementOwnership(customerItems, allVendorItems);
+  const placementOwnershipAudit = auditPlacementOwnership(customerItems, allVendorItems, options.context);
   const pricingIntegrity = summarizeSplitPricingIntegrity(allVendorItems);
   const clicAdvice = options.clicAdviceFile ? parseClicAdviceWorkbook(path.resolve(options.clicAdviceFile)) : null;
+  if (options.clicAdviceFile && !clicAdvice) throw new Error('Unable to read CLIC advice: ' + options.clicAdviceFile);
   const clicAdviceCrossCheck = clicAdvice ? crossCheckClicAdviceAgainstBom(clicAdvice, allVendorItems) : null;
   const clicStatusSummary = _mergeSplitClicSummaries(parsedVendors);
 
@@ -904,7 +905,8 @@ function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, op
       totalsReconciliation.missingInVendor.length === 0 &&
       totalsReconciliation.quantityDeltas.length === 0 &&
       placementOwnershipAudit.passed &&
-      (!clicAdviceCrossCheck || clicAdviceCrossCheck.survivingFindings.length === 0)
+      (!clicAdviceCrossCheck || (clicAdviceCrossCheck.scopeMatched &&
+        clicAdviceCrossCheck.survivingFindings.length === 0 && clicAdviceCrossCheck.unevaluatedRules.length === 0))
     ),
     timestamp: new Date().toISOString()
   };
@@ -918,8 +920,11 @@ function _printSplitReconciliationReport(report) {
   console.log(`- Known Subtotal: $${report.pricingIntegrity.knownSubtotalUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })} | Pricing Complete: ${report.pricingIntegrity.pricingComplete ? 'YES' : `NO (${report.pricingIntegrity.unpricedSkus.join(', ')})`}`);
   console.log(`- Missing SKUs: ${report.totalsReconciliation.missingInVendor.length} | Qty Deltas: ${report.totalsReconciliation.quantityDeltas.length} | Vendor Extras: ${report.totalsReconciliation.vendorExtras.length}`);
   console.log(`- Placement & UOM Findings: ${report.placementOwnershipAudit.findingCount}`);
+  for (const note of report.placementOwnershipAudit.deviations) {
+    console.log(`- ${note.sku}: ${note.reason}. Requested installed/loose ${note.requested.installed}/${note.requested.loose}, quoted ${note.quoted.installed}/${note.quoted.loose}. ${note.remainingAction}`);
+  }
   if (report.clicAdviceCrossCheck) {
-    console.log(`- CLIC Advice Cross-Check (${report.clicAdviceCrossCheck.sourceUcid}): ${report.clicAdviceCrossCheck.survivingFindings.length} surviving finding(s)`);
+    console.log(`- CLIC Advice Cross-Check (${report.clicAdviceCrossCheck.sourceUcid}): ${report.clicAdviceCrossCheck.survivingFindings.length} surviving finding(s), ${report.clicAdviceCrossCheck.unevaluatedRules.length} unevaluated`);
   }
   console.log('===============================================================\n');
 }
@@ -927,20 +932,21 @@ function _printSplitReconciliationReport(report) {
 // ── CLI Runner ─────────────────────────────────────────────────────────────
 async function runCli(args = process.argv.slice(2)) {
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
-    console.log('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--catalog <catalog_dir>] [--json]');
+    console.log('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--reconciliation-context <context.json>] [--catalog <catalog_dir>] [--json]');
     console.log('       node scripts/lib/boq/vendor_bom_verifier.js <vendor_quote.xlsx> [customer_boq.xlsx] [catalog_dir] [--json]');
     process.exit(0);
   }
 
-  const { customerFile, vendorFile, vendorFiles, clicAdviceFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine } = _parseCliArgs(args);
+  const { customerFile, vendorFile, vendorFiles, clicAdviceFile, contextFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine } = _parseCliArgs(args);
 
   if (vendorFiles.length === 0) {
-    console.error('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--catalog <catalog_dir>] [--nodes <n>] [--json]');
+    console.error('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--reconciliation-context <context.json>] [--catalog <catalog_dir>] [--nodes <n>] [--json]');
     process.exit(1);
   }
 
-  if (vendorFiles.length > 1 || clicAdviceFile) {
-    const splitReport = verifySplitVendorBOMs(vendorFiles, customerFile, { clicAdviceFile });
+  if (vendorFiles.length > 1 || clicAdviceFile || contextFile) {
+    const context = contextFile ? JSON.parse(fs.readFileSync(contextFile, 'utf8').replace(/^\uFEFF/, '')) : undefined;
+    const splitReport = verifySplitVendorBOMs(vendorFiles, customerFile, { clicAdviceFile, context });
     if (jsonOutput) console.log(JSON.stringify(splitReport, null, 2));
     else _printSplitReconciliationReport(splitReport);
     return;
