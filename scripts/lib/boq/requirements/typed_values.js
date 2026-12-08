@@ -41,11 +41,11 @@ const MAX_COMPARATOR_RE = /(?:<=|\u2264|\bat\s+most\b|\bmaximum(?:\s+of)?\b|\bma
 const TRAILING_MIN_RE = /^\s*(?:\+|\bor\s+(?:more|higher|greater|above)\b)/i;
 
 const NO_SUBSTITUTE_RE = /\b(?:do\s+not\s+substitute|no\s+substitutions?|must\s+keep|keep\s+exact|exact\s+(?:part|sku)|cannot\s+substitute|never\s+substitute)\b/i;
-const EXCLUSION_ACTION_RE = /\b(?:exclude|excluding|without|do\s+not\s+include|must\s+not\s+include|omit|prohibit(?:ed)?|forbidden|never\s+include)\b/i;
+const EXCLUSION_ACTION_RE = /\b(?:exclude|excluding|without|do\s+not\s+include|must\s+not\s+(?:include|use)|omit|prohibit(?:ed)?|forbidden|never\s+(?:include|use)|disallow(?:ed)?)\b/i;
 const NO_SERVICE_OR_PART_RE = /\bno\s+(?:installation|install(?:\s+service)?|deployment(?:\s+service)?|rail\s*kits?|optics?|transceivers?|support|services?|cables?|drives?|gpus?|substitutions?)\b/i;
 const PREFERENCE_RE = /\b(?:prefer(?:red|ence)?|ideally|nice\s+to\s+have|optional(?:ly)?|if\s+possible|would\s+like|desirable|best\s+effort)\b/i;
 const MANDATORY_RE = /\b(?:must|mandatory|required)\b/i;
-const CONJUNCTION_RE = /\s+(?:and|plus|as\s+well\s+as)\s+/i;
+const CONJUNCTION_RE = /(?:,\s+(?=[a-z0-9])|\s+(?:and|plus|as\s+well\s+as)\s+)/i;
 
 const SPARE_RE = /\b(?:spares?|hot\s+spares?|cold\s+spares?|on-?hand\s+spares?)\b/i;
 const SHARED_RE = /\b(?:shared|shared\s+infra(?:structure)?|top-?of-?rack|tor\s+switch)\b/i;
@@ -112,6 +112,16 @@ function _matchBudgetCandidateOnLine(line) {
       currency: 'USD'
     },
     {
+      re: /(?:EUR|\u20AC)\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?\b|\b(\d[\d,]*(?:\.\d+)?)\s*([km])?\s*EUR\b/i,
+      qualifiedBy: 'CURRENCY',
+      currency: 'EUR'
+    },
+    {
+      re: /(?:GBP|\u00A3)\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?\b|\b(\d[\d,]*(?:\.\d+)?)\s*([km])?\s*GBP\b/i,
+      qualifiedBy: 'CURRENCY',
+      currency: 'GBP'
+    },
+    {
       re: /\bUSD\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?\b/i,
       qualifiedBy: 'CURRENCY',
       currency: 'USD'
@@ -133,7 +143,9 @@ function _matchBudgetCandidateOnLine(line) {
     if (!m) continue;
     const afterMatch = line.slice(m.index + m[0].length);
     if (NON_CURRENCY_UNIT_AFTER_RE.test(afterMatch)) continue;
-    const val = parseScaledNumber(m[1], m[2]);
+    const rawDigits = m[1] || m[3];
+    const scaleSuffix = m[2] || m[4] || '';
+    const val = parseScaledNumber(rawDigits, scaleSuffix);
     if (val === null || val <= 0) continue;
     const scopeInfo = detectHardnessAndScope(line);
     return {
@@ -311,7 +323,16 @@ function computeUsableStorageTb(inputOrRawTb, raidLevelArg = null, driveCountArg
   if (driveCount !== null && Number.isFinite(driveCount) && driveSizeTb !== null) {
     return _computeRaidWithDriveCount(args.raidLevel, rule, rawTb, driveCount, driveSizeTb, args.hotSpares, args.spans);
   }
+  if (rawTb !== null && args.hotSpares > 0 && driveSizeTb !== null) {
+    const inferredCount = Math.floor(rawTb / driveSizeTb);
+    if (inferredCount > 0) {
+      return _computeRaidWithDriveCount(args.raidLevel, rule, rawTb, inferredCount, driveSizeTb, args.hotSpares, args.spans);
+    }
+  }
   if (rawTb !== null && (args.raidLevel === 'RAID 0' || args.raidLevel === 'RAID 1' || args.raidLevel === 'RAID 10')) {
+    if (args.hotSpares > 0) {
+      return _invalidRaidResult(args.raidLevel, rawTb, driveCount, args.hotSpares, 'DRIVE_COUNT_OR_SIZE_REQUIRED_FOR_HOT_SPARES', false);
+    }
     const ratio = args.raidLevel === 'RAID 0' ? 1 : 0.5;
     const usableTb = Number((rawTb * ratio).toFixed(4));
     return {
@@ -515,18 +536,18 @@ function _extractStorageMetrics(text, hardnessInfo) {
   const arraySpec = _extractStorageArraySpec(text, hardnessInfo, raidLevel);
   if (arraySpec) {
     out.push(arraySpec);
-    return out;
   }
 
   const capRe = /\b(\d[\d,]*(?:\.\d+)?)\s*(GB|TB)\b/gi;
   let m;
   while ((m = capRe.exec(text)) !== null) {
+    const localSub = _localCapacitySubphrase(text, m.index, m.index + m[0].length).combined;
+    const isUsable = /\b(?:usable|net|effective|formatted|after\s+raid|after\s+parity)\b/i.test(localSub);
+    if (arraySpec && !isUsable) continue;
     if (_classifyCapacityDomain(text, m.index, m.index + m[0].length, m[2]) !== 'STORAGE') continue;
     const rawNum = parseScaledNumber(m[1]);
     if (rawNum === null) continue;
     const tb = m[2].toUpperCase() === 'GB' ? Number((rawNum / 1000).toFixed(4)) : rawNum;
-    const localSub = _localCapacitySubphrase(text, m.index, m.index + m[0].length).combined;
-    const isUsable = /\b(?:usable|net|effective|formatted|after\s+raid|after\s+parity)\b/i.test(localSub);
     out.push({
       _pos: m.index,
       domain: 'STORAGE',
@@ -603,7 +624,7 @@ function _extractPowerAndRedundancyMetrics(text, hardnessInfo) {
     });
   }
 
-  const redMatch = text.match(/\b(2N|N\+1|N\+N|1\+1|2\+2)\b/i);
+  const redMatch = text.match(/\b(2N|N\+2|N\+1|N\+N|1\+1|2\+2)\b/i);
   if (redMatch) {
     out.push({
       domain: 'POWER',
@@ -660,14 +681,18 @@ function _extractSupportMetrics(text, hardnessInfo) {
 function _extractDeadlineMetrics(text, hardnessInfo) {
   const out = [];
   if (/\b(?:eol|end\s+of\s+life|clearance|warning)\b/i.test(text)) return out;
-  const daysRe = /\b(\d[\d,]*)\s*(?:business\s+|calendar\s+)?days?\b/gi;
+  const dlRe = /\b(\d[\d,]*)\s*(?:(business|calendar)\s+)?(days?|weeks?|wks?|months?|mos?)\b/gi;
   let m;
-  while ((m = daysRe.exec(text)) !== null) {
+  while ((m = dlRe.exec(text)) !== null) {
+    const unitRaw = m[3].toLowerCase();
+    const mult = unitRaw.startsWith('w') ? 7 : (unitRaw.startsWith('m') ? 30 : 1);
+    const val = parseScaledNumber(m[1]);
+    if (val === null) continue;
     out.push({
       domain: 'DELIVERY',
       metric: 'deliveryDeadlineDays',
       comparator: detectLocalComparator(text, m.index, m[0].length, COMPARATORS.MAX),
-      value: parseScaledNumber(m[1]),
+      value: val * mult,
       unit: 'days',
       scope: hardnessInfo.scope
     });
@@ -699,15 +724,19 @@ function _extractLockAndExclusionMetrics(text, hardnessInfo) {
   }
 
   if (hardnessInfo.hardness === HARDNESS_LEVELS.EXCLUSION && skuHits.length === 0) {
-    const termMatch = text.match(/\b(?:no|exclude|excluding|without|omit|do\s+not\s+include)\s+([a-z0-9\s-]{3,40})$/i);
-    out.push({
-      domain: 'EXCLUSION',
-      metric: 'excludedCategory',
-      comparator: COMPARATORS.EXACT,
-      value: (termMatch ? termMatch[1] : text).trim().toLowerCase(),
-      unit: 'CATEGORY',
-      scope: hardnessInfo.scope
-    });
+    const termMatch = text.match(/\b(?:no|exclude|excluding|without|omit|do\s+not\s+include|must\s+not\s+(?:include|use)|never\s+(?:include|use)|disallow(?:ed)?)\s+([a-z0-9,\s/-]{3,80})$/i);
+    const rawPhrase = (termMatch ? termMatch[1] : text).trim().toLowerCase();
+    const categories = rawPhrase.split(/,\s*|\s+and\s+|\s+or\s+/i).map(s => s.trim()).filter(s => s.length >= 2);
+    for (const cat of (categories.length ? categories : [rawPhrase])) {
+      out.push({
+        domain: 'EXCLUSION',
+        metric: 'excludedCategory',
+        comparator: COMPARATORS.EXACT,
+        value: cat,
+        unit: 'CATEGORY',
+        scope: hardnessInfo.scope
+      });
+    }
   }
   return out;
 }

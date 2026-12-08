@@ -68,57 +68,54 @@ function _resolveBoqOfflineMode(context = {}) {
   return _resolveContextPolicy(context, { defaultOffline: false }).offline;
 }
 
+function _parseInlineTextBoqItems(queryText) {
+  const raw = String(queryText || '').trim();
+  if (!raw) return [];
+  const { parseAndConsolidateBOQDetailed } = require('../lib/boq/boq_evaluator.js');
+  const parsed = parseAndConsolidateBOQDetailed(raw);
+  if (Array.isArray(parsed?.items) && parsed.items.length > 0) return parsed.items;
+  const { cleanBaseSKU, isValidHpeSKU } = require('../lib/catalog/sku.js');
+  const found = [];
+  const pairRe = /(?:(\d+)\s*(?:x|units?|qty)?\s*)?\b([A-Z0-9]{3,8}-[A-Z0-9]{3,4}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b(?:\s*(?:x|qty[:\s]*)\s*(\d+))?/gi;
+  let m;
+  while ((m = pairRe.exec(raw)) !== null) {
+    const sku = cleanBaseSKU(m[2]);
+    if (!sku || !isValidHpeSKU(sku)) continue;
+    const qty = Math.max(1, parseInt(m[1] || m[3] || '1', 10) || 1);
+    found.push({ sku, quantity: qty, qty, description: sku });
+  }
+  return found;
+}
+
+async function _runBoqPipelineSafe(pipelineArgs, context) {
+  try {
+    const { runEvaluationPipeline } = require('./eval_boq.js');
+    return await runEvaluationPipeline(pipelineArgs);
+  } catch (pipeErr) {
+    return _boqPipelineFailure(pipeErr, context);
+  }
+}
+
 async function _handleBoqEvaluation(queryText, context) {
   const chassisInfo = getChassisCatalog(queryText, context);
   const policy = _resolveContextPolicy(context, { defaultOffline: false });
   if (context.filePath && OCR_IMAGE_EXTENSIONS.includes(path.extname(context.filePath).toLowerCase()) && policy.offline) {
     return {
-      intent: 'BOQ_EVALUATION',
-      status: 'OFFLINE_INPUT_REQUIRED',
+      intent: 'BOQ_EVALUATION', status: 'OFFLINE_INPUT_REQUIRED',
       error: 'Local-only execution is active. Image and scanned PDF OCR require cloud processing. Please provide pasted text or upload CSV/XLSX.',
-      remediationAction: 'Provide pasted text or upload CSV/XLSX.',
-      isOcrProcessed: false,
-      effectivePolicy: policy
+      remediationAction: 'Provide pasted text or upload CSV/XLSX.', isOcrProcessed: false, effectivePolicy: policy
     };
   }
-  if (context.filePath && fs.existsSync(context.filePath)) {
-    try {
-      const { runEvaluationPipeline } = require('./eval_boq.js');
-      return await runEvaluationPipeline({
-        inputFile: context.filePath,
-        chassisDir: context.chassisDir || (chassisInfo?.catalogDir || undefined),
-        targetSheetName: context.targetSheet || undefined,
-        signal: context.signal,
-        traceId: context.traceId,
-        JSON_MODE: true,
-        OFFLINE_MODE: policy.offline,
-        effectivePolicy: policy
-      });
-    } catch (pipeErr) {
-      return _boqPipelineFailure(pipeErr, context);
-    }
-  } else if (context.items && Array.isArray(context.items)) {
-    try {
-      const { runEvaluationPipeline } = require('./eval_boq.js');
-      return await runEvaluationPipeline({
-        inputItems: context.items,
-        chassisDir: context.chassisDir || (chassisInfo?.catalogDir || undefined),
-        targetSheetName: context.targetSheet || undefined,
-        signal: context.signal,
-        traceId: context.traceId,
-        JSON_MODE: true,
-        OFFLINE_MODE: policy.offline,
-        effectivePolicy: policy
-      });
-    } catch (pipeErr) {
-      return _boqPipelineFailure(pipeErr, context);
-    }
-  } else {
-    return {
-      message: 'BOQ evaluation requested. Please upload or specify a BOQ file path or item list.',
-      suggestedAction: 'UPLOAD_BOQ_SPREADSHEET'
-    };
-  }
+  const commonArgs = {
+    chassisDir: context.chassisDir || (chassisInfo?.catalogDir || undefined),
+    targetSheetName: context.targetSheet || undefined,
+    signal: context.signal, traceId: context.traceId, JSON_MODE: true, OFFLINE_MODE: policy.offline, effectivePolicy: policy
+  };
+  if (context.filePath && fs.existsSync(context.filePath)) return _runBoqPipelineSafe({ ...commonArgs, inputFile: context.filePath }, context);
+  if (context.items && Array.isArray(context.items) && context.items.length > 0) return _runBoqPipelineSafe({ ...commonArgs, inputItems: context.items }, context);
+  const inlineItems = _parseInlineTextBoqItems(queryText);
+  if (inlineItems.length > 0) return _runBoqPipelineSafe({ ...commonArgs, inputItems: inlineItems }, context);
+  return { message: 'BOQ evaluation requested. Please upload or specify a BOQ file path or item list.', suggestedAction: 'UPLOAD_BOQ_SPREADSHEET' };
 }
 
 async function _continueOcrDownstreamIfRequested(queryText, context, parsedItems) {
@@ -537,16 +534,42 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
 
   _attachRoutedSolutionIntelligence(envelope, classification, responseData);
   _attachQueryPlanIfAvailable(envelope, queryText, context);
-  try {
-    if (context.skipTelemetry !== true) {
-      const { recordRoutedQueryTelemetry } = require('../lib/system/telemetry.js');
-      recordRoutedQueryTelemetry(envelope, {
-        persist: context.persistTelemetry !== false,
-        telemetryFile: context.telemetryFile
-      });
-    }
-  } catch { /* telemetry recording must never abort routed presales responses */ }
+  await _executeSecondaryCompoundSteps(envelope, classification, queryText, context, chassisInfoForConf);
+  _recordRoutedTelemetrySafe(envelope, context);
   return envelope;
+}
+
+async function _executeSecondaryCompoundSteps(envelope, classification, queryText, context, chassisInfoForConf) {
+  if (context.executeCompoundSteps === false) return;
+  const cPlan = envelope.queryPlan?.compoundExecutionPlan;
+  if (!cPlan || !Array.isArray(cPlan.steps) || cPlan.steps.length <= 1 || context.signal?.aborted) return;
+  const secondarySteps = cPlan.steps.filter(s => s && !s.blocked && s.operation && s.operation !== classification.intent && s.operation !== 'INSTALLATION_SERVICE');
+  if (secondarySteps.length === 0) return;
+  const secContext = {
+    ...context,
+    executeCompoundSteps: false,
+    skipTelemetry: true,
+    boqEvaluationResult: envelope.result,
+    items: envelope.result?.items || envelope.result?.proposedBom || context.items
+  };
+  const deliverables = [];
+  for (const step of secondarySteps) {
+    try {
+      const output = await _dispatchIntentHandler({ intent: step.operation, skillTarget: 'presales-query-router', rationale: `Compound secondary step: ${step.operation}` }, queryText, secContext, chassisInfoForConf);
+      deliverables.push({ operation: step.operation, status: output?.status || 'COMPLETED', result: output });
+    } catch (err) {
+      deliverables.push({ operation: step.operation, status: 'FAILED', error: err.message });
+    }
+  }
+  envelope.compoundDeliverables = deliverables;
+}
+
+function _recordRoutedTelemetrySafe(envelope, context) {
+  try {
+    if (context.skipTelemetry === true) return;
+    const { recordRoutedQueryTelemetry } = require('../lib/system/telemetry.js');
+    recordRoutedQueryTelemetry(envelope, { persist: context.persistTelemetry !== false, telemetryFile: context.telemetryFile });
+  } catch { /* telemetry recording must never abort routed presales responses */ }
 }
 
 function _parseCliRouteArgs(args) {

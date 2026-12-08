@@ -342,15 +342,28 @@ function _detectSkuLockExclusionAmbiguities(records, revHex8, startIndex) {
   return results;
 }
 
+const ROLE_TAG_RE = /\b(web|app|application|database|db|compute|storage|management|mgmt|vdi|gpu|inference|worker|controller)\s*(?:tier|nodes?|servers?|hosts?|cluster)?\b/i;
+
+function _extractClauseRoleTag(rawText = '') {
+  const m = String(rawText || '').match(ROLE_TAG_RE);
+  if (!m) return 'DEFAULT';
+  const tok = m[1].toLowerCase();
+  if (tok === 'application') return 'app';
+  if (tok === 'database') return 'db';
+  if (tok === 'management') return 'mgmt';
+  return tok;
+}
+
 function _bucketRequirementMetrics(records) {
   const grouped = new Map();
   const skip = new Set(['lockedSku', 'excludedSku', 'excludedCategory']);
   for (const rec of records) {
     if (rec.hardness === HARDNESS_LEVELS.PREFERENCE || rec.parseStatus !== 'PARSED') continue;
+    const roleTag = _extractClauseRoleTag(rec.rawText);
     for (const metric of rec.extractedMetrics) {
       if (skip.has(metric.metric)) continue;
       const bucket = _scopeBucketForMetric(metric.metric, metric.scope);
-      const key = `${metric.metric}::${bucket}`;
+      const key = `${metric.metric}::${bucket}::${roleTag}`;
       if (!grouped.has(key)) grouped.set(key, []);
       grouped.get(key).push({ record: rec, metric });
     }

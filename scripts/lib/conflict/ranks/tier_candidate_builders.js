@@ -27,15 +27,17 @@ function buildRank3PcieStorageBranchParts(ctx) {
   const rank3Parts = baseParts.map(p => {
     if (/mr408i-o|sr416i-o|\b-o\b/i.test(p.description) && /controller|raid|storage/i.test(p.description)) {
       const price = getPrice(pcieCtrl.sku);
-      return { sku: cleanBaseSKU(pcieCtrl.sku), description: pcieCtrl.desc, quantity: p.quantity || 1, unitPriceUsd: price, extendedPriceUsd: price * (p.quantity || 1), isFixInjected: false, isStrategyAddon: true, category: 'Storage Performance' };
+      const qty = p.quantity || 1;
+      return { sku: cleanBaseSKU(pcieCtrl.sku), description: pcieCtrl.desc, quantity: qty, unitPriceUsd: price, extendedPriceUsd: Number.isFinite(price) ? price * qty : null, isFixInjected: false, isStrategyAddon: true, category: 'Storage Performance' };
     }
     return p;
   });
 
   const ocpNicSub = pcieStorageBranch.substitutions.find(s => s.action === 'RETAIN_OCP_NIC_IN_FREED_SLOT');
-  if (ocpNicSub) {
+  const retainedClean = ocpNicSub ? cleanBaseSKU(ocpNicSub.retainedSku) : '';
+  if (ocpNicSub && retainedClean && !rank3Parts.some(p => cleanBaseSKU(p.sku) === retainedClean)) {
     const ocpPrice = getPrice(ocpNicSub.retainedSku);
-    rank3Parts.push({ sku: cleanBaseSKU(ocpNicSub.retainedSku), description: ocpNicSub.retainedDesc, quantity: 1, unitPriceUsd: ocpPrice, extendedPriceUsd: ocpPrice, isFixInjected: false, isStrategyAddon: true, category: 'Network Adapter (OCP3)' });
+    rank3Parts.push({ sku: retainedClean, description: ocpNicSub.retainedDesc, quantity: 1, unitPriceUsd: ocpPrice, extendedPriceUsd: Number.isFinite(ocpPrice) ? ocpPrice : null, isFixInjected: false, isStrategyAddon: true, category: 'Network Adapter (OCP3)' });
   }
 
   if (cableKit) {
@@ -75,10 +77,11 @@ function _buildRank2PartsAndMetadata({ leastDeltaCandidate, tierConfig, dynamicD
   const rank2RawList = (tierConfig.rank2 || []).length > 0 ? tierConfig.rank2 : dynamicDiscoveredAddons.rank2Addons;
   const rank2Addons = rank2RawList.map(a => {
     const price = getPrice(a.sku);
-    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Factory Accessory (${a.sku})`, quantity: a.quantity || 1, unitPriceUsd: price, extendedPriceUsd: price * (a.quantity || 1), isFixInjected: false, isStrategyAddon: true, category: a.category || 'Factory Baseline Accessory' };
+    const qty = a.quantity || 1;
+    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Factory Accessory (${a.sku})`, quantity: qty, unitPriceUsd: price, extendedPriceUsd: Number.isFinite(price) ? price * qty : null, isFixInjected: false, isStrategyAddon: true, category: a.category || 'Factory Baseline Accessory' };
   });
   const rank2Parts = [...rank1Parts, ...rank2Addons];
-  const rank2AddonCost = rank2Addons.reduce((acc, a) => acc + a.extendedPriceUsd, 0);
+  const rank2AddonCost = rank2Addons.reduce((acc, a) => acc + (Number.isFinite(a.extendedPriceUsd) ? a.extendedPriceUsd : 0), 0);
   return {
     rank2Parts,
     rank2Cost: rank1Cost + rank2AddonCost,
@@ -114,11 +117,12 @@ function _buildRank3PartsAndMetadata({ arbitrationBranches, tierConfig, dynamicD
   const rank3RawList = (tierConfig.rank3 || []).length > 0 ? tierConfig.rank3 : dynamicDiscoveredAddons.rank3Addons;
   const rank3Addons = rank3RawList.map(a => {
     const price = getPrice(a.sku);
-    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Performance Component (${a.sku})`, quantity: a.quantity || 1, unitPriceUsd: price, extendedPriceUsd: price * (a.quantity || 1), isFixInjected: false, isStrategyAddon: true, category: a.category || 'Performance Acceleration' };
+    const qty = a.quantity || 1;
+    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Performance Component (${a.sku})`, quantity: qty, unitPriceUsd: price, extendedPriceUsd: Number.isFinite(price) ? price * qty : null, isFixInjected: false, isStrategyAddon: true, category: a.category || 'Performance Acceleration' };
   });
   const isModernizedGen5 = leastDeltaCandidate?.strategyName === 'MODERNIZED_5TH_GEN_PLATFORM';
   const rank3Parts = [...(isModernizedGen5 ? rank2Parts : rank1Parts), ...rank3Addons];
-  const rank3AddonCost = rank3Addons.reduce((acc, a) => acc + a.extendedPriceUsd, 0);
+  const rank3AddonCost = rank3Addons.reduce((acc, a) => acc + (Number.isFinite(a.extendedPriceUsd) ? a.extendedPriceUsd : 0), 0);
   return {
     rank3Parts,
     rank3AddonCost,
@@ -136,11 +140,12 @@ function _buildRank4PartsAndMetadata({ tierConfig, dynamicDiscoveredAddons, leas
   const rank4RawList = (tierConfig.rank4 || []).length > 0 ? tierConfig.rank4 : dynamicDiscoveredAddons.rank4Addons;
   const rank4Addons = rank4RawList.map(a => {
     const price = getPrice(a.sku);
-    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Expansion Riser / Fan (${a.sku})`, quantity: a.quantity || 1, unitPriceUsd: price, extendedPriceUsd: price * (a.quantity || 1), isFixInjected: false, isStrategyAddon: true, category: a.category || 'Expansion Infrastructure' };
+    const qty = a.quantity || 1;
+    return { sku: cleanBaseSKU(a.sku), description: a.description || a.name || `Expansion Riser / Fan (${a.sku})`, quantity: qty, unitPriceUsd: price, extendedPriceUsd: Number.isFinite(price) ? price * qty : null, isFixInjected: false, isStrategyAddon: true, category: a.category || 'Expansion Infrastructure' };
   });
   return {
     rank4Parts: [...(isModernizedGen5 ? rank2Parts : rank1Parts), ...rank4Addons],
-    rank4AddonCost: rank4Addons.reduce((acc, a) => acc + a.extendedPriceUsd, 0),
+    rank4AddonCost: rank4Addons.reduce((acc, a) => acc + (Number.isFinite(a.extendedPriceUsd) ? a.extendedPriceUsd : 0), 0),
     rank4Addons,
     rank4Name: isModernizedGen5 ? 'Rank 4: Maximum Density & Future Scalability Expansion (Modernized 5th Gen Platform)' : 'Rank 4: Maximum Density & Future Scalability Expansion'
   };

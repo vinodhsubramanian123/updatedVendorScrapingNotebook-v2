@@ -97,6 +97,21 @@ const modernEval = safeParseEvalResult({ status: 'ACTION_REQUIRED', aspectChecks
 assert.strictEqual(modernEval.success, true);
 assert.strictEqual(modernEval.data.aspectMath, undefined);
 assert.strictEqual(modernEval.data.confidenceScore, undefined);
+const nullableRankedEval = safeParseEvalResult({
+  status: 'ACTION_REQUIRED',
+  conflictGraph: {
+    rankedSolutions: [{
+      rank: 1,
+      name: 'Rank 1: Unpriced Complete BOM',
+      score: null,
+      estimatedCostUsd: null,
+      budgetBreakdown: { baseBomCost: null, fixCost: null, strategyAddonCost: null, totalBudgetUsd: null }
+    }]
+  }
+});
+assert.strictEqual(nullableRankedEval.success, true, `Nullable rankedSolutions must validate: ${JSON.stringify(nullableRankedEval.errors)}`);
+assert.strictEqual(nullableRankedEval.data.conflictGraph.rankedSolutions[0].estimatedCostUsd, null);
+assert.strictEqual(nullableRankedEval.data.conflictGraph.rankedSolutions[0].budgetBreakdown.totalBudgetUsd, null);
 console.log('✅ [3/5] BOQEvaluationResultSchema validates multi-tier matrix without fabricating PASS defaults.');
 
 // Test 4: Knowledge Delta Validation

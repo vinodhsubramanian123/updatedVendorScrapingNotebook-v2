@@ -43,33 +43,66 @@ function _compareNumericGate(actual, operator, threshold) {
 
 function _evaluateThresholdGate(rule, matchingSkus, actual, threshold, label, out) {
   if (!Number.isFinite(actual) || !Number.isFinite(threshold)) return false;
-  if (_compareNumericGate(actual, rule.conditionOperator || 'lte', threshold)) return false;
-  const msg = `${label}: ${matchingSkus.join(', ')} gated at <= ${threshold} (evaluated at ${actual}).`;
+  const op = rule.conditionOperator || 'lte';
+  if (_compareNumericGate(actual, op, threshold)) return false;
+  const msg = `${label}: ${matchingSkus.join(', ')} gated at ${op} ${threshold} (evaluated at ${actual}).`;
   out.violations.push({ level: rule.level || 'CHASSIS', ruleType: rule.conditionType, skus: matchingSkus, message: msg, ruleId: rule.ruleId || null });
   out.auditLog.push({ level: rule.level || 'CHASSIS', status: 'FAIL', ruleText: rule.rule || msg });
   return true;
 }
 
+function _recordConditionalVisibilityGate(rule, condType, matchingSkus, out) {
+  const msg = rule.rule || rule.ruleText || `${matchingSkus.join(', ')} requires OCA portal selector validation.`;
+  out.conditionalGates.push({
+    level: rule.level || 'CHASSIS',
+    conditionType: condType || 'PORTAL_CONDITIONAL_VIEW',
+    skus: matchingSkus,
+    ruleId: rule.ruleId || null,
+    message: msg
+  });
+  out.auditLog.push({ level: rule.level || 'CHASSIS', status: 'PORTAL_CONDITIONAL', ruleText: msg });
+}
+
 function _evaluateGateRule(rule, matchingSkus, options, out) {
   const condType = String(rule.conditionType || '').toUpperCase();
-  if (condType === 'AMBIENT_GATE') {
+  const isSelectorObs = condType === 'AMBIENT_GATE' && rule.conditionOperator === 'eq' && rule.ruleType === 'CONDITIONAL_VISIBILITY';
+  if (condType === 'AMBIENT_GATE' && !isSelectorObs) {
     const ambient = Number(options.ambientTempC ?? options.ambientTemp ?? 25);
-    const limit = Number(rule.thresholdValue ?? 30);
-    if (_evaluateThresholdGate(rule, matchingSkus, ambient, limit, 'Catalog Rule Ambient Gate Violated', out)) return;
+    if (_evaluateThresholdGate(rule, matchingSkus, ambient, Number(rule.thresholdValue ?? 30), 'Catalog Rule Ambient Gate Violated', out)) return;
   }
   if (condType === 'TDP_GATE') {
     const cpuTdp = Number(options.maxCpuTdpWatts ?? options.cpuTdpWatts);
-    const limit = Number(rule.thresholdValue);
-    if (_evaluateThresholdGate(rule, matchingSkus, cpuTdp, limit, 'Catalog Rule TDP Gate Violated', out)) return;
+    if (_evaluateThresholdGate(rule, matchingSkus, cpuTdp, Number(rule.thresholdValue), 'Catalog Rule TDP Gate Violated', out)) return;
   }
   if (rule.ruleType === 'CONDITIONAL_VISIBILITY' || condType === 'PORTAL_CONDITIONAL_VIEW' || rule.portalVerificationRequired) {
-    const msg = rule.rule || rule.ruleText || `${matchingSkus.join(', ')} requires OCA portal selector validation.`;
-    out.conditionalGates.push({ level: rule.level || 'CHASSIS', conditionType: condType || 'PORTAL_CONDITIONAL_VIEW', skus: matchingSkus, ruleId: rule.ruleId || null, message: msg });
-    out.auditLog.push({ level: rule.level || 'CHASSIS', status: 'PORTAL_CONDITIONAL', ruleText: msg });
+    _recordConditionalVisibilityGate(rule, condType, matchingSkus, out);
   }
 }
 
-function _evaluateQuantityAndFormFactor(rule, matchingSkus, bomMap, items, chassisInfo, options, out) {
+function _evaluateChassisFormFactorGate(rawRules, items, chassisInfo, out) {
+  const ff = String(chassisInfo?.formFactor || '').toUpperCase();
+  if (!ff) return;
+  const hasEdsffRule = rawRules.some(r => String(r?.ruleText || r?.rule || '').toLowerCase().includes('edsff'));
+  if (hasEdsffRule && !ff.includes('EDSFF')) {
+    const edsffItems = (items || []).filter(it => (it.description || '').toLowerCase().includes('edsff'));
+    for (const it of edsffItems) {
+      const msg = `Item '${it.sku}' requires EDSFF chassis support, but configured form factor is ${chassisInfo.formFactor}.`;
+      out.violations.push({ level: 'CHASSIS', ruleType: 'FORM_FACTOR_GATE', skus: [cleanBaseSKU(it.sku)], message: msg });
+      out.auditLog.push({ level: 'CHASSIS', status: 'FAIL', ruleText: msg });
+    }
+  }
+  const hasLffRule = rawRules.some(r => /\blff\b/i.test(String(r?.ruleText || r?.rule || '')));
+  if (hasLffRule && ff.includes('SFF') && !ff.includes('LFF')) {
+    const lffItems = (items || []).filter(it => /\blff\b/i.test(it.description || ''));
+    for (const it of lffItems) {
+      const msg = `Item '${it.sku}' requires LFF bay support, incompatible with ${chassisInfo.formFactor} chassis.`;
+      out.violations.push({ level: 'CHASSIS', ruleType: 'FORM_FACTOR_GATE', skus: [cleanBaseSKU(it.sku)], message: msg });
+      out.auditLog.push({ level: 'CHASSIS', status: 'FAIL', ruleText: msg });
+    }
+  }
+}
+
+function _evaluateQuantityAndFormFactor(rule, matchingSkus, bomMap, _items, _chassisInfo, options, out) {
   const serverCount = Math.max(1, Number(options.serverCount || 1));
   const rawMax = Number(rule.maxQty);
   if (Number.isFinite(rawMax) && rawMax > 0 && matchingSkus.length > 0) {
@@ -81,24 +114,6 @@ function _evaluateQuantityAndFormFactor(rule, matchingSkus, bomMap, items, chass
         out.violations.push({ level: rule.level || 'SKU', ruleType: 'QUANTITY_CONSTRAINT', skus: [sku], message: msg });
         out.auditLog.push({ level: rule.level || 'SKU', status: 'FAIL', ruleText: msg });
       }
-    }
-  }
-
-  const textLower = String(rule.ruleText || rule.rule || '').toLowerCase();
-  const ff = String(chassisInfo?.formFactor || '').toUpperCase();
-  if (textLower.includes('edsff') && ff && !ff.includes('EDSFF')) {
-    const edsffItems = (items || []).filter(it => (it.description || '').toLowerCase().includes('edsff'));
-    if (edsffItems.length > 0) {
-      const msg = `Item '${edsffItems[0].sku}' requires EDSFF chassis support, but configured form factor is ${chassisInfo.formFactor}.`;
-      out.violations.push({ level: 'CHASSIS', ruleType: 'FORM_FACTOR_GATE', skus: [cleanBaseSKU(edsffItems[0].sku)], message: msg });
-      out.auditLog.push({ level: 'CHASSIS', status: 'FAIL', ruleText: msg });
-    }
-  } else if (textLower.includes('lff') && ff && ff.includes('SFF') && !ff.includes('LFF')) {
-    const lffItems = (items || []).filter(it => /\blff\b/i.test(it.description || ''));
-    if (lffItems.length > 0) {
-      const msg = `Item '${lffItems[0].sku}' requires LFF bay support, incompatible with ${chassisInfo.formFactor} chassis.`;
-      out.violations.push({ level: 'CHASSIS', ruleType: 'FORM_FACTOR_GATE', skus: [cleanBaseSKU(lffItems[0].sku)], message: msg });
-      out.auditLog.push({ level: 'CHASSIS', status: 'FAIL', ruleText: msg });
     }
   }
 }
@@ -169,10 +184,13 @@ function _checkSubcategoryBoundEntry(sc, countsBySubcat, nodes) {
   return null;
 }
 
-function evaluateSubcategoryQuantityBounds(items, catalogData, serverCount = 1) {
-  const subcats = Array.isArray(catalogData?.subcategories) ? catalogData.subcategories : [];
+function evaluateSubcategoryQuantityBounds(items, catalogData, serverCount = 1, entryCatalog = null) {
+  const subcats = Array.isArray(catalogData?.subcategories)
+    ? catalogData.subcategories
+    : (Array.isArray(catalogData?.subcategoryConstraints) ? catalogData.subcategoryConstraints : []);
   if (subcats.length === 0) return [];
-  const countsBySubcat = _tallySubcategoryQuantities(items, buildCatalogSkuIndex(catalogData));
+  const indexSource = Array.isArray(catalogData?.entries) && catalogData.entries.length > 0 ? catalogData : (entryCatalog || catalogData);
+  const countsBySubcat = _tallySubcategoryQuantities(items, buildCatalogSkuIndex(indexSource));
   const nodes = Math.max(1, Number(serverCount || 1));
   return subcats.map(sc => _checkSubcategoryBoundEntry(sc, countsBySubcat, nodes)).filter(Boolean);
 }
@@ -203,8 +221,9 @@ function evaluateAllCatalogRules(items = [], catalogData = null, chassisInfo = {
     }
     _evaluateQuantityAndFormFactor(rule, matchingSkus, bomMap, items, chassisInfo, options, out);
   }
+  _evaluateChassisFormFactorGate(rawRules, items, chassisInfo, out);
 
-  out.subcategoryBoundsViolations = evaluateSubcategoryQuantityBounds(items, catalogData, options.serverCount || 1);
+  out.subcategoryBoundsViolations = evaluateSubcategoryQuantityBounds(items, catalogData, options.serverCount || 1, options.catalogData || null);
   for (const sv of out.subcategoryBoundsViolations) {
     out.violations.push({ level: 'SUBCATEGORY', ruleType: 'SUBCATEGORY_BOUND', skus: [], message: sv.message });
     out.auditLog.push({ level: 'SUBCATEGORY', status: 'FAIL', ruleText: sv.message });

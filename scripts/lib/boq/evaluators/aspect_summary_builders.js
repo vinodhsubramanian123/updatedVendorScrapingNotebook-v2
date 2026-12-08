@@ -11,25 +11,38 @@ const { evalSupportServices } = require('../../aspects/support_services.js');
 const { generateLifecycleRecommendations } = require('../../conflict/resolution_matrix.js');
 const { isServerPlatform } = require('./compute_storage_rules.js');
 
+function _hasComputeHardFailure(compute, pcie, HIGH_TDP_THRESHOLD_WATTS) {
+  return ((compute.maxCpuTdpWatts >= HIGH_TDP_THRESHOLD_WATTS || (pcie.gpuCount > 0 && !compute.isDl380aAccelerator)) && !compute.hasHighPerfFans) ||
+    compute.fanKitExceedsMax || compute.hasMixedCpuModels || compute.exceedsMaxSockets || compute.needsDirectLiquidCooling;
+}
+
+function _resolveComputeFailureDetail(compute, mandatorySkus) {
+  if (compute.exceedsMaxSockets) return `Processor Socket Limit Exceeded: ${compute.cpusPerServer || compute.cpuCount} CPUs per node exceeds platform maxSockets (${compute.maxSockets}).`;
+  if (compute.hasMixedCpuModels) return `Processor Architecture Conflict: Heterogeneous CPU SKUs (${(compute.uniqueCpuSkus || []).join(', ')}) cannot be mixed in one node.`;
+  if (compute.needsDirectLiquidCooling) return `Thermal Math Failed: ${compute.maxCpuTdpWatts}W CPU mandates Direct Liquid Cooling (DLC).`;
+  if (compute.fanKitExceedsMax) {
+    return compute.isModularFan
+      ? `CLIC Rule 81354654 / INV-206 Failed: Modular Fan Kit (${mandatorySkus.HIGH_PERF_FAN_KIT.sku}) is packaged as 1 individual fan rotor per kit. Maximum ${compute.maxFanKitsAllowed || 6} kits allowed per server (${compute.fanKitCount} kits ordered).`
+      : `CLIC Rule 81354654 Failed: High Performance Fan Kit (${mandatorySkus.HIGH_PERF_FAN_KIT.sku}) contains all 6 chassis fans. Maximum 1 kit allowed per server (${compute.fanKitCount} kits ordered).`;
+  }
+  return `High TDP Thermal Math Failed: ${compute.maxCpuTdpWatts}W processor exceeds limit without High-Performance Fan Kit.`;
+}
+
 function _buildAspect1Compute(ctx, _computePresent) {
   const { compute, mandatorySkus, hasBaseChassis, cpusPerServer, HIGH_TDP_THRESHOLD_WATTS, pcie, chassisInfo, topology } = ctx;
   const isServer = isServerPlatform(chassisInfo, topology);
+  const hardFail = _hasComputeHardFailure(compute, pcie, HIGH_TDP_THRESHOLD_WATTS);
   const status = (isServer && hasBaseChassis && compute.cpuCount === 0) ? 'FAIL'
     : !isServer ? 'PASS'
     : !_computePresent ? 'UNKNOWN'
-    : ((compute.maxCpuTdpWatts >= HIGH_TDP_THRESHOLD_WATTS || (pcie.gpuCount > 0 && !compute.isDl380aAccelerator)) && !compute.hasHighPerfFans) || compute.fanKitExceedsMax ? 'FAIL' : 'PASS';
+    : hardFail ? 'FAIL' : 'PASS';
   const detail = !isServer
     ? `Domain profile verified (${chassisInfo?.family || 'Appliance'} ${chassisInfo?.model || ''}); server host processor rules not applicable.`
     : (hasBaseChassis && compute.cpuCount === 0)
     ? 'INV-105: No processor detected in configuration (at least 1 CPU required for server chassis).'
     : !_computePresent
     ? 'INV-105: Compute subsystem data absent — cannot evaluate thermal envelope.'
-    : compute.fanKitExceedsMax
-    ? (compute.isModularFan
-        ? `CLIC Rule 81354654 / INV-206 Failed: Modular Fan Kit (${mandatorySkus.HIGH_PERF_FAN_KIT.sku}) is packaged as 1 individual fan rotor per kit. Maximum ${compute.maxFanKitsAllowed || 6} kits allowed per server (${compute.fanKitCount} kits ordered).`
-        : `CLIC Rule 81354654 Failed: High Performance Fan Kit (${mandatorySkus.HIGH_PERF_FAN_KIT.sku}) contains all 6 chassis fans. Maximum 1 kit allowed per server (${compute.fanKitCount} kits ordered).`)
-    : ((compute.maxCpuTdpWatts >= HIGH_TDP_THRESHOLD_WATTS || (pcie.gpuCount > 0 && !compute.isDl380aAccelerator)) && !compute.hasHighPerfFans)
-    ? `High TDP Thermal Math Failed: ${compute.maxCpuTdpWatts}W processor exceeds ${HIGH_TDP_THRESHOLD_WATTS}W limit without High-Performance Fan Kit.`
+    : hardFail ? _resolveComputeFailureDetail(compute, mandatorySkus)
     : compute.isDl380aAccelerator
     ? `Verified ${compute.cpuCount} CPUs (${cpusPerServer}/node) within TDP envelope with DL380a factory-integrated high-performance accelerator cooling architecture.`
     : `Verified ${compute.cpuCount} CPUs (${cpusPerServer}/node) within TDP envelope with valid fan kit count.`;
@@ -43,23 +56,34 @@ function _buildAspect1Compute(ctx, _computePresent) {
   };
 }
 
+function _hasMemoryHardFailure(memory) {
+  return (memory.memoryCount > 0 && !memory.isSupportedPopulation) || memory.hasBtoMemoryInCto ||
+    memory.hasMixedDdrGeneration || memory.hasMixedMemoryTypes || memory.exceedsMaxDimms || memory.hasStandaloneDdr5MemoryBlock;
+}
+
+function _resolveMemoryFailureDetail(memory, compute) {
+  if (memory.hasMixedDdrGeneration) return 'Memory Generation Conflict: Mixing DDR4 and DDR5 memory modules in the same server is physically incompatible.';
+  if (memory.hasMixedMemoryTypes) return 'Memory Architecture Conflict: Mixing RDIMM, LRDIMM, or MRDIMM modules in the same server is unsupported.';
+  if (memory.hasStandaloneDdr5MemoryBlock) return `CLIC Rule 91001655: Standalone BTO DDR5 memory blocked in Ad-Hoc/Spares (${memory.standaloneMemorySupplyErrors.map(e => e.sku).join(', ')}).`;
+  if (memory.hasBtoMemoryInCto) return `Memory Option Rule Failed (CLIC Rule 91001655): Standalone BTO Memory SKU (${memory.btoMemoryViolations.map(v => v.btoSku).join(', ')}) is restricted in CTO base server. Direct fix: Replace with FIO SKU (${memory.btoMemoryViolations.map(v => v.fioSku).join(', ')}).`;
+  return `Memory Math Failed: ${memory.memoryCount} DIMMs across ${compute.cpuCount || 2} CPUs is not balanced or is an unsupported asymmetric count.`;
+}
+
 function _buildAspect2Memory(ctx, _memoryPresent) {
   const { compute, memory, serverCount, hasBaseChassis, chassisInfo, topology } = ctx;
   const isServer = isServerPlatform(chassisInfo, topology);
+  const hardFail = _hasMemoryHardFailure(memory);
   const status = (isServer && hasBaseChassis && memory.memoryCount === 0) ? 'FAIL'
     : !isServer ? 'PASS'
     : !_memoryPresent ? 'UNKNOWN'
-    : (memory.memoryCount > 0 && !memory.isSupportedPopulation) || memory.hasBtoMemoryInCto ? 'FAIL' : 'PASS';
+    : hardFail ? 'FAIL' : 'PASS';
   const detail = !isServer
     ? `Domain profile verified (${chassisInfo?.family || 'Appliance'} ${chassisInfo?.model || ''}); server host memory rules not applicable.`
     : (hasBaseChassis && memory.memoryCount === 0)
     ? 'INV-105: No memory modules detected in configuration (memory required for server chassis).'
     : !_memoryPresent
     ? 'INV-105: Memory subsystem data absent — cannot evaluate channel balance.'
-    : memory.hasBtoMemoryInCto
-    ? `Memory Option Rule Failed (CLIC Rule 91001655): Standalone BTO Memory SKU (${memory.btoMemoryViolations.map(v => v.btoSku).join(', ')}) is restricted in CTO base server. Direct fix: Replace with FIO SKU (${memory.btoMemoryViolations.map(v => v.fioSku).join(', ')}).`
-    : (memory.memoryCount > 0 && !memory.isSupportedPopulation)
-    ? `Memory Math Failed: ${memory.memoryCount} DIMMs across ${compute.cpuCount || 2} CPUs is not balanced or is an unsupported asymmetric count.`
+    : hardFail ? _resolveMemoryFailureDetail(memory, compute)
     : !memory.isBalancedChannel
     ? `Verified ${memory.memoryCount} DIMMs in supported entry population (${memory.memoryCount / serverCount} DIMMs/node, ${memory.totalMemoryGb / serverCount}GB RAM). Note: Maximum memory interleaving bandwidth is achieved with ${memory.channelsPerCpu} DIMMs per socket.`
     : `Verified ${memory.memoryCount} DIMMs in balanced configuration (${memory.memoryCount / serverCount} DIMMs/node).`;
@@ -166,28 +190,49 @@ function _buildAspect5Networking(ctx, _networkPresent) {
   };
 }
 
+function _hasPowerHardFailure(power) {
+  return (power.hasDcPowerSupply && !power.hasDcLugKit) || power.hasDl380aGpuPsuShortage ||
+    power.hasMixedAcDcPower || power.hasMixedEfficiencyPsus || power.hasMixedPsuWattages ||
+    power.hasMixedWattagePsus || power.hasSynergyRedundantPowerError || power.hasPsuWattageDeficit || power.derating?.lowLineUnsupported;
+}
+
+function _resolvePowerFailureDetail(power) {
+  if (power.hasMixedAcDcPower) return 'Power Architecture Conflict: AC and -48VDC power supplies cannot be mixed in the same chassis.';
+  if (power.hasMixedEfficiencyPsus) return 'Power Architecture Conflict: Platinum and Titanium PSU efficiencies cannot be mixed.';
+  if (power.hasMixedPsuWattages || power.hasMixedWattagePsus) return 'Power Architecture Conflict: Power supplies must have matching wattages in redundant pairs.';
+  if (power.hasDcPowerSupply && !power.hasDcLugKit) return 'Power Math Failed: -48VDC Power Supply requires DC Power Cable Lug Kit.';
+  if (power.hasDl380aGpuPsuShortage) return `DL380a GPU Power Matrix Failed: ${power.dl380aGpuModeCapacity}DW mode requires ${power.requiredDl380aPsuCountPerServer} identical 2400W or 3200W PSUs per server (${power.requiredDl380aPsuCount} total); found ${power.psuCount}.`;
+  if (power.hasSynergyRedundantPowerError) return `Synergy 12000 Frame Power Error: Requires 6x 2650W Titanium PSUs; found ${power.synergyTitanium2650wCount}.`;
+  return `Power Math Failed: Estimated node wattage (${power.estimatedNodeWattage || 0}W) exceeds active PSU capacity (${power.activePsuWattage || power.maxPsuWattage || 0}W).`;
+}
+
 function _buildAspect6Power(ctx, _powerPresent) {
   const { power, psuPerServer, hasBaseChassis } = ctx;
-  const status = (hasBaseChassis && power.psuCount === 0) ? 'FAIL' : !_powerPresent ? 'UNKNOWN' : (power.hasDcPowerSupply && !power.hasDcLugKit) || power.hasDl380aGpuPsuShortage ? 'FAIL' : 'PASS';
+  const hardFail = _hasPowerHardFailure(power);
+  const status = (hasBaseChassis && power.psuCount === 0) ? 'FAIL' : !_powerPresent ? 'UNKNOWN' : hardFail ? 'FAIL' : 'PASS';
   const detail = (hasBaseChassis && power.psuCount === 0) ? 'INV-105: No power supplies configured in server chassis.'
     : !_powerPresent ? 'INV-105: Power subsystem data absent — cannot evaluate PSU redundancy.'
-    : power.hasDcPowerSupply && !power.hasDcLugKit ? 'Power Math Failed: -48VDC Power Supply requires DC Power Cable Lug Kit.'
-    : power.hasDl380aGpuPsuShortage ? `DL380a GPU Power Matrix Failed: ${power.dl380aGpuModeCapacity}DW mode requires ${power.requiredDl380aPsuCountPerServer} identical 2400W or 3200W PSUs per server (${power.requiredDl380aPsuCount} total); found ${power.psuCount}.`
+    : hardFail ? _resolvePowerFailureDetail(power)
     : `Verified power supply and infrastructure dependencies (${psuPerServer} PSUs/node).`;
+  const wattageText = power.maxPsuWattage > 0 ? `${power.maxPsuWattage}W` : 'UNKNOWN';
   return {
     id: 6, name: 'Power & Redundancy Math', iconType: 'Power',
     defaultRule: 'Power supply redundancy rating & auxiliary kit requirements', status,
-    formula: `psuCount: ${power.psuCount}, maxWattage: ${power.maxPsuWattage || 800}W, estNodeWattage: ${power.estimatedNodeWattage || 0}W`,
-    equation: `psuCount: ${power.psuCount}, maxWattage: ${power.maxPsuWattage || 800}W, estNodeWattage: ${power.estimatedNodeWattage || 0}W`,
-    operands: { psuCount: power.psuCount, maxWattage: power.maxPsuWattage || 800, estNodeWattage: power.estimatedNodeWattage || 0, isDc: power.hasDcPowerSupply, hasDcLugKit: power.hasDcLugKit },
+    formula: `psuCount: ${power.psuCount}, maxWattage: ${wattageText}, estNodeWattage: ${power.estimatedNodeWattage || 0}W`,
+    equation: `psuCount: ${power.psuCount}, maxWattage: ${wattageText}, estNodeWattage: ${power.estimatedNodeWattage || 0}W`,
+    operands: { psuCount: power.psuCount, maxWattage: power.maxPsuWattage || null, estNodeWattage: power.estimatedNodeWattage || 0, isDc: power.hasDcPowerSupply, hasDcLugKit: power.hasDcLugKit },
     detail
   };
 }
 
 function _buildAspect7Support(ctx, _supportPresent) {
   const { support } = ctx;
-  const status = !_supportPresent ? 'UNKNOWN' : support.needsAdditionalWindowsCores || support.needsAdditionalVmwareCores || support.needsAdditionalLinuxSubscriptions ? 'WARN' : (!support.hasSupportService ? 'WARN' : 'PASS');
+  const status = !_supportPresent ? 'UNKNOWN'
+    : support.hasContradictoryInstallServices ? 'FAIL'
+    : support.needsAdditionalWindowsCores || support.needsAdditionalVmwareCores || support.needsAdditionalLinuxSubscriptions ? 'WARN'
+    : (!support.hasSupportService ? 'WARN' : 'PASS');
   const detail = !_supportPresent ? 'INV-105: Support subsystem data absent — cannot evaluate licensing/support.'
+    : support.hasContradictoryInstallServices ? 'Contradictory Support Services: Onsite and Remote installation services cannot both be selected.'
     : support.needsAdditionalWindowsCores ? `Windows OS Licensing Deficit: Requires ${support.missingCoreLicenses} additional core licenses (${support.totalWindowsLicensedCores}/${support.requiredWindowsCores} cores covered).`
     : support.needsAdditionalVmwareCores ? `VMware Licensing Deficit: Requires ${support.missingVmwareCores} additional VMware core licenses (${support.vmwareLicensedCores}/${support.requiredVmwareCores} cores covered).`
     : support.needsAdditionalLinuxSubscriptions ? `Linux OS Licensing Deficit: Requires ${support.missingLinuxSubscriptions} additional 1-2 socket subscription(s).`

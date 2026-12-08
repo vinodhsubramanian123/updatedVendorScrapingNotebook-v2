@@ -99,7 +99,7 @@ Return ONLY valid JSON. No markdown formatting or backticks.
 
 Format each item exactly like this:
 [
-  { "sku": "P52559-B21", "qty": 1, "description": "HPE ProLiant DL380 Gen12 8SFF NC CTO Server" },
+  { "sku": "P73282-B21", "qty": 1, "description": "HPE ProLiant DL380 Gen12 8SFF NC CTO Server" },
   { "sku": "P49610-B21", "qty": 2, "description": "Intel Xeon-Gold 6430 2.1GHz 32-core 270W Processor" }
 ]`;
 
@@ -147,18 +147,19 @@ function scrutinizeCandidateBOM(candidateItems = [], options = {}) {
   const missing = evalResult.missingDependencies || [];
   const aspectChecks = evalResult.aspectChecks || [];
 
+  const issueText = m => `${m.reasoning || m.reason || ''} ${m.sku || ''}`;
   const failureModesAudited = [
     { id: 1, name: 'Dual-Socket Heatsink Isolation', aspectId: 'aspect_1', passed: !errors.some(e => /heatsink/i.test(e)) },
     { id: 2, name: 'Tri-Mode SAS Expander & Port Saturation', aspectId: 'aspect_3', passed: !errors.some(e => /expander|port.*saturation/i.test(e)) },
-    { id: 3, name: 'Storage Controller Enablement Cabling', aspectId: 'aspect_3', passed: !missing.some(m => /cable|enablement/i.test(m.reason || m.sku || '')) },
-    { id: 4, name: 'GPU Auxiliary Power & Cables', aspectId: 'aspect_4', passed: !missing.some(m => /gpu.*power|aux.*cable/i.test(m.reason || m.sku || '')) },
-    { id: 5, name: 'Thermal Envelope & High-Performance Fans', aspectId: 'aspect_1', passed: !missing.some(m => /fan.*kit|cooling/i.test(m.reason || m.sku || '')) },
+    { id: 3, name: 'Storage Controller Enablement Cabling', aspectId: 'aspect_3', passed: !missing.some(m => /cable|enablement/i.test(issueText(m))) },
+    { id: 4, name: 'GPU Auxiliary Power & Cables', aspectId: 'aspect_4', passed: !missing.some(m => /gpu.*power|aux.*cable/i.test(issueText(m))) },
+    { id: 5, name: 'Thermal Envelope & High-Performance Fans', aspectId: 'aspect_1', passed: !missing.some(m => /fan.*kit|cooling/i.test(issueText(m))) },
     { id: 6, name: 'EU Ecodesign ErP Lot 9 PSU Compliance', aspectId: 'aspect_4', passed: !errors.some(e => /erp lot 9|ce mark/i.test(e)) },
-    { id: 7, name: 'PCIe Riser Power & Expansion Limits', aspectId: 'aspect_3', passed: !missing.some(m => /riser.*cable/i.test(m.reason || m.sku || '')) },
+    { id: 7, name: 'PCIe Riser Power & Expansion Limits', aspectId: 'aspect_3', passed: !missing.some(m => /riser.*cable/i.test(issueText(m))) },
     { id: 8, name: 'Memory Topology & Channel Balance', aspectId: 'aspect_2', passed: !errors.some(e => /memory|dimm|channel/i.test(e)) },
-    { id: 9, name: '-48VDC Power Supply Lug Kits', aspectId: 'aspect_4', passed: !missing.some(m => /lug.*kit|terminal/i.test(m.reason || m.sku || '')) },
+    { id: 9, name: '-48VDC Power Supply Lug Kits', aspectId: 'aspect_4', passed: !missing.some(m => /lug.*kit|terminal/i.test(issueText(m))) },
     { id: 10, name: 'OS Physical Core Multiplier License Deficit', aspectId: 'aspect_5', passed: !errors.some(e => /license.*core/i.test(e)) },
-    { id: 11, name: 'Anti-Hallucination & Conditional SKU Disclosure', aspectId: 'aspect_6', passed: true }
+    { id: 11, name: 'Anti-Hallucination & Conditional SKU Disclosure', aspectId: 'aspect_6', passed: !errors.some(e => /uncataloged|hallucinat|conditional|selector|placeholder/i.test(e)) && !missing.some(m => /uncataloged|conditional|selector|placeholder/i.test(issueText(m))) }
   ];
 
   const totalIssues = errors.length + missing.length;

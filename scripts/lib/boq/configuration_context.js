@@ -171,6 +171,57 @@ function outputQuantities(item, multiplier = 1) {
   return { perNodeQty, nodeMult, totalQty: perNodeQty * nodeMult };
 }
 
+function _scaleCandidateInContext(candidate, globals, context, summarizeCandidatePricing) {
+  candidate.skuPartsList = (candidate.skuPartsList || []).filter(it => it.quantityScope !== 'global').map(it => ({
+    ...it, quantityBasis: 'base', quantityScope: 'configuration',
+    configurationId: context.configurationId, configurationMultiplier: context.multiplier,
+    perNodeQuantity: it.quantity, totalQuantity: it.quantity * context.multiplier
+  })).concat(globals);
+  candidate.skuList = candidate.skuPartsList;
+  const summary = summarizeCandidatePricing(candidate.skuPartsList, context.multiplier, candidate.priceUnavailableSkus || [], outputQuantities);
+  candidate.priceUnavailableSkus = summary.priceUnavailableSkus;
+  candidate.pricingComplete = summary.pricingComplete;
+  candidate.knownOrderSubtotalUsd = summary.knownOrderSubtotalUsd;
+  candidate.totalOrderCostUsd = summary.totalOrderCostUsd;
+  candidate.estimatedCostUsd = summary.totalOrderCostUsd;
+}
+
+function _refreshRankedCostAndPareto(rankedList, multiplier) {
+  if (!Array.isArray(rankedList) || rankedList.length === 0) return;
+  const baseCost = rankedList[0]?.totalOrderCostUsd;
+  for (const c of rankedList) {
+    if (c.proximityMetrics && c.pricingComplete && Number.isFinite(c.totalOrderCostUsd) && Number.isFinite(baseCost) && baseCost > 0) {
+      c.proximityMetrics.costDeltaFromRank1Usd = c.totalOrderCostUsd - baseCost;
+      c.proximityMetrics.costDeltaPct = parseFloat((((c.totalOrderCostUsd - baseCost) / baseCost) * 100).toFixed(2));
+    } else if (c.proximityMetrics && !c.pricingComplete) {
+      c.proximityMetrics.costDeltaFromRank1Usd = null;
+      c.proximityMetrics.costDeltaPct = null;
+    }
+    if (c.tradeOffVsBaseline && Number.isFinite(c.tradeOffVsBaseline.capExDeltaUsd) && multiplier > 1) {
+      c.tradeOffVsBaseline.capExDeltaUsd = c.pricingComplete ? c.tradeOffVsBaseline.capExDeltaUsd * multiplier : null;
+    }
+  }
+  const { computeParetoFrontier } = require('../conflict/sizing/pareto_ranker.js');
+  const refreshed = computeParetoFrontier(rankedList);
+  Object.defineProperty(rankedList, 'paretoFrontier', { value: refreshed, enumerable: false, configurable: true });
+  Object.defineProperty(rankedList, 'evaluatedCandidateSet', { value: refreshed.evaluatedCandidateSet, enumerable: false, configurable: true });
+}
+
+function _scaleClusterSizing(result, multiplier) {
+  if (!result.clusterSizing) return;
+  result.baseConfigurationSizing = { ...result.clusterSizing };
+  result.clusterSizing = { ...result.clusterSizing, serverCount: multiplier, totalNodes: multiplier };
+  for (const key of ['totalRackUnits', 'totalFacilityPowerKw']) {
+    if (Number.isFinite(result.clusterSizing[key])) result.clusterSizing[key] *= multiplier;
+  }
+  result.clusterSizing.standard42uRacksRequired = Math.ceil(result.clusterSizing.totalRackUnits / 42);
+  if (result.clusterSizing.railKitCoverage) {
+    result.clusterSizing.railKitCoverage = { ...result.clusterSizing.railKitCoverage,
+      required: Number.isFinite(result.clusterSizing.railKitCoverage.required) ? result.clusterSizing.railKitCoverage.required * multiplier : result.clusterSizing.railKitCoverage.required,
+      providedCount: Number.isFinite(result.clusterSizing.railKitCoverage.providedCount) ? result.clusterSizing.railKitCoverage.providedCount * multiplier : result.clusterSizing.railKitCoverage.providedCount };
+  }
+}
+
 function applyConfigurationContext(result, context) {
   result.configurationContext = context;
   result.items = context.items;
@@ -178,41 +229,9 @@ function applyConfigurationContext(result, context) {
   const graph = result.conflictGraph || {};
   const candidates = new Set([...(graph.rankedSolutions || []), ...(graph.recommendedSolutions || [])]);
   const { summarizeCandidatePricing } = require('./pricing_presence.js');
-
-  for (const candidate of candidates) {
-    candidate.skuPartsList = (candidate.skuPartsList || []).filter(it => it.quantityScope !== 'global').map(it => ({
-      ...it, quantityBasis: 'base', quantityScope: 'configuration',
-      configurationId: context.configurationId, configurationMultiplier: context.multiplier,
-      perNodeQuantity: it.quantity, totalQuantity: it.quantity * context.multiplier
-    })).concat(globals);
-    candidate.skuList = candidate.skuPartsList;
-
-    const summary = summarizeCandidatePricing(
-      candidate.skuPartsList,
-      context.multiplier,
-      candidate.priceUnavailableSkus || [],
-      outputQuantities
-    );
-
-    candidate.priceUnavailableSkus = summary.priceUnavailableSkus;
-    candidate.pricingComplete = summary.pricingComplete;
-    candidate.knownOrderSubtotalUsd = summary.knownOrderSubtotalUsd;
-    candidate.totalOrderCostUsd = summary.totalOrderCostUsd;
-  }
-  if (result.clusterSizing) {
-    result.baseConfigurationSizing = { ...result.clusterSizing };
-    result.clusterSizing = { ...result.clusterSizing, serverCount: context.multiplier, totalNodes: context.multiplier };
-    for (const key of ['totalRackUnits', 'totalFacilityPowerKw']) {
-      if (Number.isFinite(result.clusterSizing[key])) result.clusterSizing[key] *= context.multiplier;
-    }
-    result.clusterSizing.standard42uRacksRequired = Math.ceil(result.clusterSizing.totalRackUnits / 42);
-    if (result.clusterSizing.railKitCoverage) {
-      result.clusterSizing.railKitCoverage = { ...result.clusterSizing.railKitCoverage };
-      for (const key of ['required', 'providedCount']) {
-        if (Number.isFinite(result.clusterSizing.railKitCoverage[key])) result.clusterSizing.railKitCoverage[key] *= context.multiplier;
-      }
-    }
-  }
+  for (const candidate of candidates) _scaleCandidateInContext(candidate, globals, context, summarizeCandidatePricing);
+  _refreshRankedCostAndPareto(graph.rankedSolutions, context.multiplier);
+  _scaleClusterSizing(result, context.multiplier);
   return result;
 }
 

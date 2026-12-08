@@ -410,21 +410,33 @@ function _buildVendorAuditReport({ chassisDir, proposedRankSolution, vendorItems
   };
 }
 
+function _resolvePredictedCalibrationFields(proposedRankSolution) {
+  if (!proposedRankSolution || typeof proposedRankSolution !== 'object') return { predictedClean: null, predictedScore: null };
+  const predictedClean = typeof proposedRankSolution.isMathClean === 'boolean'
+    ? proposedRankSolution.isMathClean
+    : (typeof proposedRankSolution.physicalMathClean === 'boolean' ? proposedRankSolution.physicalMathClean : null);
+  const rawScore = proposedRankSolution.confidence?.score ?? proposedRankSolution.confidenceScore ?? proposedRankSolution.score ?? null;
+  let predictedScore = null;
+  if (typeof rawScore === 'number' && Number.isFinite(rawScore)) {
+    predictedScore = rawScore > 1 && rawScore <= 100 ? Number((rawScore / 100).toFixed(4)) : (rawScore >= 0 && rawScore <= 1 ? rawScore : null);
+  }
+  return { predictedClean, predictedScore };
+}
+
 function _recordVendorVerificationSideEffects(auditReport, proposedRankSolution, clicStatusSummary, options = {}) {
   try {
     const { recordReconciliationTelemetry, recordCalibrationObservation } = require('../system/telemetry.js');
     recordReconciliationTelemetry(auditReport);
-    if (typeof proposedRankSolution?.isMathClean === 'boolean' && (clicStatusSummary?.hasClicStatusColumn || auditReport.isStructuralMatch !== undefined)) {
-      const observedAccepted = clicStatusSummary?.hasClicStatusColumn
-        ? clicStatusSummary.status === 'PORTAL_VALIDATED'
-        : Boolean(auditReport.isStructuralMatch);
+    const { predictedClean, predictedScore } = _resolvePredictedCalibrationFields(proposedRankSolution);
+    if (typeof predictedClean === 'boolean' && clicStatusSummary?.hasClicStatusColumn) {
+      const observedAccepted = clicStatusSummary.status === 'PORTAL_VALIDATED';
       recordCalibrationObservation({
         chassis: auditReport.chassisModel || 'UNSPECIFIED_PLATFORM',
         ucid: clicStatusSummary?.ucid || null,
-        predictedClean: Boolean(proposedRankSolution.isMathClean),
-        predictedScore: proposedRankSolution.score ?? null,
+        predictedClean,
+        predictedScore,
         observedVendorAccepted: observedAccepted,
-        disagreementType: Boolean(proposedRankSolution.isMathClean) === observedAccepted ? null : 'TIER1_VS_TIER3_RECONCILIATION'
+        disagreementType: predictedClean === observedAccepted ? null : 'TIER1_VS_TIER3_RECONCILIATION'
       }, options);
     }
     if (options.skipReflection !== true) {
@@ -640,19 +652,32 @@ function reconcileCrossVendorBOMs(customerItems, vendorItems, options = {}) {
   };
 }
 
+function _consumeScoredOrNumericFlag(flag, val, state) {
+  if (flag === '--vendor') {
+    val.split(',').map(s => s.trim()).filter(Boolean).forEach(f => state.vendorFiles.push(f));
+    return 1;
+  }
+  if (flag === '--nodes' || flag === '--multiplier') {
+    const mult = parseInt(val, 10);
+    if (Number.isInteger(mult) && mult > 1) state.nodeMultiplier = mult;
+    return 1;
+  }
+  if (flag === '--predicted-clean') { state.predictedClean = val === 'true' ? true : (val === 'false' ? false : null); return 1; }
+  if (flag === '--predicted-score') {
+    const sc = Number(val);
+    if (Number.isFinite(sc) && sc >= 0 && sc <= 1) state.predictedScore = sc;
+    return 1;
+  }
+  return 0;
+}
+
 function _consumeCliToken(args, idx, state) {
   const flag = args[idx];
   const val = args[idx + 1];
   const valueFlags = { '--customer': 'customerFile', '--clic-advice': 'clicAdviceFile', '--reconciliation-context': 'contextFile', '--catalog': 'catalogDir' };
   if (valueFlags[flag] && val) { state[valueFlags[flag]] = val; return 1; }
-  if (flag === '--vendor' && val) {
-    val.split(',').map(s => s.trim()).filter(Boolean).forEach(f => state.vendorFiles.push(f));
-    return 1;
-  }
-  if ((flag === '--nodes' || flag === '--multiplier') && val) {
-    const mult = parseInt(val, 10);
-    if (Number.isInteger(mult) && mult > 1) state.nodeMultiplier = mult;
-    return 1;
+  if (val && ['--vendor', '--nodes', '--multiplier', '--predicted-clean', '--predicted-score'].includes(flag)) {
+    return _consumeScoredOrNumericFlag(flag, val, state);
   }
   if (flag === '--no-quarantine') { state.skipQuarantine = true; return 0; }
   if (flag === '--json') { state.jsonOutput = true; return 0; }
@@ -741,6 +766,18 @@ function _handleNonHpeVendorFlow(customerFile, vendorFile, jsonOutput) {
   process.exit(crossReport.is100PercentMatch ? 0 : 2);
 }
 
+async function _loadBoqSolutionItems(customerFile) {
+  const { parseAndConsolidateBOQDetailed, evaluateBOQMultiAspect } = require('./boq_evaluator.js');
+  const parsed = parseAndConsolidateBOQDetailed('', customerFile);
+  if (parsed?.items?.length) return { baseItems: parsed.items, inferredClean: null, inferredScore: null };
+  const evalRes = await evaluateBOQMultiAspect(customerFile, { enableCloudValidation: false, offline: true });
+  return {
+    baseItems: evalRes?.items || evalRes?.parsedItems || evalRes?.matrix?.rank1?.skuList || [],
+    inferredClean: typeof evalRes?.isMathClean === 'boolean' ? evalRes.isMathClean : null,
+    inferredScore: typeof evalRes?.confidence?.score === 'number' ? evalRes.confidence.score : null
+  };
+}
+
 async function _loadProposedSolution(customerFile, options = {}) {
   if (!customerFile || !fs.existsSync(customerFile)) return null;
   if (customerFile.endsWith('.json')) {
@@ -752,23 +789,13 @@ async function _loadProposedSolution(customerFile, options = {}) {
       process.exit(1);
     }
   }
-  const { parseAndConsolidateBOQDetailed, evaluateBOQMultiAspect } = require('./boq_evaluator.js');
-  const parsed = parseAndConsolidateBOQDetailed('', customerFile);
-  let baseItems = parsed?.items?.length ? parsed.items : [];
-  if (baseItems.length === 0) {
-    const evalRes = await evaluateBOQMultiAspect(customerFile, { enableCloudValidation: false, offline: true });
-    baseItems = evalRes?.items || evalRes?.parsedItems || evalRes?.matrix?.rank1?.skuList || [];
-  }
+  const { baseItems, inferredClean, inferredScore } = await _loadBoqSolutionItems(customerFile);
   const mult = Number.isInteger(options.nodeMultiplier) && options.nodeMultiplier > 1 ? options.nodeMultiplier : 1;
   const { isGlobalItem } = require('./configuration_context.js');
   const scaledItems = mult > 1
     ? baseItems.map(it => (isGlobalItem(it, 1) ? { ...it, quantityScope: 'global' } : { ...it, quantity: (it.quantity || 1) * mult }))
     : baseItems;
-  return {
-    rank: 1,
-    name: 'Baseline Customer Tender Intent',
-    skuList: scaledItems
-  };
+  return { rank: 1, name: 'Baseline Customer Tender Intent', isMathClean: inferredClean, confidenceScore: inferredScore, skuList: scaledItems };
 }
 
 function _printReconciliationReport(report) {
@@ -1005,7 +1032,7 @@ async function runCli(args = process.argv.slice(2)) {
     process.exit(0);
   }
 
-  const { customerFile, vendorFile, vendorFiles, clicAdviceFile, contextFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine } = _parseCliArgs(args);
+  const { customerFile, vendorFile, vendorFiles, clicAdviceFile, contextFile, catalogDir, jsonOutput, nodeMultiplier, skipQuarantine, predictedClean: cliPredictedClean, predictedScore: cliPredictedScore } = _parseCliArgs(args);
 
   if (vendorFiles.length === 0) {
     console.error('Usage: node scripts/lib/boq/vendor_bom_verifier.js --vendor <vendor_quote.xlsx> [--vendor <adhoc.xlsx>] [--customer <customer_boq.xlsx>] [--clic-advice <advice.xlsx>] [--reconciliation-context <context.json>] [--catalog <catalog_dir>] [--nodes <n>] [--json]');
@@ -1014,7 +1041,13 @@ async function runCli(args = process.argv.slice(2)) {
 
   if (vendorFiles.length > 1 || clicAdviceFile || contextFile) {
     const context = contextFile ? JSON.parse(fs.readFileSync(contextFile, 'utf8').replace(/^\uFEFF/, '')) : undefined;
-    const splitReport = verifySplitVendorBOMs(vendorFiles, customerFile, { clicAdviceFile, context });
+    const proposed = customerFile ? await _loadProposedSolution(customerFile, { nodeMultiplier }) : null;
+    const { predictedClean, predictedScore } = _resolvePredictedCalibrationFields(proposed);
+    const splitReport = verifySplitVendorBOMs(vendorFiles, customerFile, {
+      clicAdviceFile, context,
+      predictedClean: cliPredictedClean ?? predictedClean,
+      predictedScore: cliPredictedScore ?? predictedScore
+    });
     if (jsonOutput) console.log(JSON.stringify(splitReport, null, 2));
     else _printSplitReconciliationReport(splitReport);
     return;

@@ -164,8 +164,8 @@ function _extractCompetitorInputLines(input) {
   return String(input ?? '').split(/[;\n]+/);
 }
 
-function _findCompetitorSpecLine(lines, regex, excludeRegex = null) {
-  return lines.find(line => regex.test(line) && (!excludeRegex || !excludeRegex.test(line))) || '';
+function _findAllCompetitorSpecLines(lines, regex, excludeRegex = null) {
+  return lines.filter(line => regex.test(line) && (!excludeRegex || !excludeRegex.test(line))).join('; ');
 }
 
 function _parseCompetitorAccelerators(gpu) {
@@ -249,18 +249,18 @@ function parseCompetitorSpecification(input, sourceVendor = null) {
   }
   const lines = _extractCompetitorInputLines(input);
   const text = lines.join('; ');
-  const cpu = _findCompetitorSpecLine(lines, /\b(xeon|epyc|processor)\b/i);
-  const memory = _findCompetitorSpecLine(lines, /\b(rdimm|dimm|memory|ddr[45]|ram)\b/i);
-  const gpu = _findCompetitorSpecLine(lines, /\b(gpu|accelerator|nvidia|h100|h200|l40|a100|l4\b|t4\b|gh200|b200)\b/i);
-  const drive = _findCompetitorSpecLine(lines, /\b(ssd|hdd|nvme|drive)\b/i, /\b(tape|controller|transceiver|boot)\b/i);
-  const ctrl = _findCompetitorSpecLine(lines, /\b(raid|controller|hba|smart array|megaraid|perc)\b/i);
-  const net = _findCompetitorSpecLine(lines, /\b(nic|network|ethernet|ocp|sfp|base-t|\d+gbe|adapter|infiniband|\bib\b|hca|roce|mellanox|connectx|mcx\d+)\b/i);
-  const optics = _findCompetitorSpecLine(lines, /\b(transceiver|sfp28|qsfp28|qsfp56|qsfp112|osfp|optical|dac|direct attach|aoc)\b/i, /\b(nic|adapter)\b/i);
-  const psu = _findCompetitorSpecLine(lines, /\b(power supply|psu|flex slot|titanium|platinum)\b/i);
-  const mgmt = _findCompetitorSpecLine(lines, /\b(idrac|ilo|xcc|ipmi|enterprise|advanced|intersight)\b/i);
-  const boot = _findCompetitorSpecLine(lines, /\b(boss|ns204i|boot device|boot ssd|m\.2 nvme)\b/i);
-  const thermal = _findCompetitorSpecLine(lines, /\b(heatsink|fan kit|high perf fan|liquid cooling|dlc)\b/i);
-  const riser = _findCompetitorSpecLine(lines, /\b(riser|expansion card|pcie slot)\b/i);
+  const cpu = _findAllCompetitorSpecLines(lines, /\b(xeon|epyc|processor)\b/i);
+  const memory = _findAllCompetitorSpecLines(lines, /\b(rdimm|dimm|memory|ddr[45]|ram)\b/i);
+  const gpu = _findAllCompetitorSpecLines(lines, /\b(gpu|accelerator|nvidia|h100|h200|l40|a100|l4\b|t4\b|gh200|b200)\b/i);
+  const drive = _findAllCompetitorSpecLines(lines, /\b(ssd|hdd|nvme|drive)\b/i, /\b(tape|controller|transceiver|boot)\b/i);
+  const ctrl = _findAllCompetitorSpecLines(lines, /\b(raid|controller|hba|smart array|megaraid|perc)\b/i);
+  const net = _findAllCompetitorSpecLines(lines, /\b(nic|network|ethernet|ocp|sfp|base-t|\d+gbe|adapter|infiniband|\bib\b|hca|roce|mellanox|connectx|mcx\d+)\b/i);
+  const optics = _findAllCompetitorSpecLines(lines, /\b(transceiver|sfp28|qsfp28|qsfp56|qsfp112|osfp|optical|dac|direct attach|aoc)\b/i, /\b(nic|adapter)\b/i);
+  const psu = _findAllCompetitorSpecLines(lines, /\b(power supply|psu|flex slot|titanium|platinum)\b/i);
+  const mgmt = _findAllCompetitorSpecLines(lines, /\b(idrac|ilo|xcc|ipmi|enterprise|advanced|intersight)\b/i);
+  const boot = _findAllCompetitorSpecLines(lines, /\b(boss|ns204i|boot device|boot ssd|m\.2 nvme)\b/i);
+  const thermal = _findAllCompetitorSpecLines(lines, /\b(heatsink|fan kit|high perf fan|liquid cooling|dlc)\b/i);
+  const riser = _findAllCompetitorSpecLines(lines, /\b(riser|expansion card|pcie slot)\b/i);
 
   const compute = _parseComputeSpec(cpu);
   const { localDrives, storageController, bootStorage } = _parseStorageSpec(drive, ctrl, boot);

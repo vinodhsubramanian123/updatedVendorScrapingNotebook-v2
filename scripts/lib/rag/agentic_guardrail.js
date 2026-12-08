@@ -82,6 +82,31 @@ function _diffItemsIntoSubstitutions(origItems = [], simulatedItems = []) {
   return subs;
 }
 
+function _attachCompanionServicesMetadata(parsedItems, result, ctx) {
+  if (!result || !Array.isArray(parsedItems)) return;
+  const initialSupport = (ctx.initialItems || []).filter(it => /\b(?:tech\s*care|support|care\s*pack|saas|com\s|oneview)\b/i.test(it?.description || ''));
+  const currentText = parsedItems.map(it => `${it?.sku || ''} ${it?.description || ''}`).join(' ').toLowerCase();
+  const missingCompanion = initialSupport.filter(sup => !currentText.includes(String(sup.sku || '').toLowerCase()));
+  if (missingCompanion.length > 0) {
+    result.missingCompanionServices = missingCompanion.map(s => ({ sku: s.sku, description: s.description }));
+    result.isMathClean = false;
+  }
+}
+
+function _executeSimulateBuildTool(args, ctx) {
+  assertSessionScope(args, ctx);
+  const parsedItems = JSON.parse(args.items_json);
+  const result = evaluateBOQMultiAspect(parsedItems, { targetDir: ctx.chassisDir, catalogData: ctx.catalogData, productConfirmed: true });
+  _attachCompanionServicesMetadata(parsedItems, result, ctx);
+  if (result?.confidence?.score !== undefined) ctx.latestConfidence = result.confidence.score;
+  ctx.isOptimalResolved = result?.isMathClean === true && result?.isGraphClean === true && (result?.errors || []).length === 0;
+  if (ctx.isOptimalResolved && Array.isArray(parsedItems)) {
+    const subs = _diffItemsIntoSubstitutions(ctx.initialItems, parsedItems);
+    if (subs.length > 0) { ctx.proposedSubstitutions = subs; ctx.validatedPatchItems = parsedItems; }
+  }
+  return result;
+}
+
 function buildToolRegistry(ctx) {
   return new Map([
     [
@@ -100,23 +125,7 @@ function buildToolRegistry(ctx) {
             required: ['items_json', 'chassis_id']
           }
         },
-        execute: async (args) => {
-          assertSessionScope(args, ctx);
-          const parsedItems = JSON.parse(args.items_json);
-          const result = evaluateBOQMultiAspect(parsedItems, { targetDir: ctx.chassisDir, catalogData: ctx.catalogData, productConfirmed: true });
-          if (result?.confidence?.score !== undefined) {
-            ctx.latestConfidence = result.confidence.score;
-          }
-          ctx.isOptimalResolved = result?.isMathClean === true && result?.isGraphClean === true && (result?.errors || []).length === 0;
-          if (ctx.isOptimalResolved && Array.isArray(parsedItems)) {
-            const subs = _diffItemsIntoSubstitutions(ctx.initialItems, parsedItems);
-            if (subs.length > 0) {
-              ctx.proposedSubstitutions = subs;
-              ctx.validatedPatchItems = parsedItems;
-            }
-          }
-          return result;
-        }
+        execute: async args => _executeSimulateBuildTool(args, ctx)
       }
     ],
     [
@@ -145,6 +154,7 @@ function buildToolRegistry(ctx) {
             return {
               ...queryLocalKnowledgeBase(args.query, args.chassis_id),
               source: 'LOCAL_RAG_BUDGET_CAP',
+              nlmBudgetExhausted: true,
               note: `NLM query budget cap reached (max ${maxNlmCalls} calls per session). Used local RAG fallback.`
             };
           }
@@ -444,7 +454,8 @@ async function _executeToolCalls(functionCalls, toolRegistry, ctx, executedToolC
     } else {
       try {
         result = await tool.execute(call.args);
-        if (result && !result.error && result.status !== 'ERROR') ctx.successfulTools.add(call.name);
+        const isSimulatedNlmSuccess = result && result.nlmBudgetExhausted !== true && result.source !== 'LOCAL_RAG_BUDGET_CAP';
+        if (result && !result.error && result.status !== 'ERROR' && isSimulatedNlmSuccess) ctx.successfulTools.add(call.name);
       } catch (e) {
         result = { error: e.message };
       }

@@ -16,18 +16,26 @@ const logger = require('../../system/pipeline_logger.js');
 
 const COMPLIANCE_PHRASES = ['fully compatible', 'no issues detected', '100% buildable'];
 const VIOLATION_PHRASES = [
-  'incompatible', 'not supported', 'conflict detected', 'violation', 'cannot be used',
-  'not compatible', 'requires', 'missing mandatory', 'will not work', 'mismatch', 'conflicts'
+  'incompatible', 'not supported', 'unsupported', 'conflict detected', 'violation', 'cannot be used',
+  'not compatible', 'requires', 'missing mandatory', 'missing the mandatory', 'will not work',
+  'mismatch', 'conflicts', 'blocked', 'prohibited', 'not allowed', 'exceeds maximum', 'exceeds limit'
 ];
 const NEGATION_PREFIX_RE = /\b(?:no|not|never|zero|none|without|hardly|unlikely|isn't|aren't)\b/i;
+const FALSE_NEGATION_IDIOM_RE = /\b(?:no\s+doubt|without\s+question|not\s+only|cannot\s+deny|never\s+ignore)\b/i;
+const CONDITIONAL_CAVEAT_RE = /\b(?:only\s+supported\s+(?:when|if|with)|supported\s+only\s+(?:when|if)|requires\b[^.]{1,60}\bunless)\b/i;
+const ABSTENTION_RE = /\b(?:could\s+not\s+find|no\s+information\s+(?:found|available)|unable\s+to\s+verify|insufficient\s+information)\b/i;
 
 function _hasUnnegatedPhrase(clause, phrases) {
   for (const phrase of phrases) {
+    if (phrases === VIOLATION_PHRASES && phrase === 'requires' && /\brequires\b[^.]{0,50}\((?:included|already\s+included)\)/i.test(clause)) {
+      continue;
+    }
     let idx = clause.indexOf(phrase);
     while (idx !== -1) {
       const lookback = clause.slice(Math.max(0, idx - 24), idx);
+      const idiomNeutralized = phrases === VIOLATION_PHRASES && FALSE_NEGATION_IDIOM_RE.test(lookback);
       const isComplianceNegated = NEGATION_PREFIX_RE.test(lookback) && !phrase.startsWith('no ');
-      const isViolationDoubleNeg = phrases === VIOLATION_PHRASES && !phrase.startsWith('not ') && !phrase.startsWith('cannot ') && NEGATION_PREFIX_RE.test(lookback);
+      const isViolationDoubleNeg = phrases === VIOLATION_PHRASES && !idiomNeutralized && !phrase.startsWith('not ') && !phrase.startsWith('cannot ') && NEGATION_PREFIX_RE.test(lookback);
       const isNegated = phrases === COMPLIANCE_PHRASES ? isComplianceNegated : isViolationDoubleNeg;
       if (!isNegated) return phrase;
       idx = clause.indexOf(phrase, idx + phrase.length);
@@ -39,12 +47,12 @@ function _hasUnnegatedPhrase(clause, phrases) {
 /**
  * Extract grounded compatibility & violation claims from RAG commentary while guarding against negated clauses.
  * @param {string} answerText
- * @returns {{ claimsFullyCompliant: boolean, flagsViolation: boolean, positiveMatches: string[], violationMatches: string[], clausesAnalyzed: number }}
+ * @returns {{ claimsFullyCompliant: boolean, flagsViolation: boolean, hasConditionalCaveat: boolean, isAbstention: boolean, positiveMatches: string[], violationMatches: string[], clausesAnalyzed: number }}
  */
 function extractRagClaimsWithNegationGuard(answerText) {
-  const rawClauses = String(answerText || '')
-    .toLowerCase()
-    .split(/[\n.;!?]+/)
+  const rawText = String(answerText || '').toLowerCase();
+  const rawClauses = rawText
+    .split(/[\n.;!?,]+/)
     .map(c => c.trim())
     .filter(Boolean);
   const positiveMatches = [];
@@ -57,9 +65,13 @@ function extractRagClaimsWithNegationGuard(answerText) {
     if (viol) violationMatches.push(viol);
   }
   const hasExplicitDisqualifier = rawClauses.some(c => /\b(?:not compatible|not 100% buildable|not fully compatible)\b/i.test(c));
+  const hasConditionalCaveat = CONDITIONAL_CAVEAT_RE.test(rawText);
+  const isAbstention = ABSTENTION_RE.test(rawText);
   return {
-    claimsFullyCompliant: positiveMatches.length > 0 && violationMatches.length === 0 && !hasExplicitDisqualifier,
+    claimsFullyCompliant: positiveMatches.length > 0 && violationMatches.length === 0 && !hasExplicitDisqualifier && !isAbstention,
     flagsViolation: violationMatches.length > 0,
+    hasConditionalCaveat,
+    isAbstention,
     positiveMatches: [...new Set(positiveMatches)],
     violationMatches: [...new Set(violationMatches)],
     clausesAnalyzed: rawClauses.length
@@ -86,38 +98,40 @@ function _detectOpinionDiscrepancy(evalResults, ragResult) {
   }
 }
 
+function _applyGroundedClaimsStatus(evalResults, ragResult, claims) {
+  const hasLocalErrors = (evalResults.errors || []).length > 0;
+  const hasLocalOverride = (evalResults.opinionDiscrepancies || []).some(d => d.type === 'LOCAL_RULE_OVERRIDE');
+  if (hasLocalOverride) {
+    evalResults.ragViolationDetected = 'NotebookLM answered "fully compatible" but local rule engine found critical physical errors. Deterministic aspect checks prevail. Manual review required.';
+    return;
+  }
+  if (claims.flagsViolation && !hasLocalErrors) {
+    const snippet = (ragResult?.answer || '').slice(0, 300).replace(/\n/g, ' ');
+    evalResults.ragViolationDetected = `NotebookLM flagged a potential violation not caught by local rules (${claims.violationMatches.join(', ')}): "${snippet}..."`;
+    return;
+  }
+  if (!claims.flagsViolation && !claims.hasConditionalCaveat && !claims.isAbstention && !hasLocalErrors) {
+    evalResults.ragVerified = true;
+  } else if (claims.hasConditionalCaveat) {
+    evalResults.ragViolationDetected = 'NotebookLM reported conditional compatibility caveats requiring selector verification.';
+  }
+}
+
 function _evaluateRagGroundingAndViolations(evalResults, ragResult) {
   evalResults.ragVerified = false;
   evalResults.ragViolationDetected = null;
-
-  const isCloudGroundedWithCitations = evalResults.notebookLmStatus?.isCloudGrounded &&
-    (evalResults.notebookLmStatus.citationsCount > 0);
-
-  if (isCloudGroundedWithCitations) {
+  const status = evalResults.notebookLmStatus;
+  if (status?.isCloudGrounded && status.citationsCount > 0) {
     const claims = evalResults.ragClaimAdjudication || extractRagClaimsWithNegationGuard(ragResult?.answer || '');
     evalResults.ragClaimAdjudication = claims;
-    const ragFlagsViolation = claims.flagsViolation;
-    const hasLocalOverrideDiscrepancy = (evalResults.opinionDiscrepancies || [])
-      .some(d => d.type === 'LOCAL_RULE_OVERRIDE');
-
-    if (hasLocalOverrideDiscrepancy) {
-      evalResults.ragViolationDetected =
-        'NotebookLM answered "fully compatible" but local rule engine found critical physical errors. ' +
-        'Deterministic aspect checks prevail. Manual review required.';
-    } else if (ragFlagsViolation && (evalResults.errors || []).length === 0) {
-      const snippet = (ragResult.answer || '').slice(0, 300).replace(/\n/g, ' ');
-      evalResults.ragViolationDetected =
-        `NotebookLM flagged a potential violation not caught by local rules (${claims.violationMatches.join(', ')}): "${snippet}..."`;
-    } else if (!ragFlagsViolation) {
-      evalResults.ragVerified = true;
-    }
+    _applyGroundedClaimsStatus(evalResults, ragResult, claims);
   }
-
-  const rankedSolutions = evalResults.conflictGraph?.rankedSolutions || [];
-  for (const sol of rankedSolutions) {
+  const groundTier = status?.groundingTier || 'TIER_1_LOCAL_DETERMINISTIC';
+  const citations = (ragResult?.citations || []).slice(0, 5);
+  for (const sol of evalResults.conflictGraph?.rankedSolutions || []) {
     sol.nlmVerified = Boolean(evalResults.ragVerified);
-    sol.groundingTier = evalResults.notebookLmStatus?.groundingTier || 'TIER_1_LOCAL_DETERMINISTIC';
-    sol.quickSpecsCitations = (ragResult?.citations || []).slice(0, 5);
+    sol.groundingTier = groundTier;
+    sol.quickSpecsCitations = citations;
   }
 }
 

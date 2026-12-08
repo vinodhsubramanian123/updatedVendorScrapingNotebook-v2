@@ -626,9 +626,9 @@ function _extractCitationPassageText(citation) {
   ]) || '');
 }
 
-function _extractCitationScope(citation, chassis) {
-  const product = _normalizeOptionalString(_firstPresent([citation.product, citation.chassis, chassis]));
-  const generation = _normalizeOptionalString(citation.generation) || inferGenerationFromText(product);
+function _extractCitationScope(citation, _chassis, passageText = '') {
+  const product = _normalizeOptionalString(_firstPresent([citation.product, citation.chassis]));
+  const generation = _normalizeOptionalString(citation.generation) || inferGenerationFromText(product || passageText);
   return {
     product,
     generation,
@@ -658,7 +658,7 @@ function _mapEphemeralCitation(citation, idx, validationResult, options) {
   const srcId = _normalizeOptionalString(_firstPresent([citation.sourceId, citation.source_id, citation.id]));
   const passageId = _normalizeOptionalString(_firstPresent([citation.index, citation.citation_number, citation.citationNumber])) || `citation-${idx + 1}`;
   const passageText = _extractCitationPassageText(citation);
-  const scope = _extractCitationScope(citation, chassis);
+  const scope = _extractCitationScope(citation, chassis, passageText);
   if (!srcId) {
     return createUntrustedInputEvidence({ sourceId: null, passageId, passageText, retrievedAt, scope, isMock });
   }

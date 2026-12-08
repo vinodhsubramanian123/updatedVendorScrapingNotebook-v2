@@ -387,14 +387,22 @@ function _resolveCandidateDecisionGuide(cand) {
   return 'Choose this for maximum multi-GPU, multi-riser scalability and headroom expansion.';
 }
 
+function _isParetoEligible(c) {
+  return Boolean(c && c.isUniqueBom && c.physicalMathClean !== false && c.qualifiedForRecommendation !== false);
+}
+
 function _applyParetoDominance(normalized) {
   for (let i = 0; i < normalized.length; i++) {
     const a = normalized[i];
-    if (!a.isUniqueBom) continue;
+    if (!a) continue;
+    if (!_isParetoEligible(a)) {
+      a.isParetoOptimal = false;
+      continue;
+    }
     for (let j = 0; j < normalized.length; j++) {
       if (i === j) continue;
       const b = normalized[j];
-      if (!b.isUniqueBom) continue;
+      if (!_isParetoEligible(b)) continue;
       const costA = a.pricingComplete ? a.estimatedCostUsd : Number.POSITIVE_INFINITY;
       const costB = b.pricingComplete ? b.estimatedCostUsd : Number.POSITIVE_INFINITY;
       const riskA = a.proximityMetrics.riskScore;
@@ -436,11 +444,22 @@ function normalizeCandidates(rawCandidates, requestedSkuSet, baselineCost, optio
 
   _applyParetoDominance(normalized);
   const frontierReport = computeParetoFrontier(normalized, { ...options, enforcePhysicalMath: options.enforcePhysicalMath !== false });
+  const frontierKeys = new Set(frontierReport.frontierIds || []);
+  for (const c of normalized) {
+    if (!_isParetoEligible(c)) {
+      c.isParetoOptimal = false;
+    } else if (frontierKeys.size > 0) {
+      const key = c.candidateId || c.strategyId || c.bomFingerprint || `rank_${c.rank}`;
+      if (frontierKeys.has(key) || frontierKeys.has(c.strategyId) || frontierKeys.has(c.name)) {
+        c.isParetoOptimal = true;
+      }
+    }
+  }
   normalized.paretoFrontier = frontierReport;
   normalized.disqualifiedCandidates = frontierReport.disqualifiedCandidates;
   normalized.evaluatedCandidateSet = frontierReport.evaluatedCandidateSet;
   normalized.isGlobalMinimum = frontierReport.isGlobalMinimum;
-  const paretoSolutions = normalized.filter(c => c.isParetoOptimal && c.isUniqueBom);
+  const paretoSolutions = normalized.filter(c => c.isParetoOptimal && _isParetoEligible(c));
   normalized.paretoSolutions = paretoSolutions;
   normalized.paretoCount = paretoSolutions.length;
   return options.paretoOnly ? paretoSolutions : normalized;

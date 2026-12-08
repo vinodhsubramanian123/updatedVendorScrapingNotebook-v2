@@ -72,8 +72,12 @@ function _classifyHeterogeneousAndCompetitor(text, context) {
     text.includes('?') &&
     !/\b(?:convert|transpile|transform|migrate|translate)\b/i.test(text);
 
-  const hasVendorTransformVerb = /convert|map|transform|migrate|translate/i.test(text) && /dell|cisco|lenovo|supermicro/i.test(text);
-  const isCrossVendor = !isCrossVendorQuestion && (
+  const hasNegatedTransform = /\b(?:do\s+not|don't|not|no|never|without|avoid)\s+(?:\w+\s+){0,2}(?:convert|map|transform|migrate|translate)\b/i.test(text) ||
+    /\b(?:no|not|without)\s+(?:dell|cisco|lenovo|supermicro)\s+(?:conversion|migration|transform)/i.test(text);
+  const hasVendorTransformVerb = !hasNegatedTransform &&
+    /\b(?:convert|map|transform|migrate|translate)\b/i.test(text) &&
+    /\b(?:dell|cisco|lenovo|supermicro)\b/i.test(text);
+  const isCrossVendor = !isCrossVendorQuestion && !hasNegatedTransform && (
     CROSS_VENDOR_DIRECT_RE.test(text) ||
     hasVendorTransformVerb ||
     Boolean(context.crossVendor || context.sourceVendor) ||
@@ -177,8 +181,11 @@ function _classifyOptimizationTracks(text, context) {
     };
   }
 
+  const hasExplicitBoqOrSkus = BOQ_TEXT_KEYWORD_RE.test(text) ||
+    (Array.isArray(context.items) && context.items.length >= 2) ||
+    _extractDetectedSkus(text).length >= 2;
   const isValueEngineering =
-    /\b(?:value\s*engineering|budget\s*optimi[sz]|optimize.*budget|budget.*optimi[sz]|for\s*budget|reduce\s*capex|cost\s*reduction|surplus\s*budget|deal\s*capex|downsize\s*cpu|right[\s-]size\s*cpu)\b/i.test(text) ||
+    (!hasExplicitBoqOrSkus && /\b(?:value\s*engineering|budget\s*optimi[sz]|optimize.*budget|budget.*optimi[sz]|for\s*budget|reduce\s*capex|cost\s*reduction|surplus\s*budget|deal\s*capex|downsize\s*cpu|right[\s-]size\s*cpu)\b/i.test(text)) ||
     Boolean(context.budget) ||
     context.intent === 'VALUE_ENGINEERING';
 
@@ -286,7 +293,7 @@ function _classifyArchitecturalQualityTracks(text, context) {
       rationale: 'Query requests counterfactual self-correction backtracking or Phase 9 reasoning narrative derivation.'
     };
   }
-  if (BOQ_TEXT_KEYWORD_RE.test(text)) return null;
+  if (BOQ_TEXT_KEYWORD_RE.test(text) || _extractDetectedSkus(text).length >= 2 || _hasSizingSpecificationKeywords(text)) return null;
   if (/\b(?:clearance\s*hardware|90[\s-]day\s*clearance|clearance\s*strategy|dual[\s-]track\s*baseline|factory\s*excess)\b/i.test(text) || context.intent === 'PRESALES_CLEARANCE_STRATEGY') {
     return {
       intent: 'PRESALES_CLEARANCE_STRATEGY',
@@ -336,78 +343,64 @@ function _hasSizingSpecificationKeywords(text) {
     hasNeedSpec;
 }
 
-function _classifyCatalogSizingOrQa(text, filePath, context) {
-  const detectedSkus = (text.match(/\b([A-Z0-9]{3,8}-[A-Z0-9]{3,4}|[A-Z0-9]{6}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b/gi) || []).filter(isValidHpeSKU);
-  const isSingleSkuPricingOrLifecycle = _isSingleSkuCatalogQuery(text, filePath, context, detectedSkus);
+function _extractDetectedSkus(text) {
+  return (String(text || '').match(/\b([A-Z0-9]{3,8}-[A-Z0-9]{3,4}|[A-Z0-9]{6}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b/gi) || []).filter(isValidHpeSKU);
+}
 
-  if (isSingleSkuPricingOrLifecycle || CATALOG_KEYWORD_RE.test(text)) {
+function _classifyWorkloadOrDefaultQa(text, detectedSkus) {
+  let workloadDna = null;
+  try {
+    workloadDna = require('../conflict/workload_dna.js').inferWorkloadDnaFromText(text);
+  } catch { workloadDna = null; }
+  if (workloadDna && workloadDna.confidence >= 0.70 && detectedSkus.length === 0) {
+    const workloadLabel = workloadDna.primaryWorkload || workloadDna.workloadType;
     return {
-      intent: 'CATALOG_INTELLIGENCE',
-      confidence: 0.95,
-      skillTarget: 'catalog-intelligence-skill',
-      rationale: isSingleSkuPricingOrLifecycle
+      intent: 'RFP_SIZING_TO_BOM', confidence: 0.95, skillTarget: 'rfp-sizing-synthesizer', workloadProfile: workloadDna,
+      rationale: `Query exhibits strong Workload DNA signature for ${workloadLabel} (Confidence: ${workloadDna.confidence}), requiring workload-optimized BOM synthesis.`
+    };
+  }
+  if (_hasSizingSpecificationKeywords(text)) {
+    return {
+      intent: 'RFP_SIZING_TO_BOM', confidence: 0.95, skillTarget: 'rfp-sizing-synthesizer',
+      rationale: 'Query specifies workload sizing capacity parameters (cores, memory, storage, accelerators) requiring BOM synthesis.'
+    };
+  }
+  const isQuestion = /^(?:can\s+i|what\s+(?:is|are|options|can|do|does)|how\s+|why\s+|does\s+|is\s+(?:it|there))\b/i.test(text) || text.includes('?');
+  return {
+    intent: 'FREEFORM_QA', confidence: isQuestion ? 0.92 : 0.88,
+    skillTarget: isQuestion ? 'presales-query-router' : 'nlm-skill',
+    rationale: 'Freeform conversational inquiry regarding HPE server architecture, rules, or QuickSpecs.'
+  };
+}
+
+function _classifyCatalogSizingOrQa(text, filePath, context) {
+  const detectedSkus = _extractDetectedSkus(text);
+  const isSingleSku = _isSingleSkuCatalogQuery(text, filePath, context, detectedSkus);
+  const hasItems = Array.isArray(context.items) && context.items.length >= 2;
+  const isBoqOrSizing = detectedSkus.length >= 2 || BOQ_TEXT_KEYWORD_RE.test(text) || _hasSizingSpecificationKeywords(text) || hasItems;
+  if (isSingleSku || (CATALOG_KEYWORD_RE.test(text) && !isBoqOrSizing)) {
+    return {
+      intent: 'CATALOG_INTELLIGENCE', confidence: 0.95, skillTarget: 'catalog-intelligence-skill',
+      rationale: isSingleSku
         ? `Single SKU inquiry for ${detectedSkus[0]} directed to catalog intelligence to avoid monolithic server evaluation.`
         : 'Query targets pricing history, SKU lifecycle status, or option catalog metadata.'
     };
   }
-
-  if (!filePath && /\b(?:size|sizing|configure|build\s+(?:a\s+)?bom|generate\s+(?:a\s+)?bom)\b/i.test(text) &&
-      (catalogDiscovery.matchAlletraMpProducts(text).length || ALLETRA_MP_CATALOGS.has(context.chassisName || context.model))) {
+  const isAlletraSizing = !filePath && /\b(?:size|sizing|configure|build\s+(?:a\s+)?bom|generate\s+(?:a\s+)?bom)\b/i.test(text) &&
+    (catalogDiscovery.matchAlletraMpProducts(text).length || ALLETRA_MP_CATALOGS.has(context.chassisName || context.model));
+  if (isAlletraSizing) {
     return {
-      intent: 'RFP_SIZING_TO_BOM',
-      confidence: 0.95,
-      skillTarget: 'rfp-sizing-synthesizer',
+      intent: 'RFP_SIZING_TO_BOM', confidence: 0.95, skillTarget: 'rfp-sizing-synthesizer',
       rationale: 'Alletra MP storage sizing requires the HPE Ninja Online handoff.'
     };
   }
-
   if (detectedSkus.length >= 2 || BOQ_TEXT_KEYWORD_RE.test(text)) {
     return {
-      intent: 'BOQ_EVALUATION',
-      confidence: 0.90,
-      skillTarget: 'boq-eval-skill',
+      intent: 'BOQ_EVALUATION', confidence: 0.90, skillTarget: 'boq-eval-skill',
       rationale: 'Query contains specific SKU strings or requests physical validation of a drafted configuration.'
     };
   }
-
-  let workloadDna = null;
-  try {
-    const { inferWorkloadDnaFromText } = require('../conflict/workload_dna.js');
-    workloadDna = inferWorkloadDnaFromText(text);
-  } catch {
-    workloadDna = null;
-  }
-
-  if (workloadDna && workloadDna.confidence >= 0.70 && detectedSkus.length === 0) {
-    const workloadLabel = workloadDna.primaryWorkload || workloadDna.workloadType;
-    return {
-      intent: 'RFP_SIZING_TO_BOM',
-      confidence: 0.95,
-      skillTarget: 'rfp-sizing-synthesizer',
-      workloadProfile: workloadDna,
-      rationale: `Query exhibits strong Workload DNA signature for ${workloadLabel} (Confidence: ${workloadDna.confidence}), requiring workload-optimized BOM synthesis.`
-    };
-  }
-
-  if (_hasSizingSpecificationKeywords(text)) {
-    return {
-      intent: 'RFP_SIZING_TO_BOM',
-      confidence: 0.95,
-      skillTarget: 'rfp-sizing-synthesizer',
-      rationale: 'Query specifies workload sizing capacity parameters (cores, memory, storage, accelerators) requiring BOM synthesis.'
-    };
-  }
-
-  const isQuestion =
-    /^(?:can\s+i|what\s+(?:is|are|options|can|do|does)|how\s+|why\s+|does\s+|is\s+(?:it|there))\b/i.test(text) ||
-    text.includes('?');
-
-  return {
-    intent: 'FREEFORM_QA',
-    confidence: isQuestion ? 0.92 : 0.88,
-    skillTarget: isQuestion ? 'presales-query-router' : 'nlm-skill',
-    rationale: 'Freeform conversational inquiry regarding HPE server architecture, rules, or QuickSpecs.'
-  };
+  return _classifyWorkloadOrDefaultQa(text, detectedSkus);
 }
 
 function _classifySolutionComparison(text, queryText, context, filePath) {
@@ -434,47 +427,41 @@ function _classifySolutionComparison(text, queryText, context, filePath) {
   };
 }
 
-function classifyQueryIntent(queryText = '', context = {}, searchRequest = undefined) {
-  const text = String(queryText || '').trim().toLowerCase();
-  const filePath = context.filePath || context.file || '';
-
-  const explicit = _classifyExplicitTrack(text, context, filePath);
-  if (explicit) return explicit;
-
-  const heterogeneousOrCompetitor = _classifyHeterogeneousAndCompetitor(text, context);
-  if (heterogeneousOrCompetitor) return heterogeneousOrCompetitor;
-
-  const fileIntent = _classifyFileBased(text, filePath, context);
-  if (fileIntent) return fileIntent;
-
-  const comparisonIntent = _classifySolutionComparison(text, queryText, context, filePath);
-  if (comparisonIntent) return comparisonIntent;
-
-  const detectedPath = filePath || (text.match(/[\w\-./\\]+\.(?:png|jpg|jpeg|webp|tiff|bmp|pdf|xlsx|xls|csv|tsv)/i)?.[0] || '');
+function _classifyEnvelopeOrCatalogSearch(text, queryText, context, searchRequest, detectedPath) {
   const isHardwareEnvelopeQuery =
     /\b(?:max(?:imum)?|min(?:imum)?|bounds?|limits?|envelope|how\s+many)\b.*\b(?:pcie|ocp|risers?|gpus?|cpus?|sockets?|dimms?|channels?|drives?|bays?|slots?|psus?)\b/i.test(text) &&
     !/\b(?:size\s+(?:a|an|for)|quote\s+me|evaluate\s+(?:this\s+)?boq|validate\s+(?:this\s+)?boq)\b/i.test(text);
   if (!detectedPath && (isHardwareEnvelopeQuery || context.intent === 'HARDWARE_ENVELOPE_ANALYTICS')) {
     return {
-      intent: 'HARDWARE_ENVELOPE_ANALYTICS',
-      confidence: 0.96,
-      skillTarget: 'catalog-intelligence-skill',
+      intent: 'HARDWARE_ENVELOPE_ANALYTICS', confidence: 0.96, skillTarget: 'catalog-intelligence-skill',
       rationale: 'Query asks for deterministic min/max hardware capability bounds, riser/OCP/PCIe slot combinations, or expansion limits.'
     };
   }
-  const plannedSearch = searchRequest === undefined && !detectedPath ? _compileCatalogSearch(queryText, context) : searchRequest;
-  if (!detectedPath && (parsePriceDriftQuery(text, context.previousPriceDriftScope) || plannedSearch)) {
+  const hasItems = Array.isArray(context.items) && context.items.length >= 2;
+  const blocksHijack = _extractDetectedSkus(text).length >= 2 || BOQ_TEXT_KEYWORD_RE.test(text) || _hasSizingSpecificationKeywords(text) || hasItems;
+  if (detectedPath || blocksHijack) return null;
+  const plannedSearch = searchRequest === undefined ? _compileCatalogSearch(queryText, context) : searchRequest;
+  if (parsePriceDriftQuery(text, context.previousPriceDriftScope) || plannedSearch) {
     return {
-      intent: 'CATALOG_INTELLIGENCE',
-      confidence: 0.95,
-      skillTarget: 'catalog-intelligence-skill',
+      intent: 'CATALOG_INTELLIGENCE', confidence: 0.95, skillTarget: 'catalog-intelligence-skill',
       rationale: 'Query requests filtered catalog search, SKU/timeline comparison, availability, or dated price changes.'
     };
   }
-  const advancedIntent = _classifyAdvancedPresalesTracks(text, context, detectedPath);
-  if (advancedIntent) return advancedIntent;
+  return null;
+}
 
-  return _classifyCatalogSizingOrQa(text, filePath, context);
+function classifyQueryIntent(queryText = '', context = {}, searchRequest = undefined) {
+  const text = String(queryText || '').trim().toLowerCase();
+  const filePath = context.filePath || context.file || '';
+  const detectedPath = filePath || (text.match(/[\w\-./\\]+\.(?:png|jpg|jpeg|webp|tiff|bmp|pdf|xlsx|xls|csv|tsv)/i)?.[0] || '');
+
+  return _classifyExplicitTrack(text, context, filePath) ||
+    _classifyHeterogeneousAndCompetitor(text, context) ||
+    _classifyFileBased(text, filePath, context) ||
+    _classifySolutionComparison(text, queryText, context, filePath) ||
+    _classifyEnvelopeOrCatalogSearch(text, queryText, context, searchRequest, detectedPath) ||
+    _classifyAdvancedPresalesTracks(text, context, detectedPath) ||
+    _classifyCatalogSizingOrQa(text, filePath, context);
 }
 
 function _deriveClassificationConfidence(queryText, context, classification, chassisInfoForConf) {

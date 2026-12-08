@@ -13,7 +13,15 @@
  */
 
 const crypto = require('crypto');
-const { canonicalJson } = require('../boq/solution_evidence.js');
+
+function canonicalJson(value) {
+  return JSON.stringify(value, (key, entry) => {
+    if (key.startsWith('_')) return undefined;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry;
+    const keys = Object.keys(entry).filter(k => !k.startsWith('_')).sort();
+    return Object.fromEntries(keys.map(k => [k, entry[k]]));
+  });
+}
 
 const SCHEMA_VERSION = '1.0';
 

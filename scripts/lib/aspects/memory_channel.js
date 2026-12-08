@@ -3,7 +3,7 @@
  * scripts/lib/aspects/memory_channel.js — Memory & Channel Symmetry Aspect Pre-Check
  */
 
-const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
+const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow, resolveEffectiveItemDescription } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
 const { validateNumaMemoryTopology } = require('../conflict/workload_dna.js');
 const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
@@ -48,29 +48,39 @@ function _isCtoChassis(items, isCtoChassis) {
   });
 }
 
-function _processMemoryLine(it, desc, rawSku, isDdr4, isDdr5, isCto, ctx) {
-  const qty = it.quantity || 1;
-  ctx.memoryCount += qty;
-  ctx.memoryItems.push(it);
+function _extractDimmCapacityGb(desc) {
+  const tbMatch = desc.match(/(\d+(?:\.\d+)?)\s*tb\b/i);
+  if (tbMatch) return Math.round(parseFloat(tbMatch[1]) * 1024);
+  const gbMatch = desc.match(/(\d+)\s*gb\b/i);
+  return gbMatch ? parseInt(gbMatch[1], 10) : 0;
+}
 
-  if (isDdr4) ctx.hasDdr4Memory = true;
-  if (isDdr5) ctx.hasDdr5Memory = true;
-
+function _recordDimmTypeAndSpecs(desc, capGb, qty, ctx) {
   const isLrdimm = desc.includes('lrdimm') || desc.includes('load-reduced') || desc.includes('load reduced');
   const isMrdimm = desc.includes('mrdimm') || desc.includes('multiplexed');
   const isRdimm = (desc.includes('rdimm') || desc.includes('registered')) && !isLrdimm && !isMrdimm;
-
   if (isRdimm) ctx.hasRdimm = true;
   if (isLrdimm) ctx.hasLrdimm = true;
   if (isMrdimm) ctx.hasMrdimm = true;
 
-  const gbMatch = desc.match(/(\d+)\s*gb/i);
-  if (gbMatch) ctx.totalMemoryGb += (parseInt(gbMatch[1], 10) * qty);
+  if (capGb > 0) {
+    ctx.totalMemoryGb += (capGb * qty);
+    ctx.capacitiesGb.add(capGb);
+  }
   const mtsMatch = desc.match(/(?:ddr[45][-\s]?|pc[45][-\s]?|@)(\d{4,5})/i);
   if (mtsMatch) ctx.speedsMts.add(parseInt(mtsMatch[1], 10));
   const rankMatch = desc.match(/\b([124]rx[48])\b/i);
   if (rankMatch) ctx.ranks.add(rankMatch[1].toLowerCase());
-  // Check BTO (-B21) vs FIO (-F21) within CTO base models
+}
+
+function _processMemoryLine(it, desc, rawSku, isDdr4, isDdr5, isCto, ctx) {
+  const qty = it.quantity || 1;
+  ctx.memoryCount += qty;
+  ctx.memoryItems.push(it);
+  if (isDdr4) ctx.hasDdr4Memory = true;
+  if (isDdr5) ctx.hasDdr5Memory = true;
+
+  _recordDimmTypeAndSpecs(desc, _extractDimmCapacityGb(desc), qty, ctx);
   if (isCto && rawSku.endsWith('-B21') && !desc.includes('fio') && !desc.includes('factory integrated')) {
     const fioSku = rawSku.replace(/-B21$/i, '-F21');
     ctx.btoMemoryViolations.push({
@@ -109,43 +119,39 @@ function _collectStandaloneMemorySupplyErrors(it, rawSku, desc, isDdr5, isCto, c
   }
 }
 
-function _inspectMemoryOrCpuItem(it, skuIndex, isCto, hasExplicitCpuCount, ctx) {
-  const desc = (it.description || '').toLowerCase();
-  const rawSku = (it.sku || '').toUpperCase().trim();
-  const cleanSku = cleanBaseSKU(it.sku);
-  let role = classifyComponentRole('', desc);
-  const catalogItem = skuIndex.get(cleanSku);
-  if (catalogItem) {
-    role = classifyComponentRole(catalogItem.parentCategory, desc);
-  }
-  const catRole = catalogItem?.skuData?.['Component Role'] || '';
-
-  const isDriveOrStorage = isDriveOrStorageItem(desc, role, catRole);
-  const isDdr4 = !isDriveOrStorage && isDdr4Token(desc);
-  const isDdr5 = !isDriveOrStorage && isDdr5Token(desc);
-
-  const isMemoryItem = !isDriveOrStorage && (
+function _isMemoryDescription(desc, role, isDdr4, isDdr5, isNonMemoryAccessory) {
+  return (
     role === 'Memory' ||
     desc.includes('memory') ||
     desc.includes('rdimm') ||
     desc.includes('lrdimm') ||
     desc.includes('mrdimm') ||
-    desc.includes('smart kit') ||
+    (desc.includes('smart kit') && !isNonMemoryAccessory) ||
     isDdr4 ||
     isDdr5
   );
+}
 
-  if (isMemoryItem) {
+function _inspectMemoryOrCpuItem(it, skuIndex, isCto, hasExplicitCpuCount, ctx) {
+  const desc = resolveEffectiveItemDescription(it, skuIndex).toLowerCase();
+  const rawSku = (it.sku || '').toUpperCase().trim();
+  const catalogItem = skuIndex.get(cleanBaseSKU(it.sku));
+  const role = catalogItem ? classifyComponentRole(catalogItem.parentCategory, desc) : classifyComponentRole('', desc);
+  const catRole = catalogItem?.skuData?.['Component Role'] || '';
+
+  const isNonMemoryAccessory = /\b(?:fan|rail|cable|bezel|cage|power\s*supply|psu|heat\s*sink|heatsink|baffle|blank|riser|adapter|gpu|nvidia|vram|hbm)\b/i.test(desc);
+  const isDriveOrStorage = isDriveOrStorageItem(desc, role, catRole) || isNonMemoryAccessory;
+  const isDdr4 = !isDriveOrStorage && isDdr4Token(desc);
+  const isDdr5 = !isDriveOrStorage && isDdr5Token(desc);
+
+  if (!isDriveOrStorage && _isMemoryDescription(desc, role, isDdr4, isDdr5, isNonMemoryAccessory)) {
     _processMemoryLine(it, desc, rawSku, isDdr4, isDdr5, isCto, ctx);
     return 0;
   }
 
   const CPU_EXCLUSIONS = /heatsink|heat sink|fan|cable|baffle/i;
   const CPU_KEYWORDS = /processor|xeon|epyc|cpu/i;
-  if (!hasExplicitCpuCount && CPU_KEYWORDS.test(desc) && !CPU_EXCLUSIONS.test(desc)) {
-    return (it.quantity || 1);
-  }
-  return 0;
+  return (!hasExplicitCpuCount && CPU_KEYWORDS.test(desc) && !CPU_EXCLUSIONS.test(desc)) ? (it.quantity || 1) : 0;
 }
 
 function _extractSupplyMetrics(ctx) {
@@ -156,76 +162,73 @@ function _extractSupplyMetrics(ctx) {
   };
 }
 
-function _buildMemoryMetrics(ctx, cpuCount, chWidth) {
-  const { memoryCount, totalMemoryGb, hasDdr4Memory, hasDdr5Memory, hasRdimm, hasLrdimm, hasMrdimm, btoMemoryViolations, memoryItems, speedsMts, ranks } = ctx;
+function _computeCompatibilityFlags(ctx, dimmsPerCpu, chWidth) {
+  const { hasDdr4Memory, hasDdr5Memory, hasRdimm, hasLrdimm, hasMrdimm, speedsMts, ranks } = ctx;
+  const distinctDimmCapacitiesGb = Array.from(ctx.capacitiesGb || []).sort((a, b) => a - b);
+  return {
+    hasMixedDdrGeneration: hasDdr4Memory && hasDdr5Memory,
+    hasMixedMemoryTypes: (hasRdimm && (hasLrdimm || hasMrdimm)) || (hasLrdimm && hasMrdimm),
+    hasMixedSpeeds: speedsMts.size > 1,
+    hasMixedRanks: ranks.size > 1,
+    distinctDimmCapacitiesGb,
+    hasMixedDimmCapacities: distinctDimmCapacitiesGb.length > 1,
+    is2DpcSpeedDerated: (chWidth > 0 ? dimmsPerCpu / chWidth : 0) > 1 && Math.max(0, ...speedsMts) >= 4800
+  };
+}
 
+function _computePopulationFlags(ctx, cpuCount, chWidth) {
+  const { memoryCount } = ctx;
   const dimmsPerCpu = cpuCount > 0 ? (memoryCount / cpuCount) : 0;
   const maxDimmsPerCpu = chWidth * 2;
-  const validPopulationsByChannel = {
-    6: [1, 2, 4, 6, 12],
-    8: [1, 2, 4, 6, 8, 12, 16],
-    12: [1, 2, 4, 6, 8, 10, 12, 24]
-  };
-  const validPopulations = validPopulationsByChannel[chWidth] || [1, 2, 4, 6, 8, 12, 16];
+  const validByCh = { 6: [1, 2, 4, 6, 12], 8: [1, 2, 4, 6, 8, 12, 16], 12: [1, 2, 4, 6, 8, 10, 12, 24] };
+  const validPopulations = validByCh[chWidth] || validByCh[8];
   const exceedsMaxDimms = cpuCount > 0 && dimmsPerCpu > maxDimmsPerCpu;
-  const isSupportedPopulation = cpuCount > 0 && memoryCount > 0 && (memoryCount % cpuCount === 0) && validPopulations.includes(dimmsPerCpu) && !exceedsMaxDimms;
-  const isBalancedChannel = cpuCount > 0 && memoryCount > 0 && (memoryCount % cpuCount === 0) && ((memoryCount / cpuCount) % chWidth === 0) && !exceedsMaxDimms;
-  const hasMixedDdrGeneration = hasDdr4Memory && hasDdr5Memory;
-  const hasMixedMemoryTypes = (hasRdimm && (hasLrdimm || hasMrdimm)) || (hasLrdimm && hasMrdimm);
-  const hasMixedSpeeds = speedsMts.size > 1;
-  const hasMixedRanks = ranks.size > 1;
-  const dimmsPerChannel = chWidth > 0 ? dimmsPerCpu / chWidth : 0;
-  const is2DpcSpeedDerated = dimmsPerChannel > 1 && Math.max(0, ...speedsMts) >= 5600;
-  const isInvalidChannelConfiguration = (memoryCount > 0 && cpuCount > 0 && !isSupportedPopulation) || (memoryCount > 0 && cpuCount === 0);
-  const needsMemory = cpuCount > 0 && memoryCount === 0;
-  const numaTopology = validateNumaMemoryTopology([], {
-    channelWidth: chWidth,
-    cpuSockets: cpuCount,
-    dimmCount: memoryCount,
-    totalMemoryGb
-  });
+  const isDivisible = cpuCount > 0 && memoryCount > 0 && (memoryCount % cpuCount === 0);
+  const isSupportedPopulation = isDivisible && validPopulations.includes(dimmsPerCpu) && !exceedsMaxDimms;
+  const isBalancedChannel = isDivisible && ((memoryCount / cpuCount) % chWidth === 0) && !exceedsMaxDimms;
 
-  return Object.assign({
-    cpuCount,
-    memoryCount,
-    totalMemoryGb,
-    channelWidth: chWidth,
-    channelsPerCpu: chWidth,
+  return {
     dimmsPerCpu,
     isSupportedPopulation,
     isBalancedChannel,
-    isInvalidChannelConfiguration,
-    needsMemory,
-    btoMemoryViolations,
-    hasBtoMemoryInCto: btoMemoryViolations.length > 0,
-    hasDdr4Memory,
-    hasDdr5Memory,
-    hasMixedDdrGeneration,
-    hasRdimm,
-    hasLrdimm,
-    hasMrdimm,
-    hasMixedMemoryTypes,
+    isInvalidChannelConfiguration: (memoryCount > 0 && cpuCount > 0 && !isSupportedPopulation) || (memoryCount > 0 && cpuCount === 0),
+    needsMemory: cpuCount > 0 && memoryCount === 0,
+    ..._computeCompatibilityFlags(ctx, dimmsPerCpu, chWidth)
+  };
+}
+
+function _buildMemoryMetrics(ctx, cpuCount, chWidth) {
+  const { memoryCount, totalMemoryGb, hasDdr4Memory, hasDdr5Memory, hasRdimm, hasLrdimm, hasMrdimm, btoMemoryViolations, memoryItems, speedsMts, ranks } = ctx;
+  const flags = _computePopulationFlags(ctx, cpuCount, chWidth);
+  const numaTopology = validateNumaMemoryTopology([], { channelWidth: chWidth, cpuSockets: cpuCount, dimmCount: memoryCount, totalMemoryGb });
+
+  return Object.assign({
+    cpuCount, memoryCount, totalMemoryGb, channelWidth: chWidth, channelsPerCpu: chWidth,
+    btoMemoryViolations, hasBtoMemoryInCto: btoMemoryViolations.length > 0,
+    hasDdr4Memory, hasDdr5Memory, hasRdimm, hasLrdimm, hasMrdimm,
     speedsMts: Array.from(speedsMts).sort((a, b) => a - b),
     ranks: Array.from(ranks).sort(),
-    hasMixedSpeeds,
-    hasMixedRanks,
-    is2DpcSpeedDerated,
-    numaTopology,
-    memoryItems
-  }, _extractSupplyMetrics(ctx));
+    numaTopology, memoryItems
+  }, flags, _extractSupplyMetrics(ctx));
+}
+
+function _resolveChannelWidth(activeCatalog, items, channelWidth) {
+  if (channelWidth !== null && channelWidth !== undefined) return Math.max(1, parseInt(channelWidth, 10) || 8);
+  const metaChannels = Number(activeCatalog?.metadata?.channelsPerSocket);
+  if (Number.isFinite(metaChannels) && metaChannels > 0) return metaChannels;
+  const prodId = String(activeCatalog?.metadata?.productId || activeCatalog?.metadata?.chassis || '');
+  const manifestChannels = Number(resolveManifestForKey(prodId)?.memoryArchitecture?.channelsPerSocket);
+  if (Number.isFinite(manifestChannels) && manifestChannels > 0) return manifestChannels;
+  const inferredSource = `${prodId} ${(items || []).map(i => i?.description || '').join(' ')}`;
+  if (/dl145/i.test(inferredSource)) return 6;
+  return /dl385|dl325|dl345|dl365/i.test(inferredSource) ? 12 : 8;
 }
 
 function evalMemoryChannel(items, passedCpuCount = 0, catalogData = null, isCtoChassis = false, channelWidth = null) {
   const hasExplicitCpuCount = (typeof passedCpuCount === 'number' && passedCpuCount > 0);
   let cpuCount = hasExplicitCpuCount ? passedCpuCount : 0;
   const activeCatalog = (typeof passedCpuCount === 'object' && passedCpuCount !== null) ? passedCpuCount : catalogData;
-  const prodId = String(activeCatalog?.metadata?.productId || activeCatalog?.metadata?.chassis || '');
-  const manifestChannels = Number(resolveManifestForKey(prodId)?.memoryArchitecture?.channelsPerSocket);
-  const metaChannels = Number(activeCatalog?.metadata?.channelsPerSocket);
-  const inferredWidth = /dl145/i.test(prodId)
-    ? 6
-    : (/dl385|dl325|dl345/i.test(prodId) ? 12 : 8);
-  const chWidth = Math.max(1, parseInt(channelWidth ?? (Number.isFinite(metaChannels) && metaChannels > 0 ? metaChannels : (Number.isFinite(manifestChannels) && manifestChannels > 0 ? manifestChannels : inferredWidth)), 10) || 8);
+  const chWidth = _resolveChannelWidth(activeCatalog, items, channelWidth);
   const skuIndex = buildCatalogSkuIndex(activeCatalog);
   const isCto = _isCtoChassis(items, isCtoChassis);
 
@@ -242,7 +245,8 @@ function evalMemoryChannel(items, passedCpuCount = 0, catalogData = null, isCtoC
     highCapacityMemorySupplyAdvisories: [],
     memoryItems: [],
     speedsMts: new Set(),
-    ranks: new Set()
+    ranks: new Set(),
+    capacitiesGb: new Set()
   };
 
   for (const it of items) {

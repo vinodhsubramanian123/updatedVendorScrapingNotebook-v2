@@ -457,6 +457,14 @@ function isTaaGtaCatalogOption(sku, description) {
   return /\b(?:TAA|GTA)\b|#GTA/i.test(`${sku || ''} ${description || ''}`);
 }
 
+function resolveEffectiveItemDescription(it, skuIndex = null) {
+  const itemDesc = String(it?.description || '').trim();
+  const clean = cleanBaseSKU(it?.sku);
+  const catDesc = (skuIndex && clean) ? String(skuIndex.get(clean)?.skuData?.Description || skuIndex.get(clean)?.skuData?.description || '').trim() : '';
+  if (!catDesc || itemDesc.toLowerCase() === catDesc.toLowerCase()) return itemDesc;
+  return itemDesc ? `${itemDesc} ${catDesc}` : catDesc;
+}
+
 module.exports = {
   HPE_SKU_REGEX,
   HPE_SKU_EXTRACT_REGEX,
@@ -473,6 +481,7 @@ module.exports = {
   attachCompanionServices,
   normalizeMaxQtySentinel,
   buildCatalogSkuIndex,
+  resolveEffectiveItemDescription,
   classifySkuValidation,
   getUniqueSkuCount
 };

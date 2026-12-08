@@ -13,7 +13,35 @@ const { optimizeForBudget } = require('../budget_optimizer.js');
 const { candidateDelta, solutionFingerprint } = require('../solution_evidence');
 const { loadActiveKnowledgeRules, recordRuleConsumption } = require('../../catalog/active_knowledge_router.js');
 const { includeAvailabilityRecommendations } = require('../../conflict/strategy_synthesizer.js');
+const { attachCandidateDispositions } = require('../requirements/coverage.js');
 const logger = require('../../system/pipeline_logger.js');
+
+function _attachPipelineRequirementCoverage(evalResults, items, configurationContext) {
+  const accounting = evalResults?.requirementAccounting || evalResults?.requirementResolution?.requirementAccounting || null;
+  if (!accounting) return;
+  evalResults.requirementAccounting = accounting;
+  const ctx = {
+    baselineItems: items || [],
+    evalSummary: evalResults.evalSummary,
+    nodeCount: evalResults.clusterSizing?.serverCount || configurationContext?.multiplier || 1
+  };
+  const ranked = evalResults.conflictGraph?.rankedSolutions;
+  if (Array.isArray(ranked) && ranked.length > 0) attachCandidateDispositions(ranked, accounting, ctx);
+  const recommended = evalResults.conflictGraph?.recommendedSolutions;
+  if (Array.isArray(recommended) && recommended.length > 0) {
+    attachCandidateDispositions(recommended.filter(c => !c?.requirementCoverage), accounting, ctx);
+  }
+}
+
+function _copyArrayDescriptors(target, source) {
+  if (!Array.isArray(target) || !Array.isArray(source)) return target;
+  const descs = Object.getOwnPropertyDescriptors(source);
+  for (const key of Object.keys(descs)) {
+    if (key === 'length' || /^\d+$/.test(key)) continue;
+    Object.defineProperty(target, key, descs[key]);
+  }
+  return target;
+}
 
 // Ingest has already validated ownership and normalized quantities. Evaluate only
 // its base configuration, then restore order scope through the shared contract.
@@ -103,6 +131,10 @@ function executePhysicalPreChecks(items, catalogData, chassisDir, JSON_MODE, req
   const rulesPath = path.join(chassisDir, `${path.basename(chassisDir)}_Catalog_Rules.json`);
   evalResults.catalogRules = fs.existsSync(rulesPath) ? JSON.parse(fs.readFileSync(rulesPath, 'utf8')) : null;
   evalResults.requirementResolution = requirementResolution;
+  if (requirementResolution?.requirementAccounting) {
+    evalResults.requirementAccounting = requirementResolution.requirementAccounting;
+    _attachPipelineRequirementCoverage(evalResults, items, configurationContext);
+  }
   if (requirementResolution?.requiresHumanClarification) {
     evalResults.confidence.isHitlTriggered = true;
     evalResults.confidence.score = Math.min(evalResults.confidence.score, 0.74);
@@ -218,89 +250,87 @@ function _recordGraphLearning(evidenceLedger, graph, activeRules) {
   return consumption;
 }
 
+function _compareValidCandidates(a, b) {
+  return (a.capabilityDowngradePenalty ?? 0) - (b.capabilityDowngradePenalty ?? 0) ||
+    (a.architecturalDelta ?? Number.POSITIVE_INFINITY) - (b.architecturalDelta ?? Number.POSITIVE_INFINITY) ||
+    a.customerDistance.changedLines - b.customerDistance.changedLines ||
+    a.customerDistance.changedUnits - b.customerDistance.changedUnits ||
+    (a.strategyRank ?? a.rank) - (b.strategyRank ?? b.rank);
+}
+
+function _isCandidateRecommendable(c) {
+  return Boolean(c && c.physicalMathClean === true && c.isUniqueBom === true && c.isParetoOptimal !== false &&
+    c.qualifiedForRecommendation !== false && c.requirementCoverage?.blocksPositiveRecommendation !== true);
+}
+
 function _sortAndSyncRecommendations(evalResults, ingestCtx) {
   if (!evalResults.conflictGraph?.recommendedSolutions) return;
   const ranked = evalResults.conflictGraph.rankedSolutions || [];
-  const validCandidates = ranked
-    .filter(c => c && c.physicalMathClean === true && c.isUniqueBom === true && c.isParetoOptimal !== false);
+  const validCandidates = ranked.filter(_isCandidateRecommendable);
   if (validCandidates.length === 0) return;
   const closestUnits = Math.min(...validCandidates.map(c => c.customerDistance.changedUnits));
   const distanceWindow = Math.max(1, Math.ceil(ingestCtx.items.filter(it => it.quantityScope !== 'global').length * 0.15));
-  const sortedValid = validCandidates
-    .filter(c => c.customerDistance.changedUnits <= closestUnits + distanceWindow)
-    .sort((a, b) =>
-      (a.capabilityDowngradePenalty ?? 0) - (b.capabilityDowngradePenalty ?? 0) ||
-      (a.architecturalDelta ?? Number.POSITIVE_INFINITY) - (b.architecturalDelta ?? Number.POSITIVE_INFINITY) ||
-      a.customerDistance.changedLines - b.customerDistance.changedLines ||
-      a.customerDistance.changedUnits - b.customerDistance.changedUnits ||
-      (a.strategyRank ?? a.rank) - (b.strategyRank ?? b.rank)
-    );
+  const sortedValid = validCandidates.filter(c => c.customerDistance.changedUnits <= closestUnits + distanceWindow).sort(_compareValidCandidates);
   const topRecs = includeAvailabilityRecommendations(sortedValid, ranked).map((candidate, index) => ({
-    ...candidate,
-    strategyRank: candidate.strategyRank ?? candidate.rank,
-    rank: index + 1,
-    name: candidate.name.replace(/^Rank \d+:/, `Rank ${index + 1}:`)
+    ...candidate, strategyRank: candidate.strategyRank ?? candidate.rank, rank: index + 1, name: candidate.name.replace(/^Rank \d+:/, `Rank ${index + 1}:`)
   }));
   evalResults.conflictGraph.recommendedSolutions = topRecs;
-
   const recFingerprints = new Set(topRecs.map(c => c.bomFingerprint || c.strategyId || c.name));
-  const remaining = (evalResults.conflictGraph.rankedSolutions || [])
-    .filter(c => !recFingerprints.has(c.bomFingerprint || c.strategyId || c.name));
-  evalResults.conflictGraph.rankedSolutions = [...topRecs, ...remaining]
-    .map((c, idx) => ({ ...c, strategyRank: c.strategyRank ?? c.rank, rank: idx + 1 }));
+  const remaining = ranked.filter(c => !recFingerprints.has(c.bomFingerprint || c.strategyId || c.name));
+  const nextRanked = [...topRecs, ...remaining].map((c, idx) => ({ ...c, strategyRank: c.strategyRank ?? c.rank, rank: idx + 1 }));
+  evalResults.conflictGraph.rankedSolutions = _copyArrayDescriptors(nextRanked, ranked);
+}
+
+function _revalidateSingleCandidate(candidate, ingestCtx) {
+  const perNodeParts = (candidate.skuPartsList || []).filter(item => item.quantityScope !== 'global');
+  const checked = evaluatePhysicalMath(perNodeParts, ingestCtx.catalogData, ingestCtx.chassisDir, { skipSynthesis: true });
+  candidate.finalValidation = {
+    aspectChecks: checked.aspectChecks || [], errors: checked.errors || [],
+    missingDependencies: checked.missingDependencies || [], graph: checked.conflictGraph, checkedAt: new Date().toISOString()
+  };
+  candidate.physicalMathClean = (candidate.skuPartsList || []).length > 0 && checked.isMathClean === true &&
+    checked.conflictGraph?.isWholeSolutionValid === true && !(checked.missingDependencies || []).length;
+  candidate.buildabilityStatus = candidate.physicalMathClean ? 'LOCAL_RULE_CHECKED' : 'UNRESOLVED_PHYSICAL_GAPS';
+  const delta = candidateDelta(ingestCtx.items, candidate);
+  candidate.customerDistance = {
+    changedLines: delta.length,
+    changedUnits: delta.reduce((sum, row) => sum + Math.abs(row.after - row.before), 0),
+    metric: 'SKU quantity delta; functional preservation requires independent candidate review'
+  };
+}
+
+function _pruneUnbuildableAvailabilityAlternatives(evalResults, validatedCandidates) {
+  const published = validatedCandidates.filter(c => !c.availabilityPreference || c.physicalMathClean);
+  if (!evalResults.conflictGraph || published.length >= validatedCandidates.length) return published;
+  const retained = new Set(published.map(c => c.bomFingerprint));
+  for (const c of published) {
+    if (c.fastShipAlternative && !retained.has(c.fastShipAlternative.bomFingerprint)) {
+      c.fastShipAlternative = null;
+      c.availabilityTradeoffs = [];
+      c.tradeoffMetrics.fastShipAlternativeAvailable = false;
+      c.tradeoffMetrics.deliveryDaysSaved = null;
+    }
+  }
+  evalResults.conflictGraph.rankedSolutions = published;
+  return published;
 }
 
 function _revalidateAndRankCandidates(evalResults, ingestCtx, evidenceLedger) {
-  for (const candidate of evalResults.conflictGraph?.rankedSolutions || []) {
-    const perNodeParts = (candidate.skuPartsList || []).filter(item => item.quantityScope !== 'global');
-    const checked = evaluatePhysicalMath(perNodeParts, ingestCtx.catalogData, ingestCtx.chassisDir, { skipSynthesis: true });
-    candidate.finalValidation = {
-      aspectChecks: checked.aspectChecks || [],
-      errors: checked.errors || [],
-      missingDependencies: checked.missingDependencies || [],
-      graph: checked.conflictGraph,
-      checkedAt: new Date().toISOString()
-    };
-    candidate.physicalMathClean = (candidate.skuPartsList || []).length > 0 &&
-      checked.isMathClean === true &&
-      checked.conflictGraph?.isWholeSolutionValid === true &&
-      !(checked.missingDependencies || []).length;
-    candidate.buildabilityStatus = candidate.physicalMathClean ? 'LOCAL_RULE_CHECKED' : 'UNRESOLVED_PHYSICAL_GAPS';
-    const delta = candidateDelta(ingestCtx.items, candidate);
-    candidate.customerDistance = {
-      changedLines: delta.length,
-      changedUnits: delta.reduce((sum, row) => sum + Math.abs(row.after - row.before), 0),
-      metric: 'SKU quantity delta; functional preservation requires independent candidate review'
-    };
-  }
   const validatedCandidates = evalResults.conflictGraph?.rankedSolutions || [];
-  const publishedCandidates = validatedCandidates.filter(c => !c.availabilityPreference || c.physicalMathClean);
-  if (evalResults.conflictGraph && publishedCandidates.length < validatedCandidates.length) {
-    const retained = new Set(publishedCandidates.map(candidate => candidate.bomFingerprint));
-    for (const candidate of publishedCandidates) {
-      if (candidate.fastShipAlternative && !retained.has(candidate.fastShipAlternative.bomFingerprint)) {
-        candidate.fastShipAlternative = null;
-        candidate.availabilityTradeoffs = [];
-        candidate.tradeoffMetrics.fastShipAlternativeAvailable = false;
-        candidate.tradeoffMetrics.deliveryDaysSaved = null;
-      }
-    }
-    evalResults.conflictGraph.rankedSolutions = publishedCandidates;
-  }
+  for (const candidate of validatedCandidates) _revalidateSingleCandidate(candidate, ingestCtx);
+  const publishedCandidates = _pruneUnbuildableAvailabilityAlternatives(evalResults, validatedCandidates);
+  const manifestSha256 = solutionFingerprint(evalResults);
   evalResults.adversarialGateResult = {
     kind: 'DETERMINISTIC_FINAL_CANDIDATE_REVALIDATION',
-    manifestSha256: solutionFingerprint(evalResults),
+    manifestSha256,
     candidateResults: validatedCandidates.map(c => ({ rank: c.rank, passed: c.physicalMathClean, validation: c.finalValidation })),
     passed: publishedCandidates.length > 0 && publishedCandidates.every(c => c.physicalMathClean)
   };
   evalResults.adversarialGatePassed = evalResults.adversarialGateResult.passed;
   if (typeof evidenceLedger.recordCandidateAttempt === 'function') {
-    evidenceLedger.recordCandidateAttempt({
-      kind: 'DETERMINISTIC_FINAL_CANDIDATE_REVALIDATION',
-      manifestSha256: solutionFingerprint(evalResults),
-      passed: evalResults.adversarialGateResult.passed
-    });
+    evidenceLedger.recordCandidateAttempt({ kind: 'DETERMINISTIC_FINAL_CANDIDATE_REVALIDATION', manifestSha256, passed: evalResults.adversarialGateResult.passed });
   }
+  _attachPipelineRequirementCoverage(evalResults, ingestCtx.items, ingestCtx.configurationContext);
   _sortAndSyncRecommendations(evalResults, ingestCtx);
   _recordCandidateValidationsEvidence(evidenceLedger, evalResults, ingestCtx);
 }

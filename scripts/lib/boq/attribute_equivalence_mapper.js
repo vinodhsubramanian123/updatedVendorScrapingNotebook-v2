@@ -91,8 +91,7 @@ function _scoreDriveMatch(srcA, tgtA, gaps) {
     else return { score: -1, gaps };
   }
   if (srcA.endurance === 'WI' && tgtA.endurance === 'RI') {
-    score -= 50;
-    gaps.push('Endurance downgrade blocked: Write-Intensive cannot silently map to Read-Intensive');
+    return { score: -1, gaps: [...gaps, 'Endurance downgrade blocked: Write-Intensive cannot silently map to Read-Intensive'] };
   } else if (srcA.endurance && tgtA.endurance && srcA.endurance === tgtA.endurance) {
     score += 20;
   }
@@ -142,7 +141,9 @@ function _scorePowerOrServiceMatch(category, srcA, tgtA, gaps) {
 }
 
 function _scoreGpuMatch(srcA, tgtA, score, gaps) {
-  if (srcA.model && tgtA.model && srcA.model === tgtA.model) return { score: score + 60, gaps };
+  const srcModel = srcA.gpuModel || srcA.model;
+  const tgtModel = tgtA.gpuModel || tgtA.model;
+  if (srcModel && tgtModel && srcModel === tgtModel) return { score: score + 60, gaps };
   if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb >= srcA.vramGb) return { score: score + 35, gaps };
   if (srcA.vramGb && tgtA.vramGb && tgtA.vramGb < srcA.vramGb) return { score: -1, gaps: [`VRAM deficit: ${srcA.vramGb}GB -> ${tgtA.vramGb}GB`] };
   return { score, gaps };
@@ -167,7 +168,7 @@ function _scoreSpecialtyHardwareMatch(category, srcA, tgtA, gaps) {
   if (category === 'GPU / Accelerator') return _scoreGpuMatch(srcA, tgtA, score, gaps);
   if (category === 'Storage Controller') return _scoreControllerEquivalence(srcA, tgtA, score, gaps);
   if (category === 'Chassis') return _scoreChassisMatch(srcA, tgtA, score, gaps);
-  return { score, gaps };
+  return { score: -1, gaps: ['No verified functional attribute equivalence for unknown accessory SKU'] };
 }
 
 function _scoreCandidateEquivalence(src, tgt) {

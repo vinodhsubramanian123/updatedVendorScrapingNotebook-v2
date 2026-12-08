@@ -11,6 +11,7 @@
 const crypto = require('crypto');
 const { cleanBaseSKU, buildCatalogSkuIndex, classifyLifecycleState } = require('../catalog/sku.js');
 const { evaluateAllCatalogRules } = require('./catalog_rule_evaluator.js');
+const { executeVerifiedRepairTransaction } = require('./repair_transactions.js');
 
 const EDGE_TYPES = Object.freeze({
   REQUIRES: 'REQUIRES',
@@ -238,20 +239,29 @@ function _buildCycleFailureResult(workingParts, chassisModel, cycleCheck, repair
 function _evaluateRepairStep(workingParts, deltas, visitedHashes, context, state) {
   const { chassisInfo, catalogData, validator } = context;
   const baselineErrors = (state.lastAspect?.errors?.length || 0) + state.lastRules.violations.length;
-  const nextParts = _applyCandidateDeltas(workingParts, deltas);
-  const nextSha = _hashPartsManifest(chassisInfo.model, nextParts);
-  if (visitedHashes.has(nextSha)) return { status: 'CYCLE_DETECTED' };
-
-  if (validator && !context.isRevalidationPass) {
-    const nextAspect = validator(nextParts, catalogData, context.targetDir || '', { skipGraphValidation: true, skipLifecycle: true });
-    const nextRules = evaluateAllCatalogRules(nextParts, catalogData, chassisInfo, context.ruleOptions || {});
-    if ((nextAspect?.errors?.length || 0) + nextRules.violations.length > baselineErrors) {
-      return { status: 'INFEASIBLE' };
+  const tx = executeVerifiedRepairTransaction(
+    { items: workingParts },
+    deltas.map(d => ({ action: d.action, sku: d.sku, description: d.description, quantity: d.quantity })),
+    nextState => {
+      const nextParts = nextState.items || [];
+      if (visitedHashes.has(_hashPartsManifest(chassisInfo.model, nextParts))) {
+        return { isValid: false, isCycle: true, errors: ['Cycle detected'] };
+      }
+      if (validator && !context.isRevalidationPass) {
+        const nextAspect = validator(nextParts, catalogData, context.targetDir || '', { skipGraphValidation: true, skipLifecycle: true });
+        const nextRules = evaluateAllCatalogRules(nextParts, catalogData, chassisInfo, context.ruleOptions || {});
+        const totalErrs = (nextAspect?.errors?.length || 0) + nextRules.violations.length;
+        return { isValid: totalErrs <= baselineErrors, nextAspect, nextRules, errors: totalErrs > baselineErrors ? ['Regression detected'] : [] };
+      }
+      return { isValid: true };
     }
-    state.lastAspect = nextAspect;
-    state.lastRules = nextRules;
-  }
-  visitedHashes.add(nextSha);
+  );
+  if (tx.outcome === 'CYCLE_DETECTED_REJECTED') return { status: 'CYCLE_DETECTED' };
+  if (tx.outcome !== 'ACCEPTED') return { status: 'INFEASIBLE' };
+  const nextParts = tx.candidate?.items || _applyCandidateDeltas(workingParts, deltas);
+  if (tx.verification?.nextAspect) state.lastAspect = tx.verification.nextAspect;
+  if (tx.verification?.nextRules) state.lastRules = tx.verification.nextRules;
+  visitedHashes.add(_hashPartsManifest(chassisInfo.model, nextParts));
   return { status: 'CONTINUE', nextParts };
 }
 

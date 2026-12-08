@@ -3,7 +3,7 @@
  * scripts/lib/aspects/power_environment.js — Power & Environmental Aspect Pre-Check
  */
 
-const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
+const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow, resolveEffectiveItemDescription } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
 const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
@@ -41,28 +41,24 @@ function _estimateGpuTdpW(desc) {
   return 300; // Conservative default for unknown GPU models
 }
 
-function estimateSystemPowerWatts(it, desc, role) {
-  let cpuWatts = 0;
-  let gpuWatts = 0;
-  let memWatts = 0;
-  let storageWatts = 0;
-  const qty = it.quantity || 1;
+const GPU_EXCLUSION_RE = /\b(?:cable|cord|baffle|riser|enablement|fio\s*configuration|bridge|nvlink)\b/i;
+const GPU_KEYWORD_RE = /\b(?:nvidia|a100|l40s|h100|gpu)\b/i;
 
-  if (role === 'Processor' || desc.includes('processor') || desc.includes('xeon') || desc.includes('epyc')) {
+function estimateSystemPowerWatts(it, desc, role) {
+  const qty = it.quantity || 1;
+  let total = 0;
+  if (role === 'Processor' || /\b(?:processor|xeon|epyc)\b/i.test(desc)) {
     const tdpMatch = desc.match(/(\d{2,3})\s*w/i);
-    cpuWatts = (tdpMatch ? parseInt(tdpMatch[1], 10) : 205) * qty;
+    total += (tdpMatch ? parseInt(tdpMatch[1], 10) : 205) * qty;
   }
-  if (role === 'GPU / Accelerator' || desc.includes('nvidia') || desc.includes('a100') || desc.includes('l40s') || desc.includes('h100') || desc.includes('gpu')) {
-    gpuWatts = _estimateGpuTdpW(desc) * qty;
+  if ((role === 'GPU / Accelerator' || GPU_KEYWORD_RE.test(desc)) && !GPU_EXCLUSION_RE.test(desc)) {
+    total += _estimateGpuTdpW(desc) * qty;
   }
-  if (role === 'Memory' || desc.includes('rdimm') || desc.includes('ddr5')) {
-    memWatts = 8 * qty;
+  if (role === 'Memory' || desc.includes('rdimm') || desc.includes('ddr5')) total += 8 * qty;
+  if ((role === 'Drive Cage / Drive' || /\b(?:ssd|hdd|nvme)\b/i.test(desc)) && !desc.includes('cage') && !desc.includes('controller')) {
+    total += 15 * qty;
   }
-  if ((role === 'Drive Cage / Drive' || desc.includes('ssd') || desc.includes('hdd') || desc.includes('nvme')) &&
-      !desc.includes('cage') && !desc.includes('controller')) {
-    storageWatts = 15 * qty;
-  }
-  return cpuWatts + gpuWatts + memWatts + storageWatts;
+  return total;
 }
 
 function parseDl380aGpuModeCapacity(desc) {
@@ -106,9 +102,10 @@ function tallyChassisFormFactor(tally, it, desc, sku, role, skuIndex = null) {
   _tallyDl380aGpuFlags(tally, fullDesc, desc, it, role);
 }
 
-function _tallyPsuWattageAndCurrent(tally, desc, it) {
+function _tallyPsuWattageAndCurrent(tally, desc, it, sku) {
   const qty = it.quantity || it.qty || 1;
   tally.psuCount += qty;
+  if (sku && !tally.existingPsuSku) tally.existingPsuSku = sku;
   const psuWMatch = desc.match(/(\d{3,4})\s*w/i);
   if (psuWMatch) {
     const w = parseInt(psuWMatch[1], 10);
@@ -126,6 +123,7 @@ function _tallyPsuWattageAndCurrent(tally, desc, it) {
 }
 
 function _isPsuDescription(desc) {
+  if (/\b(?:blank|cable|cord|jumper|adapter|lug|enablement|baffle|holder)\b/i.test(desc)) return false;
   return desc.includes('power supply') || desc.includes('pwr sply') ||
     desc.includes('pwr supply') || desc.includes('flex slot') ||
     desc.includes('psu') || /\bfs\s+(?:plat|tit)/i.test(desc);
@@ -158,8 +156,8 @@ function _tallyPowerKits(tally, desc, sku, dcLugSku, mandatorySkus = {}) {
 }
 
 function tallyPsuAndCabling(tally, it, desc, sku, role, dcLugSku, mandatorySkus = {}) {
-  if (role === 'Power Supply' || _isPsuDescription(desc)) {
-    _tallyPsuWattageAndCurrent(tally, desc, it);
+  if ((role === 'Power Supply' || _isPsuDescription(desc)) && !/\b(?:blank|cable|cord|jumper|adapter|lug|enablement|baffle|holder)\b/i.test(desc)) {
+    _tallyPsuWattageAndCurrent(tally, desc, it, sku);
     _tallyPsuEfficiency(tally, desc, it);
   }
   _tallyPowerKits(tally, desc, sku, dcLugSku, mandatorySkus);
@@ -198,22 +196,30 @@ function checkLot9CeRemovalNeeds(tally, estimatedNodeWattage) {
   return tally.hasPlatinumPsu && !tally.hasTitaniumPsu && estimatedNodeWattage >= 500 && !tally.hasCeRemovalKit;
 }
 
+function _isMultiClusterHeterogeneousTender(items, serverCount) {
+  if (!serverCount || serverCount <= 1 || !Array.isArray(items)) return false;
+  const psuRows = items.filter(it => !isOcaModifierTrackingRow(it.sku, it.description) && _isPsuDescription((it.description || '').toLowerCase()));
+  if (psuRows.length < 2) return false;
+  const allEvenPairs = psuRows.every(it => { const q = it.quantity || it.qty || 1; return q >= 2 && q % 2 === 0; });
+  if (!allEvenPairs) return false;
+  const cpuSkus = new Set(items.filter(it => /\b(?:processor|xeon|epyc)\b/i.test(it.description || '') && !/\b(?:heat\s*sink|heatsink|fan|cable|baffle)\b/i.test(it.description || '')).map(it => cleanBaseSKU(it.sku || it.description)));
+  const ctoSkus = new Set(items.filter(it => /\b(?:configure-to-order|cto\s*server)\b/i.test(it.description || '')).map(it => cleanBaseSKU(it.sku || it.description)));
+  return cpuSkus.size > 1 || ctoSkus.size > 1;
+}
+
 function checkMixedWattagePsus(tally, items, serverCount) {
-  if (serverCount <= 1 || !serverCount) {
-    return tally.psuWattages.size > 1;
-  }
+  if (_isMultiClusterHeterogeneousTender(items, serverCount)) return false;
+  if (tally.psuWattages.size > 1) return true;
+  if (serverCount <= 1 || !serverCount) return false;
   return items.filter(it => {
     if (isOcaModifierTrackingRow(it.sku, it.description)) return false;
-    const d = (it.description || '').toLowerCase();
-    return d.includes('power supply') || d.includes('flex slot') || d.includes('platinum') || d.includes('titanium');
+    return _isPsuDescription((it.description || '').toLowerCase());
   }).some(it => ((it.quantity || it.qty || 1) % 2) !== 0);
 }
 
-function checkMixedEfficiencyPsus(tally, serverCount) {
-  if (serverCount <= 1 || !serverCount) {
-    return tally.hasPlatinumPsu && tally.hasTitaniumPsu;
-  }
-  return false;
+function checkMixedEfficiencyPsus(tally, serverCount = 1, items = []) {
+  if (_isMultiClusterHeterogeneousTender(items, serverCount)) return false;
+  return tally.hasPlatinumPsu && tally.hasTitaniumPsu;
 }
 
 function checkDl145PsuOversizing(tally) {
@@ -310,7 +316,10 @@ function _buildPowerEvaluationResult(tally, items, effectiveServerCount, totalHa
     hasCeRemovalKit: tally.hasCeRemovalKit,
     needsCeRemovalKit,
     psuCount: tally.psuCount,
+    existingPsuSku: tally.existingPsuSku || null,
     maxPsuWattage: tally.maxPsuWattage,
+    activePsuWattage: effectiveNodePsuCapacityW,
+    psuHeadroomLimit: Math.round(effectiveNodePsuCapacityW * 0.8),
     derating,
     estimatedNodeWattage,
     requiredWattageWithHeadroom,
@@ -326,7 +335,7 @@ function _buildPowerEvaluationResult(tally, items, effectiveServerCount, totalHa
     requiredDl380aPsuCount: dl380aPsu.requiredCount,
     hasMixedPsuWattages: dl380aPsu.hasMixedWattages,
     hasMixedWattagePsus: checkMixedWattagePsus(tally, items, effectiveServerCount),
-    hasMixedEfficiencyPsus: checkMixedEfficiencyPsus(tally, effectiveServerCount),
+    hasMixedEfficiencyPsus: checkMixedEfficiencyPsus(tally, effectiveServerCount, items),
     platinumPsuCount: tally.platinumPsuCount || 0,
     titaniumPsuCount: tally.titaniumPsuCount || 0,
     hasSupportedDl380aPsuWattage: dl380aPsu.hasSupportedWattage,
@@ -376,7 +385,7 @@ function evalPowerEnvironment(items, catalogData = null, mandatorySkus = {}, ser
 
   for (const it of items) {
     if (isOcaModifierTrackingRow(it.sku, it.description)) continue;
-    const desc = (it.description || '').toLowerCase();
+    const desc = resolveEffectiveItemDescription(it, skuIndex).toLowerCase();
     const sku = cleanBaseSKU(it.sku);
 
     let role = classifyComponentRole('', desc);

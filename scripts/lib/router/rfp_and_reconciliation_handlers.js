@@ -38,6 +38,8 @@ function _parseRfpRawLines(queryText) {
   return rawLines;
 }
 
+const BALANCED_DIMM_COUNTS = [1, 2, 4, 6, 8, 12, 16, 24];
+
 function _inferMemoryDimmQuantity(r) {
   const capMatch = String(r.input || '').match(/\b(\d+(?:\.\d+)?)\s*(tb|gb)\b/i);
   if (!capMatch) return null;
@@ -45,10 +47,10 @@ function _inferMemoryDimmQuantity(r) {
   const dimmDesc = String(r.candidates?.[0]?.description || '');
   const dimmMatch = dimmDesc.match(/\b(\d+)\s*gb\b/i);
   const dimmGb = dimmMatch ? Number(dimmMatch[1]) : 0;
-  if (dimmGb > 0 && targetGb >= dimmGb && targetGb % dimmGb === 0) {
-    return Math.max(1, Math.round(targetGb / dimmGb));
-  }
-  return null;
+  if (dimmGb <= 0 || targetGb <= 0) return null;
+  const exactNeeded = Math.max(1, Math.ceil(targetGb / dimmGb));
+  if (targetGb >= dimmGb && targetGb % dimmGb === 0) return exactNeeded;
+  return BALANCED_DIMM_COUNTS.find(n => n >= exactNeeded) || exactNeeded;
 }
 
 function _inferProcessorQuantity(r) {
@@ -58,8 +60,8 @@ function _inferProcessorQuantity(r) {
   if (coreMatch && cpuMatch) {
     const reqCores = Number(coreMatch[1]);
     const cpuCores = Number(cpuMatch[1]);
-    if (cpuCores > 0 && reqCores > cpuCores && reqCores % cpuCores === 0 && (reqCores / cpuCores) <= 2) {
-      return reqCores / cpuCores;
+    if (cpuCores > 0 && reqCores > cpuCores) {
+      return Math.min(2, Math.ceil(reqCores / cpuCores));
     }
   }
   return 1;
@@ -133,6 +135,7 @@ function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount, queryText =
   }
 
   for (const r of (sizingResult.resolutions || [])) {
+    if (!r.appliedSku && r.status === 'NEEDS_HUMAN_CLARIFICATION') continue;
     const sku = r.appliedSku || r.candidates?.[0]?.sku;
     if (sku && isValidHpeSKU(sku)) {
       singleNodeItems.push({
@@ -377,14 +380,22 @@ function _buildAlletraMpSizingHandoff(queryText, chassisInfo) {
   };
 }
 
+function _parseClusterNodeCount(queryText, context) {
+  const nestedMatch = queryText.match(/\b(\d+)\s*clusters?\s*(?:of|x|with)\s*(\d+)\s*(?:nodes?|servers?|hosts?)\b/i);
+  if (nestedMatch) return Math.max(1, parseInt(nestedMatch[1], 10) * parseInt(nestedMatch[2], 10));
+  const nodeMatch = queryText.match(/\b(\d+)\s*(?:nodes?|servers?|units?|appliances?|clusters?)\b/i);
+  return nodeMatch ? parseInt(nodeMatch[1], 10) : (context.serverCount || 1);
+}
+
 async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCatalog(queryText, context), runEvaluationPipeline = null) {
   if (ALLETRA_MP_CATALOGS.has(chassisInfo.chassisKey)) {
     return _buildAlletraMpSizingHandoff(queryText, chassisInfo);
   }
   const tIntake = Date.now();
-  const nodeMatch = queryText.match(/\b(\d+)\s*(?:nodes?|servers?|units?|appliances?|clusters?)\b/i);
-  const serverCount = nodeMatch ? parseInt(nodeMatch[1], 10) : (context.serverCount || 1);
+  const serverCount = _parseClusterNodeCount(queryText, context);
   const rawLines = _parseRfpRawLines(queryText);
+  const { extractWorkloadDemand } = require('../conflict/sizing/workload_demand.js');
+  const workloadDemand = extractWorkloadDemand(queryText, { serverCount });
   const intakeMs = Math.max(1, Date.now() - tIntake);
 
   const tBuild = Date.now();
@@ -414,6 +425,7 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
     candidateReference,
     items: candidateItems,
     clusterSizing: evaluation?.clusterSizing || null,
+    workloadDemand,
     sizingRequirements: sizingResult?.intent || null,
     categoryCoverage: sizingResult?.categoryCoverage || null,
     resolutions: sizingResult?.resolutions || [],
@@ -637,6 +649,37 @@ function _detectVendorFromText(str) {
   return COMPETITOR_VENDORS.find(vendor => lower.includes(vendor))?.toUpperCase() || null;
 }
 
+function _ingestTabularCompetitorFile(filePath, currentSourceVendor) {
+  if (!fs.existsSync(filePath)) {
+    return {
+      earlyReturn: {
+        intent: 'CROSS_VENDOR_TRANSFORMATION',
+        status: 'STRUCTURED_TENDER_REQUIRED',
+        message: 'Ingest spreadsheets and scanned quotes before transformation; binary or missing files cannot be read as tender text.'
+      }
+    };
+  }
+  const { parseAndConsolidateBOQDetailed } = require('../boq/boq_evaluator.js');
+  const parsed = parseAndConsolidateBOQDetailed('', filePath);
+  const parsedItems = Array.isArray(parsed?.items) ? parsed.items : [];
+  if (parsedItems.length === 0) {
+    return {
+      earlyReturn: {
+        intent: 'CROSS_VENDOR_TRANSFORMATION',
+        status: 'STRUCTURED_TENDER_REQUIRED',
+        message: 'Ingest spreadsheets and scanned quotes before transformation; binary or missing files cannot be read as tender text.'
+      }
+    };
+  }
+  const combinedText = parsedItems.map(it => `${it.sku || ''} ${it.description || ''}`).join(' ');
+  return {
+    inputData: parsedItems,
+    parsedItems,
+    ocrProvenance: null,
+    sourceVendor: currentSourceVendor || _detectVendorFromText(combinedText)
+  };
+}
+
 async function _ingestCompetitorFileInput(context, currentSourceVendor) {
   if (!context.filePath) {
     return { inputData: context.competitorSpec, ocrProvenance: null, sourceVendor: currentSourceVendor };
@@ -650,19 +693,15 @@ async function _ingestCompetitorFileInput(context, currentSourceVendor) {
     if (policy.offline) {
       return {
         earlyReturn: {
-          intent: 'CROSS_VENDOR_TRANSFORMATION',
-          status: 'OFFLINE_INPUT_REQUIRED',
+          intent: 'CROSS_VENDOR_TRANSFORMATION', status: 'OFFLINE_INPUT_REQUIRED',
           error: 'Local-only execution is active. Image and scanned PDF OCR require cloud processing. Please provide tabular text (CSV/XLSX) or paste quote text.',
           remediationAction: 'Provide pasted text or a supported tabular file (CSV/XLSX).',
-          isOcrProcessed: false,
-          effectivePolicy: policy
+          isOcrProcessed: false, effectivePolicy: policy
         }
       };
     }
     const { performGeminiOcr } = require('../ocr/ocr_service.js');
-    const ocrResult = await performGeminiOcr(context.filePath, {
-      ...context, offline: policy.offline, offlineMode: policy.offline, effectivePolicy: policy
-    });
+    const ocrResult = await performGeminiOcr(context.filePath, { ...context, offline: policy.offline, offlineMode: policy.offline, effectivePolicy: policy });
     if (!ocrResult || !ocrResult.isOcrProcessed || ocrResult.ocrStatus !== 'SUCCESS' || !ocrResult.text) {
       return {
         earlyReturn: {
@@ -670,35 +709,22 @@ async function _ingestCompetitorFileInput(context, currentSourceVendor) {
           status: ocrResult?.ocrStatus === 'OFFLINE_BLOCKED' ? 'OFFLINE_INPUT_REQUIRED' : 'OCR_EXTRACTION_FAILED',
           error: ocrResult?.rawError || ocrResult?.text || 'OCR processing failed for competitor image quote.',
           remediationAction: ocrResult?.remediationAction || 'Check image clarity or provide structured text/JSON quote.',
-          isOcrProcessed: false,
-          effectivePolicy: policy
+          isOcrProcessed: false, effectivePolicy: policy
         }
       };
     }
-    const inputData = ocrResult.text;
-    const ocrProvenance = {
-      sourceDocument: path.resolve(context.filePath),
-      modelUsed: ocrResult.modelUsed,
-      lineCount: ocrResult.lineCount,
-      detectedSkus: ocrResult.detectedSkus
-    };
-    return { inputData, ocrProvenance, sourceVendor: currentSourceVendor || _detectVendorFromText(inputData) };
-  }
-  if (!['.txt', '.md', '.json'].includes(extension)) {
     return {
-      earlyReturn: {
-        intent: 'CROSS_VENDOR_TRANSFORMATION',
-        status: 'STRUCTURED_TENDER_REQUIRED',
-        message: 'Ingest spreadsheets and scanned quotes before transformation; binary files cannot be read as tender text.'
-      }
+      inputData: ocrResult.text,
+      ocrProvenance: { sourceDocument: path.resolve(context.filePath), modelUsed: ocrResult.modelUsed, lineCount: ocrResult.lineCount, detectedSkus: ocrResult.detectedSkus },
+      sourceVendor: currentSourceVendor || _detectVendorFromText(ocrResult.text)
     };
+  }
+  if (['.xlsx', '.xls', '.csv', '.tsv'].includes(extension)) return _ingestTabularCompetitorFile(context.filePath, currentSourceVendor);
+  if (!['.txt', '.md', '.json'].includes(extension)) {
+    return { earlyReturn: { intent: 'CROSS_VENDOR_TRANSFORMATION', status: 'STRUCTURED_TENDER_REQUIRED', message: 'Ingest spreadsheets and scanned quotes before transformation; binary files cannot be read as tender text.' } };
   }
   const contents = fs.readFileSync(context.filePath, 'utf8');
-  return {
-    inputData: extension === '.json' ? JSON.parse(contents) : contents,
-    ocrProvenance: null,
-    sourceVendor: currentSourceVendor
-  };
+  return { inputData: extension === '.json' ? JSON.parse(contents) : contents, ocrProvenance: null, sourceVendor: currentSourceVendor };
 }
 
 function _computeCompetitorParityGaps(spec, candidateBom) {
@@ -799,10 +825,10 @@ function _deriveCrossVendorParityGaps(transformResult, candidateBom, spec) {
 
 function _buildCrossVendorComparisonMatrix(targetChassis, status, candidateBom, evaluatedSolution, sourceVendor) {
   if (!targetChassis) return [];
-  const capexListUsd = candidateBom.length > 0
-    ? candidateBom.reduce((sum, it) => sum + ((Number(it.unitPriceUsd) || 0) * (Number(it.quantity) || 1)), 0)
+  const pricingComplete = candidateBom.length > 0 && candidateBom.every(it => it.unitPriceUsd !== null && it.unitPriceUsd !== undefined && it.unitPriceUsd !== '' && Number.isFinite(Number(it.unitPriceUsd)));
+  const capexListUsd = pricingComplete
+    ? candidateBom.reduce((sum, it) => sum + (Number(it.unitPriceUsd) * (Number(it.quantity) || 1)), 0)
     : null;
-  const pricingComplete = candidateBom.length > 0 && candidateBom.every(it => Number.isFinite(Number(it.unitPriceUsd)));
   return [{
     platform: targetChassis,
     buildable: evaluatedSolution ? !evaluatedSolution.errors?.length : null,

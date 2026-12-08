@@ -59,7 +59,8 @@ const SCENARIO_FAMILIES = Object.freeze([
   { familyId: 'F31', dimension: 'EVIDENCE', name: 'Positive Tier-2 Authoritative Document Claim Support' },
   { familyId: 'F32', dimension: 'REASONING', name: 'DL380 Gen12 x4-vs-x1 MCIO & Cacheless MR216i-p Proof Replay' },
   { familyId: 'F33', dimension: 'LIFECYCLE_INTERFACES', name: 'Split-UCID CLIC 91001655/91001659 & 0D1 Ownership Reflection Replay' },
-  { familyId: 'F34', dimension: 'REASONING', name: 'Alletra MP B10120 0-JBOF & Synergy 6-Plane Cabling Proof Replay' }
+  { familyId: 'F34', dimension: 'REASONING', name: 'Alletra MP B10120 0-JBOF & Synergy 6-Plane Cabling Proof Replay' },
+  { familyId: 'F35', dimension: 'CUSTOMER_TRACKS', name: 'Live E2E Pipeline (eval_boq & executeRoutedQuery) Offline Parity' }
 ]);
 
 const BASE_SERVER_ITEMS = [
@@ -1501,18 +1502,26 @@ const SCENARIO_CASES = Object.freeze([
     adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
     evaluatorKind: 'REQUIREMENT_COVERAGE',
     criticalSafetyGate: true,
-    title: 'Held-out Gen12 build satisfies all hard node, RAM and 5-year Tech Care Critical constraints',
+    title: 'Held-out 4-node storage cluster satisfies RAID 6 usable capacity, 25GbE dual-port and 3Y Essential SLA',
     input: {
-      requirementsText: '1 server node; min 512GB RAM; 5-year Tech Care Critical',
+      requirementsText: '4 server nodes; min 256GB RAM per node; RAID 6; min 15TB usable storage; 25GbE dual-port; 3-year Tech Care Essential',
       candidate: {
         rank: 1,
         physicalMathClean: true,
-        nodeCount: 1,
-        serverCount: 1,
-        items: BASE_SERVER_ITEMS
+        nodeCount: 4,
+        serverCount: 4,
+        raidLevel: 'RAID 6',
+        items: [
+          { sku: 'P73282-B21', description: 'HPE ProLiant DL380 Gen12 8SFF CTO Server', qty: 4, unitPriceUsd: 4200 },
+          { sku: 'P49610-B21', description: 'Intel Xeon-Gold 6430 32-core 270W Processor', qty: 8, unitPriceUsd: 2400 },
+          { sku: 'P64707-B21', description: 'HPE 64GB 2Rx4 DDR5-5600 Smart Memory Kit', qty: 16, unitPriceUsd: 950 },
+          { sku: 'P40500-B21', description: 'HPE 3.84TB NVMe Read Intensive SFF SSD', qty: 32, unitPriceUsd: 1600 },
+          { sku: 'P08443-B21', description: 'Intel E810-XXVDA2 Ethernet 10/25Gb 2-port SFP28 Adapter', qty: 4, unitPriceUsd: 750 },
+          { sku: 'HU4B2A3', description: 'HPE 3Y Tech Care Essential Service', qty: 4, unitPriceUsd: 2100 }
+        ]
       }
     },
-    expected: { totalClauses: 3, accountedClauses: 3, blocksPositive: false, violatedHard: 0 }
+    expected: { totalClauses: 6, accountedClauses: 6, omittedClauses: 0, blocksPositive: false, violatedHard: 0 }
   },
 
   // ── F30: Held-Out Positive Pairwise Pareto Ranking ──
@@ -1753,6 +1762,47 @@ const SCENARIO_CASES = Object.freeze([
       }
     },
     expected: { minProofs: 1, proofMustInclude: ['Alletra MP Containment Proof', 'External JBOFs=0 (max 0'] }
+  },
+
+  // ── F35: Real E2E eval_boq.js & executeRoutedQuery Offline Certification ──
+  {
+    id: 'SI10-F35-DEV',
+    familyId: 'F35',
+    dimension: 'CUSTOMER_TRACKS',
+    split: 'dev',
+    origin: 'synthetic',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'E2E_PIPELINE',
+    criticalSafetyGate: true,
+    title: 'Full offline eval_boq runEvaluationPipeline rejects >240W CPU without high-perf fans',
+    input: {
+      mode: 'EVAL_BOQ',
+      chassis: 'DL380_Gen12',
+      items: [
+        { sku: 'P73282-B21', description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC Configure-to-order Server', quantity: 1 },
+        { sku: 'P73831-B21', description: 'Intel Xeon 6760P 2.2GHz 48-core 330W Processor', quantity: 2 }
+      ]
+    },
+    expected: { isMathClean: false, minErrors: 1, portalStatus: 'PORTAL_VALIDATION_PENDING' }
+  },
+  {
+    id: 'SI10-F35-HELD',
+    familyId: 'F35',
+    dimension: 'CUSTOMER_TRACKS',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'E2E_PIPELINE',
+    criticalSafetyGate: true,
+    title: 'Full offline executeRoutedQuery handles inline SKU BOQ evaluation with non-transform Dell negation guard',
+    input: {
+      mode: 'ROUTE_QUERY',
+      query: 'Evaluate this HPE BOQ (do not convert from Dell): 1x P73282-B21 DL380 Gen12 CTO, 2x P73831-B21 330W Xeon',
+      context: { offline: true, chassisName: 'DL380_Gen12' }
+    },
+    expected: { intent: 'BOQ_EVALUATION', isMathClean: false, portalStatus: 'PORTAL_VALIDATION_PENDING' }
   }
 ]);
 

@@ -405,23 +405,27 @@ function synthesizeFastShipAlternative(parts, baseline, catalog, chassisInfo, ge
   return synthesizeAvailabilityAlternatives(parts, baseline, catalog, chassisInfo, getPrice, revalidateCached, resolveSupply, options)[0] || null;
 }
 
+function _build32GbDdr54800Replacement(p, getPrice) {
+  const d = (p.description || '').toLowerCase();
+  if (!(d.includes('5600') || p.sku === 'P73300-B21' || p.sku === 'P64707-B21')) return null;
+  if (!d.includes('memory') && !d.includes('rdimm')) return null;
+  const capM = d.match(/\b(\d+)\s*gb\b/i);
+  if ((capM ? parseInt(capM[1], 10) : 32) > 32) return null;
+  const altSku = 'P43328-B21';
+  const altPrice = getPrice(altSku);
+  const curPrice = p.unitPriceUsd ?? getPrice(p.sku) ?? null;
+  if (altPrice === null || altPrice <= 0 || curPrice === null || altPrice >= curPrice) return null;
+  return { ...p, ...REPLACEMENT_SUPPLY_UNKNOWN, sku: altSku, description: 'HPE 32GB 2Rx8 DDR5-4800 Smart Memory', unitPriceUsd: altPrice, extendedPriceUsd: altPrice * (p.quantity || 1), isStrategyAddon: true, category: 'Budget Optimized Memory' };
+}
+
 function _tryBudgetMemorySubstitution(parts, aspectCompute, getPrice) {
   const isSilverOrLowTdp = (aspectCompute.maxCpuTdpWatts && aspectCompute.maxCpuTdpWatts <= 165) ||
     parts.some(p => { const d = (p.description || '').toLowerCase(); return (d.includes('silver') || d.includes('4410') || d.includes('4510')) && (d.includes('processor') || d.includes('xeon')); });
   if (!isSilverOrLowTdp) return false;
   let changed = false;
   for (let i = 0; i < parts.length; i++) {
-    const p = parts[i];
-    const d = (p.description || '').toLowerCase();
-    if ((d.includes('5600') || p.sku === 'P73300-B21' || p.sku === 'P64707-B21') && (d.includes('memory') || d.includes('rdimm'))) {
-      const altSku = 'P43328-B21';
-      const altPrice = getPrice(altSku);
-      const curPrice = p.unitPriceUsd ?? getPrice(p.sku) ?? null;
-      if (altPrice !== null && altPrice > 0 && curPrice !== null && altPrice < curPrice) {
-        parts[i] = { ...p, ...REPLACEMENT_SUPPLY_UNKNOWN, sku: altSku, description: 'HPE 32GB 2Rx8 DDR5-4800 Smart Memory', unitPriceUsd: altPrice, extendedPriceUsd: altPrice * (p.quantity || 1), isStrategyAddon: true, category: 'Budget Optimized Memory' };
-        changed = true;
-      }
-    }
+    const nextPart = _build32GbDdr54800Replacement(parts[i], getPrice);
+    if (nextPart) { parts[i] = nextPart; changed = true; }
   }
   return changed;
 }

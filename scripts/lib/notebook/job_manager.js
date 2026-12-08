@@ -136,6 +136,10 @@ function _recordJobTelemetry(job, isCloudGrounded, isFallback) {
       agreementScore: computeGroundedAgreementScore({
         ragAnswer: job.answer,
         citations: job.citations,
+        localErrors: job.context?.localErrors || [],
+        opinionDiscrepancies: job.context?.opinionDiscrepancies || [],
+        claimAdjudication: job.claimAdjudication || null,
+        ragViolationDetected: job.ragViolationDetected || null,
         isCloudGrounded: Boolean(isCloudGrounded && !isFallback)
       }),
       nextActionExecuted: isCloudGrounded ? 'ASYNC_RAG_CLOUD_VERIFIED' : (isFallback ? 'ASYNC_RAG_LOCAL_FALLBACK' : 'ASYNC_RAG_UNVERIFIED')

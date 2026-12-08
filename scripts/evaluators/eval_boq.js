@@ -138,6 +138,39 @@ function _reconcileQuarantinedAndPromotedDeltas(chassisDir, activeRules, evalRes
   return summary;
 }
 
+function _buildAutoMissingDepDelta(dep, targetTrigger) {
+  return {
+    deltaId: `DELTA_AUTO_${Date.now()}_${dep.sku.replace(/[^A-Za-z0-9]/g, '')}`,
+    affectedSku: targetTrigger,
+    requiredDependencySku: dep.sku,
+    ruleType: 'MANDATORY_DEPENDENCY',
+    scopeTaxonomy: 'CHASSIS_SPECIFIC',
+    confidenceScore: 0.95,
+    ruleUpdate: dep.reason || `Mandatory dependency ${dep.sku} required by 7-aspect physical math.`,
+    sourceCitation: 'AUTOMATED_PHYSICAL_MATH_DISCOVERY',
+    status: 'PENDING',
+    governanceStatus: 'PENDING',
+    verificationStatus: 'REQUIRES_INDEPENDENT_VENDOR_EVIDENCE'
+  };
+}
+
+function _tryRecordSingleMissingDepDelta(dep, targetTrigger, chassisDir, existingPairings, pairKey, evidenceLedger) {
+  const delta = _buildAutoMissingDepDelta(dep, targetTrigger);
+  try {
+    const cert = recordAndCertifyLearnedRule(delta, chassisDir);
+    terminalOwner.recordReflectionProposal(evidenceLedger, cert);
+    if (cert && cert.persisted) {
+      existingPairings.add(pairKey);
+      evidenceLedger.recordSkuAudit(dep.sku, 'LEARNING_PROPOSED', delta.ruleUpdate, delta.deltaId, 'Mandatory dependency proposal', { status: 'PENDING' });
+      return 1;
+    }
+  } catch (learnErr) {
+    terminalOwner.recordReflectionFailure(evidenceLedger);
+    require('../lib/system/pipeline_logger.js').warn('EVAL_BOQ', `Continuous learning proposal failed: ${learnErr.message}`);
+  }
+  return 0;
+}
+
 function executeContinuousLearningReflection(evidenceLedger, ingestCtx, evalResults, _options) {
   const chassisDir = ingestCtx.chassisDir;
   terminalOwner.recordReflectionTarget(evidenceLedger, chassisDir);
@@ -148,42 +181,15 @@ function executeContinuousLearningReflection(evidenceLedger, ingestCtx, evalResu
   const existingPairings = new Set(activeRules.allRules.map(r => `${(r.affectedSku || '').toUpperCase()}:${(r.requiredDependencySku || '').toUpperCase()}`));
   let learnedCount = 0;
 
-  if (Array.isArray(evalResults.missingDependencies)) {
-    const baseChassis = ingestCtx.items.find(i => i.isCTO || i.category === 'Base Chassis')?.sku || '';
-    for (const dep of evalResults.missingDependencies) {
-      if (!dep.sku || !baseChassis) continue;
-      const pairKey = `${baseChassis.toUpperCase()}:${dep.sku.toUpperCase()}`;
-      if (!existingPairings.has(pairKey)) {
-        const delta = {
-          deltaId: `DELTA_AUTO_${Date.now()}_${dep.sku.replace(/[^A-Za-z0-9]/g, '')}`,
-          affectedSku: baseChassis,
-          requiredDependencySku: dep.sku,
-          ruleType: 'MANDATORY_DEPENDENCY',
-          scopeTaxonomy: 'CHASSIS_SPECIFIC',
-          confidenceScore: 0.95,
-          ruleUpdate: dep.reason || `Mandatory dependency ${dep.sku} required by 7-aspect physical math.`,
-          sourceCitation: 'AUTOMATED_PHYSICAL_MATH_DISCOVERY',
-          status: 'PENDING',
-          governanceStatus: 'PENDING',
-          verificationStatus: 'REQUIRES_INDEPENDENT_VENDOR_EVIDENCE'
-        };
-        try {
-          const cert = recordAndCertifyLearnedRule(delta, chassisDir);
-          terminalOwner.recordReflectionProposal(evidenceLedger, cert);
-          if (cert && cert.persisted) {
-            learnedCount++;
-            existingPairings.add(pairKey);
-            evidenceLedger.recordSkuAudit(dep.sku, 'LEARNING_PROPOSED', delta.ruleUpdate, delta.deltaId, 'Mandatory dependency proposal', { status: 'PENDING' });
-          }
-        } catch (learnErr) {
-          terminalOwner.recordReflectionFailure(evidenceLedger);
-          const _logger = require('../lib/system/pipeline_logger.js');
-          _logger.warn('EVAL_BOQ', `Continuous learning proposal failed: ${learnErr.message}`);
-        }
-      }
+  const baseChassis = ingestCtx.items.find(i => i.isCTO || i.category === 'Base Chassis')?.sku || '';
+  for (const dep of (evalResults.missingDependencies || [])) {
+    const targetTrigger = dep.affectedSku || dep.triggerSku || baseChassis;
+    if (!dep.sku || !targetTrigger) continue;
+    const pairKey = `${targetTrigger.toUpperCase()}:${dep.sku.toUpperCase()}`;
+    if (!existingPairings.has(pairKey)) {
+      learnedCount += _tryRecordSingleMissingDepDelta(dep, targetTrigger, chassisDir, existingPairings, pairKey, evidenceLedger);
     }
   }
-
   evalResults.quarantineReconciliation = _reconcileQuarantinedAndPromotedDeltas(chassisDir, activeRules, evalResults, evidenceLedger);
   return learnedCount;
 }

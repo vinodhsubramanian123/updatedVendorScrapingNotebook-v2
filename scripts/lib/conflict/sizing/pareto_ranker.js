@@ -162,13 +162,13 @@ function _checkPhysicalAndTypedConstraints(candidate, options, reasons) {
   if (!Array.isArray(candidate.constraintResults)) return;
 
   const failedTyped = candidate.constraintResults.filter(
-    c => Boolean(c && c.hardness === 'HARD' && (c.status === 'FAIL' || c.status === 'UNKNOWN'))
+    c => Boolean(c && c.hardness === 'HARD' && (c.status === 'FAIL' || c.status === 'UNKNOWN' || c.status === 'NOT_EVALUATED'))
   );
   if (failedTyped.length > 0) {
     reasons.push({
       code: 'TYPED_HARD_CONSTRAINT_FAILED',
       source: 'constraintResults',
-      message: `${failedTyped.length} hard typed constraint predicate(s) evaluated to FAIL/UNKNOWN.`
+      message: `${failedTyped.length} hard typed constraint predicate(s) evaluated to FAIL/UNKNOWN/NOT_EVALUATED.`
     });
   }
 }
@@ -265,7 +265,7 @@ function _hasExplicitNullCostProperty(cand) {
 
 function _hasUnpricedPart(parts = []) {
   if (!Array.isArray(parts)) return false;
-  return parts.some(p => Boolean(p && p.priceKnown === false));
+  return parts.some(p => Boolean(p && (p.priceKnown === false || (p.unitPriceUsd === null && p.priceKnown !== true))));
 }
 
 function _isCandidateCostComplete(cand, rawCost, hasExplicitNull, parts = []) {
@@ -483,12 +483,12 @@ function _compareMinDimension(valA, valB) {
 
 function _compareMaxDimension(valA, valB) {
   if (valA === null && valB === null) {
-    return { noWorse: true, strictlyBetter: false };
+    return { comparable: true, noWorse: true, strictlyBetter: false };
   }
   if (valA === null || valB === null) {
-    return { noWorse: valA !== null, strictlyBetter: false };
+    return { comparable: false, noWorse: false, strictlyBetter: false };
   }
-  return { noWorse: valA >= valB, strictlyBetter: valA > valB };
+  return { comparable: true, noWorse: valA >= valB, strictlyBetter: valA > valB };
 }
 
 function _currenciesMatch(metaA, metaB) {
@@ -507,6 +507,7 @@ function _candidateADominatesB(a, b) {
   if (!costCmp.comparable || !leadCmp.comparable) return false;
 
   const perfCmp = _compareMaxDimension(a.performanceCapacityScore, b.performanceCapacityScore);
+  if (perfCmp.comparable === false) return false;
   const allNoWorse = costCmp.noWorse && leadCmp.noWorse && perfCmp.noWorse;
   const anyStrictlyBetter = costCmp.strictlyBetter || leadCmp.strictlyBetter || perfCmp.strictlyBetter;
   return allNoWorse && anyStrictlyBetter;

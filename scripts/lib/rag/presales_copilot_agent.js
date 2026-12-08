@@ -103,7 +103,7 @@ function _runEnvelopeTool(args = {}) {
   const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   const entries = Array.isArray(raw) ? raw : (raw.entries || []);
   return computeFullPlatformEnvelope(platform, { entries, metadata: raw.metadata || {} }, {
-    category: args.category,
+    category: args.categoryKey || args.category,
     cpuCount: args.cpuCount ? Number(args.cpuCount) : undefined
   });
 }
@@ -176,16 +176,19 @@ function _buildCopilotSystemPrompt(deterministicResult, priorTurns = []) {
 
 function evaluateCopilotEscalation({ deterministicResult, answer, toolCallsUsed = [] }) {
   const status = deterministicResult?.result?.status;
+  const tools = Array.isArray(toolCallsUsed) ? toolCallsUsed : [];
+  const successfulTools = tools.filter(t => t && t.ok !== false && !t.error);
+  const allToolsFailed = tools.length > 0 && successfulTools.length === 0;
   let confidence = typeof deterministicResult?.classification?.confidence === 'number'
-    ? deterministicResult.classification.confidence
+    ? Math.min(deterministicResult.classification.confidence, 0.82)
     : 0.78;
   const trimmed = String(answer || '').trim();
 
-  if (trimmed.length >= 60 && status === 'SUCCESS') confidence = Math.max(confidence, 0.86);
-  if (toolCallsUsed.length > 0 && trimmed.length >= 80 && !['ACTION_REQUIRED', 'REQUIRES_HUMAN_CLARIFICATION'].includes(status)) {
+  if (trimmed.length >= 60 && status === 'SUCCESS' && !allToolsFailed) confidence = Math.max(confidence, 0.86);
+  if (successfulTools.length > 0 && trimmed.length >= 80 && !['ACTION_REQUIRED', 'REQUIRES_HUMAN_CLARIFICATION'].includes(status)) {
     confidence = Math.max(confidence, 0.84);
   }
-  if (['REQUIRES_HUMAN_CLARIFICATION', 'ACTION_REQUIRED', 'ERROR', 'FAILED'].includes(status)) {
+  if (allToolsFailed || ['REQUIRES_HUMAN_CLARIFICATION', 'ACTION_REQUIRED', 'ERROR', 'FAILED', 'SIZING_DRAFT'].includes(status)) {
     confidence = Math.min(confidence, 0.65);
   }
   if (!trimmed || trimmed.length < 40) confidence = Math.min(confidence, 0.45);
@@ -204,36 +207,50 @@ function _extractFunctionCalls(response) {
   return parts.filter(p => p?.functionCall).map(p => p.functionCall);
 }
 
+async function _invokeToolBatch(calls, context, toolCallsUsed, onEvent) {
+  const outputs = [];
+  for (const call of calls) {
+    if (context.signal?.aborted) break;
+    const started = Date.now();
+    onEvent?.({ type: 'TOOL_CALL', tool: call.name });
+    let resData;
+    try {
+      resData = await _executeCopilotTool(call.name, call.args || {}, context);
+    } catch (err) {
+      resData = { error: err.message };
+    }
+    const ok = Boolean(resData && !resData.error && resData.status !== 'ERROR');
+    toolCallsUsed.push({ name: call.name, ok, ...(ok ? {} : { error: resData?.error || resData?.status }) });
+    onEvent?.({ type: 'TOOL_RESULT', tool: call.name, durationMs: Date.now() - started, summary: ok ? 'Tool returned a result' : 'Tool returned an error' });
+    outputs.push({ functionResponse: { name: call.name, ...(call.id ? { id: call.id } : {}), response: { output: resData } } });
+  }
+  return outputs;
+}
+
 async function _runToolLoop(state, query, context, onEvent, onProgress, maxTurns = 4) {
   const toolCallsUsed = [];
   let promptInput = query;
   let finalText = '';
-
+  const maxAttempts = Math.max(8, (state.models?.length || 1) * 3);
+  const recoveryOpts = {
+    onRecovery: evt => {
+      onEvent?.({ type: 'PROVIDER_RECOVERY', ...evt });
+      onProgress?.({ percent: 74, stage: 'COPILOT_RECOVERY', action: `${evt.action}: switching to ${evt.model} (HTTP ${evt.status || 'timeout'})` });
+    }
+  };
   for (let turn = 0; turn < maxTurns; turn++) {
     if (context.signal?.aborted) break;
-    const maxAttempts = Math.max(8, (state.models?.length || 1) * 3);
-    const response = await sendGuardrailMessage(promptInput, state, maxAttempts, Date.now() + 90000, {
-      onRecovery: evt => {
-        onEvent?.({ type: 'PROVIDER_RECOVERY', ...evt });
-        onProgress?.({ percent: 74, stage: 'COPILOT_RECOVERY', action: `${evt.action}: switching to ${evt.model} (HTTP ${evt.status || 'timeout'})` });
-      }
-    });
+    const response = await sendGuardrailMessage(promptInput, state, maxAttempts, Date.now() + 90000, recoveryOpts);
     const calls = _extractFunctionCalls(response);
     if (calls.length === 0) {
       finalText = String(response?.text || '').trim();
       break;
     }
-    const outputs = [];
-    for (const call of calls) {
-      if (context.signal?.aborted) break;
-      const started = Date.now();
-      onEvent?.({ type: 'TOOL_CALL', tool: call.name });
-      toolCallsUsed.push({ name: call.name });
-      const resData = await _executeCopilotTool(call.name, call.args || {}, context);
-      onEvent?.({ type: 'TOOL_RESULT', tool: call.name, durationMs: Date.now() - started, summary: resData?.error ? 'Tool returned an error' : 'Tool returned a result' });
-      outputs.push({ functionResponse: { name: call.name, response: { output: resData } } });
-    }
-    promptInput = outputs;
+    promptInput = await _invokeToolBatch(calls, context, toolCallsUsed, onEvent);
+  }
+  if (!finalText && !context.signal?.aborted && Array.isArray(promptInput) && promptInput.length > 0) {
+    const synthResp = await sendGuardrailMessage(promptInput, { ...state, toolDeclarations: [] }, maxAttempts, Date.now() + 45000, recoveryOpts);
+    finalText = String(synthResp?.text || '').trim();
   }
   return { answer: finalText, toolCallsUsed };
 }

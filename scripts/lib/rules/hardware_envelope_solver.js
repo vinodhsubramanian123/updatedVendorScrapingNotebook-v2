@@ -325,6 +325,18 @@ function solveMaxGpuTopology(platformId, catalogData = null, options = {}) {
   };
 }
 
+function _extractMaxMemoryDimmGb(loadedCat) {
+  const memSkus = (loadedCat?.entries || [])
+    .filter(e => /memory|dimm/i.test(`${e.parentCategory || ''} ${e.subCategory || ''} ${e.skuData?.Description || ''}`))
+    .flatMap(e => (Array.isArray(e.skus) && e.skus.length > 0 ? e.skus : (e.skuData ? [e.skuData] : [])));
+  const caps = memSkus
+    .map(s => String(s.Description || s.description || '').match(/(\d+)\s*GB/i))
+    .filter(Boolean)
+    .map(m => parseInt(m[1], 10))
+    .filter(g => g >= 8 && g <= 1024);
+  return caps.length > 0 ? Math.max(...caps) : 256;
+}
+
 function solveMemoryEnvelope(platformId, catalogData = null, options = {}) {
   const { catalogData: loadedCat } = _loadPlatformCatalogAndRules(platformId, catalogData, options.rulesData);
   const profile = _inferProfileFromId(platformId, loadedCat);
@@ -338,18 +350,10 @@ function solveMemoryEnvelope(platformId, catalogData = null, options = {}) {
     (/DL145/.test(key) ? 6 : (/DL385|DL325|DL345/.test(key) ? 12 : 8));
   const maxDpc = memArch.dimmsPerChannel ?? (channelsPerSocket === 12 || channelsPerSocket === 6 ? 1 : 2);
   const maxDimmsPerSocket = memArch.maxDimmsPerSocket ?? (channelsPerSocket * maxDpc);
-  const maxDimmsChassis = maxDimmsPerSocket * cpuInfo.maxSockets;
   const maxDimmsForCurrentCpus = maxDimmsPerSocket * cpuCount;
   const perSocketValid = memArch.validBalancedCountsPerSocket || DEFAULT_CHANNEL_VALID_COUNTS[channelsPerSocket] || [1, 2, 4, 6, 8, 12, 16];
-
   const validTotalDimmCounts = perSocketValid.filter(n => n <= maxDimmsPerSocket).map(n => n * cpuCount);
-  const memEntries = (loadedCat?.entries || []).filter(e => /memory|dimm/i.test(`${e.parentCategory || ''} ${e.subCategory || ''} ${e.skuData?.Description || ''}`));
-  const capacitiesGb = memEntries
-    .map(e => String(e.skuData?.Description || '').match(/(\d+)\s*GB/i))
-    .filter(Boolean)
-    .map(m => parseInt(m[1], 10))
-    .filter(g => g >= 8 && g <= 1024);
-  const maxDimmSizeGb = capacitiesGb.length > 0 ? Math.max(...capacitiesGb) : 256;
+  const maxDimmSizeGb = _extractMaxMemoryDimmGb(loadedCat);
 
   return {
     platformId: platformId || loadedCat?.metadata?.productId || 'UNKNOWN',
@@ -360,7 +364,7 @@ function solveMemoryEnvelope(platformId, catalogData = null, options = {}) {
     maxDimmsPerChannel: maxDpc,
     minDimmsPerSocket: 1,
     maxDimmsPerSocket,
-    maxDimmsChassis,
+    maxDimmsChassis: maxDimmsPerSocket * cpuInfo.maxSockets,
     maxDimmsForCurrentCpus,
     validBalancedTotalDimms: validTotalDimmCounts,
     maxDimmCapacityGb: maxDimmSizeGb,

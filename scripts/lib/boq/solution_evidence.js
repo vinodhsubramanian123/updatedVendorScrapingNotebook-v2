@@ -154,16 +154,25 @@ function _dependencyFingerprintFields(boundary) {
   };
 }
 
+function _optionalReviewEnvelopeFields(ev) {
+  const out = {};
+  if (ev.requirementAccounting) {
+    out.requirementAccounting = {
+      inputRevisionSha256: ev.requirementAccounting.inputRevisionSha256 || null,
+      normalizedClauses: ev.requirementAccounting.normalizedClauses || []
+    };
+  }
+  if (ev.dependencyInvalidation) out.dependencyInvalidation = _dependencyFingerprintFields(ev.dependencyInvalidation);
+  const adj = ev.claimAdjudication || ev.ephemeralSourceValidation?.claimAdjudication;
+  if (adj?.evidenceDigestSha256) out.evidenceDigestSha256 = adj.evidenceDigestSha256;
+  return out;
+}
+
 function canonicalReviewEnvelope(evaluation, catalogData = null) {
   const ev = evaluation && typeof evaluation === 'object' ? evaluation : {};
   const catalog = catalogData || ev.catalogData || null;
-  // Content changes must invalidate review even when timestamps/counts or a
-  // caller-supplied metadata fingerprint were accidentally left unchanged.
   const catalogFingerprint = catalog ? crypto.createHash('sha256').update(canonicalJson(catalog)).digest('hex') : 'UNKNOWN_CATALOG';
-
-  const baseline = (ev.items || [])
-    .map(_canonicalBaselinePart)
-    .sort((a, b) => a.sku.localeCompare(b.sku) || a.quantity - b.quantity);
+  const baseline = (ev.items || []).map(_canonicalBaselinePart).sort((a, b) => a.sku.localeCompare(b.sku) || a.quantity - b.quantity);
 
   return {
     version: '2.0',
@@ -174,18 +183,7 @@ function canonicalReviewEnvelope(evaluation, catalogData = null) {
     selectorsByConfiguration: ev.selectorsByConfiguration || null,
     supportPolicy: ev.supportPolicy || null,
     requirements: ev.requirementResolution || null,
-    ...(ev.requirementAccounting ? {
-      requirementAccounting: {
-        inputRevisionSha256: ev.requirementAccounting.inputRevisionSha256 || null,
-        normalizedClauses: ev.requirementAccounting.normalizedClauses || []
-      }
-    } : {}),
-    ...(ev.dependencyInvalidation ? {
-      dependencyInvalidation: _dependencyFingerprintFields(ev.dependencyInvalidation)
-    } : {}),
-    ...(ev.claimAdjudication?.evidenceDigestSha256 ? {
-      evidenceDigestSha256: ev.claimAdjudication.evidenceDigestSha256
-    } : {}),
+    ..._optionalReviewEnvelopeFields(ev),
     configurationContext: ev.configurationContext || null,
     clusters: ev.clusters || null,
     multiplier: ev.multiplier ?? null,
@@ -351,6 +349,10 @@ function _verifyManifestRankVerdicts(manifest, review, native) {
 function candidateReviewCurrent(evaluation) {
   if (!evaluation || typeof evaluation !== 'object') return false;
 
+  const adj = evaluation.claimAdjudication || evaluation.ephemeralSourceValidation?.claimAdjudication;
+  if (adj && (adj.hasContradictions === true || adj.overallStatus === 'CONTRADICTED' || adj.overallStatus === 'REJECTED')) {
+    return false;
+  }
   const review = evaluation.ephemeralSourceValidation || evaluation.solutionDoubleCheck;
   const manifest = solutionManifest(evaluation);
 

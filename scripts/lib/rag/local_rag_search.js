@@ -93,12 +93,13 @@ function prepareSearchTerms(query) {
   const activeTerms = specificTerms.length > 0 ? specificTerms : expandedSearchTerms;
 
   let minCores = null;
-  const coreMatch = cleanQuery.match(/(\d+)\s*(-|\s*)core/i) || cleanQuery.match(/(?:more than|equal to|at least|>=)\s*(\d+)/i) || cleanQuery.match(/(\d+)\s*cores/i);
+  const coreMatch = cleanQuery.match(/(\d+)\s*[-\s]*(?:physical\s+)?(?:cores?|vcpus?)\b/i) ||
+    cleanQuery.match(/(?:more than|equal to|at least|>=)\s*(\d+)\s*(?:physical\s+)?(?:cores?|vcpus?)\b/i);
   if (coreMatch) {
     minCores = parseInt(coreMatch[1], 10);
   }
 
-  const isProcessorQuery = cleanQuery.includes('processor') || cleanQuery.includes('cpu') || cleanQuery.includes('core') || minCores !== null;
+  const isProcessorQuery = cleanQuery.includes('processor') || cleanQuery.includes('cpu') || /\bcores?\b/.test(cleanQuery) || minCores !== null;
 
   return { cleanQuery, searchTerms, activeTerms, minCores, isProcessorQuery };
 }
@@ -234,7 +235,7 @@ function searchProcessorSkusInEntry(entry, folderName, catalogJson, minCores, se
   for (const s of skus) {
     const skuPn = s.sku || s['Product #'] || s['SKU'] || '';
     const desc = s.description || s['Description'] || '';
-    const price = s.listPriceFormatted || (s['Unit Price (USD)'] ? `$${s['Unit Price (USD)']}` : (s.listPrice ? `$${s.listPrice}` : '$0.00'));
+    const price = s.listPriceFormatted || (s['Unit Price (USD)'] ? `$${s['Unit Price (USD)']}` : (s.listPrice ? `$${s.listPrice}` : 'Price TBD'));
     const descLower = desc.toLowerCase();
 
     const coresInSkuMatch = descLower.match(/(\d+)\s*-?\s*core/);
@@ -287,7 +288,7 @@ function _formatCatSkuList(skusToDisplay) {
   return skusToDisplay.slice(0, 4).map(s => {
     const skuPn = s.sku || s['Product #'] || s['SKU'] || '';
     const desc = s.description || s['Description'] || '';
-    const price = s.listPriceFormatted || (s['Unit Price (USD)'] ? `$${s['Unit Price (USD)']}` : (s.listPrice ? `$${s.listPrice}` : '$0.00'));
+    const price = s.listPriceFormatted || (s['Unit Price (USD)'] ? `$${s['Unit Price (USD)']}` : (s.listPrice ? `$${s.listPrice}` : 'Price TBD'));
     return `${skuPn} (${desc}) - ${price}`;
   }).join('; ');
 }
@@ -701,7 +702,7 @@ Instructions:
         answer: response.text.trim(),
         citations: localRes.citations,
         evidenceRecords: localRes.evidenceRecords,
-        source: 'GEMINI_NOTEBOOK_RAG'
+        source: 'LOCAL_RAG_GEMINI_SYNTHESIS'
       }, options);
     }
   } catch (err) {

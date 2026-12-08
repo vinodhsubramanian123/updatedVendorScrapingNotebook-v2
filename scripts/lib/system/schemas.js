@@ -228,18 +228,18 @@ const AspectMathSchema = z.object({
 const RankedSolutionSchema = z.object({
   rank: z.number().int().min(1).max(7),
   name: z.string().min(1),
-  score: z.number().min(0).max(1).default(1.0),
-  estimatedCostUsd: CoercedNumber.default(0),
+  score: z.number().min(0).max(1).nullable().optional(),
+  estimatedCostUsd: NullablePriceNumber.default(null),
   budgetBreakdown: z.object({
-    baseBomCost: CoercedNumber.default(0),
-    fixCost: CoercedNumber.default(0),
-    strategyAddonCost: CoercedNumber.default(0),
-    totalBudgetUsd: CoercedNumber.default(0)
+    baseBomCost: NullablePriceNumber.default(null),
+    fixCost: z.union([CoercedNumber, z.null()]).optional().default(null),
+    strategyAddonCost: z.union([CoercedNumber, z.null()]).optional().default(null),
+    totalBudgetUsd: NullablePriceNumber.default(null)
   }).default({}),
   skuPartsList: z.array(BOQItemSchema).default([]),
   tradeoffMetrics: z.object({
     intentAlignment: z.string().default('100%'),
-    costDeltaUsd: z.string().default('$0'),
+    costDeltaUsd: z.string().nullable().default('$0'),
     capacityExpansion: z.string().default('Optimal')
   }).default({}),
   ragSecondOpinion: z.string().default('✅ Verified'),

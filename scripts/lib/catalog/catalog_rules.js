@@ -183,15 +183,21 @@ function getMandatorySkusForChassis(chassisInfo) {
   return _buildMandatorySkusResult(selectedKit);
 }
 
+function _extractRuleSkuTokens(text) {
+  const { isValidHpeSKU, cleanBaseSKU } = require('./sku.js');
+  const matches = String(text || '').toUpperCase().match(/\b[A-Z0-9]{5,7}(?:-[A-Z0-9]{3})?\b/g) || [];
+  return [...new Set(matches.map(cleanBaseSKU).filter(s => s && isValidHpeSKU(s)))];
+}
+
 function _checkAmbientGateRule(lower, text, parentCategory, subCategory) {
-  const ambientMatch = lower.match(/ambient\s*(?:temperature)?\s*(?:of|at|below|<=|≤|<|max)?\s*(\d+)\s*°?\s*c/i)
-    || lower.match(/(\d+)\s*°?\s*c\s*(?:ambient|temperature|datacenter)/i);
-  if (!ambientMatch && (!lower.includes('ambient temperature') || !lower.match(/(\d+)/))) {
-    return null;
-  }
-  const thresholdMatch = text.match(/(\d+)/);
-  const threshold = thresholdMatch ? parseInt(thresholdMatch[1], 10) : null;
-  const operator = lower.includes('below') || lower.includes('<=') || lower.includes('≤') || lower.includes('<') || lower.includes('up to') ? 'lte' : 'gte';
+  if (/selection\s+constraint\s+for\s+ambient\s+temperature/i.test(lower)) return null;
+  const ambientMatch = lower.match(/ambient\s*(?:temperature)?\s*(?:of|at|below|above|<=|>=|==|≤|≥|<|>|=|max)?\s*(\d{1,2})\s*°?\s*c\b/i)
+    || lower.match(/(\d{1,2})\s*°?\s*c\s*(?:ambient|temperature|datacenter)/i);
+  if (!ambientMatch) return null;
+  const threshold = parseInt(ambientMatch[1], 10);
+  if (!Number.isFinite(threshold)) return null;
+  const operator = /==|=/.test(lower) && !/<=|>=/.test(lower) ? 'eq'
+    : (lower.includes('below') || lower.includes('<=') || lower.includes('≤') || lower.includes('<') || lower.includes('up to') || lower.includes('max') ? 'lte' : 'gte');
   return {
     level: 'CHASSIS',
     ruleType: 'CONDITIONAL_VISIBILITY',
@@ -199,12 +205,13 @@ function _checkAmbientGateRule(lower, text, parentCategory, subCategory) {
     conditionKey: 'ambientTempC',
     conditionOperator: operator,
     thresholdValue: threshold,
+    isSelectorObservation: operator === 'eq' && lower.includes('conditional visibility'),
     parentCategory,
     subCategory,
     ruleText: text,
-    isStrict: true,
+    isStrict: operator !== 'eq',
     portalVerificationRequired: true,
-    affectedSkus: []
+    affectedSkus: _extractRuleSkuTokens(text)
   };
 }
 
@@ -259,6 +266,30 @@ function _classifyStandardRuleLevel(lower, parentCategory, subCategory) {
  * @param {string} subCategory 
  * @returns {object} Rule structure
  */
+function _extractStructuredProseRuleFields(text) {
+  const lower = String(text || '').toLowerCase();
+  const maxMatch = lower.match(/\b(?:max(?:imum)?|up\s+to|<=)\s*(\d+)\b/i);
+  const maxQty = maxMatch ? parseInt(maxMatch[1], 10) : null;
+  const excludeMatch = text.match(/\bwhen\s+([A-Z0-9,\s/-]+?)\s+(?:is|are)\s+selected[^.]*\b(?:do\s+not\s+allow|cannot\s+be\s+selected|exclude)\s+([A-Z0-9,\s/-]+)/i);
+  if (excludeMatch) {
+    const affectedSkus = _extractRuleSkuTokens(excludeMatch[1]);
+    const excludesSkus = _extractRuleSkuTokens(excludeMatch[2]);
+    if (affectedSkus.length && excludesSkus.length) {
+      return { ruleType: 'MUTUAL_EXCLUSION', affectedSkus, excludesSkus, ...(maxQty ? { maxQty } : {}) };
+    }
+  }
+  const reqMatch = text.match(/\b([A-Z0-9]{5,7}(?:-[A-Z0-9]{3})?)\b[^.]*\b(?:can\s+be\s+selected\s+only\s+if|only\s+if|requires?)\b([^.]+)/i);
+  if (reqMatch) {
+    const affectedSkus = _extractRuleSkuTokens(reqMatch[1]);
+    const requiresSkus = _extractRuleSkuTokens(reqMatch[2]);
+    if (affectedSkus.length && requiresSkus.length) {
+      return { ruleType: 'REQUIRES', affectedSkus, requiresSkus, ...(maxQty ? { maxQty } : {}) };
+    }
+  }
+  const skus = _extractRuleSkuTokens(text);
+  return (skus.length && maxQty) ? { affectedSkus: skus, maxQty } : {};
+}
+
 function classifyRule(ruleText, parentCategory = '', subCategory = '') {
   const text = String(ruleText || '').trim();
   const lower = text.toLowerCase();
@@ -270,13 +301,15 @@ function classifyRule(ruleText, parentCategory = '', subCategory = '') {
   if (tdpRule) return tdpRule;
 
   const { level, ruleType } = _classifyStandardRuleLevel(lower, parentCategory, subCategory);
+  const structured = _extractStructuredProseRuleFields(text);
   return {
     level,
     ruleType,
     parentCategory,
     subCategory,
     ruleText: text,
-    isStrict: !lower.includes('recommended')
+    isStrict: !lower.includes('recommended'),
+    ...structured
   };
 }
 
@@ -346,29 +379,27 @@ function _loadRulesRawData(resolvedDir) {
   return { rawData, sourceFile, isFallback, catalogJsonPath };
 }
 
-function _normalizeSingleRuleEntry(r, fallbackParent = 'General', fallbackSub = 'General') {
-  if (typeof r === 'string') {
-    return classifyRule(r, fallbackParent || 'General', fallbackSub || 'General');
-  }
-  if (!r || typeof r !== 'object') return null;
+function _normalizeConditionalRuleObject(r, ruleText, parentCat, subCat) {
+  if (r.conditionType !== 'AMBIENT_GATE') return { ...r, ruleText, parentCategory: parentCat, subCategory: subCat };
+  const reparsed = _checkAmbientGateRule(ruleText.toLowerCase(), ruleText, parentCat, subCat);
+  if (!reparsed) return { ...r, ruleText, parentCategory: parentCat, subCategory: subCat };
+  const affectedSkus = (Array.isArray(r.affectedSkus) && r.affectedSkus.length) ? r.affectedSkus : reparsed.affectedSkus;
+  return { ...r, ...reparsed, ruleText, parentCategory: parentCat, subCategory: subCat, affectedSkus };
+}
 
+function _normalizeSingleRuleEntry(r, fallbackParent = 'General', fallbackSub = 'General') {
+  if (typeof r === 'string') return classifyRule(r, fallbackParent || 'General', fallbackSub || 'General');
+  if (!r || typeof r !== 'object') return null;
   const ruleText = r.rule || r.ruleText || r.description || r.ruleId || '';
   const parentCat = r.parentCategory || r.pillar || fallbackParent || 'General';
   const subCat = r.subCategory || r.type || fallbackSub || 'General';
-
-  let parsed;
-  if (r.ruleType === 'CONDITIONAL_VISIBILITY') {
-    parsed = { ...r, ruleText: ruleText, parentCategory: parentCat, subCategory: subCat };
-  } else if (r.level) {
-    parsed = { ...r, ruleText: r.ruleText || ruleText, parentCategory: parentCat, subCategory: subCat };
-  } else {
-    parsed = classifyRule(ruleText, parentCat, subCat);
+  let parsed = null;
+  if (r.ruleType === 'CONDITIONAL_VISIBILITY') parsed = _normalizeConditionalRuleObject(r, ruleText, parentCat, subCat);
+  else if (r.level) parsed = { ..._extractStructuredProseRuleFields(ruleText), ...r, ruleText: r.ruleText || ruleText, parentCategory: parentCat, subCategory: subCat };
+  else parsed = classifyRule(ruleText, parentCat, subCat);
+  for (const field of ['ruleId', 'affectedSku', 'type', 'pillar']) {
+    if (r[field] !== undefined) parsed[field] = r[field];
   }
-
-  if (r.ruleId !== undefined) parsed.ruleId = r.ruleId;
-  if (r.affectedSku !== undefined) parsed.affectedSku = r.affectedSku;
-  if (r.type !== undefined) parsed.type = r.type;
-  if (r.pillar !== undefined) parsed.pillar = r.pillar;
   return parsed;
 }
 
@@ -394,7 +425,40 @@ function _parseRawRules(rawData) {
       });
     });
   }
+  if (Array.isArray(rawData.learnedRules)) {
+    rawData.learnedRules.forEach(r => {
+      const item = _normalizeSingleRuleEntry(r, metaPillar, 'Learned');
+      if (item) parsedRules.push(item);
+    });
+  }
   return parsedRules;
+}
+
+function _buildCompanionSkuConstraint(sku, entry) {
+  const pn = sku['Product #'] || sku.sku;
+  const constraint = sku['Constraint Text'] || sku.constraint || '';
+  if (!pn || !constraint || constraint === 'no max' || constraint === 'Unlimited') return null;
+  const desc = sku['Description'] || sku.description || '';
+  const cleanPn = require('./sku.js').cleanBaseSKU(pn);
+  const cText = String(constraint);
+  const maxM = cText.match(/\b(?:max(?:imum)?|<=)\s*(\d+)\b/i) || cText.match(/^\s*(\d+)\s*$/);
+  const minM = cText.match(/\b(?:min(?:imum)?|>=)\s*(\d+)\b/i);
+  const rawMax = Number(sku.maxQty);
+  const rawMin = Number(sku.minQty);
+  const maxQty = maxM ? parseInt(maxM[1], 10) : (Number.isFinite(rawMax) && rawMax > 0 ? rawMax : null);
+  const minQty = minM ? parseInt(minM[1], 10) : (Number.isFinite(rawMin) ? rawMin : null);
+  return {
+    level: 'SKU',
+    ruleType: 'QUANTITY_CONSTRAINT',
+    sku: cleanPn,
+    affectedSkus: cleanPn ? [cleanPn] : [],
+    ...(maxQty !== null ? { maxQty } : {}),
+    ...(minQty !== null ? { minQty } : {}),
+    parentCategory: entry.parentCategory,
+    subCategory: entry.subCategory,
+    ruleText: `SKU ${pn} (${desc.substring(0, 60)}${desc.length > 60 ? '...' : ''}) is limited to ${constraint}.`,
+    isStrict: true
+  };
 }
 
 function _extractCompanionCatalogSkuConstraints(catalogJsonPath) {
@@ -403,25 +467,12 @@ function _extractCompanionCatalogSkuConstraints(catalogJsonPath) {
   if (!companionCatalog || !Array.isArray(companionCatalog.entries)) {
     return { constraints, companionCatalog };
   }
-
-  companionCatalog.entries.forEach(e => {
-    (e.skus || []).forEach(sku => {
-      const pn = sku['Product #'] || sku.sku;
-      const desc = sku['Description'] || sku.description || '';
-      const constraint = sku['Constraint Text'] || sku.constraint || '';
-      if (pn && constraint && constraint !== 'no max' && constraint !== 'Unlimited') {
-        constraints.push({
-          level: 'SKU',
-          ruleType: 'QUANTITY_CONSTRAINT',
-          parentCategory: e.parentCategory,
-          subCategory: e.subCategory,
-          ruleText: `SKU ${pn} (${desc.substring(0, 60)}${desc.length > 60 ? '...' : ''}) is limited to ${constraint}.`,
-          isStrict: true
-        });
-      }
-    });
-  });
-
+  for (const e of companionCatalog.entries) {
+    for (const sku of (e.skus || [])) {
+      const built = _buildCompanionSkuConstraint(sku, e);
+      if (built) constraints.push(built);
+    }
+  }
   return { constraints, companionCatalog };
 }
 
@@ -459,8 +510,9 @@ function loadCatalogRules(targetDir) {
 
   const subcategoryConstraints = (rawData.subcategories || []).map(sc => ({
     parentCategory: sc.parentCategory,
-    subCategory: sc.name,
+    subCategory: sc.name || sc.subCategory,
     constraint: sc.constraint,
+    minQty: sc.minQty ?? null,
     maxQty: sc.maxQty,
     level: 'SUBCATEGORY'
   }));
@@ -473,6 +525,7 @@ function loadCatalogRules(targetDir) {
     metadata: rawData.metadata || (companionCatalog ? companionCatalog.metadata : {}),
     parsedRules,
     subcategoryConstraints,
+    subcategories: subcategoryConstraints,
     entries,
     sourceFile,
     isFallback

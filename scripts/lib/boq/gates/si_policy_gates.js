@@ -60,10 +60,12 @@ function _resolveRequirementCoverageForGate(outputArtifact) {
 }
 
 function _checkRequirementAccountingGate(outputArtifact) {
-  if (!outputArtifact?.requirementAccounting && !outputArtifact?.solutionIntelligence?.requirementCoverage) {
+  const accounting = outputArtifact?.requirementAccounting || outputArtifact?.requirementResolution?.requirementAccounting || null;
+  if (!accounting && !outputArtifact?.solutionIntelligence?.requirementCoverage) {
     return null;
   }
-  const cov = _resolveRequirementCoverageForGate(outputArtifact);
+  const source = outputArtifact?.requirementAccounting ? outputArtifact : { ...outputArtifact, requirementAccounting: accounting };
+  const cov = _resolveRequirementCoverageForGate(source);
   const omitted = Number(cov.omittedClausesCount || 0);
   const violated = Number(cov.violatedHardCount || 0);
   const unresolved = Number(cov.unresolvedHardCount || 0);
@@ -103,7 +105,8 @@ function _isMaterialClaimRecord(claim) {
   if (claim.isMaterial === false || claim.material === false) return false;
   const mat = String(claim.materiality || '').toUpperCase();
   if (mat === 'INFORMATIONAL') return false;
-  return claim.isMaterial === true || claim.material === true || mat === 'MATERIAL';
+  if (claim.isMaterial === true || claim.material === true || ['MATERIAL', 'CRITICAL', 'HIGH'].includes(mat)) return true;
+  return !mat && Boolean(claim.claimId || claim.assertion);
 }
 
 function _isHardFailedMaterialClaim(claim) {
@@ -148,7 +151,10 @@ function _buildB23UnknownCheck(adj, unknownClaims) {
 }
 
 function _checkClaimAdjudicationGate(outputArtifact) {
-  const adj = outputArtifact?.claimAdjudication;
+  const adj = outputArtifact?.claimAdjudication
+    || outputArtifact?.ephemeralSourceValidation?.claimAdjudication
+    || outputArtifact?.solutionDoubleCheck?.claimAdjudication
+    || null;
   if (!adj || typeof adj !== 'object') return null;
 
   const claims = Array.isArray(adj.claims) ? adj.claims : [];

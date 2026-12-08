@@ -133,46 +133,55 @@ function _resolvePowerRequirement(power) {
   };
 }
 
+function _buildPowerRepairProof(type, missing, power, count, required, reqInfo, candidates, scope) {
+  const feasible = candidates.filter(row => row.watts >= required);
+  if (!feasible.length) {
+    const max = Math.max(...candidates.map(row => row.watts));
+    return {
+      ...unresolved(type, `${max}W >= ${required}W fails; ${required - max}W deficit remains in available catalog candidates.${reqInfo.disclosure}`),
+      resultingStatus: 'REPAIR_INFEASIBLE', headroomAssumed: reqInfo.headroomAssumed, headroomPolicy: reqInfo.headroomPolicy
+    };
+  }
+  const target = feasible[0];
+  const quantity = (missing || power.psuCount === 1) ? (Number.isSafeInteger(count) && count > 0 ? count * 2 : null) : power.psuCount;
+  const action = missing ? 'ADD' : 'SUBSTITUTE';
+  const built = proposal(type, `${target.watts}W >= ${required}W for the proposed 1+1 power topology.${reqInfo.disclosure}`, [target], quantity, action, scope);
+  if (action === 'SUBSTITUTE' && power.existingPsuSku) built.fromSku = power.existingPsuSku;
+  built.headroomAssumed = reqInfo.headroomAssumed;
+  built.headroomPolicy = reqInfo.headroomPolicy;
+  return built;
+}
+
 function powerRepair(power, scope, count, errors, proofs) {
-  const missing = power.hasZeroPsus || power.psuCount === 0 && !power.hasIntegratedPower;
+  const missing = power.hasZeroPsus || (power.psuCount === 0 && !power.hasIntegratedPower);
   if (!missing && !power.hasPsuWattageDeficit && !power.hasPsuHeadroomDeficit && !errors.some(e => /psu.*wattage|power.*headroom/i.test(e))) return;
   const type = missing ? 'POWER_PSU_MISSING' : 'POWER_WATTAGE_DEFICIT';
   const reqInfo = _resolvePowerRequirement(power);
-  const required = reqInfo.required;
-  if (!required) { proofs.push(unresolved(type, 'Node power requirement is unknown.')); return; }
-  const allCandidates = matching(scope, /power suppl/i).map(row => ({ ...row,
-    watts: Number(row.wattage || row.watts || row.description.match(/\b(\d+)\s*W\b/i)?.[1])
-  })).filter(row => positive(row.watts));
-  if (!allCandidates.length) { proofs.push(unresolved(type, `No rated PSU candidate in the exact product catalog for ${required}W.`)); return; }
+  if (!reqInfo.required) { proofs.push(unresolved(type, 'Node power requirement is unknown.')); return; }
+  const allCandidates = matching(scope, /power suppl/i)
+    .map(row => ({ ...row, watts: Number(row.wattage || row.watts || row.description.match(/\b(\d+)\s*W\b/i)?.[1]) }))
+    .filter(row => positive(row.watts));
+  if (!allCandidates.length) { proofs.push(unresolved(type, `No rated PSU candidate in the exact product catalog for ${reqInfo.required}W.`)); return; }
   const candidates = _filterPsuCandidates(allCandidates, power);
   if (!candidates.length) {
     proofs.push(unresolved(type, 'No electrically compatible rated PSU candidate remains; no wattage ceiling can be established.'));
     return;
   }
-  const feasible = candidates.filter(row => row.watts >= required);
-  if (!feasible.length) {
-    const max = Math.max(...candidates.map(row => row.watts));
-    const infeasibleProof = { ...unresolved(type, `${max}W >= ${required}W fails; ${required - max}W deficit remains in available catalog candidates.${reqInfo.disclosure}`), resultingStatus: 'REPAIR_INFEASIBLE' };
-    infeasibleProof.headroomAssumed = reqInfo.headroomAssumed;
-    infeasibleProof.headroomPolicy = reqInfo.headroomPolicy;
-    proofs.push(infeasibleProof);
-    return;
-  }
-  const target = feasible[0];
-  const quantity = missing ? (Number.isSafeInteger(count) && count > 0 ? count * 2 : null) : power.psuCount;
-  const built = proposal(type, `${target.watts}W >= ${required}W for the proposed 1+1 power topology.${reqInfo.disclosure}`, [target], quantity, missing ? 'ADD' : 'SUBSTITUTE', scope);
-  built.headroomAssumed = reqInfo.headroomAssumed;
-  built.headroomPolicy = reqInfo.headroomPolicy;
-  proofs.push(built);
+  proofs.push(_buildPowerRepairProof(type, missing, power, count, reqInfo.required, reqInfo, candidates, scope));
 }
 
 function thermalRepairs(compute, scope, count, errors, proofs) {
   const cpus = compute.cpuCount;
   const tdp = compute.maxCpuTdpWatts;
   if (compute.needsHeatsink || errors.some(e => /heat\s*sink/i.test(e))) {
-    const candidates = matching(scope, /heat\s*sink/i).filter(row => positive(row.thermalRatingWatts) && positive(tdp) && row.thermalRatingWatts >= tdp && positive(row.socketsPerKit));
+    const candidates = matching(scope, /heat\s*sink/i).filter(row => {
+      if (/baffle|duct|blank|cable|bracket/i.test(row.description)) return false;
+      if (positive(row.thermalRatingWatts) && positive(tdp)) return row.thermalRatingWatts >= tdp;
+      return !positive(tdp) || tdp <= 270 || /max\s*perf|high\s*perf/i.test(row.description);
+    });
+    const perKitSockets = candidates[0]?.socketsPerKit || (/max\s*perf/i.test(candidates[0]?.description || '') ? 2 : 1);
     proofs.push(proposal('THERMAL_HEATSINK_MISSING', `Cooling must cover ${cpus ?? 'unknown'} sockets at ${tdp ?? 'unknown'}W/socket; rating and kit packaging require explicit catalog evidence.`, candidates,
-      candidates.length === 1 && positive(cpus) ? Math.ceil(cpus / candidates[0].socketsPerKit) : null, 'ADD', scope));
+      candidates.length >= 1 && positive(cpus) ? Math.ceil(cpus / perKitSockets) : null, 'ADD', scope));
   }
   if (compute.needsDirectLiquidCooling) proofs.push(unresolved('THERMAL_DLC_MANDATED', 'Validate the complete liquid cooling loop and facility dependencies against scoped thermal rules.'));
   if (compute.fanKitUnderPopulated || compute.hasHighPerfFans === false && positive(tdp) && errors.some(e => /fan/i.test(e))) {
@@ -193,13 +202,15 @@ function memoryRepair(memory, scope, errors, proofs) {
   }
   const total = cpus * channels;
   const validCounts = computeValidMemoryCountsForSockets(cpus, channels);
-  const targetCount = memory.isSupportedPopulation === false
-    ? (validCounts.find(c => c > current) || Math.max(total, Math.ceil(current / total) * total))
-    : Math.max(total, Math.ceil(current / total) * total);
-  const delta = Math.max(1, targetCount - current);
+  const nextBalanced = validCounts.find(c => c > current) || (Math.floor(current / total) + 1) * total;
+  if (nextBalanced <= current) {
+    proofs.push(unresolved(type, `${current} DIMMs across ${total} channels cannot be corrected by adding DIMMs alone; validate rank/capacity symmetry.`));
+    return;
+  }
+  const delta = nextBalanced - current;
   const sample = cleanBaseSKU(memory.memoryItems?.[0]?.sku);
   const candidates = scope.rows.filter(row => row.sku === sample);
-  proofs.push(proposal(type, `${current} DIMMs across ${total} channels; proposed increment ${delta} (valid target ${targetCount}). Population rules and customer capacity limits require validation.`, candidates, delta, 'ADD', scope));
+  proofs.push(proposal(type, `${current} DIMMs across ${total} channels; proposed increment ${delta} (valid target ${nextBalanced}). Population rules and customer capacity limits require validation.`, candidates, delta, 'ADD', scope));
 }
 
 function otherRepairs(aspects, errors, proofs) {

@@ -471,7 +471,9 @@ describe('SI-07 Unified Decision Projection, Delivery Gates, Exports, Dashboard,
       routingScore: 0.98,
       similarityScore: 0.94,
       evidenceCoverage: 1,
-      calibratedProbability: null
+      calibratedProbability: null,
+      calibrationSampleCount: 0,
+      calibrationStatus: 'INSUFFICIENT_TIER3_SAMPLES'
     });
   });
 

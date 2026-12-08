@@ -61,14 +61,17 @@ function _computeRoutedQueryAnalytics(routedQueries = [], totalRouted = 0) {
   const epistemicTierBreakdown = {};
   let withMeasuredPhases = 0;
 
+  let phaseCoverageSum = 0;
   for (const rq of routedQueries) {
     const intent = rq?.intent || 'UNKNOWN';
     const tier = rq?.epistemicTier || 'UNMEASURED';
     intentBreakdown[intent] = (intentBreakdown[intent] || 0) + 1;
     epistemicTierBreakdown[tier] = (epistemicTierBreakdown[tier] || 0) + 1;
     const phaseVals = Object.values(rq?.phaseDurationsMs || {});
-    if (phaseVals.some(v => typeof v === 'number' && Number.isFinite(v))) {
+    const measuredCount = phaseVals.filter(v => typeof v === 'number' && Number.isFinite(v)).length;
+    if (measuredCount > 0) {
       withMeasuredPhases++;
+      phaseCoverageSum += Math.min(1, measuredCount / CANONICAL_EXECUTION_PHASES.length);
     }
   }
   const sampleSize = routedQueries.length;
@@ -77,13 +80,18 @@ function _computeRoutedQueryAnalytics(routedQueries = [], totalRouted = 0) {
     sampledCount: sampleSize,
     intentBreakdown,
     epistemicTierBreakdown,
-    phaseCoveragePct: sampleSize > 0 ? Number(((withMeasuredPhases / sampleSize) * 100).toFixed(1)) : null
+    measuredRunCount: withMeasuredPhases,
+    phaseCoveragePct: sampleSize > 0 ? Number(((phaseCoverageSum / sampleSize) * 100).toFixed(1)) : null
   };
 }
 
 function _computeAgenticAndGuardrailRoi(telemetry = {}) {
   const guardrails = Array.isArray(telemetry.guardrailHistory) ? telemetry.guardrailHistory : [];
-  const effectiveRuns = guardrails.filter(g => (g?.totalToolCalls || 0) > 0).length;
+  const effectiveRuns = guardrails.filter(g => {
+    if (!((g?.totalToolCalls || 0) > 0)) return false;
+    const st = String(g?.status || '').toUpperCase();
+    return st !== 'FAILED' && st !== 'ROLLED_BACK' && st !== 'UNAVAILABLE';
+  }).length;
   const lifts = guardrails
     .map(g => g?.confidenceLift)
     .filter(v => typeof v === 'number' && Number.isFinite(v));

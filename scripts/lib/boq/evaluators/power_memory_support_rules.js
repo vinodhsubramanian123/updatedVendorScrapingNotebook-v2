@@ -155,12 +155,12 @@ function validateSupportRules(ctx) {
   if (support.needsAdditionalVmwareCores) {
     const reason = `VMware Licensing Math: Configuration requires ${support.requiredVmwareCores} licensed cores (16 cores/socket minimum) but only ${support.vmwareLicensedCores} cores are licensed. Requires ${support.missingVmwareCores} additional VMware core licenses.`;
     warnings.push(reason);
-    missingDependencies.push({ key: 'VMWARE_CORE_LICENSES', rule: 'VMware Core Licensing Minimums & Per-Core Multipliers', sku: 'VMW-VCF-CORE', description: 'VMware Cloud Foundation / vSphere Per-Core Subscription License', quantity: support.missingVmwareCores, reasoning: reason });
+    missingDependencies.push({ key: 'VMWARE_CORE_LICENSES', rule: 'VMware Core Licensing Minimums & Per-Core Multipliers', sku: null, isResolved: false, requirementTag: 'REQUIREMENT_VMWARE_CORE_LICENSE', description: 'VMware Cloud Foundation / vSphere Per-Core Subscription License', quantity: support.missingVmwareCores, reasoning: reason });
   }
   if (support.needsAdditionalLinuxSubscriptions) {
     const reason = `Linux OS Licensing Math: Server has ${support.detectedCpuSockets} socket(s) requiring ${support.requiredLinuxSubscriptions} 1-2 socket subscription(s). Found ${support.linuxSubscriptions}.`;
     warnings.push(reason);
-    missingDependencies.push({ key: 'LINUX_OS_SUBSCRIPTIONS', rule: 'Red Hat Enterprise Linux / SLES 1-2 Socket Subscription Sizing', sku: 'RHEL-2S-SUB', description: 'Red Hat Enterprise Linux Server 1-2 Socket Standard Subscription', quantity: support.missingLinuxSubscriptions, reasoning: reason });
+    missingDependencies.push({ key: 'LINUX_OS_SUBSCRIPTIONS', rule: 'Red Hat Enterprise Linux / SLES 1-2 Socket Subscription Sizing', sku: null, isResolved: false, requirementTag: 'REQUIREMENT_LINUX_SUBSCRIPTION', description: 'Red Hat Enterprise Linux Server 1-2 Socket Standard Subscription', quantity: support.missingLinuxSubscriptions, reasoning: reason });
   }
   if (Array.isArray(support.unsolicitedOptionalItems)) {
     support.unsolicitedOptionalItems.forEach(item => warnings.push(`Unsolicited Optional Service / Software (INV-32): SKU ${item.sku} (${item.description}) detected (${item.extendedPriceUsd || 0}). Optional startup service or add-on software was not explicitly requested by customer.`));

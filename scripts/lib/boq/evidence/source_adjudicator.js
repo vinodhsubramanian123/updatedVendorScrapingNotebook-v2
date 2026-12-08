@@ -105,7 +105,13 @@ function _checkNotebookAllowlist(evidence, context, reasons, details) {
     details.push('Source inventory is inaccessible; document passage cannot be verified.');
     return;
   }
-  if (!Array.isArray(context.authoritativeSourceIds)) return;
+  if (!Array.isArray(context.authoritativeSourceIds)) {
+    if (context.requireAuthoritativeAllowlist === true) {
+      reasons.push('UNKNOWN_INVENTORY_INACCESSIBLE');
+      details.push('Authoritative source allowlist is required but was omitted.');
+    }
+    return;
+  }
   if (context.authoritativeSourceIds.length === 0) {
     reasons.push('UNKNOWN_INVENTORY_INACCESSIBLE');
     details.push('Authoritative source trust set is empty; source cannot be verified.');
@@ -461,7 +467,9 @@ function _resolveEvidencePolarity(claimRecord, record) {
   if (claimRecord.opposingEvidenceIds.includes(record.evidenceId)) return 'OPPOSING';
   if (claimRecord.supportingEvidenceIds.includes(record.evidenceId)) return 'SUPPORTING';
   const raw = String(_firstText([record.polarity, record.stance]) || '').toUpperCase();
-  return ['OPPOSING', 'REFUTING', 'CONTRADICTING', 'FAIL'].includes(raw) ? 'OPPOSING' : 'SUPPORTING';
+  if (['OPPOSING', 'REFUTING', 'CONTRADICTING', 'FAIL'].includes(raw)) return 'OPPOSING';
+  if (['NEUTRAL', 'UNSPECIFIED', 'MIXED', 'UNKNOWN', 'INFO', 'INFORMATIONAL'].includes(raw)) return 'NEUTRAL';
+  return 'SUPPORTING';
 }
 
 function _tierFromRecords(records) {
@@ -532,6 +540,7 @@ function _evaluateClaimOutcome(claimRecord, partitions, context) {
 function _partitionClaimEvidence(claimRecord, evidenceRecords, claimContext) {
   const validSupporting = [];
   const validOpposing = [];
+  const neutralEvidence = [];
   const rejectedEvidence = [];
   const modelProposals = [];
 
@@ -548,13 +557,14 @@ function _partitionClaimEvidence(claimRecord, evidenceRecords, claimContext) {
         reasons: verdict.reasons,
         details: verdict.details
       });
-    } else if (_resolveEvidencePolarity(claimRecord, record) === 'OPPOSING') {
-      validOpposing.push(record);
     } else {
-      validSupporting.push(record);
+      const polarity = _resolveEvidencePolarity(claimRecord, record);
+      if (polarity === 'OPPOSING') validOpposing.push(record);
+      else if (polarity === 'NEUTRAL') neutralEvidence.push(record);
+      else validSupporting.push(record);
     }
   }
-  return { validSupporting, validOpposing, rejectedEvidence, modelProposals };
+  return { validSupporting, validOpposing, neutralEvidence, rejectedEvidence, modelProposals };
 }
 
 function _mergeClaimContext(context, claimScope) {
@@ -619,7 +629,15 @@ function _selectEvidenceForClaim(claim, allRecords) {
     const claimScoped = allRecords.filter(r => r && r.claimId === claim.claimId);
     if (claimScoped.length > 0) return [...claimScoped, ...embedded];
   }
-  return [...allRecords, ...embedded];
+  const claimSku = normalizeSku(claim.scope?.baseSku || claim.candidateRef?.sku);
+  const compatible = allRecords.filter(r => {
+    if (!r) return false;
+    if (r.claimId && claim.claimId && r.claimId !== claim.claimId) return false;
+    const recSku = normalizeSku(r.scope?.baseSku);
+    if (claimSku && recSku && claimSku !== recSku) return false;
+    return true;
+  });
+  return [...compatible, ...embedded];
 }
 
 function _deriveOverallStatus(adjudicatedClaims) {

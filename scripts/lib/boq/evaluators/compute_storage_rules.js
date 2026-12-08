@@ -24,70 +24,30 @@ function resolveGenerationProfile(chassisInfo, items = []) {
   return { isGen12: hasGen('12'), isGen11: hasGen('11'), isGen10: hasGen('10') };
 }
 
-function validateNetworkingRules(ctx) {
-  const { network, serverCount, mandatorySkus, errors, mathDeductions, warnings, missingDependencies } = ctx;
-  const ocpSlotsClusterMax = network.maxOcpSlots * serverCount;
-  if (network.ocpAdapterCount > ocpSlotsClusterMax) {
-    const reason = `Networking Math Failed (INV-39): ${network.ocpAdapterCount} OCP adapters exceeds maximum ${ocpSlotsClusterMax} OCP slot(s) across ${serverCount} server(s). Pivot OCP Storage Controller to PCIe form factor (e.g. MR416i-p).`;
-    errors.push(reason);
-    mathDeductions.push(reason);
-    missingDependencies.push({
-      key: 'OCP_SLOT_EXCEEDED',
-      rule: 'OCP Physical Slot Limit Rule (INV-39)',
-      sku: 'MR416I-P-PIVOT',
-      description: 'Pivot OCP controller to PCIe form factor',
-      quantity: network.ocpAdapterCount - ocpSlotsClusterMax,
-      reasoning: reason
-    });
-  }
+function _pushTransceiverGapDep(missingDependencies, warnings, key, rule, res, qty, reason, fallbackDesc, fallbackTag) {
+  warnings.push(reason);
+  missingDependencies.push({
+    key, rule,
+    sku: (res.isResolved && res.sku) ? res.sku : null,
+    isResolved: Boolean(res.isResolved && res.sku),
+    requirementTag: res.requirementTag || fallbackTag,
+    description: res.description || fallbackDesc,
+    price: res.hasPrice ? res.price : null,
+    quantity: Math.max(0, qty), reason, reasoning: reason
+  });
+}
 
-  if (network.hasConflictingOcpCables) {
-    const cpu1OcpSku = mandatorySkus?.CPU1_OCP_CABLE?.sku || 'CPU1_OCP';
-    const cpu2OcpSku = mandatorySkus?.CPU2_OCP_CABLE?.sku || 'CPU2_OCP';
-    const reason = `CLIC Rule 81355854 Failed: CPU1/OCP2 Enablement Kit (${cpu1OcpSku}) and CPU2/OCP2 Enablement Kit (${cpu2OcpSku}) cannot be selected together. Unselect ${cpu1OcpSku} on dual-CPU servers.`;
-    errors.push(reason);
-    mathDeductions.push(reason);
-  }
-  if (network.needsOcpEnablementCable) {
-    const enableSku = mandatorySkus?.CPU1_OCP_CABLE?.sku || mandatorySkus?.CPU2_OCP_CABLE?.sku || 'P72203-B21';
-    const enableDesc = mandatorySkus?.CPU1_OCP_CABLE?.name || mandatorySkus?.CPU2_OCP_CABLE?.name || 'CPU-to-OCP Enablement Cable Kit';
-    missingDependencies.push({
-      key: 'CPU1_OCP_CABLE',
-      rule: 'Dual-OCP Slot Enablement Rule',
-      sku: enableSku,
-      description: enableDesc,
-      quantity: serverCount,
-      reasoning: `Dual OCP adapters require ${enableSku} to enable the second rear OCP slot.`
-    });
-  }
-
+function _validateSanTransceiversAndFabrics(network, catalogData, warnings, errors, mathDeductions, missingDependencies) {
   const { resolveComponentByRole } = require('../../taxonomy/sku_resolver.js');
-  const res32 = resolveComponentByRole(ctx.catalogData, { role: 'Transceiver', specs: { speedGb: 32, protocol: 'fibre channel' }, preferredSku: 'AJ718A' });
-  const res64 = resolveComponentByRole(ctx.catalogData, { role: 'Transceiver', specs: { speedGb: 64, protocol: 'fibre channel' }, preferredSku: 'R7W32A' });
-
   if (network.isMissing32GbTransceivers) {
+    const res32 = resolveComponentByRole(catalogData, { role: 'Transceiver', specs: { speedGb: 32, protocol: 'fibre channel' }, preferredSku: 'AJ718A' });
     const reason = `SAN Networking Math: 32Gb Fibre Channel HBAs (${network.fcHbaPortCount32Gb} ports) require 32Gb SFP28/SFP+ optical transceivers. Found ${network.transceiverCount32Gb}.`;
-    warnings.push(reason);
-    missingDependencies.push({
-      key: 'FC_32GB_TRANSCEIVER', rule: 'Fibre Channel Optical Transceiver Requirement',
-      sku: (res32.isResolved && res32.sku) ? res32.sku : null, isResolved: Boolean(res32.isResolved && res32.sku),
-      requirementTag: res32.requirementTag || 'REQUIREMENT_TRANSCEIVER_32GB',
-      description: res32.description || '32Gb Short Wave SFP+ Transceiver Enablement Requirement',
-      price: res32.hasPrice ? res32.price : null,
-      quantity: Math.max(0, network.fcHbaPortCount32Gb - network.transceiverCount32Gb), reason, reasoning: reason
-    });
+    _pushTransceiverGapDep(missingDependencies, warnings, 'FC_32GB_TRANSCEIVER', 'Fibre Channel Optical Transceiver Requirement', res32, network.fcHbaPortCount32Gb - network.transceiverCount32Gb, reason, '32Gb Short Wave SFP+ Transceiver Enablement Requirement', 'REQUIREMENT_TRANSCEIVER_32GB');
   }
   if (network.isMissing64GbTransceivers) {
+    const res64 = resolveComponentByRole(catalogData, { role: 'Transceiver', specs: { speedGb: 64, protocol: 'fibre channel' }, preferredSku: 'R7W32A' });
     const reason = `SAN Networking Math: 64Gb Fibre Channel HBAs (${network.fcHbaPortCount64Gb} ports) require 64Gb optical transceivers. Found ${network.transceiverCount64Gb}.`;
-    warnings.push(reason);
-    missingDependencies.push({
-      key: 'FC_64GB_TRANSCEIVER', rule: '64Gb Fibre Channel Optical Transceiver Requirement',
-      sku: (res64.isResolved && res64.sku) ? res64.sku : null, isResolved: Boolean(res64.isResolved && res64.sku),
-      requirementTag: res64.requirementTag || 'REQUIREMENT_TRANSCEIVER_64GB',
-      description: res64.description || '64Gb Short Wave SFP56 Transceiver Enablement Requirement',
-      price: res64.hasPrice ? res64.price : null,
-      quantity: Math.max(0, network.fcHbaPortCount64Gb - network.transceiverCount64Gb), reason, reasoning: reason
-    });
+    _pushTransceiverGapDep(missingDependencies, warnings, 'FC_64GB_TRANSCEIVER', '64Gb Fibre Channel Optical Transceiver Requirement', res64, network.fcHbaPortCount64Gb - network.transceiverCount64Gb, reason, '64Gb Short Wave SFP56 Transceiver Enablement Requirement', 'REQUIREMENT_TRANSCEIVER_64GB');
   }
   if (network.isMissingOpticalPatchCables) {
     warnings.push(`SAN Cabling Advisory: Active optical transceivers (${network.activeOpticalTransceiverCount}) require corresponding OM4 LC-LC fiber optic patch cables. Found ${network.opticalPatchCableCount}.`);
@@ -98,6 +58,37 @@ function validateNetworkingRules(ctx) {
   if (network.hasSynergyFabricMismatch) {
     network.synergyFabricErrors.forEach(err => { errors.push(err); mathDeductions.push(err); });
   }
+}
+
+function validateNetworkingRules(ctx) {
+  const { network, serverCount, mandatorySkus, errors, mathDeductions, warnings, missingDependencies } = ctx;
+  const ocpSlotsClusterMax = network.maxOcpSlots * serverCount;
+  if (network.ocpAdapterCount > ocpSlotsClusterMax) {
+    const reason = `Networking Math Failed (INV-39): ${network.ocpAdapterCount} OCP adapters exceeds maximum ${ocpSlotsClusterMax} OCP slot(s) across ${serverCount} server(s). Pivot OCP Storage Controller to PCIe form factor (e.g. MR416i-p).`;
+    errors.push(reason);
+    mathDeductions.push(reason);
+    missingDependencies.push({
+      key: 'OCP_SLOT_EXCEEDED', rule: 'OCP Physical Slot Limit Rule (INV-39)', sku: null, isResolved: false,
+      requirementTag: 'REQUIREMENT_PCIE_STORAGE_PIVOT', description: 'Pivot OCP controller to PCIe form factor (e.g. MR416i-p)',
+      quantity: network.ocpAdapterCount - ocpSlotsClusterMax, reasoning: reason
+    });
+  }
+  if (network.hasConflictingOcpCables) {
+    const cpu1OcpSku = mandatorySkus?.CPU1_OCP_CABLE?.sku || 'CPU1_OCP';
+    const cpu2OcpSku = mandatorySkus?.CPU2_OCP_CABLE?.sku || 'CPU2_OCP';
+    const reason = `CLIC Rule 81355854 Failed: CPU1/OCP2 Enablement Kit (${cpu1OcpSku}) and CPU2/OCP2 Enablement Kit (${cpu2OcpSku}) cannot be selected together. Unselect ${cpu1OcpSku} on dual-CPU servers.`;
+    errors.push(reason);
+    mathDeductions.push(reason);
+  }
+  if (network.needsOcpEnablementCable) {
+    const enableSku = mandatorySkus?.CPU1_OCP_CABLE?.sku || mandatorySkus?.CPU2_OCP_CABLE?.sku || 'P72203-B21';
+    missingDependencies.push({
+      key: 'CPU1_OCP_CABLE', rule: 'Dual-OCP Slot Enablement Rule', sku: enableSku,
+      description: mandatorySkus?.CPU1_OCP_CABLE?.name || mandatorySkus?.CPU2_OCP_CABLE?.name || 'CPU-to-OCP Enablement Cable Kit',
+      quantity: serverCount, reasoning: `Dual OCP adapters require ${enableSku} to enable the second rear OCP slot.`
+    });
+  }
+  _validateSanTransceiversAndFabrics(network, ctx.catalogData, warnings, errors, mathDeductions, missingDependencies);
 }
 
 function _checkPcieRiserCableKits(ctx) {
@@ -154,16 +145,16 @@ function _checkMissingPcieRiserKits(ctx) {
 }
 
 function validatePCIeRules(ctx) {
-  const { pcie, serverCount, compute, errors, mathDeductions, warnings } = ctx;
+  const { pcie, serverCount, compute, errors, mathDeductions } = ctx;
   const pcieSlotsClusterMax = pcie.totalSlotsAvailable * serverCount;
   const activePcieSlotsClusterMax = pcie.activeSlotsAvailable * serverCount;
-  if (pcie.requiredPcieCards > activePcieSlotsClusterMax) {
-    const reason = `PCIe Active Slot Math Failed (CLIC Rule 81016755 / 81354683): ${pcie.requiredPcieCards} cards exceeds ${activePcieSlotsClusterMax} electrically active slots across ${serverCount} server(s). Slot 1 and/or Slot 4 require Riser Cable Kits to be enabled.`;
+  if (pcie.requiredPcieCards > pcieSlotsClusterMax) {
+    const reason = `PCIe Mechanical Slot Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} total mechanical slots across ${serverCount} server(s).`;
     errors.push(reason);
     mathDeductions.push(reason);
-  } else if (pcie.requiredPcieCards > pcieSlotsClusterMax) {
-    const reason = `PCIe Math Failed: ${pcie.requiredPcieCards} required cards exceeds ${pcieSlotsClusterMax} total mechanical slots across ${serverCount} server(s).`;
-    warnings.push(reason);
+  } else if (pcie.requiredPcieCards > activePcieSlotsClusterMax) {
+    const reason = `PCIe Active Slot Math Failed (CLIC Rule 81016755 / 81354683): ${pcie.requiredPcieCards} cards exceeds ${activePcieSlotsClusterMax} electrically active slots across ${serverCount} server(s). Slot 1 and/or Slot 4 require Riser Cable Kits to be enabled.`;
+    errors.push(reason);
     mathDeductions.push(reason);
   }
 

@@ -661,7 +661,9 @@ function normalizePowerBasicCapacity(result, errors, warnings) {
     errors.push(`Power supply wattage deficit: estimated peak consumption (${result.estimatedPeakWatts || result.estimatedNodeWattage || 0}W) exceeds total active PSU supply (${result.activePsuWattage || result.maxPsuWattage || 0}W)`);
   }
   if (result.hasPsuHeadroomDeficit) {
-    warnings.push(`Power supply headroom deficit: estimated load (${result.estimatedPeakWatts || result.estimatedNodeWattage || 0}W) violates safe 80% electrical headroom limit (${result.psuHeadroomLimit || result.requiredWattageWithHeadroom || 0}W)`);
+    const activeW = result.activePsuWattage || result.maxPsuWattage || 0;
+    const safeLimit = result.psuHeadroomLimit ?? Math.round(activeW * 0.8);
+    warnings.push(`Power supply headroom deficit: estimated load (${result.estimatedPeakWatts || result.estimatedNodeWattage || 0}W) violates safe 80% electrical headroom limit (${safeLimit}W)`);
   }
 }
 

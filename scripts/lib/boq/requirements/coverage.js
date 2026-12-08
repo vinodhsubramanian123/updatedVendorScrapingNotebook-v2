@@ -394,7 +394,8 @@ function _resolveMetricActualValue(metric, facts, recordMetrics) {
       ? Math.max(0, ...facts.spareOpticsBySpeed.keys()) : facts.maxNetworkSpeedGbps, metric, facts),
     portCount: _zeroSensitiveCount(_countPortsAtRequiredSpeed(facts, speedMetric), metric, facts),
     spareOpticsCount: spareOpticsVal,
-    deliveryDeadlineDays: facts.maxLeadTimeDays
+    deliveryDeadlineDays: facts.maxLeadTimeDays,
+    powerWatts: _zeroSensitiveCount(facts.totalPsuWattsPerNode > 0 ? facts.totalPsuWattsPerNode : (facts.estimatedNodeWattage || 0), metric, facts)
   };
   return (metric.metric in lookup) ? { known: true, actual: lookup[metric.metric] } : { known: false, actual: null };
 }
@@ -421,20 +422,39 @@ function _evalNumericSimpleMetric(metric, facts, recordMetrics = []) {
   };
 }
 
-function _evalRedundancyMetric(metric, facts) {
+function _evalRedundancyMetric(metric, facts, record = null) {
+  const txt = String(record?.rawText || '').toLowerCase();
+  const isClusterHa = metric.scope === SCOPE_TYPES.PER_CLUSTER ||
+    (/\b(?:cluster|failover|node|nodes|ha\s+cluster)\b/i.test(txt) && !/\b(?:psu|power\s+suppl)/i.test(txt));
+  if (isClusterHa) {
+    const needed = metric.value === 'N+2' ? 3 : 2;
+    const ok = (facts.nodeCount || 0) >= needed;
+    return {
+      status: ok ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED,
+      reason: ok ? `CLUSTER_${metric.value}_SATISFIED` : `SINGLE_OR_INSUFFICIENT_NODES_FOR_${metric.value}`,
+      actual: facts.nodeCount || 0
+    };
+  }
   if (facts.psuCountPerNode === 0) return { status: DISPOSITIONS.UNRESOLVED, reason: 'NO_PSU_TELEMETRY', actual: 0 };
   if (metric.value === '2N') {
     const ok = facts.psuCountPerNode >= 2 && facts.psuCountPerNode % 2 === 0;
     return { status: ok ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED, reason: ok ? 'REDUNDANCY_2N_SATISFIED' : 'INSUFFICIENT_OR_ODD_PSUS_FOR_2N', actual: facts.psuCountPerNode };
   }
-  const ok = facts.psuCountPerNode >= 2;
+  const minPsus = metric.value === 'N+2' ? 3 : 2;
+  const ok = facts.psuCountPerNode >= minPsus;
   return { status: ok ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED, reason: ok ? 'REDUNDANCY_N_PLUS_1_SATISFIED' : 'SINGLE_PSU_CANNOT_PROVIDE_N_PLUS_1', actual: facts.psuCountPerNode };
 }
 
-function _evalSupportFieldMatch(metric, facts) {
+function _entryMatchesSupportMetric(entry, metric) {
+  if (metric.metric === 'durationYears') return _compareNumeric(entry.durationYears, metric.comparator, metric.value) === true;
   const needle = String(metric.value).toLowerCase();
   const field = metric.metric === 'slaLevel' ? 'slaLevel' : 'retention';
-  const matched = facts.supportEntries.some(e => (e[field] && e[field].toLowerCase() === needle) || e.raw.toLowerCase().includes(needle));
+  return Boolean((entry[field] && entry[field].toLowerCase() === needle) || entry.raw.toLowerCase().includes(needle));
+}
+
+function _evalSupportFieldMatch(metric, facts) {
+  const field = metric.metric === 'slaLevel' ? 'slaLevel' : 'retention';
+  const matched = facts.supportEntries.some(e => _entryMatchesSupportMetric(e, metric));
   return {
     status: matched ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED,
     reason: matched ? `${metric.metric.toUpperCase()}_MATCHED` : `${metric.metric.toUpperCase()}_MISMATCH`,
@@ -442,15 +462,22 @@ function _evalSupportFieldMatch(metric, facts) {
   };
 }
 
-function _evalSupportOrRedundancyMetric(metric, facts) {
-  if (metric.metric === 'redundancyMode') return _evalRedundancyMetric(metric, facts);
+function _evalSupportOrRedundancyMetric(metric, facts, record = null, allMetrics = []) {
+  if (metric.metric === 'redundancyMode') return _evalRedundancyMetric(metric, facts, record);
   const supportMetrics = ['durationYears', 'slaLevel', 'supportRetention'];
   if (!supportMetrics.includes(metric.metric)) return null;
   if (!facts.supportEntries.length) {
     return { status: DISPOSITIONS.VIOLATED, reason: 'NO_SUPPORT_SERVICE_PRESENT', actual: null };
   }
+  const siblingSupport = allMetrics.filter(m => supportMetrics.includes(m.metric));
+  if (siblingSupport.length > 1) {
+    const coMatched = facts.supportEntries.some(e => siblingSupport.every(sm => _entryMatchesSupportMetric(e, sm)));
+    if (!coMatched) {
+      return { status: DISPOSITIONS.VIOLATED, reason: 'SUPPORT_SLA_AND_DURATION_SPLIT_MISMATCH', actual: facts.supportEntries.map(e => e.raw) };
+    }
+  }
   if (metric.metric === 'durationYears') {
-    const matched = facts.supportEntries.some(e => _compareNumeric(e.durationYears, metric.comparator, metric.value) === true);
+    const matched = facts.supportEntries.some(e => _entryMatchesSupportMetric(e, metric));
     return { status: matched ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED, reason: matched ? 'SUPPORT_DURATION_MATCHED' : 'SUPPORT_DURATION_MISMATCH', actual: facts.supportEntries.map(e => e.durationYears) };
   }
   return _evalSupportFieldMatch(metric, facts);
@@ -498,7 +525,7 @@ function _evalLockOrExclusionMetric(metric, facts) {
   return null;
 }
 
-function _evaluateMetric(metric, facts, recordMetrics) {
+function _evaluateMetric(metric, facts, recordMetrics, record = null) {
   if (metric.metric === 'budgetUsd') return _evalBudgetMetric(metric, facts);
   if (metric.metric === 'usableStorageTb') return _evalUsableStorageMetric(metric, facts);
   if (metric.metric === 'raidLevel') {
@@ -511,7 +538,7 @@ function _evaluateMetric(metric, facts, recordMetrics) {
     return { status: ok ? DISPOSITIONS.SATISFIED : DISPOSITIONS.VIOLATED, reason: ok ? 'RAID_LEVEL_MATCHED' : 'RAID_LEVEL_MISMATCH', actual: facts.activeRaidLevel };
   }
   return _evalNumericSimpleMetric(metric, facts, recordMetrics)
-    || _evalSupportOrRedundancyMetric(metric, facts)
+    || _evalSupportOrRedundancyMetric(metric, facts, record, recordMetrics)
     || _evalLockOrExclusionMetric(metric, facts)
     || { status: DISPOSITIONS.UNRESOLVED, reason: `UNSUPPORTED_METRIC_${metric.metric}`, actual: null };
 }
@@ -550,7 +577,7 @@ function _evaluateSingleRecord(record, facts) {
   }
 
   const metrics = record.extractedMetrics || [];
-  const results = metrics.map(m => ({ metric: m.metric, ..._evaluateMetric(m, facts, metrics) }));
+  const results = metrics.map(m => ({ metric: m.metric, ..._evaluateMetric(m, facts, metrics, record) }));
   if (results.length === 0) {
     return _buildDisposition(record, DISPOSITIONS.UNRESOLVED, 'NO_EVALUABLE_METRICS');
   }

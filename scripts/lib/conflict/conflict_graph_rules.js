@@ -354,10 +354,13 @@ function buildConstraintDiagnostics({ fullBomList, chassisInfo, catalogData, con
     constraintResults.push(_buildBaselineConsistencyConstraint(chassisInfo, conflicts, unresolvedConflicts));
   }
 
+  const defaultSubsetCheck = subset => Array.isArray(subset) && subset.every(
+    c => c.hardness !== 'HARD' || ['PASS', 'PASSED', 'NOT_APPLICABLE'].includes(c.status)
+  );
   const feasibilityDiagnosis = diagnoseInfeasibility(constraintResults, {
     product: chassisInfo?.model || chassisInfo?.id || 'UNKNOWN_PRODUCT',
     catalogRevision: catalogData?.sourceFile || 'UNSPECIFIED',
-    checkFeasibleSubsetFn: options?.checkFeasibleSubsetFn,
+    checkFeasibleSubsetFn: options?.checkFeasibleSubsetFn || defaultSubsetCheck,
     searchSpaceExhaustive: false
   });
   return { constraintResults, feasibilityDiagnosis };

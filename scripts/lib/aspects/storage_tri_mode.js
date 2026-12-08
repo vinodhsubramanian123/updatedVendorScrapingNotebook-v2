@@ -3,7 +3,7 @@
  * scripts/lib/aspects/storage_tri_mode.js — Storage & Tri-Mode Controller Aspect Pre-Check
  */
 
-const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
+const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow, resolveEffectiveItemDescription } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
 const { getStorageRoleSets } = require('../catalog/catalog_rules.js');
 
@@ -17,13 +17,13 @@ function buildSkuCategoryMap(catalogData) {
 }
 
 function isDriveComponent(role, desc) {
-  const isExcluded = desc.includes('no drive') || desc.includes('cage') || 
-                     desc.includes('controller') || desc.includes('cable') || 
+  const isExcluded = desc.includes('no drive') || desc.includes('cage') || desc.includes('backplane') ||
+                     desc.includes('controller') || desc.includes('cable') ||
                      desc.includes('tape drive') || desc.includes('fio setting') ||
                      desc.includes('raid setting') || desc.includes('raid service') ||
                      desc.includes('fast fault tolerance');
   if (isExcluded) return false;
-  return role === 'Drive Cage / Drive' || desc.includes('hdd') || 
+  return role === 'Drive Cage / Drive' || desc.includes('hdd') ||
          desc.includes('ssd') || desc.includes('drive') || desc.includes('nvme');
 }
 
@@ -350,14 +350,15 @@ function _createEmptyStorageTally() {
   };
 }
 
-function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus = {}) {
+function tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus = {}, catalogData = null) {
   const tally = _createEmptyStorageTally();
 
   const roleSets = getStorageRoleSets(mandatorySkus);
+  const skuIndex = buildCatalogSkuIndex(catalogData);
 
   for (const it of items) {
     if (isOcaModifierTrackingRow(it.sku, it.description)) continue;
-    const desc = (it.description || '').toLowerCase();
+    const desc = resolveEffectiveItemDescription(it, skuIndex).toLowerCase();
     const sku = cleanBaseSKU(it.sku);
     const qty = it.quantity || 1;
     const mappedCategory = skuCategoryMap.get(sku) || '';
@@ -577,7 +578,7 @@ function evalStorageTriMode(items, catalogData = null, mandatorySkus = {}, serve
   const noDriveSku = (resolvedNoDrive.isResolved && resolvedNoDrive.sku) ? cleanBaseSKU(resolvedNoDrive.sku) : cleanBaseSKU(mandatorySkus.NO_DRIVE_FIO_KIT?.sku || '');
   const skuCategoryMap = buildSkuCategoryMap(catalogData);
 
-  const t = tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus);
+  const t = tallyStorageItems(items, skuCategoryMap, batterySku, noDriveSku, mandatorySkus, catalogData);
   const nodes = Math.max(1, serverCount || 1);
   const perNodeDrives = t.driveCount / nodes;
 

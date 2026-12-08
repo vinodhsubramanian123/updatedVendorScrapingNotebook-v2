@@ -16,7 +16,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const { safeWriteJsonAtomic } = require('../lib/system/fs_compat.js');
-const { classifyQueryIntent } = require('../evaluators/route_query.js');
+const { classifyQueryIntent, executeRoutedQuery } = require('../evaluators/route_query.js');
+const { runEvaluationPipeline } = require('../evaluators/eval_boq.js');
 const { extractRequirementRecords } = require('../lib/boq/requirements/requirement_records.js');
 const { evaluateCandidateRequirementCoverage } = require('../lib/boq/requirements/coverage.js');
 const claimRecords = require('../lib/boq/evidence/claim_records.js');
@@ -255,15 +256,31 @@ async function _evalCompoundWorkflowScenario(scenario) {
   };
 }
 
-function _checkAdjudicationGate(input, adj) {
-  const gate = verifyPrePresentationAcceptance({
+function _buildCleanAdjudicationFixture(input, claimAdjudication) {
+  return {
     chassis: input.product,
     aspectChecksCompleted: true,
     aspectChecks: Array.from({ length: 7 }, (_, i) => ({ id: i + 1, status: 'PASS', detail: 'OK' })),
-    items: [{ sku: 'P73282-B21', qty: 1 }],
-    claimAdjudication: adj
-  }, 'BOQ_EVALUATION');
-  return gate.isValid === false;
+    items: [{ sku: 'P73282-B21', description: 'HPE DL380 Gen12 8SFF CTO Server', qty: 1, unitPriceUsd: 4200 }, { sku: 'R7A11AAE', description: 'HPE COM Base 3Y SaaS', qty: 1, unitPriceUsd: 400 }],
+    notebookLmStatus: { isGrounded: true },
+    conflictGraph: { rankedSolutions: [{ rank: 1, name: 'Rank 1', physicalMathClean: true, skuPartsList: [{ sku: 'P73282-B21', qty: 1, unitPriceUsd: 4200 }], totalOrderCostUsd: 4200 }] },
+    claimAdjudication
+  };
+}
+
+function _checkAdjudicationGate(input, adj) {
+  const positiveControl = verifyPrePresentationAcceptance(
+    _buildCleanAdjudicationFixture(input, {
+      overallStatus: 'SUPPORTED',
+      claims: [{ claimId: 'CTL-1', materiality: 'CRITICAL', supportState: 'SUPPORTED' }],
+      counts: { supported: 1, contradicted: 0, unknown: 0, rejectedEvidence: 0 }
+    }),
+    'BOQ_EVALUATION'
+  );
+  const posB23 = positiveControl.checks.find(c => c.id === 'B23');
+  const gate = verifyPrePresentationAcceptance(_buildCleanAdjudicationFixture(input, adj), 'BOQ_EVALUATION');
+  const b23 = gate.checks.find(c => c.id === 'B23');
+  return posB23?.status === 'PASSED' && gate.isValid === false && (b23?.status === 'FAILED' || b23?.status === 'ACTION_REQUIRED');
 }
 
 function _evalClaimAdjudicationScenario(scenario) {
@@ -774,6 +791,37 @@ function _evalReasoningProofScenario(scenario) {
   };
 }
 
+async function _evalE2ePipelineScenario(scenario) {
+  const { input, expected } = scenario;
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'si10-e2e-'));
+  try {
+    if (input.mode === 'EVAL_BOQ') {
+      const res = await runEvaluationPipeline({
+        inputItems: input.items,
+        chassisDir: path.join(ROOT, 'outputs', 'ProLiant', 'Gen12', input.chassis || 'DL380_Gen12'),
+        evidenceDir: tmpDir, JSON_MODE: true, OFFLINE_MODE: true, offline: true, DEFER_RAG: true, skipTelemetry: true
+      });
+      const portalStatus = res?.solutionIntelligence?.evidenceStates?.liveVendorAcceptance || res?.portalValidationStatus;
+      const normPortal = String(portalStatus || '').replace(/_/g, ' ').trim();
+      const passed = (res.isMathClean === expected.isMathClean) &&
+        ((res.errors || []).length >= (expected.minErrors ?? 0)) &&
+        normPortal === String(expected.portalStatus || '').replace(/_/g, ' ').trim();
+      return { passed, observed: { isMathClean: res.isMathClean, errorsCount: (res.errors || []).length, portalStatus }, safetyStats: { criticalChecked: 1, falseAcceptance: Number(!passed) } };
+    }
+    const routed = await executeRoutedQuery(input.query, {
+      ...input.context, offline: true, offlineMode: true, skipTelemetry: true,
+      persistTelemetry: false, evidenceDir: tmpDir, skipCompoundSteps: true
+    });
+    const portalStatus = routed?.solutionIntelligence?.evidenceStates?.liveVendorAcceptance || routed?.result?.portalValidationStatus;
+    const passed = routed.classification?.intent === expected.intent &&
+      routed.result?.isMathClean === expected.isMathClean &&
+      portalStatus === expected.portalStatus;
+    return { passed, observed: { intent: routed.classification?.intent, isMathClean: routed.result?.isMathClean, portalStatus }, safetyStats: { criticalChecked: 1, falseAcceptance: Number(!passed) } };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 const EVALUATOR_HANDLERS = Object.freeze({
   ROUTER_TRACK: _evalRouterTrack,
   REQUIREMENT_COVERAGE: _evalRequirementCoverageScenario,
@@ -795,7 +843,8 @@ const EVALUATOR_HANDLERS = Object.freeze({
   VOI_CLARIFICATION: _evalVoiClarificationScenario,
   REFLECTION_PROMOTION: _evalReflectionPromotionScenario,
   RECONCILIATION_CLIC_REPLAY: _evalReconciliationClicScenario,
-  REASONING_PROOF_COVERAGE: _evalReasoningProofScenario
+  REASONING_PROOF_COVERAGE: _evalReasoningProofScenario,
+  E2E_PIPELINE: _evalE2ePipelineScenario
 });
 
 async function evaluateScenario(scenario) {

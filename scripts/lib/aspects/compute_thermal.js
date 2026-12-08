@@ -3,7 +3,7 @@
  * scripts/lib/aspects/compute_thermal.js — Compute & Thermal Aspect Pre-Check
  */
 
-const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow } = require('../catalog/sku.js');
+const { cleanBaseSKU, buildCatalogSkuIndex, isOcaModifierTrackingRow, resolveEffectiveItemDescription } = require('../catalog/sku.js');
 const { classifyComponentRole } = require('../catalog/product_meta.js');
 const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
 
@@ -50,7 +50,7 @@ function _extractComputeMetrics(items, skuIndex, mandatorySkus) {
 
   for (const it of items) {
     if (isOcaModifierTrackingRow(it.sku, it.description)) continue;
-    const desc = (it.description || '').toLowerCase();
+    const desc = resolveEffectiveItemDescription(it, skuIndex).toLowerCase();
     const sku = cleanBaseSKU(it.sku);
 
     let role = classifyComponentRole('', desc);

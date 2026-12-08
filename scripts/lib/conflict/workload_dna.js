@@ -50,9 +50,10 @@ function _inspectCpuItem(desc, qty, state) {
   return true;
 }
 
+const MEMORY_NON_HOST_RE = /\b(?:ssd|nvme|hdd|drive|battery|gpu|nvidia|h100|h200|l40s|a100|b100|b200|vram|hbm)\b/i;
+
 function _inspectMemoryItem(desc, qty, state) {
-  const isDriveOrStorage = desc.includes('ssd') || desc.includes('nvme') || desc.includes('hdd') || desc.includes('drive') || desc.includes('battery');
-  if (isDriveOrStorage || !MEMORY_DETECTION_PATTERN.test(desc)) return false;
+  if (MEMORY_NON_HOST_RE.test(desc) || !MEMORY_DETECTION_PATTERN.test(desc)) return false;
   state.memoryCount += qty;
   const gbMatch = desc.match(/(\d+)\s*gb/i);
   if (gbMatch) state.totalMemoryGb += (parseInt(gbMatch[1], 10) * qty);
@@ -161,7 +162,10 @@ function _computeNumaTopology({ cpuCount, memoryCount, totalMemoryGb, detectedCh
   const is1DpcBalanced = isSocketSymmetric && (dimmsPerSocket === detectedChannelWidth);
   const is2DpcBalanced = isSocketSymmetric && (dimmsPerSocket === detectedChannelWidth * 2);
   const isBalancedInterleaving = is1DpcBalanced || is2DpcBalanced;
-  const isSupportedPopulation = isSocketSymmetric && [1, 2, 4, detectedChannelWidth, detectedChannelWidth * 2].includes(dimmsPerSocket);
+  const validByCh = detectedChannelWidth === 12
+    ? [1, 2, 4, 6, 8, 10, 12, 24]
+    : [1, 2, 4, detectedChannelWidth, detectedChannelWidth * 2];
+  const isSupportedPopulation = isSocketSymmetric && validByCh.includes(dimmsPerSocket);
 
   let interleavingMode = 'UNBALANCED_CHANNEL_POPULATION';
   if (is1DpcBalanced) {
@@ -262,6 +266,22 @@ function extractWorkloadDna(items = []) {
  * @param {object} options - Optional overrides { channelWidth, cpuSockets, dimmCount, totalMemoryGb }
  * @returns {object} Validation result
  */
+function _evaluateNumaSupportAndErrors(cpuSockets, dimmCount, channelWidth) {
+  const dimmsPerSocket = cpuSockets > 0 ? (dimmCount / cpuSockets) : 0;
+  const isSocketSymmetric = cpuSockets > 0 && dimmCount > 0 && (dimmCount % cpuSockets === 0);
+  const is1DpcBalanced = isSocketSymmetric && dimmsPerSocket === channelWidth;
+  const is2DpcBalanced = isSocketSymmetric && dimmsPerSocket === (channelWidth * 2);
+  const validByCh = channelWidth === 12 ? [1, 2, 4, 6, 8, 10, 12, 24] : [1, 2, 4, channelWidth, channelWidth * 2];
+  const isSupportedPopulation = isSocketSymmetric && validByCh.includes(dimmsPerSocket);
+  const errors = [];
+  if (dimmCount === 0 && cpuSockets > 0) errors.push('No memory DIMMs detected for installed processors.');
+  else if (!isSocketSymmetric) errors.push(`Unbalanced socket symmetry: ${dimmCount} DIMMs cannot be evenly distributed across ${cpuSockets} CPU sockets.`);
+  else if (!isSupportedPopulation) errors.push(`Unbalanced channel population: ${dimmsPerSocket} DIMMs/socket violates ${channelWidth}-channel interleaving guidelines.`);
+  const interleavingMode = is1DpcBalanced ? '1DPC_BALANCED_OPTIMAL'
+    : (is2DpcBalanced ? '2DPC_BALANCED_MAX_CAPACITY' : (isSupportedPopulation ? 'PARTIAL_INTERLEAVED' : 'UNBALANCED'));
+  return { dimmsPerSocket, isSocketSymmetric, is1DpcBalanced, is2DpcBalanced, isSupportedPopulation, interleavingMode, errors };
+}
+
 function validateNumaMemoryTopology(items = [], options = {}) {
   const safeOpts = options || {};
   const dna = Array.isArray(items) ? extractWorkloadDna(items) : (items?.numaTopology ? items : extractWorkloadDna([]));
@@ -269,39 +289,16 @@ function validateNumaMemoryTopology(items = [], options = {}) {
   const cpuSockets = safeOpts.cpuSockets !== undefined ? safeOpts.cpuSockets : (dna.numaTopology?.cpuSockets || dna.cpuCount || 1);
   const dimmCount = safeOpts.dimmCount !== undefined ? safeOpts.dimmCount : (dna.numaTopology?.memoryDimmCount || 0);
   const totalMemoryGb = safeOpts.totalMemoryGb !== undefined ? safeOpts.totalMemoryGb : (dna.totalMemoryGb || 0);
-
-  const dimmsPerSocket = cpuSockets > 0 ? (dimmCount / cpuSockets) : 0;
-  const isSocketSymmetric = cpuSockets > 0 && dimmCount > 0 && (dimmCount % cpuSockets === 0);
-  const is1DpcBalanced = isSocketSymmetric && dimmsPerSocket === channelWidth;
-  const is2DpcBalanced = isSocketSymmetric && dimmsPerSocket === (channelWidth * 2);
-  const isBalancedInterleaving = is1DpcBalanced || is2DpcBalanced;
-  const isSupportedPopulation = isSocketSymmetric && [1, 2, 4, channelWidth, channelWidth * 2].includes(dimmsPerSocket);
-
-  const errors = [];
-  if (dimmCount === 0 && cpuSockets > 0) {
-    errors.push('No memory DIMMs detected for installed processors.');
-  } else if (!isSocketSymmetric) {
-    errors.push(`Unbalanced socket symmetry: ${dimmCount} DIMMs cannot be evenly distributed across ${cpuSockets} CPU sockets.`);
-  } else if (!isSupportedPopulation) {
-    errors.push(`Unbalanced channel population: ${dimmsPerSocket} DIMMs/socket violates ${channelWidth}-channel interleaving guidelines.`);
-  }
-
+  const stats = _evaluateNumaSupportAndErrors(cpuSockets, dimmCount, channelWidth);
   return {
-    isValid: errors.length === 0,
-    isSocketSymmetric,
-    isBalancedInterleaving,
-    is1DpcBalanced,
-    is2DpcBalanced,
-    isSupportedPopulation,
-    cpuSockets,
-    dimmCount,
-    dimmsPerSocket,
-    channelWidth,
-    totalMemoryGb,
-    interleavingMode: is1DpcBalanced
-      ? '1DPC_BALANCED_OPTIMAL'
-      : (is2DpcBalanced ? '2DPC_BALANCED_MAX_CAPACITY' : (isSupportedPopulation ? 'PARTIAL_INTERLEAVED' : 'UNBALANCED')),
-    errors
+    isValid: stats.errors.length === 0,
+    isSocketSymmetric: stats.isSocketSymmetric,
+    isBalancedInterleaving: stats.is1DpcBalanced || stats.is2DpcBalanced,
+    is1DpcBalanced: stats.is1DpcBalanced,
+    is2DpcBalanced: stats.is2DpcBalanced,
+    isSupportedPopulation: stats.isSupportedPopulation,
+    cpuSockets, dimmCount, dimmsPerSocket: stats.dimmsPerSocket,
+    channelWidth, totalMemoryGb, interleavingMode: stats.interleavingMode, errors: stats.errors
   };
 }
 

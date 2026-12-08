@@ -271,7 +271,7 @@ function _classifySegregationReason(delta) {
 function _isWorkflowAdvisoryDelta(delta, ruleType) {
   const evType = String(delta?.evidenceType || '').trim().toUpperCase();
   const rt = String(ruleType || '').trim().toUpperCase();
-  return evType === 'WORKFLOW_REVIEW' || rt.startsWith('WORKFLOW_');
+  return evType === 'WORKFLOW_REVIEW' || rt.startsWith('WORKFLOW_') || rt === 'OBSERVABILITY_GAP';
 }
 
 const MODERNIZE_HINTS = ['emerald rapids', '5th gen', 'ddr5-5600'];
@@ -293,7 +293,7 @@ function _resolveRuleCategoryBucket(ruleType, lowerMsg) {
   if (ruleType === 'SKU_SUBSTITUTION' || ruleType === 'OPTION_TYPE_SUBSTITUTION' || rtUpper.endsWith('_SUBSTITUTION') || _matchesHint(lowerMsg, SUBST_HINTS)) {
     return 'substitutions';
   }
-  if (ruleType === 'DEPENDENCY_CHAIN' || ruleType === 'PERMANENT_PHYSICAL_DEPENDENCY' || _matchesHint(lowerMsg, DEP_HINTS)) {
+  if (ruleType === 'DEPENDENCY_CHAIN' || ruleType === 'PERMANENT_PHYSICAL_DEPENDENCY' || ruleType === 'MANDATORY_DEPENDENCY' || _matchesHint(lowerMsg, DEP_HINTS)) {
     return 'mandatoryDependencies';
   }
   return 'advisories';

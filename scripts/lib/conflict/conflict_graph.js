@@ -451,9 +451,24 @@ function _enrichConflictsWithDiagnosticHints(conflicts, learnedDeltas) {
   }
 }
 
-function _evaluateChassisFormFactorRules(catalogData, chassisInfo, fullBomList, rulesEvaluated, recordAudit, conflicts) {
+function _isExecutableIrRule(rule, ff) {
+  const condType = String(rule.conditionType || '').toUpperCase();
+  if (['AMBIENT_GATE', 'TDP_GATE'].includes(condType)) return true;
+  if (Number.isFinite(Number(rule.maxQty)) && Number(rule.maxQty) > 0 && Array.isArray(rule.affectedSkus) && rule.affectedSkus.length > 0) return true;
+  if ((Array.isArray(rule.requiresSkus) && rule.requiresSkus.length > 0) || (Array.isArray(rule.excludesSkus) && rule.excludesSkus.length > 0)) return true;
+  const textLower = String(rule.ruleText || rule.rule || '').toLowerCase();
+  return Boolean(ff && (textLower.includes('edsff') || /\blff\b/.test(textLower)));
+}
+
+function _evaluateChassisFormFactorRules(catalogData, chassisInfo, fullBomList, rulesEvaluated, recordAudit, conflicts, options = {}) {
   const { evaluateAllCatalogRules } = require('./catalog_rule_evaluator.js');
-  const irResult = evaluateAllCatalogRules(fullBomList, catalogData, chassisInfo, {});
+  const irResult = evaluateAllCatalogRules(fullBomList, catalogData, chassisInfo, {
+    serverCount: options.serverCount,
+    ambientTempC: options.ambientTempC,
+    maxCpuTdpWatts: options.maxCpuTdpWatts,
+    catalogData: options.catalogData
+  });
+  const failedRuleTexts = new Set(irResult.violations.map(v => String(v.message || '').toLowerCase()));
   for (const v of irResult.violations) {
     conflicts.push({ level: v.level || 'CHASSIS', type: v.ruleType || 'CATALOG_RULE_GATE', message: v.message });
     rulesEvaluated.push({ ruleText: v.message, status: 'APPLICABLE' });
@@ -463,14 +478,16 @@ function _evaluateChassisFormFactorRules(catalogData, chassisInfo, fullBomList, 
     rulesEvaluated.push({ ruleText: g.message, status: 'PORTAL_CONDITIONAL' });
     recordAudit(g.level || 'CHASSIS', g.message, 'PORTAL_CONDITIONAL', g.message);
   }
+  const ff = String(chassisInfo?.formFactor || '').toUpperCase();
   for (const rule of (catalogData.parsedRules || []).filter(r => r.level === 'CHASSIS')) {
-    const textLower = String(rule.ruleText || '').toLowerCase();
-    if (textLower.includes('edsff') || textLower.includes('8lff') || /\blff\b/.test(textLower) || rule.conditionType || rule.ruleType) {
-      rulesEvaluated.push({ ruleText: rule.ruleText, status: 'APPLICABLE' });
-      recordAudit('CHASSIS', rule.ruleText, 'PASS', `Verified via Catalog Rule IR for ${chassisInfo.formFactor || 'chassis'}.`);
-    } else {
-      rulesEvaluated.push({ ruleText: rule.ruleText, status: 'UNEVALUATED' });
-      recordAudit('CHASSIS', rule.ruleText, 'UNEVALUATED',
+    const rText = String(rule.ruleText || '');
+    if (rule.ruleType === 'CONDITIONAL_VISIBILITY') continue;
+    if (_isExecutableIrRule(rule, ff) && !failedRuleTexts.has(rText.toLowerCase())) {
+      rulesEvaluated.push({ ruleText: rText, status: 'APPLICABLE' });
+      recordAudit('CHASSIS', rText, 'PASS', `Verified via Catalog Rule IR for ${chassisInfo.formFactor || 'chassis'}.`);
+    } else if (!_isExecutableIrRule(rule, ff)) {
+      rulesEvaluated.push({ ruleText: rText, status: 'UNEVALUATED' });
+      recordAudit('CHASSIS', rText, 'UNEVALUATED',
         `Rule predicate not recognised by the current evaluator for formFactor=${chassisInfo.formFactor}. Add a handler or move this rule to the structured IR unparsed[] backlog (see B6).`);
     }
   }
@@ -582,7 +599,7 @@ function validateConflictGraph(boqItems = [], missingDependencies = [], targetDi
   _evaluateLearnedDeltas(fullBomMap, learnedDeltas, targetChassis, recordAudit, conflicts, learnedSubstitutions);
 
   // 2. CHASSIS LEVEL VALIDATION (Form Factor Gates: SFF vs LFF vs EDSFF)
-  _evaluateChassisFormFactorRules(catalogData, chassisInfo, fullBomList, rulesEvaluated, recordAudit, conflicts);
+  _evaluateChassisFormFactorRules(catalogData, chassisInfo, fullBomList, rulesEvaluated, recordAudit, conflicts, options);
 
   // 3. CATEGORY LEVEL VALIDATION (Memory & Power Supply Mixing Rules)
   validateCategoryRules(fullBomList, conflicts, recordAudit);

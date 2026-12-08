@@ -145,6 +145,8 @@ function tallyPcieCablesAndGpus(tally, desc, sku, qty, role, mandatorySkus = {})
 
 function _isPcieExcluded(role, desc, isDl380a) {
   if (isExcludedPcieRole(role)) return true;
+  if (role === 'Drive Cage / Drive' || role === 'Chassis' || role === 'Power Supply') return true;
+  if (/\b(?:ssd|hdd|hard\s*drive|solid\s*state|u\.3|u\.2|edsff|e3\.s|cto\s*server|power\s*supply\s*adapter)\b/i.test(desc)) return true;
   if (desc.includes('fio configuration')) return true;
   if (desc.includes('bridge') || desc.includes('nvlink')) return true;
   if (desc.includes('rear fio kit') || desc.includes('pcie rear kit') || (desc.includes('rear') && desc.includes('fio kit'))) return true;

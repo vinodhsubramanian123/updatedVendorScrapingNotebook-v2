@@ -34,6 +34,7 @@ const PROVENANCE_VALUES = Object.freeze({
 const RESILIENCE_MODES = Object.freeze({
   NONE: 'NONE',
   N_PLUS_1: 'N+1',
+  N_PLUS_2: 'N+2',
   TWO_N: '2N'
 });
 
@@ -64,6 +65,9 @@ const RESILIENCE_MAP = Object.freeze({
   'N+1': RESILIENCE_MODES.N_PLUS_1,
   N_PLUS_1: RESILIENCE_MODES.N_PLUS_1,
   HA_N_PLUS_1: RESILIENCE_MODES.N_PLUS_1,
+  'N+2': RESILIENCE_MODES.N_PLUS_2,
+  N_PLUS_2: RESILIENCE_MODES.N_PLUS_2,
+  HA_N_PLUS_2: RESILIENCE_MODES.N_PLUS_2,
   '2N': RESILIENCE_MODES.TWO_N,
   TWO_N: RESILIENCE_MODES.TWO_N,
   ACTIVE_ACTIVE_2N: RESILIENCE_MODES.TWO_N,
@@ -452,6 +456,14 @@ function createWorkloadDemandRecord(input = {}, options = {}) {
   });
 }
 
+function _resolvePerNodeClusterMultiplier(text, matchIdx, matchLen) {
+  const localTail = text.slice(matchIdx, matchIdx + matchLen + 24);
+  if (!/\b(?:per\s+(?:node|server|host)|each\s+(?:node|server|host)|\/\s*(?:node|server))\b/i.test(localTail)) return 1;
+  const nodeM = text.match(/\b(\d+)\s*(?:nodes?|servers?|hosts?)\b/i);
+  const n = nodeM ? _toFiniteNumber(nodeM[1]) : null;
+  return _isFinitePositive(n) ? n : 1;
+}
+
 function _parseTextThroughputAndCores(text) {
   let throughputOrConcurrency = null;
   const vmMatch = text.match(/\b(\d[\d,]*)\s*(?:vms?|virtual\s+machines?|concurrent\s+users?|users?|iops|qps|tps|req\/s)\b/i);
@@ -461,7 +473,8 @@ function _parseTextThroughputAndCores(text) {
     throughputOrConcurrency = { value: val, unit: unitToken, metric: unitToken.toLowerCase() };
   }
   const coreMatch = text.match(/\b(\d[\d,]*)\s*(?:physical\s+)?cores?\b/i);
-  const requiredCores = coreMatch ? _toFiniteNumber(coreMatch[1]) : null;
+  let requiredCores = coreMatch ? _toFiniteNumber(coreMatch[1]) : null;
+  if (requiredCores !== null) requiredCores *= _resolvePerNodeClusterMultiplier(text, coreMatch.index, coreMatch[0].length);
   return { throughputOrConcurrency, requiredCores };
 }
 
@@ -472,7 +485,8 @@ function _parseTextMemoryAndGrowth(text) {
   const memMatch = _pickDefined([m1, m2]);
   if (memMatch) {
     const val = _toFiniteNumber(memMatch[1]);
-    workingSetGb = memMatch[2].toUpperCase() === 'TB' ? Number((val * 1024).toFixed(2)) : val;
+    const baseGb = memMatch[2].toUpperCase() === 'TB' ? Number((val * 1024).toFixed(2)) : val;
+    workingSetGb = Number((baseGb * _resolvePerNodeClusterMultiplier(text, memMatch.index, memMatch[0].length)).toFixed(2));
   }
   let growthFactor = null;
   const pctGrowth = text.match(/\b(\d+(?:\.\d+)?)\s*%\s*(?:annual\s+|3-?year\s+)?growth\b/i);
@@ -490,6 +504,7 @@ function _toTbValue(valStr, unitStr) {
 function _parseTextStorageAndResilience(text) {
   let resilienceMode = null;
   if (/\b2n\b/i.test(text)) resilienceMode = '2N';
+  else if (/\bn\s*\+\s*2\b/i.test(text)) resilienceMode = 'N+2';
   else if (/\bn\s*\+\s*1\b/i.test(text)) resilienceMode = 'N+1';
   else if (/\b(?:no\s+ha|single[-\s]node|non[-\s]redundant)\b/i.test(text)) resilienceMode = 'NONE';
 
@@ -625,7 +640,7 @@ function _findMissingCriticalInputs(demandRecord, effectiveCores, options = {}) 
 function _buildDraftScenarioRange(demandRecord, effectiveCores, missingCriticalInputs) {
   const growth = _computeEffectiveGrowthMultiplier(demandRecord.growthFactor);
   const bufferedGrowth = growth > 1.0 ? growth : 1.25;
-  const minHaNodes = demandRecord.resilienceMode === 'NONE' ? 1 : 2;
+  const minHaNodes = demandRecord.resilienceMode === 'NONE' ? 1 : (demandRecord.resilienceMode === 'N+2' ? 3 : 2);
   const baseMem = _isFinitePositive(demandRecord.workingSetGb) ? demandRecord.workingSetGb : null;
   const baseCores = _isFinitePositive(effectiveCores) ? effectiveCores : null;
 
@@ -654,11 +669,13 @@ function _buildDraftScenarioRange(demandRecord, effectiveCores, missingCriticalI
 function _computeNodesForResilienceMode(mode, requiredSurvivingNodes, candidateTotalNodes) {
   let recommendedTotalNodes = requiredSurvivingNodes;
   if (mode === '2N') recommendedTotalNodes = requiredSurvivingNodes * 2;
+  else if (mode === 'N+2') recommendedTotalNodes = requiredSurvivingNodes + 2;
   else if (mode === 'N+1') recommendedTotalNodes = requiredSurvivingNodes + 1;
 
   const totalNodes = _pickDefined([candidateTotalNodes], recommendedTotalNodes);
   let survivingNodes = totalNodes;
   if (mode === '2N') survivingNodes = Math.floor(totalNodes / 2);
+  else if (mode === 'N+2') survivingNodes = Math.max(0, totalNodes - 2);
   else if (mode === 'N+1') survivingNodes = Math.max(0, totalNodes - 1);
 
   return {
@@ -1169,9 +1186,14 @@ function _buildEnrichedDemandForProfile(demandInput, demandRecord, profile, opti
   const rawObj = (demandInput && typeof demandInput === 'object' && !Array.isArray(demandInput)) ? demandInput : {};
   const derived = deriveProfileDemandOverrides(rawObj, demandRecord, profile);
   const mergedBasis = demandRecord.authoritativeSizingBasis || profile.referenceArchitecture;
-  const basisProvenance = demandRecord.authoritativeSizingBasis
+  const hasCitedRefProfile = Boolean(
+    options?.allowReferenceProfiles === true &&
+    profile?.referenceArchitecture?.citation &&
+    profile?.referenceArchitecture?.basisType === 'CITED_VENDOR_GUIDE'
+  );
+  const basisProvenance = (demandRecord.authoritativeSizingBasis || hasCitedRefProfile)
     ? PROVENANCE_VALUES.CITED_MEASUREMENT
-    : PROVENANCE_VALUES.CITED_MEASUREMENT;
+    : PROVENANCE_VALUES.ESTIMATE;
   const workingSetGb = _pickDefined([demandRecord.workingSetGb, derived.workingSetGb]);
   const requiredCores = _pickDefined([demandRecord.requiredCores, derived.requiredCores]);
 

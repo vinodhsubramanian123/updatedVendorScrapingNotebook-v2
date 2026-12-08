@@ -30,7 +30,8 @@ function _isDeterministicSufficient(detResult, queryText = '') {
   const status = detResult?.result?.status;
   const intent = detResult?.classification?.intent;
   const conf = Number(detResult?.classification?.confidence ?? 0);
-  if (['ERROR', 'FAILED', 'ACTION_REQUIRED', 'REQUIRES_HUMAN_CLARIFICATION'].includes(status)) return false;
+  if (detResult?.hitlRequired === true || detResult?.result?.requiresHumanClarification === true) return false;
+  if (['ERROR', 'FAILED', 'ACTION_REQUIRED', 'REQUIRES_HUMAN_CLARIFICATION', 'SIZING_DRAFT'].includes(status)) return false;
   if (intent === 'FREEFORM_QA') return false;
   if (intent === 'CATALOG_INTELLIGENCE' && ARCH_RULE_QUERY_RE.test(String(queryText || ''))) return false;
   return conf >= 0.85;
@@ -118,7 +119,8 @@ async function _executeThreeTierPipeline({
   }
 
   let copilotRes = null;
-  if (effectiveMode === 'GEMINI_AGENT' || effectiveMode === 'SMART_AUTO' || effectiveMode === 'AGY_DEEP') {
+  const runCopilotTier = effectiveMode === 'GEMINI_AGENT' || effectiveMode === 'SMART_AUTO';
+  if (runCopilotTier) {
     tierTrail.push('GEMINI_AGENT');
     copilotRes = await runPresalesCopilot({
       query: effectiveQuery, context, deterministicResult: detResult, priorTurns, onProgress: evt => onProgress({ ...evt, tier: 'GEMINI_AGENT' }), onLog, onEvent

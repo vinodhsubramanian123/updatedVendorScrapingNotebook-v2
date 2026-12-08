@@ -104,16 +104,19 @@ function computeCalibratedProbability(rawScore, calibrationHistory = [], options
   }
   const binCount = summary.bins.length;
   const bin = summary.bins[_assignBinIndex(score, binCount)];
-  // Laplace smoothing with prior centered on observed overall rate (or raw score if bin is sparse)
+  // Laplace smoothing: shrink populated bins toward empirical overallRate, but keep
+  // unobserved sparse bins anchored on raw score so low raw scores never invert to ~1.0.
   const totalAccepted = summary.bins.reduce((s, b) => s + b.acceptedCount, 0);
   const overallRate = summary.sampleCount > 0 ? totalAccepted / summary.sampleCount : score;
+  const priorCenter = bin.count > 0 ? overallRate : score;
   const priorWeight = 2;
-  const calibrated = (bin.acceptedCount + priorWeight * overallRate) / (bin.count + priorWeight);
+  const calibrated = (bin.acceptedCount + priorWeight * priorCenter) / (bin.count + priorWeight);
   return {
     calibratedProbability: Number(Math.max(0, Math.min(1, calibrated)).toFixed(4)),
     sampleCount: summary.sampleCount,
     calibrationStatus: 'CALIBRATED',
-    brierScore: summary.brierScore
+    brierScore: summary.brierScore,
+    binSparse: bin.count === 0
   };
 }
 

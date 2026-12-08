@@ -65,40 +65,48 @@ function _injectStorageBatteryIfMissing(updatedParts, partSkus, mandatory, getPr
   }
 }
 
-function _injectFanKitIfMissing(updatedParts, partSkus, mandatory, getPrice, injectedFixes) {
+function _isCpuPartForFan(p) {
+  const desc = (p.description || '').toLowerCase();
+  if (!/\b(processor|xeon|epyc|cpu)\b/i.test(desc)) return false;
+  return !/\b(heatsink|heat\s*sink|fan|cable|power\s*supply|psu)\b/i.test(desc);
+}
+
+function _isGpuPartForFan(p) {
+  const desc = (p.description || '').toLowerCase();
+  if (/\b(cable|cord|baffle|riser|bridge|nvlink|fio\s*configuration)\b/i.test(desc)) return false;
+  return /(nvidia|l40s|a100|h100|h200|gpu)/i.test(desc);
+}
+
+function _needsHighPerfFanForThermal(updatedParts) {
   const highTdpCpu = updatedParts.some(p => {
-    const match = (p.description || '').toLowerCase().match(/(\d+)\s*w/);
+    if (!_isCpuPartForFan(p)) return false;
+    const match = (p.description || '').toLowerCase().match(/(\d{2,3})\s*w\b/);
     return match && parseInt(match[1], 10) > 240;
   });
-  const hasGpu = updatedParts.some(p => /(nvidia|l40s|a100|h100|gpu)/i.test((p.description || '')));
-  const fanSku = mandatory.HIGH_PERF_FAN_KIT?.sku || 'P48820-B21';
-  const fanName = mandatory.HIGH_PERF_FAN_KIT?.name || 'HPE High Performance Fan Kit';
-  const hasHighPerfFan = partSkus.has(cleanBaseSKU(fanSku)) ||
-    updatedParts.some(p => {
-      const d = (p.description || '').toLowerCase();
-      return d.includes('high performance fan') || d.includes('fan module') || d.includes('fan kit');
-    });
+  return highTdpCpu || updatedParts.some(_isGpuPartForFan);
+}
 
-  if ((highTdpCpu || hasGpu) && !hasHighPerfFan) {
-    const isModularFan = mandatory.HIGH_PERF_FAN_KIT?.packagingModality === 'MODULAR_PER_ROTOR' ||
-      ['P58465-B21', 'P58464-B21', 'P58466-B21'].includes(cleanBaseSKU(fanSku));
-    const cpuPart = updatedParts.find(p => /\b(processor|xeon|epyc)\b/i.test(p.description || '') && !/\b(heatsink|heat sink|fan)\b/i.test(p.description || ''));
-    const cpuQty = cpuPart ? (cpuPart.quantity || 2) : 2;
-    const fanQty = isModularFan ? (cpuQty === 1 ? 4 : 6) : 1;
-    const fanPrice = getPrice(fanSku);
-    updatedParts.push({
-      sku: fanSku,
-      description: fanName,
-      quantity: fanQty,
-      unitPriceUsd: fanPrice,
-      extendedPriceUsd: fanPrice !== null ? fanPrice * fanQty : null,
-      isFixInjected: true,
-      isCascadingFix: true,
-      category: 'Thermal Protection'
-    });
-    partSkus.add(cleanBaseSKU(fanSku));
-    injectedFixes.push({ sku: fanSku, reason: 'Cascading fan kit injection for high TDP / accelerator cooling' });
-  }
+function _injectFanKitIfMissing(updatedParts, partSkus, mandatory, getPrice, injectedFixes) {
+  if (!_needsHighPerfFanForThermal(updatedParts)) return;
+  const fanSku = mandatory.HIGH_PERF_FAN_KIT?.sku || 'P48820-B21';
+  const hasHighPerfFan = partSkus.has(cleanBaseSKU(fanSku)) || updatedParts.some(p => {
+    const d = (p.description || '').toLowerCase();
+    return d.includes('high performance fan') || d.includes('fan module') || d.includes('fan kit');
+  });
+  if (hasHighPerfFan) return;
+
+  const isModularFan = mandatory.HIGH_PERF_FAN_KIT?.packagingModality === 'MODULAR_PER_ROTOR' ||
+    ['P58465-B21', 'P58464-B21', 'P58466-B21'].includes(cleanBaseSKU(fanSku));
+  const cpuPart = updatedParts.find(_isCpuPartForFan);
+  const fanQty = isModularFan ? ((cpuPart?.quantity || 2) === 1 ? 4 : 6) : 1;
+  const fanPrice = getPrice(fanSku);
+  updatedParts.push({
+    sku: fanSku, description: mandatory.HIGH_PERF_FAN_KIT?.name || 'HPE High Performance Fan Kit',
+    quantity: fanQty, unitPriceUsd: fanPrice, extendedPriceUsd: fanPrice !== null ? fanPrice * fanQty : null,
+    isFixInjected: true, isCascadingFix: true, category: 'Thermal Protection'
+  });
+  partSkus.add(cleanBaseSKU(fanSku));
+  injectedFixes.push({ sku: fanSku, reason: 'Cascading fan kit injection for high TDP / accelerator cooling' });
 }
 
 function _injectDcLugKitIfMissing(updatedParts, partSkus, mandatory, getPrice, injectedFixes) {
@@ -148,7 +156,7 @@ function _applySubstituteDepMutation(dep, origSku, cleanDep, updatedParts, partS
     description: dep.description || `Substituted dependency (${cleanDep})`,
     quantity: qty,
     unitPriceUsd: depPrice,
-    extendedPriceUsd: depPrice * qty,
+    extendedPriceUsd: Number.isFinite(depPrice) ? depPrice * qty : null,
     isFixInjected: true,
     isCascadingFix: true
   };
@@ -158,49 +166,46 @@ function _applySubstituteDepMutation(dep, origSku, cleanDep, updatedParts, partS
   return true;
 }
 
+function _applyAdjustOrAddDepMutation(dep, cleanDep, updatedParts, partSkus, getPrice, injectedFixes, action) {
+  if (cleanDep && partSkus.has(cleanDep) && Number(dep.quantity) > 0 && action === 'ADJUST_QTY') {
+    const target = updatedParts.find(p => cleanBaseSKU(p.sku) === cleanDep);
+    if (!target || target.quantity >= dep.quantity) return false;
+    target.quantity = dep.quantity;
+    target.extendedPriceUsd = Number.isFinite(target.unitPriceUsd) ? target.unitPriceUsd * dep.quantity : null;
+    injectedFixes.push({ sku: cleanDep, action: 'ADJUST_QTY', reason: dep.reason || 'Adjusted quantity to satisfy physical aspect check' });
+    return true;
+  }
+  if (!cleanDep || partSkus.has(cleanDep)) return false;
+  const depPrice = getPrice(cleanDep);
+  const qty = dep.quantity || 1;
+  updatedParts.push({
+    sku: cleanDep, description: dep.description || `Required dependency (${cleanDep})`, quantity: qty,
+    unitPriceUsd: depPrice, extendedPriceUsd: Number.isFinite(depPrice) ? depPrice * qty : null,
+    isFixInjected: true, isCascadingFix: true, category: dep.category || 'Aspect Rule Fix'
+  });
+  partSkus.add(cleanDep);
+  injectedFixes.push({ sku: cleanDep, reason: dep.reason || 'Missing physical dependency from 7-aspect revalidation' });
+  return true;
+}
+
 function _applyDependencyMutationToParts(dep, updatedParts, partSkus, getPrice, injectedFixes) {
   const cleanDep = cleanBaseSKU(dep.sku);
   const origSku = cleanBaseSKU(dep.originalSku || '');
   const action = String(dep.action || '').toUpperCase();
-
   if (action === 'REMOVE' || action === 'PRUNE_REDUNDANT_RAID1_FIO') {
     return _applyRemoveDepMutation(dep, origSku, cleanDep, updatedParts, partSkus, injectedFixes, action);
   }
-  if ((action === 'SUBSTITUTE' || origSku) && origSku && cleanDep) {
+  if (origSku && cleanDep) {
     return _applySubstituteDepMutation(dep, origSku, cleanDep, updatedParts, partSkus, getPrice, injectedFixes);
   }
-  if (cleanDep && partSkus.has(cleanDep) && Number(dep.quantity) > 0 && action === 'ADJUST_QTY') {
-    const target = updatedParts.find(p => cleanBaseSKU(p.sku) === cleanDep);
-    if (target && target.quantity < dep.quantity) {
-      target.quantity = dep.quantity;
-      target.extendedPriceUsd = (target.unitPriceUsd || 0) * dep.quantity;
-      injectedFixes.push({ sku: cleanDep, action: 'ADJUST_QTY', reason: dep.reason || 'Adjusted quantity to satisfy physical aspect check' });
-      return true;
-    }
-  }
-  if (cleanDep && !partSkus.has(cleanDep)) {
-    const depPrice = getPrice(cleanDep);
-    updatedParts.push({
-      sku: cleanDep,
-      description: dep.description || `Required dependency (${cleanDep})`,
-      quantity: dep.quantity || 1,
-      unitPriceUsd: depPrice,
-      extendedPriceUsd: depPrice * (dep.quantity || 1),
-      isFixInjected: true,
-      isCascadingFix: true,
-      category: dep.category || 'Aspect Rule Fix'
-    });
-    partSkus.add(cleanDep);
-    injectedFixes.push({ sku: cleanDep, reason: dep.reason || 'Missing physical dependency from 7-aspect revalidation' });
-    return true;
-  }
-  return false;
+  return _applyAdjustOrAddDepMutation(dep, cleanDep, updatedParts, partSkus, getPrice, injectedFixes, action);
 }
 
 function _runPhysicalAspectsValidationLoop(updatedParts, partSkus, catalogData, targetDir, validator, getPrice, injectedFixes) {
   let isClean = false;
   let aspectErrors = ['7-aspect candidate validation did not return evidence.'];
-  if (typeof validator !== 'function') return { isClean, aspectErrors };
+  let remainingMissingDeps = [];
+  if (typeof validator !== 'function') return { isClean, aspectErrors, remainingMissingDeps };
 
   const visitedFingerprints = new Set([computeBomFingerprint(updatedParts)]);
   try {
@@ -209,10 +214,12 @@ function _runPhysicalAspectsValidationLoop(updatedParts, partSkus, catalogData, 
       if (!mathResult) {
         isClean = false;
         aspectErrors = ['Candidate validation returned no evidence.'];
+        remainingMissingDeps = [];
         break;
       }
       isClean = mathResult.isMathClean === true && !(mathResult.missingDependencies?.length);
       aspectErrors = mathResult.errors || [];
+      remainingMissingDeps = mathResult.missingDependencies || [];
 
       let mutated = false;
       if (Array.isArray(mathResult.missingDependencies)) {
@@ -237,7 +244,7 @@ function _runPhysicalAspectsValidationLoop(updatedParts, partSkus, catalogData, 
     aspectErrors = [`7-aspect candidate revalidation failed: ${error.message}`];
   }
 
-  return { isClean, aspectErrors };
+  return { isClean, aspectErrors, remainingMissingDeps };
 }
 
 function _injectManagementLicenseIfMissing(updatedParts, partSkus, getPrice, injectedFixes, chassisInfo = {}) {
@@ -288,22 +295,28 @@ function revalidateCandidateParts(parts, chassisInfo, getPrice, catalogData = nu
   _injectManagementLicenseIfMissing(updatedParts, partSkus, getPrice, injectedFixes, chassisInfo);
 
   const validator = (options && typeof options.validateMath === 'function') ? options.validateMath : _physicalMathValidator;
-  const { isClean, aspectErrors } = _runPhysicalAspectsValidationLoop(updatedParts, partSkus, catalogData, targetDir, validator, getPrice, injectedFixes);
+  const { isClean, aspectErrors, remainingMissingDeps } = _runPhysicalAspectsValidationLoop(updatedParts, partSkus, catalogData, targetDir, validator, getPrice, injectedFixes);
   const { solveBuildableConfiguration } = require('../buildable_graph_solver.js');
   const graphClosure = solveBuildableConfiguration(updatedParts, {
     catalogData,
     chassisInfo,
     targetDir,
-    initialAspectResult: { isMathClean: isClean, errors: aspectErrors, missingDependencies: [] },
+    validateFn: typeof validator === 'function' ? validator : null,
+    initialAspectResult: { isMathClean: isClean, errors: aspectErrors, missingDependencies: remainingMissingDeps || [] },
     isRevalidationPass: true,
-    skipRepairs: true
+    skipRepairs: options.skipGraphRepairs === true,
+    ruleOptions: { serverCount: options.serverCount || 1 }
   });
+  const workingParts = Array.isArray(graphClosure.parts) && graphClosure.parts.length > 0 ? graphClosure.parts : updatedParts;
   const finalClean = isClean && graphClosure.isBuildable;
   const mergedErrors = [...new Set([...aspectErrors, ...(graphClosure.remainingErrors || [])])];
-  const newTotalCost = updatedParts.reduce((sum, p) => sum + (p.extendedPriceUsd || (p.unitPriceUsd * (p.quantity || 1))), 0);
+  const knownPrices = workingParts.filter(p => Number.isFinite(p.extendedPriceUsd) || Number.isFinite(p.unitPriceUsd));
+  const newTotalCost = knownPrices.length === workingParts.length
+    ? workingParts.reduce((sum, p) => sum + (Number.isFinite(p.extendedPriceUsd) ? p.extendedPriceUsd : p.unitPriceUsd * (p.quantity || 1)), 0)
+    : null;
 
   return {
-    parts: updatedParts,
+    parts: workingParts,
     injectedFixes,
     totalCost: newTotalCost,
     physicalMathClean: finalClean,

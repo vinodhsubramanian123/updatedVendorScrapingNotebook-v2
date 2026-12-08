@@ -347,7 +347,9 @@ function _buildCandidateCoverageSummary(cand, records) {
 
 function _resolveSelectedCandidate(candidates) {
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
-  return candidates.find(c => c && c.qualifiedForRecommendation !== false && c.physicalMathClean === true) || candidates[0];
+  const qualified = candidates.find(c => c && c.qualifiedForRecommendation !== false && c.physicalMathClean === true);
+  if (qualified) return qualified;
+  return candidates.find(c => c && c.qualifiedForRecommendation !== false) || null;
 }
 
 function _buildClauseProjectionRow(rec, dispMap) {

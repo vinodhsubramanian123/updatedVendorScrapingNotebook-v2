@@ -63,17 +63,22 @@ function _findChassisRulesPath(chassisName, catalogRulesMap = {}) {
   if (catalogRulesMap[chassisName]) return path.resolve(catalogRulesMap[chassisName]);
   const outputsDir = path.join(PROJECT_ROOT, 'outputs');
   if (!fs.existsSync(outputsDir)) return null;
-  const targetClean = String(chassisName || '').toLowerCase();
+  const targetClean = String(chassisName || '').toLowerCase().replace(/[\s-]+/g, '_');
   if (!targetClean || targetClean === 'unspecified_platform') return null;
+  const targetCompact = targetClean.replace(/_/g, '');
   const stack = [outputsDir];
   while (stack.length) {
     const dir = stack.pop();
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name !== 'history' && entry.name !== 'evidence' && entry.name !== 'reports') stack.push(full);
-      } else if (entry.name.toLowerCase() === `${targetClean}_catalog_rules.json`) {
-        return full;
+        if (!['history', 'evidence', 'reports'].includes(entry.name)) stack.push(full);
+      } else {
+        const fname = entry.name.toLowerCase();
+        const dirClean = path.basename(dir).toLowerCase().replace(/[\s-]+/g, '_');
+        if (fname === `${targetClean}_catalog_rules.json` || fname === `${targetCompact}_catalog_rules.json` || (dirClean === targetClean && fname.endsWith('_catalog_rules.json'))) {
+          return full;
+        }
       }
     }
   }
@@ -101,9 +106,10 @@ function _appendRuleToRegistry(registry, entry, now) {
   if (!registry.deltas.some(d => d.deltaId === deltaRecord.deltaId)) {
     registry.deltas.push(deltaRecord);
   }
-  if (!registry.chassisSpecificRules.some(r => r.ruleId === deltaRecord.ruleId)) {
+  if (_isHardwareRuleProposal(entry) && !registry.chassisSpecificRules.some(r => r.ruleId === deltaRecord.ruleId)) {
     registry.chassisSpecificRules.push(deltaRecord);
   }
+  registry.totalLearnedRules = registry.deltas.length;
   registry.lastUpdated = now;
 }
 
@@ -156,8 +162,10 @@ async function _applyPromotionsTransactional({
       entry.status = 'PROMOTED';
       entry.promotedAt = now;
       _appendRuleToRegistry(registry, entry, now);
-      const rulesPath = chassisRulesTargets.get(entry.chassis);
-      if (rulesPath && _isHardwareRuleProposal(entry)) _appendRuleToChassisFile(rulesPath, entry, now);
+      if (_isHardwareRuleProposal(entry)) {
+        const rulesPath = chassisRulesTargets.get(entry.chassis);
+        if (rulesPath) _appendRuleToChassisFile(rulesPath, entry, now);
+      }
     }
     queue.lastUpdated = now;
     safeWriteJsonAtomic(queuePath, queue);

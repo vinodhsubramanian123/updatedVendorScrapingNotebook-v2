@@ -8,36 +8,47 @@
  */
 
 const NEGATION_RE = /\b(?:no|not|never|zero|none|without|hardly|unlikely|isn't|aren't)\b/i;
+const FALSE_NEGATION_IDIOM_RE = /\b(?:no\s+doubt|without\s+question|not\s+only|cannot\s+deny|never\s+ignore)\b/i;
 const COMPLIANCE_PHRASES = ['fully compatible', 'no issues detected', '100% buildable'];
 const VIOLATION_PHRASES = [
-  'incompatible', 'not supported', 'conflict detected', 'violation', 'cannot be used',
-  'not compatible', 'requires', 'missing mandatory', 'will not work', 'mismatch', 'conflicts'
+  'incompatible', 'not supported', 'unsupported', 'conflict detected', 'violation', 'cannot be used',
+  'not compatible', 'requires', 'missing mandatory', 'missing the mandatory', 'will not work',
+  'mismatch', 'conflicts', 'blocked', 'prohibited', 'not allowed', 'exceeds maximum', 'exceeds limit'
 ];
+const CONDITIONAL_CAVEAT_RE = /\b(?:only\s+supported\s+(?:when|if|with)|supported\s+only\s+(?:when|if)|requires\b[^.]{1,60}\bunless)\b/i;
+const ABSTENTION_RE = /\b(?:could\s+not\s+find|no\s+information\s+(?:found|available)|unable\s+to\s+verify|insufficient\s+information)\b/i;
 
 function _hasAuthoritativeCitations(citations) {
   if (!Array.isArray(citations) || citations.length === 0) return false;
   return citations.some(c => {
-    if (typeof c === 'string') return c.trim().length > 0;
-    if (!c || typeof c !== 'object' || c.isEphemeral === true) return false;
-    return Boolean(c.sourceId || c.source_id || c.id || c.title || c.source || c.excerpt || c.passage || c.snippet || c.text);
+    if (!c || typeof c !== 'object' || c.isEphemeral === true || c.isMock === true) return false;
+    return Boolean(c.sourceId || c.source_id || c.id || c.title || c.source || c.excerpt || c.passage || c.snippet);
   });
+}
+
+function _isBenignIncludedRequirement(clause, phrase) {
+  return phrase === 'requires' && /\brequires\b[^.]{0,50}\((?:included|already\s+included)\)/i.test(clause);
 }
 
 function _hasUnnegatedMatch(clause, phrases, isCompliance) {
   for (const phrase of phrases) {
+    if (!isCompliance && _isBenignIncludedRequirement(clause, phrase)) continue;
     let idx = clause.indexOf(phrase);
     while (idx !== -1) {
       const lookback = clause.slice(Math.max(0, idx - 24), idx);
-      const negated = NEGATION_RE.test(lookback) && (isCompliance ? !phrase.startsWith('no ') : (!phrase.startsWith('not ') && !phrase.startsWith('cannot ')));
-      if (!negated) return true;
+      const idiomNeutralized = !isCompliance && FALSE_NEGATION_IDIOM_RE.test(lookback);
+      const negated = !idiomNeutralized && NEGATION_RE.test(lookback) &&
+        (isCompliance ? !phrase.startsWith('no ') : (!phrase.startsWith('not ') && !phrase.startsWith('cannot ')));
+      if (!negated) return phrase;
       idx = clause.indexOf(phrase, idx + phrase.length);
     }
   }
-  return false;
+  return null;
 }
 
 function _analyzeAnswerPolarity(ragAnswer) {
-  const clauses = String(ragAnswer || '').toLowerCase().split(/[\n.;!?]+/).map(s => s.trim()).filter(Boolean);
+  const rawText = String(ragAnswer || '').toLowerCase();
+  const clauses = rawText.split(/[\n.;!?,]+/).map(s => s.trim()).filter(Boolean);
   let claimsCompliant = false;
   let flagsViolation = false;
   for (const clause of clauses) {
@@ -45,7 +56,14 @@ function _analyzeAnswerPolarity(ragAnswer) {
     if (_hasUnnegatedMatch(clause, VIOLATION_PHRASES, false)) flagsViolation = true;
   }
   const hasExplicitDisqualifier = clauses.some(c => /\b(?:not compatible|not 100% buildable|not fully compatible)\b/i.test(c));
-  return { claimsCompliant: claimsCompliant && !flagsViolation && !hasExplicitDisqualifier, flagsViolation };
+  const hasConditionalCaveat = CONDITIONAL_CAVEAT_RE.test(rawText);
+  const isAbstention = ABSTENTION_RE.test(rawText);
+  return {
+    claimsCompliant: claimsCompliant && !flagsViolation && !hasExplicitDisqualifier && !isAbstention,
+    flagsViolation,
+    hasConditionalCaveat,
+    isAbstention
+  };
 }
 
 function _scoreFromClaimAdjudication(claimAdjudication) {

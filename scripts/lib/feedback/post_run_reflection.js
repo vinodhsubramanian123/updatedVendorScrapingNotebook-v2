@@ -63,7 +63,8 @@ function _isTier0Contaminated(candidate, analysis, responseData, vendorId = null
 function _pushMissingDepCandidates(missingDeps, chassis, candidates) {
   for (const dep of missingDeps) {
     const sku = cleanBaseSKU(dep?.affectedSku || dep?.triggerSku || '');
-    const targetSku = cleanBaseSKU(dep?.key || dep?.sku || '');
+    const rawTarget = dep?.sku ? cleanBaseSKU(dep.sku) : (dep?.key && isValidVendorSku(cleanBaseSKU(dep.key), null) ? cleanBaseSKU(dep.key) : '');
+    const targetSku = rawTarget || null;
     const summary = String(dep?.reason || dep?.detail || dep?.name || targetSku || 'Missing mandatory kit').trim();
     if (!summary) continue;
     candidates.push({
@@ -145,8 +146,9 @@ function _addObsGap(candidates, chassis, summary, ruleUpdate) {
 }
 
 function _collectPhaseAndHookObsGaps(responseData, analysis, chassis, candidates) {
-  const phases = responseData?.evidenceLedger?.phases || analysis?.ledgerPhases;
-  if (Array.isArray(phases)) {
+  const rawPhases = responseData?.evidenceLedger?.phases || analysis?.ledgerPhases;
+  const phases = Array.isArray(rawPhases) ? rawPhases : (rawPhases && typeof rawPhases === 'object' ? Object.values(rawPhases) : []);
+  if (phases.length > 0) {
     const missingTiming = phases.filter(
       p => ['PASSED', 'FAILED', 'ACTION_REQUIRED'].includes(p?.status) && !Number.isFinite(p?.durationMs)
     );
@@ -159,6 +161,9 @@ function _collectPhaseAndHookObsGaps(responseData, analysis, chassis, candidates
         `Record finite durationMs timing metrics on completed evidence ledger phases (${names})`
       );
     }
+  }
+  if (responseData?.status === 'FAILED' && !responseData?.error && !(responseData?.errors || []).length) {
+    _addObsGap(candidates, chassis, `Evaluation failed on ${chassis} without structured error message`, 'Record structured errors[] whenever evaluation status is FAILED');
   }
   if (analysis?.continuousLearningHook?.hookStatus === 'HOOK_ERROR') {
     const errMsg = analysis.continuousLearningHook.error || 'unknown hook error';

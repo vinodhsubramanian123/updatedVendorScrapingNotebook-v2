@@ -405,6 +405,8 @@ function _applyPolicyAndConfiguration(rawItems, options, chassisDir, catalogData
     items,
     unresolvedRequirements: parsedBoq.unresolvedRequirements,
     rawLines: parsedBoq.rawLines,
+    coverNoteRecords: parsedBoq.coverNoteRecords || [],
+    filePath: options.inputFile || options.BOQ_FILE || null,
     catalogData,
     productConfirmed,
     vendorQualifiedServices: supportPolicyChange?.items.filter(row => row.supportPolicySource === 'EXPLICIT_STANDARD_DEFAULT') || []

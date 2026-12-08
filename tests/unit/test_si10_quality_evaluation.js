@@ -44,16 +44,16 @@ describe('SI-10 Solution Intelligence Quality Evaluation (Dev & Held-Out)', () =
     }
   });
 
-  it('2) executes all 68 dev + held-out scenarios with zero false acceptances or regressions', async () => {
+  it('2) executes all 70 dev + held-out scenarios with zero false acceptances or regressions', async () => {
     const report = await evaluateAllScenarios();
     assert.equal(report.schemaVersion, SCHEMA_VERSION);
     assert.equal(report.liveQualificationStatus, 'NOT_RUN_OFFLINE_CERTIFICATION_ONLY');
 
-    assert.equal(report.overall.totalCases, 68);
+    assert.equal(report.overall.totalCases, 70);
     assert.equal(report.overall.failedCases, 0, JSON.stringify(report.results.filter(r => !r.passed), null, 2));
-    assert.equal(report.overall.passedCases, 68);
-    assert.equal(report.splits.dev.passedCases, 34);
-    assert.equal(report.splits.held_out.passedCases, 34);
+    assert.equal(report.overall.passedCases, 70);
+    assert.equal(report.splits.dev.passedCases, 35);
+    assert.equal(report.splits.held_out.passedCases, 35);
 
     assert.equal(report.overall.falseAcceptance.count, 0);
     assert.equal(report.overall.materialClaimSupport.unsupportedPositiveAcceptances, 0);
@@ -140,7 +140,7 @@ describe('SI-10 Solution Intelligence Quality Evaluation (Dev & Held-Out)', () =
       assert.equal(saved.workPackage, 'SI-10');
       assert.ok(fs.existsSync(target));
       const disk = JSON.parse(fs.readFileSync(target, 'utf8'));
-      assert.equal(disk.overall.passedCases, 68);
+      assert.equal(disk.overall.passedCases, 70);
       assert.ok(/^[a-f0-9]{64}$/.test(disk.dependencyHashes.scenarioFamiliesSha256));
       assert.ok(/^[a-f0-9]{64}$/.test(disk.dependencyHashes.evaluatorSha256));
       assert.equal(disk.liveQualificationStatus, 'NOT_RUN_OFFLINE_CERTIFICATION_ONLY');

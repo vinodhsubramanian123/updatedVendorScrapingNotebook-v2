@@ -174,39 +174,71 @@ function _parseOpticalTraits(text = '') {
   return { protocol, speedGb, media };
 }
 
+function _isCompatibleOpticDriver(dt, opTraits) {
+  if (dt.protocol && opTraits.protocol && dt.protocol !== opTraits.protocol) return false;
+  if (dt.speedGb && opTraits.speedGb && dt.speedGb !== opTraits.speedGb) {
+    return dt.protocol === 'FC' && opTraits.speedGb * 2 === dt.speedGb;
+  }
+  return true;
+}
+
+function _checkMediaMixByProtocol(opticTraits) {
+  const byProtocol = new Map();
+  for (const op of opticTraits) {
+    const proto = op.traits.protocol || 'UNSPECIFIED';
+    if (!byProtocol.has(proto)) byProtocol.set(proto, new Set());
+    if (op.traits.media) byProtocol.get(proto).add(op.traits.media);
+  }
+  for (const [proto, mediaSet] of byProtocol.entries()) {
+    if (mediaSet.has('MM') && mediaSet.has('SM')) {
+      return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'FAIL', detail: `Optical media mismatch on ${proto} fabric: multimode (MM/OM4/SR/SW) and single-mode (SM/LR/LW) optics/cables mixed.` };
+    }
+  }
+  return null;
+}
+
+function _validateSingleOpticAgainstDrivers(op, driverTraits) {
+  if (!op.traits.protocol && !op.traits.speedGb) return null;
+  const sameProtoDrivers = op.traits.protocol
+    ? driverTraits.filter(dt => !dt.protocol || dt.protocol === op.traits.protocol)
+    : driverTraits;
+  if (op.traits.protocol && sameProtoDrivers.length === 0) {
+    return {
+      id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY',
+      status: 'FAIL',
+      detail: `Protocol mismatch: ${op.traits.protocol} transceiver (${op.item.sku || op.item.description || ''}) has no matching ${op.traits.protocol} port/switch.`
+    };
+  }
+  if (sameProtoDrivers.length > 0 && !sameProtoDrivers.some(dt => _isCompatibleOpticDriver(dt, op.traits))) {
+    const targetSpeed = sameProtoDrivers.find(d => d.speedGb)?.speedGb;
+    return {
+      id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY',
+      status: 'FAIL',
+      detail: `Optical speed mismatch: ${targetSpeed || '?'}G ${op.traits.protocol || ''} port paired with ${op.traits.speedGb}G optic (${op.item.sku || ''}).`
+    };
+  }
+  return null;
+}
+
 function _checkTransceiverOpticalCompatibility(items) {
   const opticalDrivers = items.filter(it => it._domain === 'SAN_FABRIC' || /\b(?:10g|25g|100g|400g|32g|64g|sfp|qsfp|fc\s*hba|switch)\b/i.test(it.description || ''));
   const optics = items.filter(it => it._domain === 'OPTICS_CABLING');
   if (opticalDrivers.length === 0 && optics.length === 0) {
     return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'NOT_APPLICABLE', detail: 'No high-speed optical fabric or transceivers detected.' };
   }
-
   const hasBundledOptics = opticalDrivers.some(d => /\b(?:with\s*optics|bundled\s*sfp|transceivers?\s*included)\b/i.test(d.description || ''));
   if (optics.length === 0 && !hasBundledOptics) {
     return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'UNKNOWN', detail: 'Optical switch/adapter hardware present without specified transceivers or optical media.' };
   }
-
   const opticTraits = optics.map(o => ({ item: o, traits: _parseOpticalTraits(`${o.description || ''} ${o.desc || ''}`) }));
-  const mediaSet = new Set(opticTraits.map(x => x.traits.media).filter(Boolean));
-  if (mediaSet.has('MM') && mediaSet.has('SM')) {
-    return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'FAIL', detail: 'Optical media mismatch: multimode (MM/OM4/SR/SW) and single-mode (SM/LR/LW) optics/cables mixed on same fabric.' };
-  }
+  const mediaFailure = _checkMediaMixByProtocol(opticTraits);
+  if (mediaFailure) return mediaFailure;
 
-  for (const drv of opticalDrivers) {
-    const dt = _parseOpticalTraits(drv.description || '');
-    for (const op of opticTraits) {
-      if (dt.protocol && op.traits.protocol && dt.protocol !== op.traits.protocol) {
-        return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'FAIL', detail: `Protocol mismatch: ${dt.protocol} device paired with ${op.traits.protocol} transceiver (${op.item.sku || op.item.description || ''}).` };
-      }
-      if (dt.speedGb && op.traits.speedGb && dt.speedGb !== op.traits.speedGb) {
-        const compatibleFcStep = dt.protocol === 'FC' && op.traits.speedGb * 2 === dt.speedGb;
-        if (!compatibleFcStep) {
-          return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'FAIL', detail: `Optical speed mismatch: ${dt.speedGb}G host/switch port paired with ${op.traits.speedGb}G optic (${op.item.sku || ''}).` };
-        }
-      }
-    }
+  const driverTraits = opticalDrivers.map(d => _parseOpticalTraits(d.description || ''));
+  for (const op of opticTraits) {
+    const fail = _validateSingleOpticAgainstDrivers(op, driverTraits);
+    if (fail) return fail;
   }
-
   return { id: 'TRANSCEIVER_OPTICAL_COMPATIBILITY', status: 'PASS', detail: `Verified ${optics.length} optical/transceiver item(s) compatible with target fabric speeds and media.` };
 }
 

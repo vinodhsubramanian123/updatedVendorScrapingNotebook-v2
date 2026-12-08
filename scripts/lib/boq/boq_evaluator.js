@@ -155,12 +155,19 @@ function _evaluateExplicitStandaloneSpares(items, topology, chassisInfo, options
     ...audit.leadTimeSplitAdvisories.map(e => `${e.sku}: ${e.reason}`)
   ];
   const portalState = _resolvePortalValidationState(options);
+  const score = errors.length === 0 ? 0.95 : 0.4;
   return {
     isStandaloneAdHoc: true,
     isMathClean: errors.length === 0,
     isGraphClean: errors.length === 0,
     criticalViolationsCount: errors.length,
-    confidence: errors.length === 0 ? 0.95 : 0.4,
+    confidence: {
+      score,
+      boqHealthScore: score,
+      evaluatorCertaintyScore: errors.length === 0 ? 0.9 : 0.7,
+      isHitlTriggered: errors.length > 0,
+      confidenceReasons: errors.length > 0 ? errors.map(e => `[STANDALONE_SPARE] ${e}`) : ['Standalone spare batch audited against CLIC & installation rules.']
+    },
     portalValidationStatus: portalState.portalValidationStatus,
     solutionTopology: topology,
     chassisInfo,
@@ -229,19 +236,20 @@ function _buildEmptyBoqResult() {
 }
 
 function _detectServerAndRailCount(items, chassisInfo) {
-  let serverCount = 1;
+  let serverCount = 0;
   let railKitCount = 0;
   for (const it of items) {
     const desc = (it.description || '').toLowerCase();
     const clean = cleanBaseSKU(it.sku);
+    const qty = Math.max(1, parseInt(it.quantity, 10) || 1);
     if (desc.includes('configure-to-order') || desc.includes('cto server') || desc.includes('base server') || clean === chassisInfo.baseSku || CTO_BASE_SKUS.has(clean)) {
-      serverCount = Math.max(1, parseInt(it.quantity, 10) || 1);
+      serverCount += qty;
     }
-    if (desc.includes('rack rail') || desc.includes('rail kit') || clean === 'P52341-B21') {
-      railKitCount += parseInt(it.quantity, 10) || 1;
+    if (_isPhysicalRailKitDesc(desc) || clean === 'P52341-B21') {
+      railKitCount += qty;
     }
   }
-  return { serverCount, railKitCount };
+  return { serverCount: Math.max(1, serverCount), railKitCount };
 }
 
 function _evaluateCoreAspects(items, catalogData, mandatorySkus, serverCount, options) {
@@ -307,11 +315,14 @@ function _computeClusterSizing(serverCount, formFactorRU, power, catalogData, ra
       if (match) { recRailSku = match.sku || match['Product #'] || recRailSku; recRailDesc = match.Description || match.description || recRailDesc; break; }
     }
   }
+  const perNodePowerW = (power.psuCount > 0 && power.maxPsuWattage > 0)
+    ? power.maxPsuWattage
+    : (power.estimatedNodeWattage > 0 ? power.estimatedNodeWattage : null);
   return {
     serverCount,
     totalRackUnits: formFactorRU > 0 ? serverCount * formFactorRU : null,
     standard42uRacksRequired: formFactorRU > 0 ? Math.ceil((serverCount * formFactorRU) / 42) : null,
-    totalFacilityPowerKw: Number(((serverCount * (power.maxPsuWattage || 800)) / 1000).toFixed(1)),
+    totalFacilityPowerKw: perNodePowerW !== null ? Number(((serverCount * perNodePowerW) / 1000).toFixed(1)) : null,
     estimatedNodeWattage: power.estimatedNodeWattage,
     railKitCoverage: { required: serverCount, recommendedSku: recRailSku, description: recRailDesc, providedCount: railKitCount || 0, isCompliant: (railKitCount || 0) >= serverCount },
     needsHighLine220v: power.needsHighLine220v
@@ -356,7 +367,9 @@ function _computeConfidenceObject(isMathClean, isGraphClean, areRelationshipsCle
   if (!isGraphClean) confidenceScore -= (conflictGraphResults.conflicts.length * 0.10);
   if (warnings.length > 0) confidenceScore -= (warnings.length * 0.05);
   confidenceScore = Math.max(0.1, parseFloat(confidenceScore.toFixed(2)));
-  if (!areRelationshipsClean || _hasUnknownOrFailAspect) confidenceScore = Math.min(confidenceScore, 0.74);
+  if (!isMathClean || !isGraphClean || errors.length > 0 || (conflictGraphResults?.uncatalogedSkus?.length || 0) > 0 || !areRelationshipsClean || _hasUnknownOrFailAspect) {
+    confidenceScore = Math.min(confidenceScore, 0.74);
+  }
 
   const evaluatorCertaintyScore = _computeEvaluatorCertaintyScore(aspectChecks, areRelationshipsClean, conflictGraphResults);
   const confidenceReasons = [...errors.map(e => `[CRITICAL_MATH] ${e}`), ...conflictGraphResults.conflicts.map(c => `[CONFLICT_GRAPH] ${c.message}`), ...warnings.map(w => `[WARNING] ${w}`)];
@@ -614,6 +627,25 @@ function evaluateBOQMultiAspect(filePathOrText, options = {}) {
     result.confidence.confidenceReasons.push('[REQUIREMENT_AMBIGUITY] One or more requested components require human category/part confirmation.');
   }
   _attachEvaluationRequirementCoverage(result, requirementAccounting, parsed.items, options);
+  const ranked = result.conflictGraph?.rankedSolutions;
+  if (Array.isArray(ranked) && ranked.some(c => c?.requirementCoverage?.blocksPositiveRecommendation)) {
+    for (const c of ranked) {
+      if (c?.requirementCoverage?.blocksPositiveRecommendation) {
+        c.qualifiedForRecommendation = false;
+        c.isParetoOptimal = false;
+      }
+    }
+    const { qualifyCandidatesBeforeRanking, computeParetoFrontier } = require('../conflict/sizing/pareto_ranker.js');
+    const q = qualifyCandidatesBeforeRanking(ranked);
+    const frontier = computeParetoFrontier(ranked);
+    Object.defineProperty(ranked, 'paretoFrontier', { value: frontier, enumerable: false, configurable: true });
+    Object.defineProperty(ranked, 'disqualifiedCandidates', { value: q.disqualifiedCandidates, enumerable: false, configurable: true });
+    if (Array.isArray(result.conflictGraph?.recommendedSolutions)) {
+      result.conflictGraph.recommendedSolutions = result.conflictGraph.recommendedSolutions.filter(
+        c => !c?.requirementCoverage?.blocksPositiveRecommendation && c?.qualifiedForRecommendation !== false
+      );
+    }
+  }
   const effectiveItems = result.items || items;
   let valueEngineering = null;
   try { valueEngineering = require('./deal_optimizer.js').analyzeDealValueEngineering(effectiveItems, result, options.catalogData, resolvedTargetDir); } catch (_) {}

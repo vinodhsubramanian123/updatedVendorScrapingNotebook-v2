@@ -141,7 +141,10 @@ function _checkMemoryBusSpeedBottleneck(items, compute, catalogData, chassisInfo
 
   if (!isSilverOrLowTdp || !highSpeedMemory) return null;
 
-  const memAlt = findBestAlternativeInCatalog('MEMORY_BUS_SPEED_BOTTLENECK', highSpeedMemory.sku, { targetCapacityGb: 32 }, catalogData, chassisInfo);
+  const capMatch = String(highSpeedMemory.description || '').match(/\b(\d+)\s*gb\b/i);
+  const targetCapacityGb = capMatch ? parseInt(capMatch[1], 10) : null;
+  const memAlt = findBestAlternativeInCatalog('MEMORY_BUS_SPEED_BOTTLENECK', highSpeedMemory.sku, targetCapacityGb ? { targetCapacityGb } : {}, catalogData, chassisInfo);
+  if (!memAlt?.sku) return null;
   return {
     type: 'MEMORY_BUS_SPEED_BOTTLENECK',
     originalSku: cleanBaseSKU(highSpeedMemory.sku),
@@ -405,10 +408,13 @@ function identifyTroublesomeSkus(items = [], evalResults = {}, catalogData = nul
 
   troublesome.push(..._checkUnsolicitedEcosystem(support));
 
-  const memBottleneck = _checkMemoryBusSpeedBottleneck(items, compute, catalogData, chassisInfo);
-  if (memBottleneck) troublesome.push(memBottleneck);
-
-  troublesome.push(..._checkGenerationalCpuAndMemory(items, missing, chassisInfo, catalogData));
+  const genActions = _checkGenerationalCpuAndMemory(items, missing, chassisInfo, catalogData);
+  const hasGenCpuUpgrade = genActions.some(a => a.type === 'GENERATIONAL_CPU_OBSOLESCENCE');
+  if (!hasGenCpuUpgrade) {
+    const memBottleneck = _checkMemoryBusSpeedBottleneck(items, compute, catalogData, chassisInfo);
+    if (memBottleneck) troublesome.push(memBottleneck);
+  }
+  troublesome.push(...genActions);
 
   const memCombinator = _checkExactCapacityMemoryCombinator(items, evalResults, catalogData, chassisInfo);
   if (memCombinator) troublesome.push(memCombinator);
@@ -454,7 +460,7 @@ function _processTroublePartItem(p, trouble, chassisInfo, getPrice, deltaCounts,
     return { isMatch: false, replacementPart: p };
   }
 
-  if (trouble.action === 'PRUNE_UNSOLICITED_OUTLIER' || !trouble.alternativeSku) {
+  if (trouble.action === 'PRUNE_UNSOLICITED_OUTLIER' || trouble.action === 'PRUNE_REDUNDANT_RAID1_FIO') {
     deltaCounts.removalsCount += (p.quantity || 1);
     trackers.prunedSkus.push(p.sku);
     if (trouble.action === 'PRUNE_REDUNDANT_RAID1_FIO') {
@@ -467,6 +473,9 @@ function _processTroublePartItem(p, trouble, chassisInfo, getPrice, deltaCounts,
       } catch (_) {}
     }
     return { isMatch: true, replacementPart: null };
+  }
+  if (!trouble.alternativeSku) {
+    return { isMatch: false, replacementPart: p };
   }
 
   if (trouble.action === 'TRANSPILE_TO_CUSTOMER_DEFINED_RAID') {
