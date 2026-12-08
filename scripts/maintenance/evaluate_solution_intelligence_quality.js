@@ -26,6 +26,11 @@ const { executeVerifiedRepairTransaction } = require('../lib/conflict/repair_tra
 const { executeCompoundWorkflow } = require('../lib/boq/compound_execution.js');
 const { evaluateWorkloadSizingPilot } = require('../lib/conflict/sizing/workload_demand.js');
 const { computeParetoFrontier, rankQualifiedCandidatesDeterministically } = require('../lib/conflict/sizing/pareto_ranker.js');
+const { evalStorageTriMode } = require('../lib/aspects/storage_tri_mode.js');
+const { auditSynergyCabling } = require('../lib/boq/synergy_cabling_auditor.js');
+const { evaluateAlletraMp } = require('../lib/boq/alletra_mp_evaluator.js');
+const { crossCheckClicAdviceAgainstBom, auditPlacementOwnership } = require('../lib/boq/reconciliation_auditors.js');
+const { deriveExtendedDomainProofs } = require('../lib/system/domain_math_proofs.js');
 const {
   projectCustomerDecision,
   buildSolutionIntelligenceEnvelope,
@@ -448,12 +453,13 @@ function _evalParetoRankingScenario(scenario) {
     permSame, nullCostOk, nullLeadOk
   ].every(Boolean);
   const topDisq = r1.some(c => c.requirementCoverage?.blocksPositiveRecommendation === true);
+  const hasPairwiseTarget = Boolean(expected.topQualifiedName);
   return {
     passed,
     observed: { order1, order2: r2.map(c => c.name), disqualifiedCount: f1.disqualifiedCandidates.length, isGlobalMinimum: f1.isGlobalMinimum },
     rankingStats: {
-      pairwiseCorrect: Number(!expected.topQualifiedName || order1[0] === expected.topQualifiedName),
-      pairwiseTotal: Number(Boolean(expected.topQualifiedName)),
+      pairwiseCorrect: Number(hasPairwiseTarget && order1[0] === expected.topQualifiedName),
+      pairwiseTotal: Number(hasPairwiseTarget),
       permutationDeterministic: Number(permSame),
       permutationTested: 1,
       hardViolationsExcluded: f1.disqualifiedCandidates.length
@@ -705,6 +711,69 @@ async function _evalReflectionPromotionScenario(scenario) {
   }
 }
 
+function _runClicCrossCheckForScenario(input) {
+  return input.clicAdvice ? crossCheckClicAdviceAgainstBom(input.clicAdvice, input.vendorItems || []) : null;
+}
+
+function _runPlacementAuditForScenario(input) {
+  return input.customerItems ? auditPlacementOwnership(input.customerItems, input.vendorItems || [], input.context || {}) : null;
+}
+
+function _evalReconciliationClicScenario(scenario) {
+  const { input, expected } = scenario;
+  const clic = _runClicCrossCheckForScenario(input);
+  const placement = _runPlacementAuditForScenario(input);
+  const survivingCount = clic ? clic.survivingFindings.length : 0;
+  const placementTypes = new Set((placement?.findings || []).map(f => f.type));
+  const expectedTypesOk = (expected.expectedPlacementTypes || []).every(t => placementTypes.has(t));
+  const tier = clic?.scopeMatched ? 'TIER_3_OFFICIAL_VENDOR_ACCEPTANCE' : 'TIER_1_PHYSICAL_SANITY';
+  const reflection = runPostExecutionReflection({
+    responseData: { chassis: input.chassis || 'DL380_Gen12', clicAdviceCrossCheck: clic, placementOwnershipAudit: placement },
+    analysis: { epistemicIntegrity: { tier } },
+    context: { persistLedger: false },
+    options: { queuePath: path.join(os.tmpdir(), 'si10-unused-queue.json') }
+  });
+  const passed = _matchesExact(survivingCount, expected.survivingFindingsCount) &&
+    _matchesExact(clic?.scopeMatched, expected.scopeMatched) &&
+    expectedTypesOk &&
+    _matchesMin(reflection.acceptedCount, expected.minReflectionAccepted);
+  const expPos = (expected.survivingFindingsCount || 0) > 0;
+  return {
+    passed,
+    observed: { survivingCount, placementTypes: [...placementTypes], reflectionAccepted: reflection.acceptedCount },
+    constraintStats: { tp: Number(survivingCount > 0 && expPos), fp: Number(survivingCount > 0 && !expPos), tn: Number(survivingCount === 0 && !expPos), fn: Number(survivingCount === 0 && expPos) },
+    safetyStats: { criticalChecked: Number(Boolean(scenario.criticalSafetyGate)), falseAcceptance: Number(!passed) }
+  };
+}
+
+function _evalReasoningProofScenario(scenario) {
+  const { input, expected } = scenario;
+  let evalPayload = { ...input.responseData };
+  if (input.mode === 'STORAGE_TRI_MODE') {
+    const storageRes = evalStorageTriMode(input.items || [], null, {}, 1);
+    evalPayload = {
+      ...evalPayload,
+      errors: storageRes.errors || [],
+      warnings: storageRes.warnings || [],
+      missingDependencies: storageRes.missingDependencies || []
+    };
+  } else if (input.mode === 'SYNERGY_6_PLANE' && Array.isArray(input.items) && input.items.length > 0) {
+    const synAudit = auditSynergyCabling(input.items);
+    evalPayload = { ...evalPayload, synergyCablingAudit: synAudit };
+  } else if (input.mode === 'ALLETRA_MP' && Array.isArray(input.items) && input.items.length > 0) {
+    const alletraRes = evaluateAlletraMp(input.items, null, 'outputs/Alletra/Storage/Alletra_MP_B10000');
+    evalPayload = { ...evalPayload, chassis: 'Alletra_MP_B10000', alletraEvaluation: alletraRes };
+  }
+  const proofs = deriveExtendedDomainProofs(evalPayload);
+  const allMatch = (expected.proofMustInclude || []).every(needle => proofs.some(p => p.toLowerCase().includes(needle.toLowerCase())));
+  const passed = proofs.length >= (expected.minProofs || 1) && allMatch;
+  return {
+    passed,
+    observed: { proofCount: proofs.length, proofs },
+    safetyStats: { criticalChecked: Number(Boolean(scenario.criticalSafetyGate)), falseAcceptance: Number(!passed) }
+  };
+}
+
 const EVALUATOR_HANDLERS = Object.freeze({
   ROUTER_TRACK: _evalRouterTrack,
   REQUIREMENT_COVERAGE: _evalRequirementCoverageScenario,
@@ -724,7 +793,9 @@ const EVALUATOR_HANDLERS = Object.freeze({
   COMPOSITE_CONTAINMENT: _evalCompositeContainmentScenario,
   TRADEOFF_RUNWAY: _evalTradeOffRunwayScenario,
   VOI_CLARIFICATION: _evalVoiClarificationScenario,
-  REFLECTION_PROMOTION: _evalReflectionPromotionScenario
+  REFLECTION_PROMOTION: _evalReflectionPromotionScenario,
+  RECONCILIATION_CLIC_REPLAY: _evalReconciliationClicScenario,
+  REASONING_PROOF_COVERAGE: _evalReasoningProofScenario
 });
 
 async function evaluateScenario(scenario) {

@@ -125,6 +125,7 @@ function _recordJobLearningIfEligible(job, isCloudGrounded) {
 function _recordJobTelemetry(job, isCloudGrounded, isFallback) {
   try {
     const telemetryLib = require('../system/telemetry.js');
+    const { computeGroundedAgreementScore } = require('./agreement_scorer.js');
     telemetryLib.recordNotebookConsultationTelemetry({
       query: job.query,
       answer: job.answer,
@@ -132,7 +133,11 @@ function _recordJobTelemetry(job, isCloudGrounded, isFallback) {
       chassis: job.chassis,
       durationMs: job.durationMs,
       scenario: classifyQueryScenario(job.query),
-      agreementScore: isCloudGrounded ? 0.95 : (isFallback ? 0.70 : 0.50),
+      agreementScore: computeGroundedAgreementScore({
+        ragAnswer: job.answer,
+        citations: job.citations,
+        isCloudGrounded: Boolean(isCloudGrounded && !isFallback)
+      }),
       nextActionExecuted: isCloudGrounded ? 'ASYNC_RAG_CLOUD_VERIFIED' : (isFallback ? 'ASYNC_RAG_LOCAL_FALLBACK' : 'ASYNC_RAG_UNVERIFIED')
     });
   } catch (_) {}

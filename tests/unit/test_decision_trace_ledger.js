@@ -170,14 +170,23 @@ test('DecisionTrace — Persist ledger and loadHistoricalDecisionTraces', () => 
   });
 
   const targetPath = path.join(tmpDir, 'decision_traces.json');
-  const saved = ledger.persistLedger(targetPath);
+  const ledgerWithMeta = createDecisionTraceLedger('TRACE-PERSIST-META', { traceId: 'TRC-LINK-1', chassis: 'DL380_Gen12' });
+  ledgerWithMeta.recordDecision({
+    decisionPoint: 'TEST_PERSIST_POINT',
+    trigger: 'Unit test execution',
+    selectedAlternative: { id: 'ALT_1', description: 'Selected option', selectionRationale: 'Verified rationale' }
+  });
+  assert.strictEqual(ledgerWithMeta.persistLedger(null), null, 'Test environment without explicit outputPath must stay isolated');
+  const saved = ledgerWithMeta.persistLedger(targetPath);
   assert.strictEqual(saved, targetPath);
   assert.ok(fs.existsSync(targetPath));
 
   const loaded = loadHistoricalDecisionTraces(tmpDir);
   assert.ok(Array.isArray(loaded));
   assert.strictEqual(loaded.length, 1);
-  assert.strictEqual(loaded[0].sessionId, 'TRACE-PERSIST-TEST');
+  assert.strictEqual(loaded[0].sessionId, 'TRACE-PERSIST-META');
+  assert.strictEqual(loaded[0].traceId, 'TRC-LINK-1');
+  assert.strictEqual(loaded[0].chassis, 'DL380_Gen12');
   assert.strictEqual(loaded[0].decisions.length, 1);
 
   // Cleanup

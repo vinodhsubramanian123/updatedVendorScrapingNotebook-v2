@@ -73,28 +73,63 @@ function _isStandaloneMemoryRuleMatch(rule, item) {
   return !item.isFactoryIntegrated || /(?:ad-?hoc|adhoc|\bspares?\b)/i.test(cfg);
 }
 
+function _hasSku(items, sku) {
+  const target = cleanBaseSKU(sku);
+  return items.some(it => cleanBaseSKU(it.sku) === target);
+}
+
+function _matchDirectSku(rule, vendorItems) {
+  return vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku);
+}
+
+function _matchDl380aEdsffCable(rule, vendorItems) {
+  const needsCable = _hasSku(vendorItems, 'P74712-B21') && _hasSku(vendorItems, 'P75005-B21') && !_hasSku(vendorItems, 'P74716-B21');
+  return needsCable ? vendorItems.filter(it => cleanBaseSKU(it.sku) === 'P74712-B21' || cleanBaseSKU(it.sku) === rule.sku) : [];
+}
+
+function _matchS3u30cGpuEnablement(rule, vendorItems) {
+  if (!_hasSku(vendorItems, 'S3U30C')) return [];
+  const missingEnablement = !_hasSku(vendorItems, 'P81130-B21') || !_hasSku(vendorItems, 'P74787-B21') || !_hasSku(vendorItems, 'P93055-B21');
+  return missingEnablement ? vendorItems.filter(it => cleanBaseSKU(it.sku) === 'S3U30C' || cleanBaseSKU(it.sku) === rule.sku) : [];
+}
+
+function _matchMissingSubscription(rule, vendorItems) {
+  const subscriptions = vendorItems.filter(it => /^(?:R7A11AAE|R7A12AAE|S2E10AAE|S5E59AAE|E5Y43A|P8B31A)$/i.test(cleanBaseSKU(it.sku)));
+  return vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku &&
+    !subscriptions.some(sub => sub.configName && sub.configName === it.configName));
+}
+
+const CLIC_SURVIVAL_MATCHERS = new Map([
+  ['91001655', (rule, items) => items.filter(it => _isStandaloneMemoryRuleMatch(rule, it))],
+  ['91001677', _matchDirectSku],
+  ['91001659', _matchDirectSku],
+  ['91001695', _matchDirectSku],
+  ['81392247', (_rule, items) => items.filter(it => cleanBaseSKU(it.sku) === 'P48918-B21' && /DL380\s*Gen12/i.test(it.configName || ''))],
+  ['81393806', (rule, items) => (_hasSku(items, 'P76453-B21') ? [] : _matchDirectSku(rule, items))],
+  ['81016791', _matchDl380aEdsffCable],
+  ['81018761', _matchDl380aEdsffCable],
+  ['81180802', (_rule, items) => { const rows = items.filter(it => /^(?:BD505A|E5Y36A)$/i.test(cleanBaseSKU(it.sku))); return rows.length > 1 ? rows : []; }],
+  ['81394864', _matchS3u30cGpuEnablement],
+  ['81394865', _matchS3u30cGpuEnablement],
+  ['81395455', _matchS3u30cGpuEnablement],
+  ['81322276', _matchMissingSubscription],
+  ['81356113', (_rule, items) => items.filter(it => cleanBaseSKU(it.sku) === 'P01366-B21' && /(?:ad-?hoc|adhoc)/i.test(it.configName || ''))],
+  ['81395565', (_rule, items) => items.filter(it => cleanBaseSKU(it.sku) === 'P01366-B21' && /(?:ad-?hoc|adhoc)/i.test(it.configName || ''))]
+]);
+
 function _ruleSurvivesInBom(rule, vendorItems) {
   const sev = rule.severity.toLowerCase();
   if (!/(error|unbuildable|process control|p\+)/.test(sev)) return [];
+  const matcher = CLIC_SURVIVAL_MATCHERS.get(rule.ruleNumber);
+  return matcher ? matcher(rule, vendorItems) : null;
+}
 
-  if (rule.ruleNumber === '91001655') {
-    return vendorItems.filter(it => _isStandaloneMemoryRuleMatch(rule, it));
+function _classifyGovernanceBucket(rule) {
+  if (rule.ruleNumber === '91001695') return 'TWEAKABLE_CUSTOMER_ASK';
+  if (rule.ruleNumber === '91001655' || rule.ruleNumber === '91001659' || rule.ruleNumber === '91001677') {
+    return 'REPLACEABLE_SUPPLY_BLOCK';
   }
-  if (rule.ruleNumber === '91001677') {
-    return vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku);
-  }
-  if (rule.ruleNumber === '81392247') {
-    return vendorItems.filter(it => cleanBaseSKU(it.sku) === 'P48918-B21' && /DL380\s*Gen12/i.test(it.configName || ''));
-  }
-  if (rule.ruleNumber === '81322276') {
-    const subscriptions = vendorItems.filter(it => /^(?:R7A11AAE|R7A12AAE|S2E10AAE|S5E59AAE|E5Y43A|P8B31A)$/i.test(cleanBaseSKU(it.sku)));
-    return vendorItems.filter(it => cleanBaseSKU(it.sku) === rule.sku &&
-      !subscriptions.some(sub => sub.configName && sub.configName === it.configName));
-  }
-  if (rule.ruleNumber === '81356113' || rule.ruleNumber === '81395565') {
-    return vendorItems.filter(it => cleanBaseSKU(it.sku) === 'P01366-B21' && /(?:ad-?hoc|adhoc)/i.test(it.configName || ''));
-  }
-  return null;
+  return 'MANDATORY_BLOCK';
 }
 
 function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
@@ -112,7 +147,12 @@ function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
       : scopedItems;
     const hits = scope.length && rule.sku ? _ruleSurvivesInBom(rule, scope) : null;
     if (hits === null) {
-      unevaluatedRules.push({ ...rule, reason: scope.length ? 'NO_APPLICABLE_RULE_CHECK' : 'UNMATCHED_ADVICE_SCOPE' });
+      const skuPresentInScope = Boolean(scope.length && rule.sku && _hasSku(scope, rule.sku));
+      unevaluatedRules.push({
+        ...rule,
+        skuPresentInScope,
+        reason: scope.length ? 'NO_APPLICABLE_RULE_CHECK' : 'UNMATCHED_ADVICE_SCOPE'
+      });
       continue;
     }
     if (hits.length > 0) {
@@ -121,6 +161,7 @@ function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
       survivingFindings.push({
         ruleNumber: rule.ruleNumber,
         severity: rule.severity,
+        governanceBucket: _classifyGovernanceBucket(rule),
         sku: rule.sku,
         affectedQty,
         affectedValueUsd: affectedValueUsd > 0 ? Number(affectedValueUsd.toFixed(2)) : null,
@@ -136,7 +177,10 @@ function crossCheckClicAdviceAgainstBom(clicAdvice, vendorItems = []) {
     blockingRulesChecked,
     resolvedCount: blockingRulesChecked - survivingFindings.length - unevaluatedRules.length,
     unevaluatedRules,
-    survivingFindings
+    survivingFindings,
+    mandatoryBlocks: survivingFindings.filter(f => f.governanceBucket === 'MANDATORY_BLOCK'),
+    replaceableSupplyBlocks: survivingFindings.filter(f => f.governanceBucket === 'REPLACEABLE_SUPPLY_BLOCK'),
+    tweakableCustomerAsks: survivingFindings.filter(f => f.governanceBucket === 'TWEAKABLE_CUSTOMER_ASK')
   };
 }
 

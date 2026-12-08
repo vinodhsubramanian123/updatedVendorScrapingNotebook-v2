@@ -146,34 +146,56 @@ function _buildRank4PartsAndMetadata({ tierConfig, dynamicDiscoveredAddons, leas
   };
 }
 
-function _recordMandatoryFixesDecision(decisionLedger, fixes, getPrice) {
+function _formatFixCapExCon(price) {
+  return Number.isFinite(price) && price > 0
+    ? `Adds $${price.toLocaleString()} CapEx`
+    : 'CapEx impact unpriced (catalog price unavailable)';
+}
+
+function _recordMandatoryFixesDecision(decisionLedger, fixes, getPrice, confidence = null) {
   if (!fixes || fixes.length === 0) return;
   decisionLedger.recordDecision({
     decisionPoint: 'MANDATORY_ASPECT_RULE_ENFORCEMENT',
     trigger: `${fixes.length} physical aspect mismatch(es) detected in customer drafted BOQ`,
-    alternativesEvaluated: fixes.map(f => ({
-      id: f.sku, description: f.description || `Required hardware kit (${f.sku})`,
-      pros: ['Guarantees 100% buildability in vendor configurator', 'Satisfies thermal/electrical safety'],
-      cons: [`Adds $${(getPrice(f.sku) * (f.quantity || 1)).toLocaleString()} CapEx`], status: 'SELECTED'
-    })),
-    selectedAlternative: { id: 'INJECT_ALL_MANDATORY_FIXES', description: `${fixes.length} certified accessory kit(s)`, selectionRationale: 'Golden Rule mandates 100% elimination of unbuildable errors before quote submission' },
+    alternativesEvaluated: fixes.map(f => {
+      const unitPrice = getPrice(f.sku);
+      const extPrice = Number.isFinite(unitPrice) && unitPrice > 0 ? unitPrice * (f.quantity || 1) : null;
+      return {
+        id: f.sku,
+        description: f.description || `Required hardware kit (${f.sku})`,
+        pros: ['Guarantees 100% buildability in vendor configurator', 'Satisfies thermal/electrical safety'],
+        cons: [_formatFixCapExCon(extPrice)],
+        status: 'SELECTED'
+      };
+    }),
+    selectedAlternative: { id: 'INJECT_ALL_MANDATORY_FIXES', description: `${fixes.length} certified accessory kit(s)`, selectionRationale: 'Golden Rule mandates elimination of unbuildable errors before quote submission' },
     downstreamImpact: fixes.map(f => f.sku),
-    confidence: 0.99
+    confidence
   });
 }
 
-function _recordLeastDeltaDecision(decisionLedger, leastDeltaCandidate) {
+function _recordLeastDeltaDecision(decisionLedger, leastDeltaCandidate, confidence = null) {
   if (!leastDeltaCandidate) return;
+  const elim = Array.isArray(leastDeltaCandidate.cascadingSkusEliminated) ? leastDeltaCandidate.cascadingSkusEliminated : [];
+  const cascadeCon = elim.length > 0
+    ? `Forces ${elim.length} cascading accessories`
+    : 'Retains obsolete/blocked component requiring replacement';
   decisionLedger.recordDecision({
     decisionPoint: 'LEAST_DELTA_CASCADE_PRUNING',
     trigger: leastDeltaCandidate.troublesomeReason,
     alternativesEvaluated: [
-      { id: 'DIRECT_ADDITIVE_FIXES', description: `Retain ${leastDeltaCandidate.troublesomeRootSku} and append all cascading dependencies`, pros: ['Preserves exact customer drafted SKU'], cons: [`Forces ${leastDeltaCandidate.cascadingSkusEliminated.length} cascading accessories`, 'Higher complexity and CapEx'], status: 'OFFERED_AS_RANK_1' },
-      { id: 'LEAST_DELTA_SUBSTITUTION', description: `Substitute with ${leastDeltaCandidate.alternativeSku || 'pruned'} (${leastDeltaCandidate.presalesValuePitch})`, pros: ['Eliminates cascading dependencies', 'Lowest delta operations to customer intent', '100% buildable and functionally equivalent'], cons: ['Substitutes part number with modern alternative'], status: 'OFFERED_AS_RANK_2' }
+      { id: 'DIRECT_ADDITIVE_FIXES', description: `Retain ${leastDeltaCandidate.troublesomeRootSku} and append all cascading dependencies`, pros: ['Preserves exact customer drafted SKU'], cons: [cascadeCon, 'Higher complexity and CapEx'], status: 'OFFERED_AS_RANK_1' },
+      { id: 'LEAST_DELTA_SUBSTITUTION', description: `Substitute with ${leastDeltaCandidate.alternativeSku || 'pruned'} (${leastDeltaCandidate.presalesValuePitch})`, pros: ['Eliminates cascading dependencies', 'Lowest delta operations to customer intent', 'Buildable and functionally equivalent'], cons: ['Substitutes part number with active alternative'], status: 'OFFERED_AS_RANK_2' }
     ],
-    selectedAlternative: { id: 'LEAST_DELTA_PATH', description: leastDeltaCandidate.presalesValuePitch },
-    downstreamImpact: leastDeltaCandidate.cascadingSkusEliminated,
-    confidence: 0.98
+    selectedAlternative: {
+      id: 'LEAST_DELTA_PATH',
+      description: leastDeltaCandidate.presalesValuePitch,
+      selectionRationale: elim.length > 0
+        ? `Pruned ${elim.length} cascading accessory dependencies via single functional substitution`
+        : 'Replaced discontinued/blocked component with lowest-delta active equivalent'
+    },
+    downstreamImpact: elim,
+    confidence
   });
 }
 

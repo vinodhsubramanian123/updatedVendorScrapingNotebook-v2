@@ -9,7 +9,7 @@
 - **Epistemic Truth & Cognitive Rules**: Anti-pattern prevention rules (Anti-Patterns 1–22) are codified in [`.agents/rules/epistemic_truth_and_deep_reasoning.md`](file:///.agents/rules/epistemic_truth_and_deep_reasoning.md).
 - **Graphify Knowledge Graph**: Graph discovery rules live in [`.agents/rules/graphify.md`](file:///.agents/rules/graphify.md). Use `graphify query "<question>"` or `graphify-out/wiki/index.md` first.
 - **Data Dictionary**: Canonical schemas live in [`.agents/DATA_DICTIONARY.md`](file:///.agents/DATA_DICTIONARY.md).
-- **Complete Invariant Catalog**: All technical invariants (`INV-0` through `INV-290`) are cataloged in [`docs/INVARIANTS.md`](file:///docs/INVARIANTS.md) and searchable via `npm run docs:lookup -- INV-<n>`.
+- **Complete Invariant Catalog**: All technical invariants (`INV-0` through `INV-294`) are cataloged in [`docs/INVARIANTS.md`](file:///docs/INVARIANTS.md) and searchable via `npm run docs:lookup -- INV-<n>`.
 
 ### Runtime Conditional Discovery & Catalog Evidence Contracts
 - Follow [`docs/RUNTIME_CONDITIONAL_DISCOVERY.md`](../docs/RUNTIME_CONDITIONAL_DISCOVERY.md) for scraping-time vs BOQ-time selector discovery.

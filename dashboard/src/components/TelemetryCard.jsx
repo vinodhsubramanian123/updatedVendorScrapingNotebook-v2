@@ -6,6 +6,7 @@ import TelemetryHeader from './telemetry/sections/TelemetryHeader';
 import KpiMetricsGrid from './telemetry/sections/KpiMetricsGrid';
 import NlmHealthTelemetry from './telemetry/sections/NlmHealthTelemetry';
 import AccuracyProfilerPanel from './telemetry/sections/AccuracyProfilerPanel';
+import ReasoningAnalyticsPanel from './telemetry/sections/ReasoningAnalyticsPanel';
 import RagPlayground from './telemetry/sections/RagPlayground';
 import EvaluationHistoryLedger from './telemetry/sections/ledgers/EvaluationHistoryLedger';
 import NlmConsultationLedger from './telemetry/sections/ledgers/NlmConsultationLedger';
@@ -25,11 +26,29 @@ import {
   PipelineProfilerModal
 } from './telemetry/modals';
 
+function TelemetryModalsHost({ activeModal, onClose, history, telemetry }) {
+  return (
+    <>
+      <ViolationsModal isOpen={activeModal === 'violations'} onClose={onClose} history={history} />
+      <LearnedRulesModal isOpen={activeModal === 'deltas'} onClose={onClose} telemetry={telemetry} />
+      <EvaluationsModal isOpen={activeModal === 'evaluations'} onClose={onClose} history={history} telemetry={telemetry} />
+      <ConfidenceModal isOpen={activeModal === 'confidence'} onClose={onClose} history={history} telemetry={telemetry} />
+      <DurationModal isOpen={activeModal === 'duration'} onClose={onClose} history={history} />
+      <ExportsModal isOpen={activeModal === 'exports'} telemetry={telemetry} onClose={onClose} />
+      <AccuracyModal isOpen={activeModal === 'accuracy'} onClose={onClose} />
+      <AdversarialModal isOpen={activeModal === 'adversarial'} onClose={onClose} />
+      <DomainBreakdownModal isOpen={activeModal === 'domain'} onClose={onClose} />
+      <PipelineProfilerModal isOpen={activeModal === 'profiler'} onClose={onClose} history={history} />
+    </>
+  );
+}
+
 export default function TelemetryCard({ initialTelemetry, telemetry: propTelemetry } = {}) {
   const {
     telemetry,
     nlmMetrics,
     nlmHealth,
+    reasoningAnalytics,
     loading,
     fetchError,
     fetchTelemetry
@@ -88,14 +107,18 @@ export default function TelemetryCard({ initialTelemetry, telemetry: propTelemet
         {/* NLM Health & RAG Telemetry Section */}
         <NlmHealthTelemetry nlmHealth={nlmHealth} nlmMetrics={nlmMetrics} />
 
-        {/* Evals Accuracy & Stage Profiler Panel */}
+        {/* Evals Accuracy & 9-Phase Latency Profiler Panel */}
         <AccuracyProfilerPanel
           telemetry={telemetry}
+          reasoningAnalytics={reasoningAnalytics}
           onOpenAccuracy={() => setActiveModal('accuracy')}
           onOpenAdversarial={() => setActiveModal('adversarial')}
           onOpenDomain={() => setActiveModal('domain')}
           onOpenProfiler={() => setActiveModal('profiler')}
         />
+
+        {/* Reasoning Analytics & Ground-Truth Calibration */}
+        <ReasoningAnalyticsPanel reasoningAnalytics={reasoningAnalytics} />
 
         {/* Gemini NotebookLM RAG Playground */}
         <RagPlayground />
@@ -107,56 +130,7 @@ export default function TelemetryCard({ initialTelemetry, telemetry: propTelemet
         <OcrAuditLedger ocrLogs={telemetry.ocrAuditLogs || []} />
       </div>
 
-      {/* 10 Drill-Down Diagnostic Modals */}
-      <ViolationsModal
-        isOpen={activeModal === 'violations'}
-        onClose={() => setActiveModal(null)}
-        history={history}
-      />
-      <LearnedRulesModal
-        isOpen={activeModal === 'deltas'}
-        onClose={() => setActiveModal(null)}
-        telemetry={telemetry}
-      />
-      <EvaluationsModal
-        isOpen={activeModal === 'evaluations'}
-        onClose={() => setActiveModal(null)}
-        history={history}
-        telemetry={telemetry}
-      />
-      <ConfidenceModal
-        isOpen={activeModal === 'confidence'}
-        onClose={() => setActiveModal(null)}
-        history={history}
-        telemetry={telemetry}
-      />
-      <DurationModal
-        isOpen={activeModal === 'duration'}
-        onClose={() => setActiveModal(null)}
-        history={history}
-      />
-      <ExportsModal
-        isOpen={activeModal === 'exports'}
-        telemetry={telemetry}
-        onClose={() => setActiveModal(null)}
-      />
-      <AccuracyModal
-        isOpen={activeModal === 'accuracy'}
-        onClose={() => setActiveModal(null)}
-      />
-      <AdversarialModal
-        isOpen={activeModal === 'adversarial'}
-        onClose={() => setActiveModal(null)}
-      />
-      <DomainBreakdownModal
-        isOpen={activeModal === 'domain'}
-        onClose={() => setActiveModal(null)}
-      />
-      <PipelineProfilerModal
-        isOpen={activeModal === 'profiler'}
-        onClose={() => setActiveModal(null)}
-        history={history}
-      />
+      <TelemetryModalsHost activeModal={activeModal} onClose={() => setActiveModal(null)} history={history} telemetry={telemetry} />
     </div>
   );
 }

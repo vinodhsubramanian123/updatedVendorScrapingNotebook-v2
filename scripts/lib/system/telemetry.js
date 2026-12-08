@@ -19,6 +19,8 @@ const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 const TELEMETRY_FILE = path.join(PROJECT_ROOT, 'outputs', 'history', 'pipeline_telemetry.json');
 const _ephemeralTestStores = new Map();
 
+const QUARANTINED_ADVERSARIAL_STUBS = new Set(['Alletra_Storage_System', 'GX5000_General_RACK']);
+
 const MAX_TELEMETRY_ENTRIES = {
   history: 100,
   routedQueries: 100,
@@ -30,20 +32,24 @@ const MAX_TELEMETRY_ENTRIES = {
   reconciliationHistory: 100,
   guardrailHistory: 50,
   selfHealingEvents: 50,
-  agentExecutions: 100
+  agentExecutions: 100,
+  calibrationHistory: 200
 };
 
 function _createEmptyTelemetryStore() {
   return {
-    version: '2.0.0',
+    version: '2.1.0',
     lastUpdated: new Date().toISOString(),
     evaluationsCount: 0,
     totalRoutedQueries: 0,
     totalDeltasLearned: 0,
     totalRulesEvaluated: 0,
     avgConfidenceScore: null,
+    highConfidenceRunRate: null,
+    adjudicatedAccuracyRate: null,
     evalAccuracyScore: null,
     ragFallbackRatio: null,
+    ragAttemptCoverageRatio: null,
     cloudGroundingRatio: null,
     p50DurationMs: null,
     p95DurationMs: null,
@@ -69,6 +75,12 @@ function _createEmptyTelemetryStore() {
       proposedDeltasCount: 0,
       promotedDeltasCount: 0
     },
+    reasoningOutcomes: {
+      tier1VsTier3Disagreements: 0,
+      reconciliationsWithClicFindings: 0,
+      guardrailEffectiveRuns: 0,
+      avgGuardrailConfidenceLift: null
+    },
     history: [],
     routedQueries: [],
     learnedDeltas: [],
@@ -79,7 +91,8 @@ function _createEmptyTelemetryStore() {
     reconciliationHistory: [],
     guardrailHistory: [],
     selfHealingEvents: [],
-    agentExecutions: []
+    agentExecutions: [],
+    calibrationHistory: []
   };
 }
 
@@ -133,6 +146,9 @@ function _normalizeLoadedStore(data) {
   }
   if (!data.agentTierBreakdown || typeof data.agentTierBreakdown !== 'object') data.agentTierBreakdown = {};
   if (!data.providerRecoveryCounts || typeof data.providerRecoveryCounts !== 'object') data.providerRecoveryCounts = {};
+  if (!data.reasoningOutcomes || typeof data.reasoningOutcomes !== 'object') {
+    data.reasoningOutcomes = { ...defaults.reasoningOutcomes };
+  }
   return data;
 }
 
@@ -172,6 +188,7 @@ function _persistTelemetryUpdate(updater, options = {}) {
     const data = _normalizeLoadedStore(loadTelemetry({ telemetryFile: options.telemetryFile || targetFile, persist: options.persist }));
     const entry = updater(data);
     pruneTelemetry(data);
+    data.version = '2.1.0';
     data.lastUpdated = new Date().toISOString();
     if (ephemeral && options.persist !== false) {
       _ephemeralTestStores.set(targetFile, structuredClone(data));
@@ -250,27 +267,71 @@ function _extractGroundingStatus(evalResults = {}) {
   };
 }
 
-function _updateRollingStatistics(data) {
-  const history = Array.isArray(data.history) ? data.history : [];
+function _isCloudConfirmedEntry(h) {
+  return Boolean(h?.cloudGroundingConfirmed === true || (h?.notebookLmMode === 'NOTEBOOK_LM_CLOUD' && !h?.ragFallbackUsed));
+}
+
+function _isRagAttemptedEntry(h) {
+  if (!h || typeof h !== 'object') return false;
+  if (_isCloudConfirmedEntry(h)) return true;
+  if (!h.notebookLmMode || h.notebookLmMode === 'UNMEASURED') return false;
+  return h.fallbackReason !== 'OFFLINE_POLICY';
+}
+
+function _updateConfidenceAndAccuracyStats(data, history) {
   const scoredRuns = history.filter(h => _finiteScoreOrNull(h?.confidenceScore) !== null);
   if (scoredRuns.length > 0) {
     const totalScore = scoredRuns.reduce((acc, curr) => acc + curr.confidenceScore, 0);
     data.avgConfidenceScore = parseFloat((totalScore / scoredRuns.length).toFixed(2));
     const highConfidenceRuns = scoredRuns.filter(h => h.confidenceScore >= 0.85).length;
-    data.evalAccuracyScore = parseFloat(((highConfidenceRuns / scoredRuns.length) * 100).toFixed(1));
+    data.highConfidenceRunRate = parseFloat(((highConfidenceRuns / scoredRuns.length) * 100).toFixed(1));
   } else {
     data.avgConfidenceScore = null;
-    data.evalAccuracyScore = null;
+    data.highConfidenceRunRate = null;
   }
 
-  if (history.length > 0) {
-    const fallbackRuns = history.filter(h => h?.ragFallbackUsed || h?.notebookLmMode === 'LOCAL_RAG_FALLBACK').length;
-    data.ragFallbackRatio = parseFloat(((fallbackRuns / history.length) * 100).toFixed(1));
-    data.cloudGroundingRatio = parseFloat((((history.length - fallbackRuns) / history.length) * 100).toFixed(1));
-  } else {
+  const cal = (Array.isArray(data.calibrationHistory) ? data.calibrationHistory : [])
+    .filter(c => typeof c?.predictedClean === 'boolean' && typeof c?.observedVendorAccepted === 'boolean');
+  data.adjudicatedAccuracyRate = cal.length > 0
+    ? parseFloat(((cal.filter(c => c.predictedClean === c.observedVendorAccepted).length / cal.length) * 100).toFixed(1))
+    : null;
+  data.evalAccuracyScore = data.adjudicatedAccuracyRate;
+}
+
+function _updateRagGroundingStats(data, history) {
+  if (history.length === 0) {
     data.ragFallbackRatio = null;
+    data.ragAttemptCoverageRatio = null;
     data.cloudGroundingRatio = null;
+    return;
   }
+  const fallbackRuns = history.filter(h => h?.ragFallbackUsed || h?.notebookLmMode === 'LOCAL_RAG_FALLBACK').length;
+  const attempted = history.filter(_isRagAttemptedEntry);
+  const cloudConfirmed = attempted.filter(_isCloudConfirmedEntry).length;
+  data.ragFallbackRatio = parseFloat(((fallbackRuns / history.length) * 100).toFixed(1));
+  data.ragAttemptCoverageRatio = parseFloat(((attempted.length / history.length) * 100).toFixed(1));
+  data.cloudGroundingRatio = attempted.length > 0
+    ? parseFloat(((cloudConfirmed / attempted.length) * 100).toFixed(1))
+    : null;
+}
+
+function _updateReasoningOutcomes(data) {
+  const cal = Array.isArray(data.calibrationHistory) ? data.calibrationHistory : [];
+  const recons = Array.isArray(data.reconciliationHistory) ? data.reconciliationHistory : [];
+  const guardrails = Array.isArray(data.guardrailHistory) ? data.guardrailHistory : [];
+  const lifts = guardrails.map(g => _finiteScoreOrNull(g?.confidenceLift)).filter(v => v !== null);
+  data.reasoningOutcomes = {
+    tier1VsTier3Disagreements: cal.filter(c => typeof c?.predictedClean === 'boolean' && typeof c?.observedVendorAccepted === 'boolean' && c.predictedClean !== c.observedVendorAccepted).length,
+    reconciliationsWithClicFindings: recons.filter(r => (r?.survivingClicCount || 0) > 0 || r?.is100PercentMatch === false).length,
+    guardrailEffectiveRuns: guardrails.filter(g => (g?.totalToolCalls || 0) > 0).length,
+    avgGuardrailConfidenceLift: lifts.length > 0 ? parseFloat((lifts.reduce((a, b) => a + b, 0) / lifts.length).toFixed(2)) : null
+  };
+}
+
+function _updateRollingStatistics(data) {
+  const history = Array.isArray(data.history) ? data.history : [];
+  _updateConfidenceAndAccuracyStats(data, history);
+  _updateRagGroundingStats(data, history);
 
   const durations = history.map(h => _finiteNonNegativeOrNull(h?.durationMs)).filter(v => v !== null).sort((a, b) => a - b);
   data.p50DurationMs = _computePercentile(durations, 50);
@@ -283,14 +344,23 @@ function _updateRollingStatistics(data) {
     proposedDeltasCount: deltas.length,
     promotedDeltasCount: deltas.filter(d => d?.governanceStatus === 'ACTIVE' || d?.governanceStatus === 'PROMOTED').length
   };
+  _updateReasoningOutcomes(data);
 }
 
-function _extractLedgerLearningCounts(ledger) {
-  const activeRulesReachedCount = Array.isArray(ledger?.activeRulesReached) ? ledger.activeRulesReached.length : 0;
-  const appliedRulesCount = Array.isArray(ledger?.skuAuditLedger)
-    ? ledger.skuAuditLedger.filter(s => ['INJECTED_MANDATORY_FIX', 'DELTA_AUTO_PROMOTED', 'REMEDIATED'].includes(s?.action)).length
+function _extractLedgerLearningCounts(ledger, evalResults = {}) {
+  const reached = Array.isArray(ledger?.activeRulesReached) ? ledger.activeRulesReached : [];
+  const activeRulesReachedCount = reached.length;
+  const skuLedgerApplied = Array.isArray(ledger?.skuAuditLedger)
+    ? ledger.skuAuditLedger.filter(s => ['INJECTED_MANDATORY_FIX', 'DELTA_AUTO_PROMOTED', 'REMEDIATED', 'RULE_APPLIED'].includes(s?.action)).length
     : 0;
-  return { activeRulesReachedCount, appliedRulesCount };
+  const reachedApplied = reached.filter(r => r && r.applied !== false).length;
+  const consumptionApplied = Array.isArray(evalResults?.ruleConsumption?.appliedRuleIds)
+    ? evalResults.ruleConsumption.appliedRuleIds.length
+    : 0;
+  return {
+    activeRulesReachedCount,
+    appliedRulesCount: Math.max(skuLedgerApplied, reachedApplied, consumptionApplied)
+  };
 }
 
 function _buildTelemetryMemoryUsage() {
@@ -323,7 +393,7 @@ function _buildEvaluationTelemetryEntry(evalResults = {}, boqFile = '', duration
   const score = _finiteScoreOrNull(evalResults.confidence?.score);
   const activeTrace = getTraceId();
   const entryId = activeTrace !== 'NO_TRACE_CONTEXT' ? activeTrace : `EVAL-${Date.now()}`;
-  const { activeRulesReachedCount, appliedRulesCount } = _extractLedgerLearningCounts(evalResults.evidenceLedger);
+  const { activeRulesReachedCount, appliedRulesCount } = _extractLedgerLearningCounts(evalResults.evidenceLedger, evalResults);
   const snapshot = _buildStageAndClusterSnapshot(evalResults);
 
   return {
@@ -359,6 +429,9 @@ function recordEvaluationTelemetry(evalResults = {}, boqFile = '', durationMs = 
   const entry = _buildEvaluationTelemetryEntry(evalResults, boqFile, durationMs);
   return _persistTelemetryUpdate(data => {
     data.evaluationsCount = (data.evaluationsCount || 0) + 1;
+    if (Number.isSafeInteger(entry.graphRulesEvaluated)) {
+      data.totalRulesEvaluated = (data.totalRulesEvaluated || 0) + entry.graphRulesEvaluated;
+    }
     data.history.unshift(entry);
     _updateRollingStatistics(data);
     return entry;
@@ -377,7 +450,7 @@ function updateEvaluationTelemetryPhase9(traceId, evalResults = {}, totalDuratio
     entry.phaseDurationsMs = phaseDurationsMs;
     const resolvedTotal = _finiteNonNegativeOrNull(totalDurationMs);
     if (resolvedTotal !== null) entry.durationMs = resolvedTotal;
-    const counts = _extractLedgerLearningCounts(evalResults.evidenceLedger);
+    const counts = _extractLedgerLearningCounts(evalResults.evidenceLedger, evalResults);
     entry.activeRulesReachedCount = counts.activeRulesReachedCount;
     entry.appliedRulesCount = counts.appliedRulesCount;
     if (evalResults.postFlowSync?.masterRegistryRulesCount !== undefined) {
@@ -404,7 +477,7 @@ function recordRoutedQueryTelemetry(envelope = {}, options = {}) {
     hitlRequired: typeof envelope.hitlRequired === 'boolean' ? envelope.hitlRequired : null,
     executionTimeMs: _finiteNonNegativeOrNull(envelope.executionTimeMs),
     epistemicTier: envelope.reasoningAnalysis?.epistemicIntegrity?.tier || null,
-    phaseDurationsMs: mapStageTimingsToCanonicalPhases(res.stageBreakdown || {}, res.evidenceLedger?.phases || null)
+    phaseDurationsMs: envelope.phaseDurationsMs || mapStageTimingsToCanonicalPhases(res.stageBreakdown || {}, res.evidenceLedger?.phases || null)
   };
   return _persistTelemetryUpdate(data => {
     data.totalRoutedQueries = (data.totalRoutedQueries || 0) + 1;
@@ -546,11 +619,13 @@ function recordReconciliationTelemetry(auditReport = {}, options = {}) {
     addedCount: auditReport.discrepancies?.addedByVendor?.length || 0,
     removedCount: auditReport.discrepancies?.removedByVendor?.length || 0,
     priceDeltaCount: auditReport.discrepancies?.priceDeltas?.length || 0,
-    uncatalogedCount: auditReport.discrepancies?.uncatalogedSkus?.length || 0
+    uncatalogedCount: auditReport.discrepancies?.uncatalogedSkus?.length || 0,
+    survivingClicCount: auditReport.clicAdviceCrossCheck?.survivingFindings?.length || 0
   };
   return _persistTelemetryUpdate(data => {
     data.totalReconciliations = (data.totalReconciliations || 0) + 1;
     data.reconciliationHistory.unshift(entry);
+    _updateRollingStatistics(data);
     return entry;
   }, options);
 }
@@ -594,6 +669,69 @@ function recordGuardrailTelemetry(guardrailResult = {}, chassisId = 'UNSPECIFIED
     data.guardrailSuccessRate = data.guardrailHistory.length > 0
       ? parseFloat(((successRuns / data.guardrailHistory.length) * 100).toFixed(1))
       : null;
+    _updateReasoningOutcomes(data);
+    return entry;
+  }, options);
+}
+
+function _mergeAdversarialStats(prev, result, targetChassis, timestamp) {
+  const isCaught = Boolean(result.isCaught);
+  const issuesCaught = Number.isFinite(result.issuesCaught) ? Math.max(0, result.issuesCaught) : 0;
+  const falsePositives = Number.isFinite(result.falsePositives) ? Math.max(0, result.falsePositives) : 0;
+  const next = {
+    totalRuns: (prev.totalRuns || 0) + 1,
+    caughtRuns: (prev.caughtRuns || 0) + (isCaught ? 1 : 0),
+    truePositives: (prev.truePositives || 0) + (isCaught ? 1 : 0),
+    falsePositives: (prev.falsePositives || 0) + falsePositives,
+    injectedAnomaliesCaught: (prev.injectedAnomaliesCaught || 0) + (isCaught ? issuesCaught : 0),
+    lastRunTimestamp: timestamp,
+    lastTargetChassis: targetChassis,
+    recentTargetChassis: Array.isArray(prev.recentTargetChassis) ? [...prev.recentTargetChassis] : []
+  };
+  next.catchRate = parseFloat(((next.caughtRuns / next.totalRuns) * 100).toFixed(1));
+  const denom = next.truePositives + next.falsePositives;
+  next.precision = denom > 0 ? parseFloat(((next.truePositives / denom) * 100).toFixed(1)) : null;
+  next.recentTargetChassis.unshift({
+    timestamp,
+    chassis: targetChassis,
+    suiteId: result.suiteId || null,
+    caught: isCaught,
+    issuesCaught
+  });
+  if (next.recentTargetChassis.length > 20) next.recentTargetChassis = next.recentTargetChassis.slice(0, 20);
+  return next;
+}
+
+function recordAdversarialTelemetry(result = {}, options = {}) {
+  const targetChassis = String(result.targetChassis || result.chassis || 'UNSPECIFIED_PLATFORM');
+  if (!options.allowQuarantinedStubs && QUARANTINED_ADVERSARIAL_STUBS.has(targetChassis)) {
+    throw new Error(`QUARANTINED_ADVERSARIAL_STUB: ${targetChassis} is excluded from active adversarial telemetry`);
+  }
+  const timestamp = result.timestamp || new Date().toISOString();
+  return _persistTelemetryUpdate(data => {
+    const prev = data.adversarial && typeof data.adversarial === 'object' ? data.adversarial : {};
+    const next = _mergeAdversarialStats(prev, result, targetChassis, timestamp);
+    data.adversarial = next;
+    return next;
+  }, options);
+}
+
+function recordCalibrationObservation(obs = {}, options = {}) {
+  const entry = {
+    id: obs.id || `CAL-${Date.now()}`,
+    timestamp: obs.timestamp || new Date().toISOString(),
+    traceId: obs.traceId || getTraceId(),
+    chassis: obs.chassis || 'UNSPECIFIED_PLATFORM',
+    ucid: obs.ucid || null,
+    predictedClean: typeof obs.predictedClean === 'boolean' ? obs.predictedClean : null,
+    predictedScore: _finiteScoreOrNull(obs.predictedScore),
+    observedVendorAccepted: typeof obs.observedVendorAccepted === 'boolean' ? obs.observedVendorAccepted : null,
+    disagreementType: obs.disagreementType || null,
+    ruleNumbers: Array.isArray(obs.ruleNumbers) ? obs.ruleNumbers.slice(0, 20) : []
+  };
+  return _persistTelemetryUpdate(data => {
+    data.calibrationHistory.unshift(entry);
+    _updateRollingStatistics(data);
     return entry;
   }, options);
 }
@@ -667,22 +805,29 @@ function _buildAgentSummaryFields(data) {
   };
 }
 
-function getTelemetrySummary(options = {}) {
-  const data = _normalizeLoadedStore(loadTelemetry(options));
-  _updateRollingStatistics(data);
+function _buildCoreSummaryFields(data) {
   return {
-    version: data.version || '2.0.0',
+    version: data.version || '2.1.0',
     lastUpdated: data.lastUpdated || null,
     evaluationsCount: data.evaluationsCount || 0,
     totalRoutedQueries: data.totalRoutedQueries || 0,
+    totalRulesEvaluated: data.totalRulesEvaluated || 0,
     avgConfidenceScore: data.avgConfidenceScore ?? null,
+    highConfidenceRunRate: data.highConfidenceRunRate ?? null,
+    adjudicatedAccuracyRate: data.adjudicatedAccuracyRate ?? null,
     evalAccuracyScore: data.evalAccuracyScore ?? null,
     ragFallbackRatio: data.ragFallbackRatio ?? null,
+    ragAttemptCoverageRatio: data.ragAttemptCoverageRatio ?? null,
     cloudGroundingRatio: data.cloudGroundingRatio ?? null,
     p50DurationMs: data.p50DurationMs ?? null,
     p95DurationMs: data.p95DurationMs ?? null,
     totalExports: data.totalExports || 0,
-    totalDeltasLearned: data.totalDeltasLearned || 0,
+    totalDeltasLearned: data.totalDeltasLearned || 0
+  };
+}
+
+function _buildNlmAndGuardrailSummaryFields(data) {
+  return {
     totalNlmQueries: data.totalNlmQueries || 0,
     avgNlmResponseTimeMs: data.avgNlmResponseTimeMs ?? null,
     nlmAgreementIndex: data.nlmAgreementIndex ?? null,
@@ -691,7 +836,20 @@ function getTelemetrySummary(options = {}) {
     avgGuardrailDurationMs: data.avgGuardrailDurationMs ?? null,
     avgGuardrailTurns: data.avgGuardrailTurns ?? null,
     guardrailSuccessRate: data.guardrailSuccessRate ?? null,
-    ..._buildAgentSummaryFields(data), learningEffectiveness: data.learningEffectiveness
+    adversarial: data.adversarial || null,
+    calibrationCount: Array.isArray(data.calibrationHistory) ? data.calibrationHistory.length : 0,
+    reasoningOutcomes: data.reasoningOutcomes
+  };
+}
+
+function getTelemetrySummary(options = {}) {
+  const data = _normalizeLoadedStore(loadTelemetry(options));
+  _updateRollingStatistics(data);
+  return {
+    ..._buildCoreSummaryFields(data),
+    ..._buildNlmAndGuardrailSummaryFields(data),
+    ..._buildAgentSummaryFields(data),
+    learningEffectiveness: data.learningEffectiveness
   };
 }
 
@@ -714,6 +872,8 @@ module.exports = {
   recordSelfHealingEvent,
   recordAgentExecutionTelemetry,
   recordRoutedQueryTelemetry,
+  recordAdversarialTelemetry,
+  recordCalibrationObservation,
   getTelemetrySummary,
   CANONICAL_EXECUTION_PHASES
 };

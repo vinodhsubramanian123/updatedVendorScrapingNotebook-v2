@@ -119,7 +119,7 @@ function SimulatorPlaybackControls({
         <div className="h-6 w-[1px] bg-slate-200 mx-1" />
 
         <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
-          <span className="text-[11px] text-slate-500 font-medium">Confidence:</span>
+          <span className="text-[11px] text-slate-500 font-medium">Simulated Preview:</span>
           <span className={`text-xs font-mono font-extrabold ${isHighConf ? 'text-emerald-600' : 'text-amber-600'}`}>
             {confidenceScore}%
           </span>

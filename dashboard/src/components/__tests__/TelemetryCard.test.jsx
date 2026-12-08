@@ -18,21 +18,37 @@ describe('TelemetryCard', () => {
     expect(signal?.aborted).toBe(true);
   });
 
-  it('renders correctly with telemetry data', async () => {
+  it('renders correctly with telemetry data and honest Unadjudicated accuracy', async () => {
     const mockTelemetry = {
       evaluationsCount: 42,
-      averageConfidence: 0.95,
+      avgConfidenceScore: 0.95,
+      highConfidenceRunRate: 88.5,
+      evalAccuracyScore: null,
       rulesViolationsCount: 2,
       knowledgeDeltasCount: 5,
-      averageDurationMs: 1200
+      averageDurationMs: 1200,
+      reasoningAnalytics: {
+        si10QualityGate: { passedCases: 68, totalCases: 68, heldOutPassRate: 1, falseAcceptanceCount: 0, ageDays: 0, releaseGatePassed: true },
+        calibration: { sampleCount: 0, minSamplesRequired: 10, calibrationStatus: 'INSUFFICIENT_TIER3_SAMPLES', agreementRate: null, brierScore: null, disagreementCount: 0 },
+        agenticAndGuardrailRoi: { totalAgentRuns: 2, agentTierBreakdown: { DETERMINISTIC: 2 }, guardrailEffectiveToolRuns: 1, guardrailSampledRuns: 2, avgGuardrailConfidenceLift: 0.1, providerFallbackCount: 0 },
+        learningFunnel: { readyForPromotion: 1, pendingProposals: 2, promotedInstructions: 3, quarantinedDeltasPending: 0, quarantinedDeltasPromoted: 4 },
+        routedQueryAnalytics: { phaseCoveragePct: 100 },
+        decisionTraceSummary: { topDecisionPoints: [{ decisionPoint: 'LEAST_DELTA_CASCADE_PRUNING', count: 5 }] },
+        canonicalPhaseLatencies: [{ key: 'phase_1', p50Ms: 15, latestMs: 15 }],
+        faultLedgers: { openScrapeFaults: 0, openTestFailures: 0 }
+      }
     };
 
     render(<TelemetryCard telemetry={mockTelemetry} />);
-    
     await waitFor(() => {
       expect(screen.getByText(/System Telemetry/)).toBeInTheDocument();
       expect(screen.getByText('Total Evaluations')).toBeInTheDocument();
       expect(screen.getByText('42')).toBeInTheDocument();
+      expect(screen.getByText('Adjudicated Accuracy')).toBeInTheDocument();
+      expect(screen.getByText('Unadjudicated')).toBeInTheDocument();
+      expect(screen.getByText(/BOQ Clean: 88\.5%/)).toBeInTheDocument();
+      expect(screen.getByText('SI-10 Benchmark Gate')).toBeInTheDocument();
+      expect(screen.getByText('68/68')).toBeInTheDocument();
     });
   });
 

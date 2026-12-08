@@ -85,5 +85,17 @@ describe('Evidence Ledger & Shared State Suite', () => {
 
     const contentMd = fs.readFileSync(mdPath, 'utf-8');
     assert.ok(contentMd.includes('Antigravity Execution Trace & Shared State Evidence Log'));
+    assert.strictEqual(contentJson.health.structurallyComplete, contentJson.health.healthy);
+    assert.strictEqual(contentJson.health.hasUnresolvedPhases, true);
+  });
+
+  test('5. Anchors totalDurationMs when phase startedAtOverride precedes ledger startedAt', () => {
+    const ledger = createEvidenceLedger({ chassis: 'DL380_Gen12' });
+    const earlierIso = new Date(Date.now() - 2500).toISOString();
+    ledger.startPhase(3, 'Early Phase', {}, earlierIso);
+    ledger.completePhase(3, 'PASSED', { ok: true });
+    const { payload } = ledger.finalizeAndExport(tempDir);
+    assert.ok(payload.totalDurationMs >= 2000, `Expected totalDurationMs >= 2000, got ${payload.totalDurationMs}`);
+    assert.ok(Array.isArray(payload.execution.sourceManifest) && payload.execution.sourceManifest.length > 0);
   });
 });

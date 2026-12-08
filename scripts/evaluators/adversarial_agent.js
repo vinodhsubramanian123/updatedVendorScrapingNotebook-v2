@@ -1,13 +1,8 @@
 'use strict';
-const path = require('path');
 const { evaluateBOQMultiAspect } = require('../lib/boq/boq_evaluator.js');
-const { loadTelemetry } = require('../lib/system/telemetry.js');
-const { safeWriteJsonAtomic } = require('../lib/system/fs_compat.js');
+const { recordAdversarialTelemetry } = require('../lib/system/telemetry.js');
 const { listAllCatalogs } = require('../lib/catalog/catalog_discovery.js');
 const geminiRotator = require('../lib/system/gemini_rotator.js');
-
-const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const TELEMETRY_FILE = path.join(PROJECT_ROOT, 'outputs', 'history', 'pipeline_telemetry.json');
 
 const { resolveModelForTask } = require('../lib/system/gemini_rotator.js');
 const MODEL_NAME = resolveModelForTask('adversarial_audit').model;
@@ -45,6 +40,37 @@ const REPRODUCIBLE_ADVERSARIAL_SUITES = [
     items: [
       { sku: 'P73282-B21', qty: 1, description: 'HPE ProLiant Compute DL380 Gen12 8SFF NC CTO Server' },
       { sku: '865434-B21', qty: 2, description: 'HPE 800W FS -48VDC Power Supply Kit' }
+    ]
+  },
+  {
+    id: 'ADV-DL380A-HIGH-TDP',
+    name: 'DL380a Gen12 High-TDP GPU Chassis Missing Fan/Thermal Enablement',
+    chassis: 'DL380a_Gen12',
+    expectedAspectId: 'aspect_1',
+    expectedDetectorKeywords: ['fan', 'thermal', 'cooling', 'tdp'],
+    items: [
+      { sku: 'P76706-B21', qty: 1, description: 'HPE ProLiant Compute DL380a Gen12 8EDSFF NC CTO Server' },
+      { sku: 'P73831-B21', qty: 2, description: 'Intel Xeon 6760P 2.2GHz 48-core 330W Processor' }
+    ]
+  },
+  {
+    id: 'ADV-SYNERGY-F32-STACKING',
+    name: 'Synergy 12000 Frame Redundant F32 Modules Missing QSFP28 Stacking Links',
+    chassis: 'Synergy_12000_Frame',
+    expectedDetectorKeywords: ['stacking', 'qsfp28', '845406', 'cabling', 'power'],
+    items: [
+      { sku: '797740-B21', qty: 1, description: 'HPE Synergy 12000 CTO Frame with 10x Fans' },
+      { sku: '867796-B21', qty: 2, description: 'HPE Virtual Connect SE 100Gb F32 Module for Synergy' }
+    ]
+  },
+  {
+    id: 'ADV-ALLETRA-SWITCHLESS-MISMATCH',
+    name: 'Alletra MP B10120 Switchless Mixing Switched-Only Expansion Hardware',
+    chassis: 'Alletra_MP_B10000',
+    expectedDetectorKeywords: ['switchless', 'b10120', 'jbof', 'switched', 's3v78a', 'drive', 'storage'],
+    items: [
+      { sku: 'S0S38A', qty: 1, description: 'HPE Alletra Storage MP B10120 2N Base CTO Switchless Array' },
+      { sku: 'S3V78A', qty: 2, description: 'HPE Alletra Storage MP 100GbE Switch' }
     ]
   }
 ];
@@ -197,56 +223,51 @@ function evaluateAdversarialInjection(injection, options = {}) {
   };
 }
 
-function updateAdversarialTelemetry(isCaught, targetChassis, issuesCount) {
-  const data = loadTelemetry();
-  if (!data.adversarial) {
-    data.adversarial = {
-      totalRuns: 0,
-      caughtRuns: 0,
-      catchRate: 100,
-      injectedAnomaliesCaught: 0,
-      recentTargetChassis: []
-    };
-  }
-
-  data.adversarial.totalRuns++;
-  if (isCaught) {
-    data.adversarial.caughtRuns++;
-    data.adversarial.injectedAnomaliesCaught = (data.adversarial.injectedAnomaliesCaught || 0) + issuesCount;
-  }
-  
-  data.adversarial.catchRate = parseFloat(((data.adversarial.caughtRuns / data.adversarial.totalRuns) * 100).toFixed(1));
-  data.adversarial.lastRunTimestamp = new Date().toISOString();
-  data.adversarial.lastTargetChassis = targetChassis;
-  
-  if (!data.adversarial.recentTargetChassis) data.adversarial.recentTargetChassis = [];
-  data.adversarial.recentTargetChassis.unshift({
-    timestamp: new Date().toISOString(),
-    chassis: targetChassis,
-    caught: isCaught,
-    issuesCaught: issuesCount
-  });
-  if (data.adversarial.recentTargetChassis.length > 20) data.adversarial.recentTargetChassis.pop();
-
-  safeWriteJsonAtomic(TELEMETRY_FILE, data);
-  console.log(`Adversarial Run Complete for [${targetChassis}]. Anomaly Catch Rate (Recall): ${data.adversarial.catchRate}% (${data.adversarial.caughtRuns}/${data.adversarial.totalRuns})`);
+function updateAdversarialTelemetry(isCaught, targetChassis, issuesCount, suiteId = null, options = {}) {
+  const updated = recordAdversarialTelemetry({
+    isCaught,
+    targetChassis,
+    issuesCaught: issuesCount,
+    falsePositives: 0,
+    suiteId
+  }, options);
+  console.log(`Adversarial Run Complete for [${targetChassis}]. Anomaly Catch Rate (Recall): ${updated.catchRate}% (${updated.caughtRuns}/${updated.totalRuns})`);
+  return updated;
 }
 
-async function runAdversarialAgent(targetChassis = null) {
+async function runDeterministicAdversarialSuite(explicitChassis = null, options = {}) {
+  const suites = explicitChassis
+    ? REPRODUCIBLE_ADVERSARIAL_SUITES.filter(s => s.chassis.toLowerCase() === explicitChassis.toLowerCase())
+    : REPRODUCIBLE_ADVERSARIAL_SUITES;
+  const targets = suites.length > 0 ? suites : REPRODUCIBLE_ADVERSARIAL_SUITES;
+  const results = [];
+  for (const suite of targets) {
+    const res = evaluateAdversarialInjection(suite, options);
+    const totalIssues = (res.errorsCaught || 0) + (res.missingDependenciesCaught || 0);
+    updateAdversarialTelemetry(res.isCaught, res.chassis, totalIssues, suite.id, options);
+    results.push(res);
+  }
+  return results;
+}
+
+async function runAdversarialAgent(targetChassis = null, options = {}) {
+  if (options.offline || options.suite) {
+    return runDeterministicAdversarialSuite(targetChassis, options);
+  }
   const catalogs = listAllCatalogs();
   const chassisList = catalogs.map(c => c.id);
-  const selectedChassis = targetChassis || (chassisList.length > 0 ? chassisList[Math.floor(Math.random() * chassisList.length)] : 'DL380_Gen12_SFF');
+  const selectedChassis = targetChassis || (chassisList.length > 0 ? chassisList[Math.floor(Math.random() * chassisList.length)] : 'DL380_Gen12');
 
   console.log(`😈 Adversarial Agent: Generating subtly incorrect BOQ for [${selectedChassis}]...`);
   const fakeBoq = await generateAdversarialBOQ(selectedChassis);
-  
+
   console.log(`😈 Adversarial Agent: Sending hallucinated BOQ (${fakeBoq.length} items) to evaluator...`);
   const evalResult = evaluateBOQMultiAspect(fakeBoq, { chassis: selectedChassis });
-  
+
   const errors = evalResult.errors || [];
   const missing = evalResult.missingDependencies || [];
   const totalIssuesCaught = errors.length + missing.length;
-  
+
   const isCaught = totalIssuesCaught > 0;
   if (isCaught) {
     console.log(`✅ Evaluator successfully caught ${totalIssuesCaught} issue(s): ${[...errors, ...missing.map(m => m.reason || m.sku)].join(', ')}`);
@@ -254,21 +275,23 @@ async function runAdversarialAgent(targetChassis = null) {
     console.warn(`⚠️ Evaluator did not flag any violations on the adversarial configuration.`);
   }
 
-  updateAdversarialTelemetry(isCaught, selectedChassis, totalIssuesCaught);
+  updateAdversarialTelemetry(isCaught, selectedChassis, totalIssuesCaught, null, options);
 }
 
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.includes('-h')) {
-    console.log('Usage: node scripts/evaluators/adversarial_agent.js [--chassis <name>] [--iterations <n>] [--loop] [--interval <sec>]');
+    console.log('Usage: node scripts/evaluators/adversarial_agent.js [--chassis <name>] [--iterations <n>] [--suite] [--offline] [--loop] [--interval <sec>]');
     console.log('Options:');
-    console.log('  --chassis <name>     Target chassis model (e.g. DL380_Gen12, DL380_Gen11)');
+    console.log('  --chassis <name>     Target chassis model (e.g. DL380_Gen12, DL380a_Gen12)');
     console.log('  --iterations <n>     Run n adversarial test iterations (default: 1)');
+    console.log('  --suite / --offline  Run deterministic reproducible adversarial suites offline');
     console.log('  --loop               Run continuously in a loop');
     console.log('  --interval <sec>     Interval between iterations in loop mode (default: 60s)');
     process.exit(0);
   }
   const isLoop = args.includes('--loop');
+  const isSuite = args.includes('--suite') || args.includes('--offline');
   const intervalIdx = args.indexOf('--interval');
   const intervalSec = intervalIdx !== -1 && args[intervalIdx + 1] ? parseInt(args[intervalIdx + 1], 10) : 60;
   const iterIdx = args.indexOf('--iterations');
@@ -282,7 +305,7 @@ async function main() {
     console.log(`\n================================================================`);
     console.log(`😈 ADVERSARIAL RED-TEAM ITERATION ${currentIter}${maxIterations !== Infinity ? `/${maxIterations}` : ''}`);
     console.log(`================================================================`);
-    await runAdversarialAgent(explicitChassis);
+    await runAdversarialAgent(explicitChassis, { offline: isSuite, suite: isSuite });
 
     if (currentIter < maxIterations) {
       console.log(`⏱️ Next adversarial pass in ${intervalSec}s... (Ctrl+C to stop)`);
@@ -302,6 +325,7 @@ module.exports = {
   generateAdversarialBOQ,
   updateAdversarialTelemetry,
   runAdversarialAgent,
+  runDeterministicAdversarialSuite,
   evaluateAdversarialInjection,
   scrutinizeCandidateBOM,
   REPRODUCIBLE_ADVERSARIAL_SUITES

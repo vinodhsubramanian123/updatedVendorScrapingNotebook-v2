@@ -18,6 +18,38 @@ const logger = require('./pipeline_logger.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
 const EVIDENCE_LOGS_DIR = path.join(PROJECT_ROOT, 'outputs', 'history', 'evidence_logs');
+const _cachedExecutionManifest = { cacheKey: null, value: null };
+
+function _computeExecutionFingerprint() {
+  const execution = { nodeVersion: process.version, platform: process.platform, gitRevision: null, workingDiffSha256: null };
+  try {
+    const gitRevision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: PROJECT_ROOT, encoding: 'utf8', timeout: 5000 }).trim();
+    const workingDiffSha256 = crypto.createHash('sha256')
+      .update(execFileSync('git', ['diff', 'HEAD', '--', 'scripts', 'dashboard'], { cwd: PROJECT_ROOT, timeout: 5000, maxBuffer: 10 * 1024 * 1024 }))
+      .digest('hex');
+    const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', 'scripts', 'dashboard', 'tests'], { cwd: PROJECT_ROOT, encoding: 'utf8', timeout: 5000 }).trim();
+    const cacheKey = `${gitRevision}:${workingDiffSha256}:${crypto.createHash('sha256').update(untracked).digest('hex')}`;
+    if (_cachedExecutionManifest.cacheKey === cacheKey && _cachedExecutionManifest.value) {
+      return {
+        ..._cachedExecutionManifest.value,
+        nodeVersion: process.version,
+        platform: process.platform
+      };
+    }
+    const names = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'scripts', 'dashboard', 'tests', 'package.json', 'package-lock.json'], { cwd: PROJECT_ROOT, maxBuffer: 10 * 1024 * 1024 }).toString().split('\0').filter(Boolean);
+    const sourceManifest = [...new Set(names)].sort().map(name => {
+      const file = path.join(PROJECT_ROOT, name);
+      return { path: name, sha256: fs.existsSync(file) && fs.statSync(file).isFile() ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') : null };
+    });
+    const sourceManifestSha256 = crypto.createHash('sha256').update(JSON.stringify(sourceManifest)).digest('hex');
+    Object.assign(execution, { gitRevision, workingDiffSha256, sourceManifest, sourceManifestSha256 });
+    _cachedExecutionManifest.cacheKey = cacheKey;
+    _cachedExecutionManifest.value = { gitRevision, workingDiffSha256, sourceManifest, sourceManifestSha256 };
+  } catch (error) {
+    execution.revisionError = error.message;
+  }
+  return execution;
+}
 
 function evidenceSnapshot(value) {
   const copy = JSON.parse(JSON.stringify(value));
@@ -29,6 +61,14 @@ function evidenceSnapshot(value) {
     return entry;
   };
   return freeze(copy);
+}
+
+function _resolveWorkflowStatus(phases, phaseResolutions, workflowFailures, gaps) {
+  const outcomes = Object.values(phases).map(p => (p.status === 'ACTION_REQUIRED' &&
+    phaseResolutions.some(resolution => resolution.phaseNum === p.phaseNumber) ? 'RESOLVED' : p.status));
+  if (workflowFailures.length || outcomes.includes('FAILED')) return 'FAILED';
+  const allClean = outcomes.every(s => s === 'PASSED' || s === 'RESOLVED' || s === 'SKIPPED');
+  return allClean && gaps.length === 0 ? 'COMPLETE' : 'INCOMPLETE';
 }
 
 class EvidenceLedger {
@@ -279,16 +319,13 @@ class EvidenceLedger {
     return artifact;
   }
 
-  getHealth() {
+  _collectHealthGaps() {
     const gaps = [];
     const abortedInPhase1 = this.phases?.phase_1?.status === 'FAILED'
       && this.phases?.phase_2?.status === 'NOT_REACHED';
     if (!this.customerInput.filePath) gaps.push('INPUT_NOT_IDENTIFIED');
     if ((!this.chassis || this.chassis === 'UNKNOWN_CHASSIS') && !abortedInPhase1) gaps.push('CHASSIS_NOT_IDENTIFIED');
 
-    // Dynamic vs Default Phases validation:
-    // If specific mandatory phases are registered on the ledger instance, validate them;
-    // otherwise validate canonical phases 1 through 9 for full backwards compatibility.
     const mandatoryPhaseKeys = this.mandatoryPhaseKeys || Array.from({ length: 9 }, (_, i) => `phase_${i + 1}`);
     for (const key of mandatoryPhaseKeys) {
       const phase = this.phases[key];
@@ -298,11 +335,19 @@ class EvidenceLedger {
     }
     if (!this.skuAuditLedger.length && !abortedInPhase1) gaps.push('SKU_DECISIONS_MISSING');
     if (!this.artifacts.some(a => a.role === 'CUSTOMER_INPUT' && a.sha256) && !abortedInPhase1) gaps.push('INPUT_FINGERPRINT_MISSING');
-    const outcomes = Object.values(this.phases).map(p => p.status === 'ACTION_REQUIRED' &&
-      this.phaseResolutions.some(resolution => resolution.phaseNum === p.phaseNumber) ? 'RESOLVED' : p.status);
-    const workflowStatus = this.workflowFailures.length || outcomes.includes('FAILED') ? 'FAILED' :
-      (outcomes.every(s => s === 'PASSED' || s === 'RESOLVED' || s === 'SKIPPED') && gaps.length === 0 ? 'COMPLETE' : 'INCOMPLETE');
-    return { healthy: gaps.length === 0, gaps, workflowStatus };
+    return gaps;
+  }
+
+  getHealth() {
+    const gaps = this._collectHealthGaps();
+    const workflowStatus = _resolveWorkflowStatus(this.phases, this.phaseResolutions, this.workflowFailures, gaps);
+    return {
+      healthy: gaps.length === 0,
+      structurallyComplete: gaps.length === 0,
+      hasUnresolvedPhases: workflowStatus !== 'COMPLETE',
+      gaps,
+      workflowStatus
+    };
   }
 
   /**
@@ -310,23 +355,21 @@ class EvidenceLedger {
    */
   finalizeAndExport(exportDir = EVIDENCE_LOGS_DIR) {
     this.completedAt = new Date().toISOString();
-    this.totalDurationMs = Math.max(1, new Date(this.completedAt) - new Date(this.startedAt));
+    const phaseStarts = Object.values(this.phases)
+      .map(p => (p?.startedAt ? Date.parse(p.startedAt) : NaN))
+      .filter(Number.isFinite);
+    const baseStartMs = Date.parse(this.startedAt);
+    const effectiveStartMs = phaseStarts.length > 0 ? Math.min(baseStartMs, ...phaseStarts) : baseStartMs;
+    if (Number.isFinite(effectiveStartMs) && effectiveStartMs < baseStartMs) {
+      this.startedAt = new Date(effectiveStartMs).toISOString();
+    }
+    this.totalDurationMs = Math.max(1, Date.parse(this.completedAt) - effectiveStartMs);
 
     if (!fs.existsSync(exportDir)) {
       fs.mkdirSync(exportDir, { recursive: true });
     }
 
-    const execution = { nodeVersion: process.version, platform: process.platform, gitRevision: null, workingDiffSha256: null };
-    try {
-      const names = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'scripts', 'dashboard', 'tests', 'package.json', 'package-lock.json'], { cwd: PROJECT_ROOT, maxBuffer: 10 * 1024 * 1024 }).toString().split('\0').filter(Boolean);
-      execution.sourceManifest = [...new Set(names)].sort().map(name => {
-        const file = path.join(PROJECT_ROOT, name);
-        return { path: name, sha256: fs.existsSync(file) && fs.statSync(file).isFile() ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') : null };
-      });
-      execution.sourceManifestSha256 = crypto.createHash('sha256').update(JSON.stringify(execution.sourceManifest)).digest('hex');
-      execution.gitRevision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: PROJECT_ROOT, encoding: 'utf8', timeout: 5000 }).trim();
-      execution.workingDiffSha256 = crypto.createHash('sha256').update(execFileSync('git', ['diff', 'HEAD', '--', 'scripts', 'dashboard'], { cwd: PROJECT_ROOT, timeout: 5000, maxBuffer: 10 * 1024 * 1024 })).digest('hex');
-    } catch (error) { execution.revisionError = error.message; }
+    const execution = _computeExecutionFingerprint();
     const payload = {
       version: '2.0.0',
       execution,

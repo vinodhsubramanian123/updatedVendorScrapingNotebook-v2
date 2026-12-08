@@ -445,7 +445,17 @@ function _renderUncertaintiesMarkdown(uncertainties, metrics) {
 }
 
 function _buildDecisionProjectionSection(evalResults) {
-  const projection = projectCustomerDecision(evalResults);
+  let projectionInput = evalResults;
+  if (evalResults && typeof evalResults === 'object' && !Array.isArray(evalResults.calibrationHistory) &&
+      process.env.NODE_ENV !== 'test' && !process.env.NODE_TEST_CONTEXT) {
+    try {
+      const calHistory = require('../system/telemetry.js').loadTelemetry({ persist: false })?.calibrationHistory;
+      if (Array.isArray(calHistory) && calHistory.length > 0) {
+        projectionInput = { ...evalResults, calibrationHistory: calHistory };
+      }
+    } catch { /* non-blocking calibration lookup */ }
+  }
+  const projection = projectCustomerDecision(projectionInput);
   if (projection.outcome.summary === 'NO_CLAIMS_RECORDED') {
     return `---\n\n## 📊 3.8 Decision & Evidence Projection\n\n- **Outcome**: \`NOT_EVALUATED\` — \`NO_CLAIMS_RECORDED\`\n\n`;
   }
@@ -545,14 +555,15 @@ function _buildStep2AspectMath(ctx) {
   const { graph, evalResults } = ctx;
   const errCount = evalResults.errors?.length || 0;
   const fixCount = evalResults.missingDependencies?.length || 0;
-  const rulesCount = graph.totalRulesEvaluated || 18;
+  const rulesCount = Number.isFinite(graph?.totalRulesEvaluated) ? graph.totalRulesEvaluated : null;
+  const rulesLabel = rulesCount !== null ? `${rulesCount} hardware rules` : 'hardware rules (count unmeasured)';
   return {
     stepId: 2,
     title: 'Aspect Math & Rule Engine Validation',
     subtitle: 'Local Hardware Constraints Validation',
     status: errCount > 0 ? 'WARNING' : 'COMPLETED',
     durationMs: ctx.stage2AspectMathMs ?? null,
-    details: `Evaluated ${rulesCount} hardware rules. Detected ${errCount} physical conflicts & ${fixCount} missing accessories.`,
+    details: `Evaluated ${rulesLabel}. Detected ${errCount} physical conflicts & ${fixCount} missing accessories.`,
     metrics: { rulesEvaluated: rulesCount, physicalConflicts: errCount, fixesInjected: fixCount }
   };
 }

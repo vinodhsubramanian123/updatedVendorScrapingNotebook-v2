@@ -12,6 +12,8 @@ const {
   updateEvaluationTelemetryPhase9,
   recordFeedbackTelemetry,
   recordRoutedQueryTelemetry,
+  recordAdversarialTelemetry,
+  recordCalibrationObservation,
   getTelemetrySummary
 } = require('../../scripts/lib/system/telemetry.js');
 const {
@@ -73,14 +75,28 @@ describe('Telemetry Epistemic Honesty & Canonical 9-Phase Mapping (INV-278)', ()
 
     const summary = getTelemetrySummary({ telemetryFile });
     assert.equal(summary.evaluationsCount, 3);
+    assert.equal(summary.totalRulesEvaluated, 62);
     assert.equal(summary.avgConfidenceScore, 0.8);
-    assert.equal(summary.evalAccuracyScore, 50);
+    assert.equal(summary.highConfidenceRunRate, 50);
+    assert.equal(summary.evalAccuracyScore, null);
+    assert.equal(summary.adjudicatedAccuracyRate, null);
     assert.equal(summary.p50DurationMs, 500);
     assert.equal(summary.p95DurationMs, 1000);
     assert.equal(summary.learningEffectiveness.activeRulesReachedCount, 2);
-    assert.equal(summary.learningEffectiveness.appliedRulesCount, 1);
+    assert.equal(summary.learningEffectiveness.appliedRulesCount, 2);
     assert.equal(summary.learningEffectiveness.proposedDeltasCount, 1);
     assert.equal(summary.learningEffectiveness.promotedDeltasCount, 1);
+
+    recordCalibrationObservation({
+      chassis: 'DL380_Gen12',
+      ucid: '5158914841-01',
+      predictedClean: true,
+      predictedScore: 0.9,
+      observedVendorAccepted: true
+    }, { telemetryFile });
+    const adjudicatedSummary = getTelemetrySummary({ telemetryFile });
+    assert.equal(adjudicatedSummary.adjudicatedAccuracyRate, 100);
+    assert.equal(adjudicatedSummary.evalAccuracyScore, 100);
 
     const mapped = mapStageTimingsToCanonicalPhases({ stage1ParsingMs: 12, stage2AspectMathMs: 30 });
     assert.equal(mapped.phase_1, 12);
@@ -155,5 +171,27 @@ describe('Telemetry Epistemic Honesty & Canonical 9-Phase Mapping (INV-278)', ()
     assert.equal(updated.phaseDurationsMs.phase_9, 18);
     assert.equal(updated.durationMs, 85);
     assert.equal(updated.learnedDeltasThisRun, 1);
+  });
+
+  it('6) excludes UNMEASURED and OFFLINE_POLICY from cloudGroundingRatio and isolates adversarial telemetry', t => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'telem-honest-6-'));
+    t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+    const telemetryFile = path.join(tmpDir, 'grounding.json');
+
+    recordEvaluationTelemetry({ notebookLmStatus: { source: 'UNMEASURED', isCloudGrounded: false } }, 'a.xlsx', 10, { telemetryFile });
+    recordEvaluationTelemetry({ ragFallbackUsed: true, offlineMode: true }, 'b.xlsx', 10, { telemetryFile });
+    assert.equal(getTelemetrySummary({ telemetryFile }).cloudGroundingRatio, null);
+
+    recordEvaluationTelemetry({
+      notebookLmStatus: { source: 'NOTEBOOK_LM_CLOUD', isCloudGrounded: true, citationsCount: 2 }
+    }, 'c.xlsx', 10, { telemetryFile });
+    const groundedSummary = getTelemetrySummary({ telemetryFile });
+    assert.equal(groundedSummary.cloudGroundingRatio, 100);
+    assert.equal(groundedSummary.ragAttemptCoverageRatio, 33.3);
+
+    assert.throws(() => recordAdversarialTelemetry({ targetChassis: 'Alletra_Storage_System', isCaught: true }, { telemetryFile }), /QUARANTINED_ADVERSARIAL_STUB/);
+    const adv = recordAdversarialTelemetry({ targetChassis: 'DL380_Gen12', suiteId: 'ADV-TEST', isCaught: true, issuesCaught: 2 }, { telemetryFile });
+    assert.equal(adv.totalRuns, 1);
+    assert.equal(adv.lastTargetChassis, 'DL380_Gen12');
   });
 });

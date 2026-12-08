@@ -341,6 +341,15 @@ function _assessCompositeRelationships(relChecks, compositeStatus, compositeChec
   }
 }
 
+function _computeEvaluatorCertaintyScore(aspectChecks = [], areRelationshipsClean = true, conflictGraphResults = {}) {
+  if (!Array.isArray(aspectChecks) || aspectChecks.length === 0) return 0.5;
+  const knownCount = aspectChecks.filter(a => ['PASS', 'FAIL', 'WARN', 'NOT_APPLICABLE'].includes(a?.status)).length;
+  let certainty = knownCount / aspectChecks.length;
+  if (!areRelationshipsClean) certainty = Math.min(certainty, 0.7);
+  if ((conflictGraphResults?.uncatalogedSkus?.length || 0) > 0) certainty = Math.min(certainty, 0.74);
+  return parseFloat(Math.max(0.1, Math.min(1.0, certainty)).toFixed(2));
+}
+
 function _computeConfidenceObject(isMathClean, isGraphClean, areRelationshipsClean, _hasUnknownOrFailAspect, errors, warnings, conflictGraphResults, aspectChecks, criticalViolationsCount) {
   let confidenceScore = 1.0;
   if (!isMathClean) confidenceScore -= (errors.length * 0.15);
@@ -349,12 +358,19 @@ function _computeConfidenceObject(isMathClean, isGraphClean, areRelationshipsCle
   confidenceScore = Math.max(0.1, parseFloat(confidenceScore.toFixed(2)));
   if (!areRelationshipsClean || _hasUnknownOrFailAspect) confidenceScore = Math.min(confidenceScore, 0.74);
 
+  const evaluatorCertaintyScore = _computeEvaluatorCertaintyScore(aspectChecks, areRelationshipsClean, conflictGraphResults);
   const confidenceReasons = [...errors.map(e => `[CRITICAL_MATH] ${e}`), ...conflictGraphResults.conflicts.map(c => `[CONFLICT_GRAPH] ${c.message}`), ...warnings.map(w => `[WARNING] ${w}`)];
   if (confidenceReasons.length === 0) {
     const unknownAspects = aspectChecks.filter(a => a.status === 'UNKNOWN');
     confidenceReasons.push(unknownAspects.length > 0 ? `${unknownAspects.length} aspect(s) returned UNKNOWN due to absent subsystem data: ${unknownAspects.map(a => a.name).join(', ')}.` : 'All 7 physical aspects passed deterministic evaluation and graph rules.');
   }
-  return { score: confidenceScore, isHitlTriggered: confidenceScore < 0.75 || criticalViolationsCount > 0, confidenceReasons };
+  return {
+    score: confidenceScore,
+    boqHealthScore: confidenceScore,
+    evaluatorCertaintyScore,
+    isHitlTriggered: confidenceScore < 0.75 || criticalViolationsCount > 0,
+    confidenceReasons
+  };
 }
 
 function _assessConfidenceAndCleanliness(errors, warnings, topology, aspectChecks, domainAspectAudit, conflictGraphResults) {

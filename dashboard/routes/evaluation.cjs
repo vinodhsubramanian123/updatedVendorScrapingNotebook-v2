@@ -1054,10 +1054,29 @@ router.post('/recompute-matrix', (req, res) => {
 router.get('/telemetry', (req, res) => {
   const { summarizeCatalogProbes } = require('../../scripts/lib/catalog/catalog_probe_queue.js');
   const { getQuarantinedDeltas } = require('../../scripts/lib/feedback/quarantined_deltas.js');
+  const { buildReasoningAnalyticsSnapshot } = require('../../scripts/lib/system/reasoning_analytics_engine.js');
   const pendingRuleObservations = getQuarantinedDeltas()
     .filter(delta => (delta.governanceStatus || delta.status) === 'QUARANTINED')
     .map(({ errorType, chassis, affectedSku }) => ({ errorType, chassis, affectedSku, governanceStatus: 'QUARANTINED' }));
-  res.json({ ...telemetryLib.loadTelemetry(), pendingRuleObservations, catalogProbeQueue: summarizeCatalogProbes() });
+  let reasoningAnalytics = null;
+  try {
+    reasoningAnalytics = buildReasoningAnalyticsSnapshot({ historyDir: HISTORY_DIR });
+  } catch (_) {}
+  res.json({
+    ...telemetryLib.loadTelemetry(),
+    pendingRuleObservations,
+    catalogProbeQueue: summarizeCatalogProbes(),
+    reasoningAnalytics
+  });
+});
+
+router.get('/reasoning-analytics', (req, res) => {
+  try {
+    const { buildReasoningAnalyticsSnapshot } = require('../../scripts/lib/system/reasoning_analytics_engine.js');
+    res.json({ status: 'SUCCESS', ...buildReasoningAnalyticsSnapshot({ historyDir: HISTORY_DIR }) });
+  } catch (err) {
+    sendErrorResponse(res, 500, err, { source: 'EVALUATION_ROUTER' });
+  }
 });
 
 // ── Decision Traces (GAP 7) ───────────────────────────────────────────────────

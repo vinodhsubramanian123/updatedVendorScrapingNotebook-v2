@@ -352,19 +352,7 @@ function auditSingleVendorBOM(vendorBomInput, chassisDir, _options = {}) {
  * @param {object} [options]
  * @returns {object} Audit report & discrepancy analysis
  */
-function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, options = {}) {
-  const proposedItems = proposedRankSolution?.skuList || proposedRankSolution?.skuPartsList || [];
-  if (options.isSingleFileAudit === true || !proposedRankSolution || proposedItems.length === 0) {
-    return auditSingleVendorBOM(vendorBomInput, chassisDir, options);
-  }
-
-  const { vendorItems, clicStatusSummary } = _loadVendorBomInput(vendorBomInput, 'Comparison mode requires non-empty vendor BOM items.');
-
-  const { catalogSkus } = loadCatalogSkusAndPrices(chassisDir);
-
-  const vendorAgg = aggregateItemQuantities(vendorItems);
-  const proposedAgg = aggregateItemQuantities(proposedItems);
-
+function _collectVendorProposedDiscrepancies(vendorAgg, proposedAgg, catalogSkus) {
   const discrepancies = {
     addedByVendor: [],
     removedByVendor: [],
@@ -374,14 +362,9 @@ function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, optio
     uncatalogedSkus: [],
     exactMatches: []
   };
-
-  // 1. Audit Vendor SKUs against Proposed SKUs
   for (const [identity, vItem] of vendorAgg) {
-    const pItem = proposedAgg.get(identity);
-    _compareItemWithProposed(identity, vItem, pItem, catalogSkus, discrepancies);
+    _compareItemWithProposed(identity, vItem, proposedAgg.get(identity), catalogSkus, discrepancies);
   }
-
-  // 2. Audit Proposed SKUs missing from Vendor BOM
   for (const [identity, pItem] of proposedAgg) {
     if (!vendorAgg.has(identity)) {
       discrepancies.removedByVendor.push({
@@ -393,7 +376,10 @@ function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, optio
       });
     }
   }
+  return discrepancies;
+}
 
+function _buildVendorAuditReport({ chassisDir, proposedRankSolution, vendorItems, proposedItems, vendorAgg, proposedAgg, discrepancies, clicStatusSummary, quarantinedObservations, observationErrors }) {
   const hasDiscrepancies = discrepancies.addedByVendor.length > 0 ||
     discrepancies.removedByVendor.length > 0 ||
     discrepancies.uncatalogedSkus.length > 0 ||
@@ -401,14 +387,7 @@ function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, optio
     discrepancies.pricingGaps.length > 0 ||
     discrepancies.quantityDeltas.length > 0;
 
-  const requiresFreshScrape = discrepancies.uncatalogedSkus.length > 0;
-
-  // 3. Record vendor observations in product-scoped quarantine only for real additions
-  const { quarantinedObservations, observationErrors } = options.skipQuarantine === true
-    ? { quarantinedObservations: [], observationErrors: [] }
-    : _quarantineAddedVendorItems(discrepancies.addedByVendor, chassisDir);
-
-  const auditReport = {
+  return {
     chassisModel: path.basename(chassisDir || ''),
     proposedRank: proposedRankSolution?.rank || 1,
     totalVendorSkus: vendorItems.length,
@@ -419,7 +398,7 @@ function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, optio
     isStructuralMatch: discrepancies.addedByVendor.length === 0 && discrepancies.removedByVendor.length === 0 && discrepancies.quantityDeltas.length === 0,
     pricingComplete: discrepancies.pricingGaps.length === 0 && [...vendorAgg.values(), ...proposedAgg.values()].every(item => item.pricingComplete),
     hasDiscrepancies,
-    requiresFreshScrape,
+    requiresFreshScrape: discrepancies.uncatalogedSkus.length > 0,
     learnedDeltaCount: 0,
     clicStatusSummary,
     portalValidationStatus: clicStatusSummary?.status || 'PORTAL VALIDATION PENDING',
@@ -429,15 +408,64 @@ function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, optio
     discrepancies,
     verificationTimestamp: new Date().toISOString()
   };
+}
 
+function _recordVendorVerificationSideEffects(auditReport, proposedRankSolution, clicStatusSummary, options = {}) {
   try {
-    const { recordReconciliationTelemetry } = require('../system/telemetry.js');
+    const { recordReconciliationTelemetry, recordCalibrationObservation } = require('../system/telemetry.js');
     recordReconciliationTelemetry(auditReport);
+    if (typeof proposedRankSolution?.isMathClean === 'boolean' && (clicStatusSummary?.hasClicStatusColumn || auditReport.isStructuralMatch !== undefined)) {
+      const observedAccepted = clicStatusSummary?.hasClicStatusColumn
+        ? clicStatusSummary.status === 'PORTAL_VALIDATED'
+        : Boolean(auditReport.isStructuralMatch);
+      recordCalibrationObservation({
+        chassis: auditReport.chassisModel || 'UNSPECIFIED_PLATFORM',
+        ucid: clicStatusSummary?.ucid || null,
+        predictedClean: Boolean(proposedRankSolution.isMathClean),
+        predictedScore: proposedRankSolution.score ?? null,
+        observedVendorAccepted: observedAccepted,
+        disagreementType: Boolean(proposedRankSolution.isMathClean) === observedAccepted ? null : 'TIER1_VS_TIER3_RECONCILIATION'
+      }, options);
+    }
+    if (options.skipReflection !== true) {
+      const { runPostExecutionReflection } = require('../feedback/post_run_reflection.js');
+      const epistemicTier = clicStatusSummary?.portalValidatedFromBom
+        ? 'TIER_3_OFFICIAL_VENDOR_ACCEPTANCE'
+        : 'TIER_1_PHYSICAL_SANITY';
+      runPostExecutionReflection({
+        context: { chassisName: auditReport.chassisModel, ...options },
+        responseData: auditReport,
+        analysis: { epistemicIntegrity: { tier: epistemicTier } },
+        options: options.reflectionOptions || {}
+      });
+    }
   } catch (err) {
     const _logger = require('../system/pipeline_logger.js');
-    _logger.warn('VENDOR_BOM', 'Telemetry recording advisory', err);
+    _logger.warn('VENDOR_BOM', 'Telemetry/reflection recording advisory', err);
+  }
+}
+
+function verifyVendorBOM(vendorBomInput, proposedRankSolution, chassisDir, options = {}) {
+  const proposedItems = proposedRankSolution?.skuList || proposedRankSolution?.skuPartsList || [];
+  if (options.isSingleFileAudit === true || !proposedRankSolution || proposedItems.length === 0) {
+    return auditSingleVendorBOM(vendorBomInput, chassisDir, options);
   }
 
+  const { vendorItems, clicStatusSummary } = _loadVendorBomInput(vendorBomInput, 'Comparison mode requires non-empty vendor BOM items.');
+  const { catalogSkus } = loadCatalogSkusAndPrices(chassisDir);
+  const vendorAgg = aggregateItemQuantities(vendorItems);
+  const proposedAgg = aggregateItemQuantities(proposedItems);
+  const discrepancies = _collectVendorProposedDiscrepancies(vendorAgg, proposedAgg, catalogSkus);
+
+  const { quarantinedObservations, observationErrors } = options.skipQuarantine === true
+    ? { quarantinedObservations: [], observationErrors: [] }
+    : _quarantineAddedVendorItems(discrepancies.addedByVendor, chassisDir);
+
+  const auditReport = _buildVendorAuditReport({
+    chassisDir, proposedRankSolution, vendorItems, proposedItems, vendorAgg, proposedAgg,
+    discrepancies, clicStatusSummary, quarantinedObservations, observationErrors
+  });
+  _recordVendorVerificationSideEffects(auditReport, proposedRankSolution, clicStatusSummary, options);
   return auditReport;
 }
 
@@ -866,6 +894,49 @@ function _mergeSplitClicSummaries(parsedVendors) {
   };
 }
 
+function _isSplitCleanSignOffReady({ clicStatusSummary, pricingIntegrity, totalsReconciliation, placementOwnershipAudit, clicAdviceCrossCheck }) {
+  if (clicStatusSummary.status !== 'PORTAL_VALIDATED') return false;
+  if (!pricingIntegrity.pricingComplete || !placementOwnershipAudit.passed) return false;
+  if (totalsReconciliation.missingInVendor.length > 0 || totalsReconciliation.quantityDeltas.length > 0) return false;
+  if (!clicAdviceCrossCheck) return true;
+  return Boolean(
+    clicAdviceCrossCheck.scopeMatched &&
+    clicAdviceCrossCheck.survivingFindings.length === 0 &&
+    clicAdviceCrossCheck.unevaluatedRules.length === 0
+  );
+}
+
+function _recordSplitReconciliationSideEffects(splitReport, clicStatusSummary, clicAdviceCrossCheck, options = {}) {
+  try {
+    const { recordCalibrationObservation } = require('../system/telemetry.js');
+    const { runPostExecutionReflection } = require('../feedback/post_run_reflection.js');
+    if (clicAdviceCrossCheck?.scopeMatched) {
+      const survivingCount = clicAdviceCrossCheck.survivingFindings.length;
+      recordCalibrationObservation({
+        chassis: options.chassisName || 'SPLIT_UCID_SOLUTION',
+        ucid: clicAdviceCrossCheck.sourceUcid || clicStatusSummary.ucids?.[0] || null,
+        predictedClean: typeof options.predictedClean === 'boolean' ? options.predictedClean : null,
+        predictedScore: options.predictedScore ?? null,
+        observedVendorAccepted: survivingCount === 0 && clicStatusSummary.status === 'PORTAL_VALIDATED',
+        disagreementType: survivingCount > 0 ? 'CLIC_ADVICE_SURVIVING_BLOCK' : null,
+        ruleNumbers: clicAdviceCrossCheck.survivingFindings.map(f => f.ruleNumber).filter(Boolean)
+      }, options);
+    }
+    if (options.skipReflection !== true) {
+      const tier = clicAdviceCrossCheck?.scopeMatched ? 'TIER_3_OFFICIAL_VENDOR_ACCEPTANCE' : 'TIER_1_PHYSICAL_SANITY';
+      runPostExecutionReflection({
+        context: { chassisName: options.chassisName || 'SPLIT_UCID_SOLUTION', ...options },
+        responseData: splitReport,
+        analysis: { epistemicIntegrity: { tier } },
+        options: options.reflectionOptions || {}
+      });
+    }
+  } catch (err) {
+    const _logger = require('../system/pipeline_logger.js');
+    _logger.warn('VENDOR_BOM', 'Split reconciliation telemetry advisory', err);
+  }
+}
+
 function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, options = {}) {
   const vendorList = (Array.isArray(vendorFilePaths) ? vendorFilePaths : [vendorFilePaths]).filter(Boolean);
   if (vendorList.length === 0) throw new Error('verifySplitVendorBOMs requires at least one vendor BOM file.');
@@ -874,14 +945,15 @@ function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, op
     const abs = path.resolve(fp);
     const parsed = parseAndConsolidateBOQDetailed('', abs);
     const ucid = parsed.clicStatusSummary?.ucid || null;
-    const taggedItems = (parsed.items || []).map(it => ({ ...it, sourceFile: path.basename(abs), ucid }));
-    return { filePath: abs, clicSummary: parsed.clicStatusSummary, items: taggedItems };
+    return {
+      filePath: abs,
+      clicSummary: parsed.clicStatusSummary,
+      items: (parsed.items || []).map(it => ({ ...it, sourceFile: path.basename(abs), ucid }))
+    };
   });
 
   const allVendorItems = parsedVendors.flatMap(v => v.items);
-  const customerParsed = customerFilePath ? parseAndConsolidateBOQDetailed('', path.resolve(customerFilePath)) : { items: [] };
-  const customerItems = customerParsed.items || [];
-
+  const customerItems = (customerFilePath ? parseAndConsolidateBOQDetailed('', path.resolve(customerFilePath)).items : null) || [];
   const totalsReconciliation = _reconcileSplitSkuTotals(customerItems, allVendorItems);
   const placementOwnershipAudit = auditPlacementOwnership(customerItems, allVendorItems, options.context);
   const pricingIntegrity = summarizeSplitPricingIntegrity(allVendorItems);
@@ -890,7 +962,7 @@ function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, op
   const clicAdviceCrossCheck = clicAdvice ? crossCheckClicAdviceAgainstBom(clicAdvice, allVendorItems) : null;
   const clicStatusSummary = _mergeSplitClicSummaries(parsedVendors);
 
-  return {
+  const splitReport = {
     mode: 'SPLIT_UCID_RECONCILIATION',
     customerFile: customerFilePath ? path.resolve(customerFilePath) : null,
     vendorFiles: parsedVendors.map(v => v.filePath),
@@ -899,17 +971,13 @@ function verifySplitVendorBOMs(vendorFilePaths = [], customerFilePath = null, op
     totalsReconciliation,
     placementOwnershipAudit,
     clicAdviceCrossCheck,
-    isCleanSignOffReady: Boolean(
-      clicStatusSummary.status === 'PORTAL_VALIDATED' &&
-      pricingIntegrity.pricingComplete &&
-      totalsReconciliation.missingInVendor.length === 0 &&
-      totalsReconciliation.quantityDeltas.length === 0 &&
-      placementOwnershipAudit.passed &&
-      (!clicAdviceCrossCheck || (clicAdviceCrossCheck.scopeMatched &&
-        clicAdviceCrossCheck.survivingFindings.length === 0 && clicAdviceCrossCheck.unevaluatedRules.length === 0))
-    ),
+    isCleanSignOffReady: _isSplitCleanSignOffReady({
+      clicStatusSummary, pricingIntegrity, totalsReconciliation, placementOwnershipAudit, clicAdviceCrossCheck
+    }),
     timestamp: new Date().toISOString()
   };
+  _recordSplitReconciliationSideEffects(splitReport, clicStatusSummary, clicAdviceCrossCheck, options);
+  return splitReport;
 }
 
 function _printSplitReconciliationReport(report) {

@@ -445,7 +445,7 @@ async function _handleBoqReflectionPhase(ctx) {
     reasoningAnalysis = performReasoningPostAnalysis({
       queryText: ctx.options.inputFile || ctx.options.BOQ_FILE || 'BOQ_EVALUATION',
       context: ctx.options,
-      classification: { intent: 'BOQ_EVALUATION', confidence: 1.0, rationale: 'Canonical Multi-Rank BOQ Evaluation' },
+      classification: ctx.options.classification || { intent: 'BOQ_EVALUATION', confidence: null, rationale: 'Canonical Multi-Rank BOQ Evaluation' },
       responseData: ctx.evalResults,
       traceId: ctx.evalResults.traceId || ctx.evidenceLedger?.traceId,
       executionTimeMs: Date.now() - ctx.startTime,
@@ -541,7 +541,7 @@ function _createOwnedPhaseHandlers(options, evidenceLedger, startTime) {
           ctx.evalResults.reasoningAnalysis = performReasoningPostAnalysis({
             queryText: ctx.options.inputFile || ctx.options.BOQ_FILE || 'BOQ_EVALUATION',
             context: ctx.options,
-            classification: { intent: 'BOQ_EVALUATION', confidence: 1.0, rationale: 'Canonical Multi-Rank BOQ Evaluation' },
+            classification: ctx.options.classification || { intent: 'BOQ_EVALUATION', confidence: null, rationale: 'Canonical Multi-Rank BOQ Evaluation' },
             responseData: ctx.evalResults,
             traceId: ctx.evalResults.traceId || evidenceLedger?.traceId,
             executionTimeMs: Date.now() - ctx.startTime,

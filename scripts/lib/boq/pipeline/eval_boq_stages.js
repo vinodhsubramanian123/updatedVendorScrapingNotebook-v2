@@ -207,7 +207,14 @@ function _recordGraphLearning(evidenceLedger, graph, activeRules) {
       ruleId: entry.ruleId, sku: entry.skuTarget, action: entry.ruleType, effect: entry.status, reason: entry.details
     }));
   const consumption = recordRuleConsumption(activeRules, appliedEffects);
-  for (const id of consumption.appliedRuleIds) evidenceLedger.recordActiveRuleReached(rulesById.get(id));
+  for (const id of consumption.appliedRuleIds) {
+    evidenceLedger.recordActiveRuleReached(rulesById.get(id));
+  }
+  for (const eff of appliedEffects) {
+    if (consumption.appliedRuleIds.includes(eff.ruleId)) {
+      evidenceLedger.recordSkuAudit(eff.sku || eff.ruleId, 'RULE_APPLIED', eff.reason || eff.ruleId, eff.ruleId, 'Active Knowledge Rule');
+    }
+  }
   return consumption;
 }
 

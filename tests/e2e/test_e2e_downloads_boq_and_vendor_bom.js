@@ -152,8 +152,9 @@ async function runE2ETest() {
     const title = await page.title();
     console.log(`  Page Title: "${title}"`);
 
-    const headerH1 = await page.textContent('h1');
-    console.log(`  Header Brand: "${headerH1.trim()}"`);
+    await page.waitForSelector('header', { timeout: 15000 });
+    const headerBrand = await page.textContent('header, h1, h2');
+    console.log(`  Header Brand: "${String(headerBrand || '').trim().replace(/\s+/g, ' ').slice(0, 80)}"`);
 
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '01_dashboard_home.png') });
     testResults.push({ name: '1. Dashboard Load & Header Verification', passed: true, durationMs: Date.now() - step1Start });
@@ -172,12 +173,14 @@ async function runE2ETest() {
       await page.waitForTimeout(500);
     }
 
-    // Click BOQ evaluation trigger button to open BoqUploader modal
-    const loadBoqBtn = await page.$('button:has-text("Direct BOQ evaluation"), button:has-text("Load BOQ & Evaluate"), button:has-text("Upload BOQ"), button:has-text("Load / Evaluate BOQ")');
-    if (!loadBoqBtn) {
-      throw new Error('Could not find BOQ evaluation trigger button ("Direct BOQ evaluation" / "Load BOQ & Evaluate")');
+    // Click BOQ evaluation trigger button if #boq-file-input is not already mounted
+    if (!(await page.$('#boq-file-input'))) {
+      const loadBoqBtn = await page.$('button:has-text("Direct BOQ evaluation"), button:has-text("Load BOQ & Evaluate"), button:has-text("Upload BOQ"), button:has-text("Load / Evaluate BOQ")');
+      if (!loadBoqBtn) {
+        throw new Error('Could not find BOQ evaluation trigger button ("Direct BOQ evaluation" / "Load BOQ & Evaluate")');
+      }
+      await loadBoqBtn.click();
     }
-    await loadBoqBtn.click();
     await page.waitForSelector('#boq-file-input', { state: 'attached', timeout: 10000 });
 
     // Upload the real Excel BOQ file

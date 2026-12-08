@@ -17,6 +17,7 @@ const { createEvidenceLedger } = require('./evidence_ledger.js');
 const { getCanonicalPhaseDescriptor } = require('../contracts/workflow_contract.js');
 const logger = require('./pipeline_logger.js');
 const { detectVendor, detectHardwareDomain } = require('../taxonomy/vendor_agnostic_schema.js');
+const { deriveExtendedDomainProofs } = require('./domain_math_proofs.js');
 
 function _isAuthoritativeCitationEntry(entry, ephemeralSourceId) {
   if (!entry) return false;
@@ -46,14 +47,37 @@ function _hasVerifiedTier2Evidence(responseData) {
   return nlm.citations.some(entry => _isAuthoritativeCitationEntry(entry, nlm.ephemeralSourceId));
 }
 
-function _hasPhysicalChecks(responseData) {
-  return responseData?.aspectChecksCompleted === true ||
+const DETERMINISTIC_NON_ASPECT_INTENTS = new Set([
+  'CATALOG_INTELLIGENCE',
+  'HARDWARE_ENVELOPE_ANALYTICS',
+  'BOM_RECONCILIATION',
+  'WORKLOAD_DNA',
+  'PRESALES_CLEARANCE_STRATEGY',
+  'VALUE_ENGINEERING'
+]);
+
+function _hasPhysicalChecks(responseData, classification = {}) {
+  if (responseData?.aspectChecksCompleted === true ||
     (Array.isArray(responseData?.aspectChecks) &&
-      responseData.aspectChecks.some(check => ['PASS', 'WARN', 'FAIL'].includes(check?.status)));
+      responseData.aspectChecks.some(check => ['PASS', 'WARN', 'FAIL'].includes(check?.status)))) {
+    return true;
+  }
+  const intent = String(classification?.intent || responseData?.intent || '').toUpperCase();
+  if (!DETERMINISTIC_NON_ASPECT_INTENTS.has(intent)) return false;
+  return Boolean(
+    responseData?.catalogSearch ||
+    responseData?.envelope ||
+    responseData?.platformEnvelopes ||
+    responseData?.is100PercentMatch !== undefined ||
+    responseData?.discrepancies ||
+    responseData?.clicAdviceCrossCheck ||
+    responseData?.workloadDna ||
+    responseData?.clearanceOptions
+  );
 }
 
 /** Determine the epistemic tier of the completed solution (INV-231). */
-function determineEpistemicTier(responseData, _classification, context = {}) {
+function determineEpistemicTier(responseData, classification = {}, context = {}) {
   // Tier 3: Requires verified cryptographic vendor portal receipt OR live accepted portal receipt
   const receipt = require('../boq/portal_receipt').verifyCurrentPortalReceipt(responseData, context);
   const isLivePortalAccepted = Boolean(receipt);
@@ -79,16 +103,16 @@ function determineEpistemicTier(responseData, _classification, context = {}) {
     };
   }
 
-  // Tier 1: Requires verified execution of deterministic physical aspect checks
-  if (_hasPhysicalChecks(responseData)) {
+  // Tier 1: Requires verified execution of deterministic physical aspect or catalog/envelope/reconciliation checks
+  if (_hasPhysicalChecks(responseData, classification)) {
     const checks = Array.isArray(responseData?.aspectChecks) ? responseData.aspectChecks : [];
     const passedCount = checks.filter(c => c?.status === 'PASS').length;
-    const countStr = checks.length > 0 ? ` (${passedCount}/${checks.length} PASS)` : '';
+    const countStr = checks.length > 0 ? ` (${passedCount}/${checks.length} PASS)` : ' (deterministic catalog/audit rules)';
     return {
       tier: 'TIER_1_PHYSICAL_SANITY',
       label: 'Tier 1: Pre-Flight Physical Sanity Check',
       vendorAcceptancePending: true,
-      description: `Deterministic physical aspect checks evaluated${countStr} (TDP, memory, PCIe, power envelope). Document grounding and live validation pending.`
+      description: `Deterministic physical/catalog checks evaluated${countStr}. Document grounding and live validation pending.`
     };
   }
 
@@ -331,6 +355,10 @@ function _deriveStep3MathematicalProofs(responseData) {
 
   const tProof = _deriveThermalProof(compute, cpus);
   if (tProof) proofs.push(tProof);
+
+  for (const ext of deriveExtendedDomainProofs(responseData)) {
+    proofs.push(ext);
+  }
 
   return proofs;
 }
@@ -631,7 +659,7 @@ function _buildAnalysisPayload({
       hasDiscrepancies: (responseData.opinionDiscrepancies?.length || 0) > 0 || (rawErrors.length > 0)
     },
     transparencyAudit: {
-      physicalChecksEvaluated: _hasPhysicalChecks(responseData),
+      physicalChecksEvaluated: _hasPhysicalChecks(responseData, classification),
       conflictsDetectedCount: conflictsCount,
       missingDependenciesCount: missingDeps.length,
       diagnosticHintsAttachedCount: diagnosticHints.length,

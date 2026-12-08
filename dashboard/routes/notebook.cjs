@@ -195,10 +195,15 @@ router.post('/notebook-query', asyncHandler(async (req, res) => {
       effectivePolicy
     });
     const durationMs = Date.now() - startTime;
+    const { computeGroundedAgreementScore } = require('../../scripts/lib/notebook/agreement_scorer.js');
     telemetryLib.recordNotebookConsultationTelemetry({
       query: result.query, sanitizedQuery: sanitizationDetails.sanitizedQuery, answer: result.answer,
       citations: result.citations, durationMs, scenario: sanitizationDetails.scenario, chassis: targetChassis,
-      agreementScore: result.isCloudGrounded ? 0.95 : 0.6,
+      agreementScore: computeGroundedAgreementScore({
+        ragAnswer: result.answer,
+        citations: result.citations,
+        isCloudGrounded: Boolean(result.isCloudGrounded)
+      }),
       nextActionExecuted: result.isCloudGrounded ? 'DEPENDENCY_VALIDATED_AND_DOUBLE_PROOFED' : 'LOCAL_FALLBACK_ADVISORY'
     });
     res.json({ ...result, effectivePolicy, durationMs, sanitizationDetails, scenario: sanitizationDetails.scenario, timestamps: { requestSentAt: new Date(startTime).toISOString(), responseReceivedAt: new Date().toISOString() } });
@@ -669,9 +674,10 @@ router.post('/portal-feedback', (req, res) => {
 
 // ── Automated Run Reflection Queue & Promotion (INV-279) ─────────────────────
 router.get('/learning/proposals', (_req, res) => {
-  const { DEFAULT_IMPROVEMENT_QUEUE_PATH } = require('../../scripts/lib/feedback/post_run_reflection.js');
+  const { DEFAULT_IMPROVEMENT_QUEUE_PATH, summarizeUnifiedLearningState } = require('../../scripts/lib/feedback/post_run_reflection.js');
+  const unifiedStats = summarizeUnifiedLearningState();
   if (!fs.existsSync(DEFAULT_IMPROVEMENT_QUEUE_PATH)) {
-    return res.json({ version: '1.0.0', lastUpdated: null, entries: [], stats: { total: 0, pending: 0, readyForPromotion: 0, promoted: 0 } });
+    return res.json({ version: '1.0.0', lastUpdated: null, entries: [], stats: { total: 0, pending: 0, readyForPromotion: 0, promoted: 0 }, unifiedStats });
   }
   try {
     const queue = JSON.parse(fs.readFileSync(DEFAULT_IMPROVEMENT_QUEUE_PATH, 'utf8'));
@@ -685,7 +691,8 @@ router.get('/learning/proposals', (_req, res) => {
         pending: entries.filter(e => e.status === 'PENDING').length,
         readyForPromotion: entries.filter(e => e.status === 'PENDING' && e.readyForPromotion).length,
         promoted: entries.filter(e => e.status === 'PROMOTED').length
-      }
+      },
+      unifiedStats
     });
   } catch (err) {
     sendErrorResponse(res, 500, err, { source: 'NOTEBOOK_ROUTER' });

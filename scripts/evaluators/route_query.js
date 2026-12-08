@@ -443,7 +443,34 @@ function _emitRouteMilestone(context, percent, stage, action) {
   } catch (_) {}
 }
 
+const DELIVERABLE_SI_INTENTS = new Set([
+  'BOQ_EVALUATION', 'RFP_SIZING_TO_BOM', 'BOM_RECONCILIATION',
+  'CROSS_VENDOR_TRANSFORMATION', 'LEAST_DELTA_SYNTHESIS', 'HETEROGENEOUS_TENDER_MODERNIZATION'
+]);
+
+function _buildRoutedPhaseDurations(timings, responseData) {
+  const existing = responseData?.evidenceLedger?.phases;
+  if (existing && typeof existing === 'object') {
+    return require('../lib/contracts/workflow_contract.js').mapStageTimingsToCanonicalPhases(responseData.stageBreakdown || {}, existing);
+  }
+  const map = { phase_1: timings.phase1Ms, phase_2: timings.phase2Ms, phase_3: timings.phase3Ms, phase_4: null, phase_5: null, phase_6: null, phase_7: null, phase_8: timings.phase8Ms, phase_9: timings.phase9Ms };
+  return map;
+}
+
+function _attachRoutedSolutionIntelligence(envelope, classification, responseData) {
+  if (!DELIVERABLE_SI_INTENTS.has(classification.intent) || !responseData || typeof responseData !== 'object') return;
+  if (responseData.solutionIntelligence) {
+    envelope.solutionIntelligence = responseData.solutionIntelligence;
+    return;
+  }
+  try {
+    const { buildSolutionIntelligenceEnvelope } = require('../lib/boq/decision_projection.js');
+    envelope.solutionIntelligence = buildSolutionIntelligenceEnvelope(responseData);
+  } catch { /* non-blocking if partial response cannot project */ }
+}
+
 async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
+  const t0 = Date.now();
   const resolvedPolicy = _resolveContextPolicy(context, { defaultOffline: false });
   context = {
     ...context,
@@ -454,25 +481,33 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
   };
   context.catalogSearchRequest = context.filePath || context.file ? null : _compileCatalogSearch(queryText, context);
   const classification = classifyQueryIntent(queryText, context, context.catalogSearchRequest);
+  const phase1Ms = Math.max(0, Date.now() - t0);
   _emitRouteMilestone(context, 15, 'INTENT_CLASSIFIED', `Intent: ${classification.intent} (conf ${classification.confidence ?? 'n/a'})`);
   const startTime = Date.now();
   const { platformSelectionMemory, updatedContext, chassisInfoForConf, unresolvedAmbiguity } =
     _resolveRoutedPlatform(queryText, context, classification);
+  const phase2Ms = Math.max(0, Date.now() - startTime);
   context = updatedContext;
   let traceId = context.traceId || resolveEntryTraceId(() => `TRC-${Date.now()}-${require('crypto').randomBytes(3).toString('hex').toUpperCase()}`);
   context.traceId = traceId;
   _emitRouteMilestone(context, 35, 'PLATFORM_RESOLVED', `Platform: ${chassisInfoForConf?.product || chassisInfoForConf?.chassisDir || 'GLOBAL'}`);
 
+  const tDispatch = Date.now();
   const dispatched = await _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId);
+  const phase3Ms = Math.max(0, Date.now() - tDispatch);
   const responseData = dispatched.responseData;
   traceId = responseData?.traceId || traceId;
   if (responseData && typeof responseData === 'object' && !responseData.traceId) responseData.traceId = traceId;
   _emitRouteMilestone(context, 65, 'HANDLER_EXECUTED', `Handler complete for ${classification.intent}`);
 
+  const tGate = Date.now();
   _attachAcceptanceGate(responseData, classification, context, chassisInfoForConf);
+  const phase8Ms = Math.max(0, Date.now() - tGate);
   _emitRouteMilestone(context, 85, 'ACCEPTANCE_GATED', 'Acceptance gate & reasoning ledger attached');
-  const executionTimeMs = Date.now() - startTime;
+  const tReason = Date.now();
+  const executionTimeMs = Date.now() - t0;
   const reasoningAnalysis = _performReasoningSafe(queryText, context, classification, responseData, traceId, executionTimeMs);
+  const phase9Ms = Math.max(0, Date.now() - tReason);
 
   const effectivePolicy = responseData?.effectivePolicy || resolvedPolicy;
   context.effectivePolicy = effectivePolicy;
@@ -487,6 +522,7 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
     reasoningAnalysis,
     traceId,
     executionTimeMs,
+    phaseDurationsMs: _buildRoutedPhaseDurations({ phase1Ms, phase2Ms, phase3Ms, phase8Ms, phase9Ms }, responseData),
     classificationConfidence: confidence,
     hitlRequired: isAmbiguous || confidence < 0.75 || responseData?.requiresHumanClarification === true,
     platformSelectionMemory,
@@ -499,6 +535,7 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
     classificationBasis: dispatched.classificationBasis
   };
 
+  _attachRoutedSolutionIntelligence(envelope, classification, responseData);
   _attachQueryPlanIfAvailable(envelope, queryText, context);
   try {
     if (context.skipTelemetry !== true) {

@@ -229,7 +229,9 @@ router.post('/multi-notebook-query', asyncHandler(async (req, res) => {
   });
   try {
     const telemetryLib = require('../../scripts/lib/system/telemetry.js');
+    const { computeGroundedAgreementScore } = require('../../scripts/lib/notebook/agreement_scorer.js');
     const allCitations = (report.results || []).flatMap(r => r.citations || []);
+    const answersText = (report.results || []).map(r => r.answer || '').join('\n');
     telemetryLib.recordNotebookConsultationTelemetry({
       query: String(domains[0]?.query || 'multi-notebook-query'),
       sanitizedQuery: `Multi-notebook fan-out (${report.totalDomains || 0})`,
@@ -238,7 +240,11 @@ router.post('/multi-notebook-query', asyncHandler(async (req, res) => {
       durationMs: Date.now() - startedAt,
       scenario: 'MULTI_NOTEBOOK_FANOUT',
       chassis: domains.map(d => d.productKey || d.chassisId).filter(Boolean).join(','),
-      agreementScore: report.allGrounded ? 0.95 : (report.verifiedCount > 0 ? 0.75 : 0.5),
+      agreementScore: computeGroundedAgreementScore({
+        ragAnswer: answersText,
+        citations: allCitations,
+        isCloudGrounded: Boolean(report.verifiedCount > 0)
+      }),
       nextActionExecuted: report.verifiedCount > 0 ? 'MULTI_NOTEBOOK_CLOUD_GROUNDED' : 'LOCAL_FALLBACK_ADVISORY'
     });
   } catch (_) {}

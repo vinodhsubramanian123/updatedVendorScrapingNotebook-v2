@@ -51,7 +51,8 @@ function _isTier0Contaminated(candidate, analysis, responseData, vendorId = null
     'DETERMINISTIC_ASPECT_EVALUATION',
     'SELF_CORRECTION_WIN',
     'CATALOG_COVERAGE_GAP',
-    'TELEMETRY_COMPLETENESS_AUDIT'
+    'TELEMETRY_COMPLETENESS_AUDIT',
+    'CLIC_RECONCILIATION_AUDIT'
   ].includes(candidate.sourceType);
   const tier = analysis?.epistemicIntegrity?.tier || 'TIER_0_UNTRUSTED_CLAIM';
   if (tier === 'TIER_0_UNTRUSTED_CLAIM' && !isDeterministicSource) return true;
@@ -213,6 +214,49 @@ function _pushObservabilityGapCandidates({ responseData = {}, analysis = {} }, c
   _collectAspectAndCallerObsGaps(responseData, analysis, chassis, candidates);
 }
 
+function _pushClicSurvivingCandidates(clic, chassis, candidates) {
+  const hasVerifiedClicReceipt = Boolean(clic?.sourceUcid && clic?.scopeMatched === true);
+  for (const finding of (clic?.survivingFindings || [])) {
+    const sku = cleanBaseSKU(finding?.sku || '');
+    const ruleId = finding?.ruleNumber || 'CLIC_RULE';
+    const summary = String(finding?.summary || `CLIC ${ruleId} surviving finding on ${sku}`).trim();
+    candidates.push({
+      category: 'CLIC_SURVIVING_RULE',
+      sourceType: 'CLIC_RECONCILIATION_AUDIT',
+      chassis,
+      affectedSku: sku || null,
+      targetSku: null,
+      summary: `CLIC ${ruleId} (${sku || 'BOM'}): ${summary}`,
+      ruleUpdate: `Enforce Tier-3 CLIC rule ${ruleId} (${finding?.governanceBucket || 'MANDATORY_BLOCK'}) for ${sku || chassis}: ${summary}`,
+      verifiedPortalOrHumanReceipt: hasVerifiedClicReceipt
+    });
+  }
+}
+
+function _pushPlacementDriftCandidates(placementFindings, chassis, candidates) {
+  for (const pf of placementFindings) {
+    const firstSku = Array.isArray(pf?.skus) ? pf.skus[0] : '';
+    const sku = cleanBaseSKU(pf?.sku || firstSku || '');
+    const detail = String(pf?.detail || pf?.type || 'Placement ownership drift').trim();
+    candidates.push({
+      category: 'PLACEMENT_OWNERSHIP_DRIFT',
+      sourceType: 'CLIC_RECONCILIATION_AUDIT',
+      chassis,
+      affectedSku: sku || null,
+      targetSku: null,
+      summary: `${pf?.type || 'PLACEMENT_DRIFT'}: ${detail}`,
+      ruleUpdate: `Guard ${pf?.type || 'PLACEMENT_DRIFT'} during reconciliation (${detail})`,
+      verifiedPortalOrHumanReceipt: false
+    });
+  }
+}
+
+function _pushClicAndReconciliationCandidates(responseData, chassis, candidates) {
+  _pushClicSurvivingCandidates(responseData.clicAdviceCrossCheck, chassis, candidates);
+  const placementFindings = responseData.placementOwnershipAudit?.findings || responseData.placementAudit?.findings || [];
+  _pushPlacementDriftCandidates(placementFindings, chassis, candidates);
+}
+
 function _extractCandidatesFromRun({ responseData = {}, analysis = {}, context = {} }) {
   const candidates = [];
   const chassis = _resolveChassisName(context, responseData, analysis);
@@ -222,6 +266,7 @@ function _extractCandidatesFromRun({ responseData = {}, analysis = {}, context =
   _pushDiscrepancyCandidates(responseData.opinionDiscrepancies || [], chassis, candidates);
   _pushSelfCorrectionCandidates(analysis?.selfCorrectionTrail || responseData.selfCorrectionTrail || [], chassis, candidates);
   _pushUncatalogedCandidates(responseData.uncatalogedSkus || [], chassis, candidates, vendorId);
+  _pushClicAndReconciliationCandidates(responseData, chassis, candidates);
   _pushObservabilityGapCandidates({ responseData, analysis }, chassis, candidates);
   return candidates;
 }
@@ -292,12 +337,43 @@ function _upsertQueueEntries(queue, acceptedCandidates, traceId) {
   return { enqueuedCount, updatedCount };
 }
 
+function summarizeUnifiedLearningState(options = {}) {
+  const queuePath = path.resolve(options.queuePath || DEFAULT_IMPROVEMENT_QUEUE_PATH);
+  const queue = _loadQueueUnlocked(queuePath);
+  const entries = Array.isArray(queue.entries) ? queue.entries : [];
+  let quarantinedCount = 0;
+  let quarantinedActiveCount = 0;
+  try {
+    const { getQuarantinedDeltas } = require('./quarantined_deltas.js');
+    const qList = getQuarantinedDeltas();
+    quarantinedCount = qList.filter(d => (d.governanceStatus || d.status) === 'QUARANTINED').length;
+    quarantinedActiveCount = qList.filter(d => ['ACTIVE', 'PROMOTED'].includes(d.governanceStatus || d.status)).length;
+  } catch { /* non-blocking if quarantine file absent */ }
+  const pending = entries.filter(e => e.status === 'PENDING');
+  return {
+    queueTotal: entries.length,
+    pendingProposals: pending.length,
+    readyForPromotion: pending.filter(e => e.readyForPromotion).length,
+    pendingObsGaps: pending.filter(e => e.category === 'OBSERVABILITY_GAP').length,
+    promotedInstructions: entries.filter(e => e.status === 'PROMOTED').length,
+    quarantinedDeltasPending: quarantinedCount,
+    quarantinedDeltasPromoted: quarantinedActiveCount,
+    lastUpdated: queue.lastUpdated || null
+  };
+}
+
+const CERTIFIED_FORENSIC_HIGHLIGHTS = [
+  '- **Certified Forensic Rule (`INV-293`, `2026-12-07`)**: Multi-section LOM `set` multipliers propagate per-section (`fromTabularSetBanner`), blank `CLIC Status` + `UCID:` exports stay `PORTAL VALIDATION PENDING`, split-UCID `--vendor` + `--clic-advice` reconciliation (`reconciliation_auditors.js`) catches `SPARE_MOUNTED_AS_CTO_0D1`, surviving `91001655` standalone DDR5 holds, `UOM_KIT_PACK_ANOMALY`, misplaced Ad-Hoc `H52PMAS`/`PLAS`/`PQAS`, and Switchless `B10120` (`0` external JBOFs) vs `S3V78A`/`S4Q37A` exclusions.',
+  '- **Latest Certified Forensic Rule (`INV-294`, `2026-12-08`)**: Epistemic telemetry separates `highConfidenceRunRate` (BOQ Clean Rate) from `adjudicatedAccuracyRate` (`null`/`Unadjudicated` until Tier-3 observations), `computeGroundedAgreementScore()` removes hardcoded `0.95`/`0.50` defaults, `verifyVendorBOM`/`verifySplitVendorBOMs` close the Tier-3 reflection + calibration loop (`confidence_calibrator.js`), `domain_math_proofs.js` extends proofs across Storage MCIO/Synergy/Alletra/Composite, SI-10 certifies `68/68` (`34/34` dev + `34/34` held-out), and `reasoning_analytics_engine.js` serves `GET /api/reasoning-analytics` in `ReasoningAnalyticsPanel.jsx`.'
+];
+
 function refreshActiveLearningsDigest(queue, digestPath = DEFAULT_ACTIVE_DIGEST_PATH) {
   const entries = Array.isArray(queue?.entries) ? queue.entries : [];
   const pending = entries.filter(e => e.status === 'PENDING');
   const ready = pending.filter(e => e.readyForPromotion);
   const obsGaps = pending.filter(e => e.category === 'OBSERVABILITY_GAP');
   const promoted = entries.filter(e => e.status === 'PROMOTED');
+  const unified = summarizeUnifiedLearningState({ queuePath: DEFAULT_IMPROVEMENT_QUEUE_PATH });
 
   const lines = [
     '# Active Learnings Digest',
@@ -305,6 +381,7 @@ function refreshActiveLearningsDigest(queue, digestPath = DEFAULT_ACTIVE_DIGEST_
     '> Auto-updated summary of certified repository rules, active product deltas, and pending reflection queue items (`INV-279`). Run `npm run learn:promote -- --dry-run` to inspect promotable learnings.',
     '',
     '- **Portfolio Baseline**: `17` active live-scraped HPE product lines (`CLOUD_VERIFIED`) + `2` quarantined legacy stubs (`Alletra_Storage_System`, `GX5000_General_RACK`).',
+    ...CERTIFIED_FORENSIC_HIGHLIGHTS,
     '- **Two-Lane Reflection**: Non-test CLI and Dashboard evaluations emit `PostRunReflectionReceipt` proposals to `outputs/history/learning/instruction_improvement_queue.json` without trusting unverified customer claims (`INV-24`).',
     '- **Promotion Rule**: Only items with `>= 3` independent authoritative observations (`INV-225`) or verified portal/human receipts promote into `Catalog_Rules.json` and `master_knowledge_registry.json`, gated by `validate_skills_integrity.js` and `evaluate_solution_intelligence_quality.js`.',
     '',
@@ -312,6 +389,7 @@ function refreshActiveLearningsDigest(queue, digestPath = DEFAULT_ACTIVE_DIGEST_
     `- **Pending Proposals**: ${pending.length} (${ready.length} ready for promotion)`,
     `- **Pending Observability / Telemetry Gaps**: ${obsGaps.length}`,
     `- **Promoted Instructions / Rules**: ${promoted.length}`,
+    `- **Product Quarantine Deltas (Pending / Active)**: ${unified.quarantinedDeltasPending} / ${unified.quarantinedDeltasPromoted}`,
     `- **Last Updated**: ${queue?.lastUpdated || new Date().toISOString()}`
   ];
 
@@ -401,6 +479,7 @@ function runPostExecutionReflection({
 module.exports = {
   runPostExecutionReflection,
   refreshActiveLearningsDigest,
+  summarizeUnifiedLearningState,
   DEFAULT_IMPROVEMENT_QUEUE_PATH,
   DEFAULT_ACTIVE_DIGEST_PATH
 };

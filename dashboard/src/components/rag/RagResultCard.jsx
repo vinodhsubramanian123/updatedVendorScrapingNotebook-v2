@@ -35,7 +35,9 @@ export function RagHistoryTabView({ historyList }) {
               <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
                 <span>{new Date(entry.timestamp).toLocaleTimeString()}</span>
                 <span className="badge badge-emerald font-semibold tabular-nums">
-                  {Math.round((entry.agreementScore || 0.95) * 100)}% Match
+                  {typeof entry.agreementScore === 'number' && Number.isFinite(entry.agreementScore)
+                    ? `${Math.round(entry.agreementScore * 100)}% Match`
+                    : 'Unmeasured'}
                 </span>
               </div>
               <p className="font-semibold text-slate-800 line-clamp-2">"{formatQueryString(entry.query)}"</p>

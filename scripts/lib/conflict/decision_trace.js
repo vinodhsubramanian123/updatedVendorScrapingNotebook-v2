@@ -13,8 +13,10 @@ function _parseNullableNumber(value) {
 }
 
 class DecisionTraceLedger {
-  constructor(sessionId = null) {
+  constructor(sessionId = null, options = {}) {
     this.sessionId = sessionId || `SESSION-${Date.now()}`;
+    this.traceId = options.traceId || null;
+    this.chassis = options.chassis || null;
     this.decisions = [];
     this.startTime = Date.now();
   }
@@ -117,33 +119,39 @@ class DecisionTraceLedger {
    */
   persistLedger(outputPath = null) {
     if (this.decisions.length === 0) return null;
+    const isTestEnv = process.env.NODE_ENV === 'test' || Boolean(process.env.NODE_TEST_CONTEXT);
+    if (!outputPath && isTestEnv) return null;
     try {
       const fs = require('fs');
       const path = require('path');
-      const { safeWriteJsonAtomic } = require('../system/fs_compat.js');
+      const { safeWriteJsonAtomic, withFileLock } = require('../system/fs_compat.js');
+      const { getTraceId } = require('../system/trace_context.js');
       const targetPath = outputPath || path.join(process.cwd(), 'outputs', 'history', 'decision_traces.json');
       const dir = path.dirname(targetPath);
       if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-      let existing = [];
-      if (fs.existsSync(targetPath)) {
-        try {
-          const raw = fs.readFileSync(targetPath, 'utf8');
-          const parsed = JSON.parse(raw);
-          existing = Array.isArray(parsed) ? parsed : (parsed.traces || []);
-        } catch (_) {}
-      }
-
+      const activeTrace = this.traceId || getTraceId();
       const payload = {
         sessionId: this.sessionId,
+        traceId: activeTrace !== 'NO_TRACE_CONTEXT' ? activeTrace : null,
+        chassis: this.chassis || null,
         savedAt: new Date().toISOString(),
         decisionsCount: this.decisions.length,
         decisions: this.decisions
       };
 
-      // Keep recent 100 session traces
-      const updated = [payload, ...existing.filter(e => e.sessionId !== this.sessionId)].slice(0, 100);
-      safeWriteJsonAtomic(targetPath, updated);
+      withFileLock(targetPath, () => {
+        let existing = [];
+        if (fs.existsSync(targetPath)) {
+          try {
+            const raw = fs.readFileSync(targetPath, 'utf8');
+            const parsed = JSON.parse(raw);
+            existing = Array.isArray(parsed) ? parsed : (parsed.traces || []);
+          } catch (_) {}
+        }
+        const updated = [payload, ...existing.filter(e => e.sessionId !== this.sessionId)].slice(0, 100);
+        safeWriteJsonAtomic(targetPath, updated);
+      });
       return targetPath;
     } catch (_) {
       return null;
@@ -176,8 +184,8 @@ function loadHistoricalDecisionTraces(historyDir = null) {
 /**
  * Global singleton factory or scoped instance creator.
  */
-function createDecisionTraceLedger(sessionId) {
-  return new DecisionTraceLedger(sessionId);
+function createDecisionTraceLedger(sessionId, options = {}) {
+  return new DecisionTraceLedger(sessionId, options);
 }
 
 module.exports = {

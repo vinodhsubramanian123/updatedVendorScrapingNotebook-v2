@@ -13,6 +13,7 @@
 
 const { verifyCurrentPortalReceipt } = require('./portal_receipt.js');
 const { dependencyAcceptanceState, blocksDependencyAcceptance } = require('./solution_evidence.js');
+const { computeCalibratedProbability } = require('../system/confidence_calibrator.js');
 
 const SCHEMA_VERSION = '1.0';
 
@@ -724,9 +725,30 @@ function extractUncertaintyRecords(evalResults) {
   return uncertainties;
 }
 
+function _deriveCalibratedFields(ctx, explicit) {
+  let calibratedProbability = _isFiniteNum(explicit.calibratedProbability) ? explicit.calibratedProbability : null;
+  let calibrationSampleCount = Number.isInteger(explicit.calibrationSampleCount) ? explicit.calibrationSampleCount : 0;
+  let calibrationStatus = explicit.calibrationStatus || (calibratedProbability !== null ? 'CALIBRATED' : 'INSUFFICIENT_TIER3_SAMPLES');
+  const rawScore = _isFiniteNum(ctx.ev.confidence?.score) ? ctx.ev.confidence.score : (_isFiniteNum(ctx.ev.confidenceScore) ? ctx.ev.confidenceScore : null);
+  if (calibratedProbability === null && Array.isArray(ctx.ev.calibrationHistory) && rawScore !== null) {
+    const cal = computeCalibratedProbability(rawScore, ctx.ev.calibrationHistory);
+    calibratedProbability = cal.calibratedProbability;
+    calibrationSampleCount = cal.sampleCount;
+    calibrationStatus = cal.calibrationStatus;
+  }
+  return { calibratedProbability, calibrationSampleCount, calibrationStatus };
+}
+
 function _deriveConfidenceMetrics(ctx, hasData) {
   if (!hasData) {
-    return { routingScore: null, similarityScore: null, evidenceCoverage: null, calibratedProbability: null };
+    return {
+      routingScore: null,
+      similarityScore: null,
+      evidenceCoverage: null,
+      calibratedProbability: null,
+      calibrationSampleCount: 0,
+      calibrationStatus: 'NOT_EVALUATED'
+    };
   }
   const explicit = ctx.ev.confidenceMetrics || {};
   const routingScore = _isFiniteNum(explicit.routingScore)
@@ -743,9 +765,8 @@ function _deriveConfidenceMetrics(ctx, hasData) {
     const cleanCount = ctx.aspectChecks.filter(c => ['PASS', 'PASSED', 'NOT_APPLICABLE'].includes(c?.status)).length;
     evidenceCoverage = Number((cleanCount / ctx.aspectChecks.length).toFixed(4));
   }
-  const calibratedProbability = _isFiniteNum(explicit.calibratedProbability) ? explicit.calibratedProbability : null;
 
-  return { routingScore, similarityScore, evidenceCoverage, calibratedProbability };
+  return { routingScore, similarityScore, evidenceCoverage, ..._deriveCalibratedFields(ctx, explicit) };
 }
 
 function _isMaterialClaim(c) {

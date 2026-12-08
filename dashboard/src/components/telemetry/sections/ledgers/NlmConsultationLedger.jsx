@@ -41,7 +41,9 @@ export default function NlmConsultationLedger({ nlmMetrics = {} }) {
                   </td>
                   <td className="px-4 py-2">
                     <span className="badge badge-emerald">
-                      {Math.round((log.agreementScore || 0.95) * 100)}% Match
+                      {typeof log.agreementScore === 'number' && Number.isFinite(log.agreementScore)
+                        ? `${Math.round(log.agreementScore * 100)}% Match`
+                        : '—'}
                     </span>
                   </td>
                   <td className="px-4 py-2 font-semibold text-indigo-600 flex items-center gap-1">

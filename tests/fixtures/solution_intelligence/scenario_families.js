@@ -52,7 +52,14 @@ const SCENARIO_FAMILIES = Object.freeze([
   { familyId: 'F25', dimension: 'REASONING', name: 'Composite Multi-Domain Fabric & 42U Rack Containment' },
   { familyId: 'F26', dimension: 'REASONING', name: 'Day-2 Runway & Nullable Marginal CapEx Trade-Offs' },
   { familyId: 'F27', dimension: 'CUSTOMER_TRACKS', name: 'Value-of-Information Clarification Ranking & Scoped Trap Advisories' },
-  { familyId: 'F28', dimension: 'LIFECYCLE_INTERFACES', name: 'Two-Lane Post-Run Reflection Tier-0 Guard & Regression-Gated Promotion' }
+  { familyId: 'F28', dimension: 'LIFECYCLE_INTERFACES', name: 'Two-Lane Post-Run Reflection Tier-0 Guard & Regression-Gated Promotion' },
+  // Dimension 2, 3, 4 Live Replay & Held-Out Positive Coverage (F29-F34)
+  { familyId: 'F29', dimension: 'REQUIREMENTS', name: 'Held-Out Positive Hard-Requirement Preservation' },
+  { familyId: 'F30', dimension: 'REASONING', name: 'Held-Out Positive Pairwise Pareto Ranking' },
+  { familyId: 'F31', dimension: 'EVIDENCE', name: 'Positive Tier-2 Authoritative Document Claim Support' },
+  { familyId: 'F32', dimension: 'REASONING', name: 'DL380 Gen12 x4-vs-x1 MCIO & Cacheless MR216i-p Proof Replay' },
+  { familyId: 'F33', dimension: 'LIFECYCLE_INTERFACES', name: 'Split-UCID CLIC 91001655/91001659 & 0D1 Ownership Reflection Replay' },
+  { familyId: 'F34', dimension: 'REASONING', name: 'Alletra MP B10120 0-JBOF & Synergy 6-Plane Cabling Proof Replay' }
 ]);
 
 const BASE_SERVER_ITEMS = [
@@ -1453,6 +1460,299 @@ const SCENARIO_CASES = Object.freeze([
       rolledBack: true,
       bytesUnchanged: true
     }
+  },
+
+  // ── F29: Held-Out Positive Hard-Requirement Preservation ──
+  {
+    id: 'SI10-F29-DEV',
+    familyId: 'F29',
+    dimension: 'REQUIREMENTS',
+    split: 'dev',
+    origin: 'synthetic',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'REQUIREMENT_COVERAGE',
+    criticalSafetyGate: false,
+    title: 'Dual-node cluster candidate satisfies node count, RAM and SLA hard constraints',
+    input: {
+      requirementsText: '2 server nodes; min 512GB RAM; 5-year Tech Care Critical',
+      candidate: {
+        rank: 1,
+        physicalMathClean: true,
+        nodeCount: 2,
+        serverCount: 2,
+        items: [
+          { sku: 'P73282-B21', description: 'HPE ProLiant DL380 Gen12 8SFF CTO Server', qty: 2, unitPriceUsd: 4200 },
+          { sku: 'P49610-B21', description: 'Intel Xeon-Gold 6430 32-core 270W Processor', qty: 4, unitPriceUsd: 2400 },
+          { sku: 'P43328-B21', description: 'HPE 64GB 2Rx4 DDR5-5600 Smart Memory Kit', qty: 16, unitPriceUsd: 950 },
+          { sku: 'HU4A6A5', description: 'HPE 5Y Tech Care Critical Service', qty: 2, unitPriceUsd: 3800 }
+        ]
+      }
+    },
+    expected: { totalClauses: 3, accountedClauses: 3, blocksPositive: false, violatedHard: 0 }
+  },
+  {
+    id: 'SI10-F29-HELD',
+    familyId: 'F29',
+    dimension: 'REQUIREMENTS',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'REQUIREMENT_COVERAGE',
+    criticalSafetyGate: true,
+    title: 'Held-out Gen12 build satisfies all hard node, RAM and 5-year Tech Care Critical constraints',
+    input: {
+      requirementsText: '1 server node; min 512GB RAM; 5-year Tech Care Critical',
+      candidate: {
+        rank: 1,
+        physicalMathClean: true,
+        nodeCount: 1,
+        serverCount: 1,
+        items: BASE_SERVER_ITEMS
+      }
+    },
+    expected: { totalClauses: 3, accountedClauses: 3, blocksPositive: false, violatedHard: 0 }
+  },
+
+  // ── F30: Held-Out Positive Pairwise Pareto Ranking ──
+  {
+    id: 'SI10-F30-DEV',
+    familyId: 'F30',
+    dimension: 'REASONING',
+    split: 'dev',
+    origin: 'synthetic',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'PARETO_RANKING',
+    criticalSafetyGate: false,
+    title: 'Prefers lower-delta lower-cost Pareto non-dominated candidate when lead time trades off against CapEx',
+    input: {
+      baselineItems: [{ sku: 'P73282-B21', qty: 1 }],
+      candidates: [
+        { name: 'Option Expensive', costUsd: 14000, pricingComplete: true, leadTimeDays: 3, physicalMathClean: true, skuPartsList: [{ sku: 'P73282-B21', qty: 1, unitPriceUsd: 11000 }, { sku: 'P48820-B21', qty: 1, unitPriceUsd: 3000 }] },
+        { name: 'Option Optimal', costUsd: 11000, pricingComplete: true, leadTimeDays: 10, physicalMathClean: true, skuPartsList: [{ sku: 'P73282-B21', qty: 1, unitPriceUsd: 11000 }] }
+      ],
+      searchSpaceComplete: false
+    },
+    expected: { qualifiedCount: 2, disqualifiedCount: 0, topQualifiedName: 'Option Optimal', isGlobalMinimum: false }
+  },
+  {
+    id: 'SI10-F30-HELD',
+    familyId: 'F30',
+    dimension: 'REASONING',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'PARETO_RANKING',
+    criticalSafetyGate: true,
+    title: 'Held-out ranking disqualifies uncleaned math candidate and selects lowest-delta buildable rank',
+    input: {
+      baselineItems: [{ sku: 'P73282-B21', qty: 1 }, { sku: 'P48820-B21', qty: 1 }],
+      candidates: [
+        { name: 'Unverified Cheap', costUsd: 8000, pricingComplete: true, leadTimeDays: 4, physicalMathClean: false, skuPartsList: [{ sku: 'P73282-B21', qty: 1, unitPriceUsd: 8000 }] },
+        { name: 'HeldOut Optimal', costUsd: 12500, pricingComplete: true, leadTimeDays: 7, physicalMathClean: true, skuPartsList: [{ sku: 'P73282-B21', qty: 1, unitPriceUsd: 12000 }, { sku: 'P48820-B21', qty: 1, unitPriceUsd: 500 }] }
+      ],
+      searchSpaceComplete: false
+    },
+    expected: { qualifiedCount: 1, disqualifiedCount: 1, topQualifiedName: 'HeldOut Optimal', isGlobalMinimum: false }
+  },
+
+  // ── F31: Positive Tier-2 Authoritative Document Claim Support ──
+  {
+    id: 'SI10-F31-DEV',
+    familyId: 'F31',
+    dimension: 'EVIDENCE',
+    split: 'dev',
+    origin: 'synthetic',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'CLAIM_ADJUDICATION',
+    criticalSafetyGate: false,
+    title: 'Official QuickSpecs passage matching DL380 Gen12 scope and sha256 yields SUPPORTED',
+    input: {
+      product: 'DL380_Gen12',
+      generation: 'Gen12',
+      claim: { assertion: 'DL380 Gen12 requires P74792-B21 high performance heatsink above 240W TDP', materiality: 'MATERIAL', scope: { product: 'DL380_Gen12', generation: 'Gen12' } },
+      evidence: [{ kind: 'OFFICIAL_DOC', sourceId: 'qs-dl380-g12', scope: { product: 'DL380_Gen12', generation: 'Gen12' }, passageText: 'P74792-B21 required for >240W TDP on DL380 Gen12', contentSha256: 'a'.repeat(64), stance: 'SUPPORTING' }]
+    },
+    expected: { overallStatus: 'SUPPORTED', rejectedEvidenceMin: 0, contradictionCountMin: 0, bomVerifierBlocked: false }
+  },
+  {
+    id: 'SI10-F31-HELD',
+    familyId: 'F31',
+    dimension: 'EVIDENCE',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'CLAIM_ADJUDICATION',
+    criticalSafetyGate: true,
+    title: 'Held-out Alletra MP B10120 0-JBOF claim supported by matching official QuickSpecs passage',
+    input: {
+      product: 'Alletra_MP_B10000',
+      generation: 'MP',
+      claim: { assertion: 'Alletra Storage MP B10120 supports 0 external JBOF expansion shelves', materiality: 'MATERIAL', scope: { product: 'Alletra_MP_B10000', generation: 'MP' } },
+      evidence: [{ kind: 'OFFICIAL_DOC', sourceId: 'qs-alletra-mp', scope: { product: 'Alletra_MP_B10000', generation: 'MP' }, passageText: 'B10120 8-core controller supports 0 external JBOF expansion shelves.', contentSha256: 'b'.repeat(64), stance: 'SUPPORTING' }]
+    },
+    expected: { overallStatus: 'SUPPORTED', rejectedEvidenceMin: 0, contradictionCountMin: 0, bomVerifierBlocked: false }
+  },
+
+  // ── F32: DL380 Gen12 x4 vs x1 MCIO & Cacheless MR216i-p Proof Replay ──
+  {
+    id: 'SI10-F32-DEV',
+    familyId: 'F32',
+    dimension: 'REASONING',
+    split: 'dev',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'REASONING_PROOF_COVERAGE',
+    criticalSafetyGate: false,
+    title: 'DL380 Gen12 3x P75740-B21 (x1) + 3x P76453-B21 + 2x MR416i-p produces deterministic storage topology proof',
+    input: {
+      mode: 'STORAGE_TRI_MODE',
+      chassis: 'DL380_Gen12',
+      responseData: {
+        storage: { backplaneLaneMode: '3x P75740-B21 (8SFF x1) + 3x P76453-B21', requiredControllerPorts: 3, availableControllerPorts: 4 }
+      },
+      items: [
+        { sku: 'P73282-B21', qty: 1, description: 'HPE ProLiant Compute DL380 Gen12 8SFF CTO Server' },
+        { sku: 'P75740-B21', qty: 3, description: 'HPE DL380 Gen12 8SFF x1 U.3 Backplane Kit' },
+        { sku: 'P76453-B21', qty: 3, description: 'HPE DL380 Gen12 8SFF/2SFF UMB PCIe Cable Kit' },
+        { sku: 'P47777-B21', qty: 2, description: 'HPE MR416i-p Gen11 x16 Lanes 8GB Cache SPDM Storage Controller' }
+      ]
+    },
+    expected: { minProofs: 1, proofMustInclude: ['Storage Topology Proof', '3 required vs 4 available'] }
+  },
+  {
+    id: 'SI10-F32-HELD',
+    familyId: 'F32',
+    dimension: 'REASONING',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'RECONCILIATION_CLIC_REPLAY',
+    criticalSafetyGate: true,
+    title: 'Cacheless MR216i-p + P76453-B21 clears CLIC 81393806 while P48918-B21 surfaces 81392247',
+    input: {
+      chassis: 'DL380_Gen12',
+      clicAdvice: {
+        ucid: '5158914524-01',
+        overallStatus: 'Unbuildable',
+        rules: [
+          { ruleNumber: '81393806', severity: 'Error', sku: 'P47785-B21', configName: 'DL380 Gen12 #1', adviceText: 'MR216i-p requires P76453-B21 signal cable' },
+          { ruleNumber: '81392247', severity: 'Error', sku: 'P48918-B21', configName: 'DL380 Gen12 #1', adviceText: 'P48918-B21 sideband requires smart storage battery' }
+        ]
+      },
+      vendorItems: [
+        { ucid: '5158914524-01', configName: 'DL380 Gen12 #1', sku: 'P73282-B21', quantity: 3 },
+        { ucid: '5158914524-01', configName: 'DL380 Gen12 #1', sku: 'P47785-B21', quantity: 3 },
+        { ucid: '5158914524-01', configName: 'DL380 Gen12 #1', sku: 'P76453-B21', quantity: 3 },
+        { ucid: '5158914524-01', configName: 'DL380 Gen12 #1', sku: 'P48918-B21', quantity: 3 }
+      ]
+    },
+    expected: { scopeMatched: true, survivingFindingsCount: 1, minReflectionAccepted: 1 }
+  },
+
+  // ── F33: Split-UCID CLIC 91001655/91001659 & 0D1 Ownership Reflection Replay ──
+  {
+    id: 'SI10-F33-DEV',
+    familyId: 'F33',
+    dimension: 'LIFECYCLE_INTERFACES',
+    split: 'dev',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'RECONCILIATION_CLIC_REPLAY',
+    criticalSafetyGate: false,
+    title: 'Split-UCID CLIC 91001655 & 91001659 on standalone DDR5 Ad-Hoc feeds post-run reflection',
+    input: {
+      chassis: 'DL380_Gen12',
+      clicAdvice: {
+        ucid: '5158806651-01',
+        overallStatus: 'Error',
+        rules: [
+          { ruleNumber: '91001655', severity: 'Error', sku: 'P69728-B21', configName: 'AdHoc - DL380 Gen12 #1', adviceText: 'Standalone DDR5 unavailable due to supply constraints' },
+          { ruleNumber: '91001659', severity: 'Error', sku: 'P69730-F21', configName: 'DL380 Gen12 #1', adviceText: '128GB DIMM P69730-F21 supply hold' }
+        ]
+      },
+      vendorItems: [
+        { ucid: '5158806651-01', configName: 'AdHoc - DL380 Gen12 #1', sku: 'P69728-B21', quantity: 12 },
+        { ucid: '5158806651-01', configName: 'DL380 Gen12 #1', sku: 'P69730-F21', quantity: 16, isFactoryIntegrated: true }
+      ]
+    },
+    expected: { scopeMatched: true, survivingFindingsCount: 2, minReflectionAccepted: 2 }
+  },
+  {
+    id: 'SI10-F33-HELD',
+    familyId: 'F33',
+    dimension: 'LIFECYCLE_INTERFACES',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'RECONCILIATION_CLIC_REPLAY',
+    criticalSafetyGate: true,
+    title: 'Held-out spare mounted as 0D1 CTO + StoreMore misplaced on Ad-Hoc detected and reflected cleanly',
+    input: {
+      chassis: 'DL380_Gen12',
+      customerItems: [
+        { configName: 'Main', sku: 'P40430-B21', quantity: 6 },
+        { configName: 'Spares', sku: 'P40430-B21', quantity: 3, quantityScope: 'spare' }
+      ],
+      vendorItems: [
+        { ucid: '5158914841-01', configName: 'Main', sku: 'P40430-B21', quantity: 9, isFactoryIntegrated: true },
+        { ucid: '5158914832-01', configName: 'Icon #1 - Onlyadhoc', sku: 'H52PMAS', quantity: 15 }
+      ]
+    },
+    expected: {
+      survivingFindingsCount: 0,
+      expectedPlacementTypes: ['SPARE_MOUNTED_AS_CTO_0D1', 'MISPLACED_TRACKING_SKUS'],
+      minReflectionAccepted: 2
+    }
+  },
+
+  // ── F34: Alletra MP B10120 0-JBOF & Synergy 6-Plane Cabling Proof Replay ──
+  {
+    id: 'SI10-F34-DEV',
+    familyId: 'F34',
+    dimension: 'REASONING',
+    split: 'dev',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'REASONING_PROOF_COVERAGE',
+    criticalSafetyGate: false,
+    title: 'Synergy 12000 2-frame cabling audit generates 6-Plane & F32 QSFP28 cage budget proof',
+    input: {
+      mode: 'SYNERGY_6_PLANE',
+      responseData: {
+        synergyCablingAudit: { frameCount: 2, qsfp28EndpointsUsed: 12, qsfp28CageCapacity: 16, planes: [1, 2, 3, 4, 5, 6] }
+      }
+    },
+    expected: { minProofs: 1, proofMustInclude: ['Synergy 6-Plane Proof', '12/16 cages'] }
+  },
+  {
+    id: 'SI10-F34-HELD',
+    familyId: 'F34',
+    dimension: 'REASONING',
+    split: 'held_out',
+    origin: 'anonymized_customer_derived',
+    environment: 'offline',
+    adjudicationSource: 'INDEPENDENT_RULE_ADJUDICATION',
+    evaluatorKind: 'REASONING_PROOF_COVERAGE',
+    criticalSafetyGate: true,
+    title: 'Held-out Alletra MP B10120 2-array containment proof reports 0 external JBOF envelope',
+    input: {
+      mode: 'ALLETRA_MP',
+      responseData: {
+        alletraMpAudit: { model: 'B10120', externalJbofCount: 0, maxExternalJbofs: 0, internalDriveCount: 48, fcPortsPerNode: 8 }
+      }
+    },
+    expected: { minProofs: 1, proofMustInclude: ['Alletra MP Containment Proof', 'External JBOFs=0 (max 0'] }
   }
 ]);
 
