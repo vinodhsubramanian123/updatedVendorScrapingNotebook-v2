@@ -114,6 +114,24 @@ function inspectPublicBindings(root, modules) {
   return bindings;
 }
 
+function readRouterDispatchIntents(root, routerPath) {
+  const { ast } = parseSource(fs.readFileSync(path.join(root, routerPath), 'utf8'), routerPath);
+  const intents = new Set();
+  if (!ast) return [];
+  visit(ast, node => {
+    if (node.type !== 'FunctionDeclaration' || node.id?.name !== '_buildIntentDispatchTable') return;
+    const table = node.body.body.find(statement => statement.type === 'ReturnStatement')?.argument;
+    if (table?.type !== 'ObjectExpression') return;
+    for (const entry of table.properties) {
+      const intent = !entry.computed && entry.type === 'ObjectProperty' ? property(entry.key) : null;
+      if (typeof intent !== 'string' || !/^[A-Z][A-Z_]+$/.test(intent)) throw new Error('Unrecognized router dispatch entry');
+      if (intents.has(intent)) throw new Error(`Duplicate router dispatch entry: ${intent}`);
+      intents.add(intent);
+    }
+  });
+  return [...intents];
+}
+
 function auditRegistry(root) {
   const validation = validateRegistry(root);
   const coverage = auditCoverage(root);
@@ -124,11 +142,12 @@ function auditRegistry(root) {
       ownership.get(file).push({ capabilityId: c.capabilityId, chain: edge.chain, evidence: 'DECLARED_ENTRYPOINT_STATIC_DEPENDENCY_NOT_INVOCATION' });
     }
   }
-  const router = coverage.modules.find(m => m.path === 'scripts/evaluators/route_query.js');
-  const routerIntents = [...new Set((router?.switches || []).flatMap(s => s.cases.map(c => c.value)).filter(i => i !== '<default>'))];
+  const routerPath = 'scripts/evaluators/route_query.js';
+  const routerIntents = readRouterDispatchIntents(root, routerPath);
+  if (routerIntents.length === 0) validation.issues.push({ code: 'EMPTY_ROUTER_DISPATCH', path: routerPath, message: 'No dispatch intents were discovered.' });
   const unmappedRouterIntents = routerIntents.filter(i => !registry.capabilities.some(c => c.intents.includes(i)));
-  for (const intent of unmappedRouterIntents) validation.issues.push({ code: 'UNMAPPED_ROUTER_INTENT', path: router.path, message: intent });
-  validation.valid = validation.valid && unmappedRouterIntents.length === 0;
+  for (const intent of unmappedRouterIntents) validation.issues.push({ code: 'UNMAPPED_ROUTER_INTENT', path: routerPath, message: intent });
+  validation.valid = validation.valid && routerIntents.length > 0 && unmappedRouterIntents.length === 0;
   const registryPath = 'scripts/config/skill_workflow_registry.js';
   const productionConsumers = coverage.modules.filter(m => m.imports.some(i => i.target === registryPath));
   const unexpectedConsumers = productionConsumers.filter(m => m.path !== 'scripts/maintenance/validate_skill_workflow_registry.js');
@@ -137,7 +156,7 @@ function auditRegistry(root) {
   const missingEntrypoints = coverage.entrypoints.filter(e => !e.exists);
   for (const entry of missingEntrypoints) validation.issues.push({ code: 'MISSING_PACKAGE_ENTRYPOINT', path: entry.path, message: entry.name });
   validation.valid = validation.valid && missingEntrypoints.length === 0;
-  const sources = [registryPath, 'scripts/lib/system/schemas.js', 'scripts/lib/contracts/vendor_adapter_contract.js', 'scripts/maintenance/validate_skill_workflow_registry.js', 'tests/unit/test_skill_workflow_registry_contracts.js'];
+  const sources = [routerPath, registryPath, 'scripts/lib/system/schemas.js', 'scripts/lib/contracts/vendor_adapter_contract.js', 'scripts/maintenance/validate_skill_workflow_registry.js', 'tests/unit/test_skill_workflow_registry_contracts.js'];
   return {
     checkpoint: 'CP4', mode: 'MAINTENANCE_ONLY', generatedAt: new Date().toISOString(), validation,
     sourceFingerprint: fingerprint(sources.map(p => readFileRecord(root, p))),

@@ -192,7 +192,11 @@ async function _handleKnowledgeSync(queryText, context) {
   const scope = requireScopedCatalog(queryText, context);
   const policy = _resolveContextPolicy(context, { defaultOffline: false, includeRagOnly: true });
   const { inspectKnowledgeDrift } = require('../sync/knowledge_sync.js');
-  if (/\binspect\b/i.test(queryText) && !/\b(?:sync|synchronize|upload|publish)\b/i.test(queryText)) {
+  const command = String(queryText).trim();
+  const excludesSync = /\b(?:do\s+not|don['’]t|never|avoid|without|no)\b[^.!?;]*\b(?:sync\w*|synchroniz\w*|upload\w*|publish\w*)\b/i.test(command);
+  const writeVerb = /^(?:(?:please|(?:can|could|would)\s+you)\s+)*(?:sync|synchronize|upload|publish|run\s+(?:the\s+)?(?:knowledge|post[\s-]flow)\s+sync)\b(?:\s+the\b)?/i.exec(command);
+  const requestsWrite = writeVerb && !/^\s*(?:status|readiness|history|report)\b/i.test(command.slice(writeVerb[0].length));
+  if (context.knowledgeSyncReadOnly || excludesSync || !requestsWrite) {
     return {
       intent: 'KNOWLEDGE_SYNC', chassis: scope.chassisKey, status: 'INSPECTED',
       drift: inspectKnowledgeDrift(scope.chassisKey), effectivePolicy: policy, message: 'Read-only drift inspection completed.'

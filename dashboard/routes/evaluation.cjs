@@ -1157,7 +1157,8 @@ router.post('/query/route', async (req, res) => {
     result.effectivePolicy = context.effectivePolicy;
     result.cancellationRequested = cancelled;
     const isOfflineInputBlocked = result.result?.status === 'OFFLINE_INPUT_REQUIRED';
-    code = (['ERROR', 'FAILED'].includes(result.result?.status) || isOfflineInputBlocked || cancelled) ? 1 : 0;
+    const compoundIncomplete = result.compoundWorkflow && result.compoundWorkflow.status !== 'COMPLETED';
+    code = (compoundIncomplete || ['ERROR', 'FAILED'].includes(result.result?.status) || isOfflineInputBlocked || cancelled) ? 1 : 0;
     broadcastSSE({ type: 'ROUTED_RESULT', runId, product: routedProduct, effectivePolicy: context.effectivePolicy, data: result, cancellationRequested: cancelled });
     if (isOfflineInputBlocked) {
       return res.status(422).json({

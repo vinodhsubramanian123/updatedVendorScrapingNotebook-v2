@@ -183,6 +183,10 @@ function _compareItemWithProposed(identity, vItem, pItem, catalogSkus, discrepan
     return;
   }
 
+  _compareScopedCommercialTerms(identity, vItem, pItem, discrepancies);
+}
+
+function _compareScopedCommercialTerms(identity, vItem, pItem, discrepancies) {
   const qtyDiff = vItem.quantity - pItem.quantity;
   const vPrice = vItem.unitPriceUsd;
   const pPrice = pItem.unitPriceUsd;
@@ -191,6 +195,8 @@ function _compareItemWithProposed(identity, vItem, pItem, catalogSkus, discrepan
     discrepancies.pricingGaps.push({
       sku: vItem.rawSku,
       scopeIdentity: identity,
+      proposedQty: pItem.quantity,
+      vendorQty: vItem.quantity,
       vendorPriceKnown: vItem.pricingComplete,
       proposedPriceKnown: pItem.pricingComplete,
       reason: 'Missing, malformed or unconfirmed-zero quote price; catalog prices do not prove commercial parity.'
@@ -205,6 +211,8 @@ function _compareItemWithProposed(identity, vItem, pItem, catalogSkus, discrepan
     discrepancies.priceDeltas.push({
       sku: vItem.rawSku,
       scopeIdentity: identity,
+      proposedQty: pItem.quantity,
+      vendorQty: vItem.quantity,
       proposedPriceUsd: pPrice,
       vendorPriceUsd: vPrice,
       priceDeltaUsd: vPrice - pPrice,
@@ -230,7 +238,8 @@ function _compareItemWithProposed(identity, vItem, pItem, catalogSkus, discrepan
       scopeIdentity: identity,
       proposedQty: pItem.quantity,
       vendorQty: vItem.quantity,
-      qtyMatch: true
+      qtyMatch: true,
+      descriptionMatch: Boolean(pItem.description) && String(pItem.description).trim() === String(vItem.description).trim()
     });
   }
 }
@@ -387,6 +396,7 @@ function _buildVendorAuditReport({ chassisDir, proposedRankSolution, vendorItems
     discrepancies.pricingGaps.length > 0 ||
     discrepancies.quantityDeltas.length > 0;
 
+  const { pricingComplete, netCapexDelta } = _summarizeReconciliationPrices(vendorAgg, proposedAgg);
   return {
     chassisModel: path.basename(chassisDir || ''),
     proposedRank: proposedRankSolution?.rank || 1,
@@ -396,7 +406,8 @@ function _buildVendorAuditReport({ chassisDir, proposedRankSolution, vendorItems
     isSingleFileAudit: false,
     is100PercentMatch: !hasDiscrepancies,
     isStructuralMatch: discrepancies.addedByVendor.length === 0 && discrepancies.removedByVendor.length === 0 && discrepancies.quantityDeltas.length === 0,
-    pricingComplete: discrepancies.pricingGaps.length === 0 && [...vendorAgg.values(), ...proposedAgg.values()].every(item => item.pricingComplete),
+    pricingComplete,
+    netCapexDelta,
     hasDiscrepancies,
     requiresFreshScrape: discrepancies.uncatalogedSkus.length > 0,
     learnedDeltaCount: 0,
@@ -408,6 +419,15 @@ function _buildVendorAuditReport({ chassisDir, proposedRankSolution, vendorItems
     discrepancies,
     verificationTimestamp: new Date().toISOString()
   };
+}
+
+function _summarizeReconciliationPrices(vendorAgg, proposedAgg) {
+  const vendor = [...vendorAgg.values()];
+  const proposed = [...proposedAgg.values()];
+  const total = items => items.reduce((sum, item) => sum + item.knownExtendedPriceUsd, 0);
+  const difference = total(vendor) - total(proposed);
+  const pricingComplete = Number.isFinite(difference) && [...vendor, ...proposed].every(item => item.pricingComplete);
+  return { pricingComplete, netCapexDelta: pricingComplete ? difference : null };
 }
 
 function _resolvePredictedCalibrationFields(proposedRankSolution) {

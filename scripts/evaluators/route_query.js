@@ -3,7 +3,7 @@
  * scripts/evaluators/route_query.js — Presales Unified Intent Router & Pipeline Dispatcher
  *
  * Thin modular facade orchestrating intent classification, platform resolution,
- * 19 presales track dispatches, acceptance gating, reasoning post-analysis, and CLI entry.
+ * Presales track dispatch, acceptance gating, reasoning post-analysis, and CLI entry.
  * Domain implementations live in scripts/lib/router/*.
  */
 
@@ -332,29 +332,97 @@ function _attachAcceptanceGate(responseData, classification, context, chassisInf
   }
 }
 
-function _attachQueryPlanIfAvailable(envelope, queryText, context) {
-  try {
-    const { planPresalesQuery } = require('../lib/boq/presales_query_planner.js');
-    if (typeof planPresalesQuery === 'function') {
-      const plan = planPresalesQuery(queryText, context);
-      try {
-        const { buildCompoundExecutionPlan } = require('../lib/boq/compound_execution.js');
-        if (typeof buildCompoundExecutionPlan === 'function') {
-          plan.compoundExecutionPlan = buildCompoundExecutionPlan(plan, context, {
-            requirementAccounting: context?.requirementAccounting || envelope?.result?.requirementAccounting || null
-          });
-        }
-      } catch { /* non-blocking if compound planner fails on malformed inputs */ }
-      Object.defineProperty(envelope, 'queryPlan', {
-        value: plan,
-        enumerable: Boolean(context.includeQueryPlan),
-        configurable: true
-      });
-    }
-  } catch { /* ignore planner errors on malformed inputs */ }
+function _prepareRoutedWorkflow(queryText, context) {
+  const { planPresalesQuery } = require('../lib/boq/presales_query_planner.js');
+  const { buildCompoundExecutionPlan } = require('../lib/boq/compound_execution.js');
+  const quotePath = context.filePath || context.file || context.vendorFilePath;
+  const planContext = quotePath ? { ...context, filePath: quotePath } : context;
+  const plan = planPresalesQuery(queryText, planContext);
+  const usesScannedInput = ['IMAGE_REQUIRING_INSPECTION', 'PDF_REQUIRING_INSPECTION'].includes(plan.inputModality.kind);
+  const executablePlan = usesScannedInput || plan.inputModality.requestedOcr ? plan : {
+    ...plan,
+    inputModality: { ...plan.inputModality, inspectionRequired: false },
+    orderedOperations: plan.orderedOperations.filter(step => step.operation !== 'OCR_QUOTE_INGESTION')
+  };
+  plan.compoundExecutionPlan = buildCompoundExecutionPlan(executablePlan, planContext);
+  return plan;
 }
 
-async function _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId) {
+function _workflowStepContext(step, context) {
+  const { previousResults } = context;
+  const ocr = previousResults.OCR_QUOTE_INGESTION;
+  const common = { ...context, continueDownstream: false };
+  if (step.operation === 'OCR_QUOTE_INGESTION') {
+    return { ...common, filePath: context.filePath || context.file || context.vendorFilePath, executeOcr: context.executeOcr !== false };
+  }
+  if (step.operation === 'BOM_RECONCILIATION' && ocr) {
+    return { ...common, vendorItems: ocr.items, customerFilePath: context.customerFilePath || context.secondaryFilePath };
+  }
+  if (ocr && step.operation === 'BOQ_EVALUATION') return { ...common, filePath: undefined, items: ocr.items };
+  return common;
+}
+
+async function _runPlannedStep(step, context, queryText, chassisInfo) {
+  const prior = context.previousResults;
+  const reconciliation = prior.BOM_RECONCILIATION;
+  if (step.operation === 'REMARKS_RECONCILIATION' && reconciliation?.customerFileSha256) {
+    return require('../lib/boq/reconciliation_workbook.js').annotateReconciledTender(reconciliation, context.targetSheet);
+  }
+  if (step.operation === 'WORKBOOK_GENERATION' && reconciliation?.customerFileSha256 && prior.REMARKS_RECONCILIATION?.cells) {
+    return require('../lib/boq/reconciliation_workbook.js').writeReconciledTenderWorkbook(reconciliation, prior.REMARKS_RECONCILIATION);
+  }
+  if (step.operation === 'WORKBOOK_GENERATION' && prior.VALUE_ENGINEERING && !prior.VALUE_ENGINEERING.validatedCandidate?.items?.length) {
+    return { status: 'VALIDATION_REQUIRED', code: 'OPTIMIZED_CANDIDATE_REQUIRED', message: 'Review and validate an optimized candidate before exporting it.' };
+  }
+  const classification = { intent: step.operation, skillTarget: 'presales-query-router' };
+  const stepContext = _workflowStepContext(step, context);
+  const result = await _dispatchIntentHandler(classification, queryText, stepContext, chassisInfo);
+  if (step.operation === 'BOM_RECONCILIATION' && result.status === 'RECONCILIATION_COMPLETE') {
+    _attachAcceptanceGate(result, classification, stepContext, chassisInfo);
+    if (result.acceptanceGate?.isValid !== true) return { ...result, status: 'VALIDATION_REQUIRED', deliveryBlocked: true };
+  }
+  return result;
+}
+
+async function _dispatchRoutedPlan(classification, queryText, context, chassisInfo, plan) {
+  const { steps, excludedOperations } = plan;
+  const excluded = excludedOperations.includes(classification.intent);
+  if (excluded && classification.intent === 'KNOWLEDGE_SYNC' && steps.length <= 1) {
+    return { responseData: await _dispatchIntentHandler(classification, queryText, { ...context, knowledgeSyncReadOnly: true }, chassisInfo) };
+  }
+  if ((steps.length < 2 || context.executeCompoundSteps === false) && !excluded) {
+    return { responseData: await _dispatchIntentHandler(classification, queryText, context, chassisInfo) };
+  }
+  if (!steps.length || (excluded && context.executeCompoundSteps === false)) {
+    return { responseData: { status: 'ACTION_REQUIRED', code: 'OPERATION_EXCLUDED', message: 'The requested action is excluded.' } };
+  }
+  const { executeCompoundWorkflow } = require('../lib/boq/compound_execution.js');
+  const workflow = await executeCompoundWorkflow(plan, context, {
+    executeStep: (step, stepContext) => _runPlannedStep(step, stepContext, queryText, chassisInfo)
+  });
+  return { responseData: _projectWorkflowResponse(workflow, classification.intent), workflow };
+}
+
+function _projectWorkflowResponse(workflow, primaryIntent) {
+  const primary = workflow.stepResults[primaryIntent] || Object.values(workflow.stepResults).at(-1);
+  if (workflow.status === 'COMPLETED') return primary;
+  const halted = workflow.blockedStep || workflow.plan.steps.find(step => step.stepId === workflow.failedStep);
+  const haltResult = workflow.stepResults[halted?.operation];
+  const offlineBlocked = workflow.blockerCode === 'OFFLINE_OCR_BLOCKED';
+  return {
+    ...primary, ...haltResult,
+    status: offlineBlocked ? 'OFFLINE_INPUT_REQUIRED' : workflow.status === 'BLOCKED' ? haltResult?.status || 'ACTION_REQUIRED' : workflow.status,
+    code: workflow.blockerCode || workflow.originalError?.code || haltResult?.code,
+    message: haltResult?.message || workflow.originalError?.message || workflow.blockerCode || primary?.message,
+    ...(offlineBlocked ? {
+      error: 'Local-only execution is active. Image and scanned PDF OCR require cloud processing.',
+      remediationAction: 'Provide pasted text or upload CSV/XLSX.',
+      isOcrProcessed: false
+    } : {})
+  };
+}
+
+async function _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, plan) {
   if (context.signal?.aborted) {
     const abortErr = context.signal.reason instanceof Error
       ? context.signal.reason
@@ -367,12 +435,12 @@ async function _executeClassifiedOrAbortDispatch(classification, queryText, cont
   }
   const scored = _deriveClassificationConfidence(queryText, context, classification, chassisInfoForConf);
   try {
-    const responseData = await _dispatchIntentHandler(classification, queryText, context, chassisInfoForConf);
+    const { responseData, workflow } = await _dispatchRoutedPlan(classification, queryText, context, chassisInfoForConf, plan);
     if (context.signal?.aborted && responseData && typeof responseData === 'object') {
       responseData.status = 'CANCELLED';
       responseData.cancellationRequested = true;
     }
-    return { ...scored, responseData };
+    return { ...scored, responseData, workflow };
   } catch (dispatchErr) {
     return { ...scored, responseData: _buildDispatchErrorResponse(dispatchErr, context, classification, traceId) };
   }
@@ -470,7 +538,8 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
   _emitRouteMilestone(context, 35, 'PLATFORM_RESOLVED', `Platform: ${chassisInfoForConf?.product || chassisInfoForConf?.chassisDir || 'GLOBAL'}`);
 
   const tDispatch = Date.now();
-  const dispatched = await _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId);
+  const queryPlan = _prepareRoutedWorkflow(queryText, context);
+  const dispatched = await _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, queryPlan.compoundExecutionPlan);
   const phase3Ms = Math.max(0, Date.now() - tDispatch);
   const responseData = dispatched.responseData;
   traceId = responseData?.traceId || traceId;
@@ -513,35 +582,24 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
   };
 
   _attachRoutedSolutionIntelligence(envelope, classification, responseData);
-  _attachQueryPlanIfAvailable(envelope, queryText, context);
-  await _executeSecondaryCompoundSteps(envelope, classification, queryText, context, chassisInfoForConf);
+  Object.defineProperty(envelope, 'queryPlan', { value: queryPlan, enumerable: Boolean(context.includeQueryPlan), configurable: true });
+  _attachCompoundOutcome(envelope, dispatched.workflow);
   _recordRoutedTelemetrySafe(envelope, context);
   return envelope;
 }
 
-async function _executeSecondaryCompoundSteps(envelope, classification, queryText, context, chassisInfoForConf) {
-  if (context.executeCompoundSteps === false) return;
-  const cPlan = envelope.queryPlan?.compoundExecutionPlan;
-  if (!cPlan || !Array.isArray(cPlan.steps) || cPlan.steps.length <= 1 || context.signal?.aborted) return;
-  const secondarySteps = cPlan.steps.filter(s => s && !s.blocked && s.operation && s.operation !== classification.intent && s.operation !== 'INSTALLATION_SERVICE');
-  if (secondarySteps.length === 0) return;
-  const secContext = {
-    ...context,
-    executeCompoundSteps: false,
-    skipTelemetry: true,
-    boqEvaluationResult: envelope.result,
-    items: envelope.result?.items || envelope.result?.proposedBom || context.items
+function _attachCompoundOutcome(envelope, workflow) {
+  if (!workflow) return;
+  envelope.compoundWorkflow = {
+    planId: workflow.planId, status: workflow.status, blockerCode: workflow.blockerCode,
+    steps: workflow.plan.steps.map(({ stepId, operation }) => ({
+      stepId, operation, status: workflow.invocationLedger[stepId]?.status || 'NOT_REACHED',
+      result: workflow.stepResults[operation]
+    }))
   };
-  const deliverables = [];
-  for (const step of secondarySteps) {
-    try {
-      const output = await _dispatchIntentHandler({ intent: step.operation, skillTarget: 'presales-query-router', rationale: `Compound secondary step: ${step.operation}` }, queryText, secContext, chassisInfoForConf);
-      deliverables.push({ operation: step.operation, status: output?.status || 'COMPLETED', result: output });
-    } catch (err) {
-      deliverables.push({ operation: step.operation, status: 'FAILED', error: err.message });
-    }
-  }
-  envelope.compoundDeliverables = deliverables;
+  envelope.compoundDeliverables = envelope.compoundWorkflow.steps
+    .filter(step => step.operation !== envelope.classification.intent && step.status !== 'NOT_REACHED')
+    .map(({ operation, status, result }) => ({ operation, status: result?.status || status, result }));
 }
 
 function _recordRoutedTelemetrySafe(envelope, context) {
@@ -594,8 +652,10 @@ if (require.main === module) {
         console.log('---------------------------------------------------------------');
         console.log('RESULT SUMMARY:');
         console.dir(res.result, { depth: 3, colors: true });
+        if (res.compoundWorkflow) console.dir(res.compoundWorkflow, { depth: 2, colors: true });
         console.log('===============================================================\n');
       }
+      if (res.compoundWorkflow && res.compoundWorkflow.status !== 'COMPLETED') process.exitCode = 1;
     })
     .catch(err => {
       console.error(`Execution error: ${err.message}`);

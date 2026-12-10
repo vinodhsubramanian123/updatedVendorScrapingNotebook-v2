@@ -23,7 +23,8 @@ const {
 } = require('./boq_header_columns.js');
 
 function detectHeaderColumnMap(line, delimiter) {
-  return _detectHeaderColumnMapFromColumns(line, delimiter, splitStructuredRow);
+  const map = _detectHeaderColumnMapFromColumns(line, delimiter, splitStructuredRow);
+  return map ? { ...map, columnCount: splitStructuredRow(line, delimiter).length } : null;
 }
 
 /**
@@ -119,7 +120,7 @@ function isBomSheet(sheetName) {
  * @param {string[]} lines Array of raw text lines from BOQ input
  * @returns {{ items: Array<object>, multiplier: number }} Consolidated items and detected multiplier
  */
-function splitStructuredRow(line, delimiter) {
+function splitStructuredRow(line, delimiter, activeColumnMap = null) {
   if (!delimiter) return [line];
   if (delimiter !== ',') return line.split(delimiter).map(p => p.trim().replace(/^["']|["']$/g, ''));
   
@@ -138,6 +139,7 @@ function splitStructuredRow(line, delimiter) {
     }
   }
   rawParts.push(current.trim().replace(/^["']|["']$/g, ''));
+  if (activeColumnMap && rawParts.length <= activeColumnMap.columnCount) return rawParts;
 
   // Merge unquoted thousand-separated numbers (e.g. "$5" and "584.00" -> "$5,584.00" or "5" and "584.00" -> "5,584.00")
   // Must have a currency symbol ($) or decimal cents (.xx) so we never merge two adjacent integer columns (e.g. qty 2 and qty 120)
@@ -147,7 +149,9 @@ function splitStructuredRow(line, delimiter) {
     const next = rawParts[i + 1];
     const isCurrencyPrefix = curr && /^\$\d{1,3}$/.test(curr) && next && /^\d{3}(?:\.\d{2})?$/.test(next);
     const isDecimalCents = curr && /^\d{1,3}$/.test(curr) && next && /^\d{3}\.\d{2}$/.test(next);
-    if (isCurrencyPrefix || isDecimalCents) {
+    const column = merged.length;
+    const isCount = activeColumnMap && [activeColumnMap.qty, activeColumnMap.lineNum, activeColumnMap.setMultiplier].includes(column);
+    if (!isCount && (isCurrencyPrefix || isDecimalCents)) {
       merged.push(`${curr},${next}`);
       i++;
     } else {
@@ -578,7 +582,7 @@ function _detectLineMultiplier(line) {
 
 function _extractLineRows(line, delimiter, activeColumnMap) {
   if (delimiter && activeColumnMap) {
-    const parts = splitStructuredRow(line, delimiter);
+    const parts = splitStructuredRow(line, delimiter, activeColumnMap);
     if (parts.length >= 2) {
       const row = extractStructuredSkuRow(parts, activeColumnMap);
       if (row) return [row];
@@ -586,7 +590,7 @@ function _extractLineRows(line, delimiter, activeColumnMap) {
     if (activeColumnMap.sku !== -1) return [];
   }
   if (delimiter) {
-    const parts = splitStructuredRow(line, delimiter);
+    const parts = splitStructuredRow(line, delimiter, activeColumnMap);
     const allLineSkus = (line.match(new RegExp(HPE_SKU_EXTRACT_REGEX.source, 'gi')) || [])
       .map(m => cleanBaseSKU(m)).filter(s => s && isValidHpeSKU(s));
     if (parts.length >= 2 && allLineSkus.length <= 1) {
@@ -753,7 +757,7 @@ function _processParsedLine(line, state) {
   if (isMetadataOrDisclaimerLine(line.toLowerCase())) return;
 
   const delimiter = _detectLineDelimiter(line);
-  const parts = delimiter ? splitStructuredRow(line, delimiter) : null;
+  const parts = delimiter ? splitStructuredRow(line, delimiter, state.activeColumnMap) : null;
   if (_handleBannerOrHeaderLine(line, delimiter, parts, state)) return;
 
   const detectedMult = _detectLineMultiplier(line);

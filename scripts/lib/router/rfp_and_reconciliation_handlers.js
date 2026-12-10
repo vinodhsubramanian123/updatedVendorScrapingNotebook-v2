@@ -545,6 +545,7 @@ function _resolveReconciliationBaseline(customerFile, context) {
 
 function _handleBomReconciliation(queryText, context) {
   const chassisInfo = getChassisCatalog(queryText, context);
+  if (context.vendorItems) return _reconcileExtractedVendorQuote(context, chassisInfo);
   const vendorFile = context.vendorFilePath || context.secondaryFilePath || (context.filePath?.toLowerCase().includes('vendor') ? context.filePath : null);
   const customerFile = context.customerFilePath || (context.secondaryFilePath ? context.filePath : null);
 
@@ -602,6 +603,27 @@ function _handleBomReconciliation(queryText, context) {
     isTwoBaselineComparison: false,
     message: 'BOM Reconciliation requires a vendor quote file (--vendor) and customer tender file (--customer).',
     suggestedAction: 'UPLOAD_VENDOR_AND_CUSTOMER_SPREADSHEETS'
+  };
+}
+
+function _reconcileExtractedVendorQuote(context, chassisInfo) {
+  const customerFile = context.customerFilePath;
+  const customerFileSha256 = customerFile && fs.existsSync(customerFile)
+    ? require('node:crypto').createHash('sha256').update(fs.readFileSync(customerFile)).digest('hex')
+    : null;
+  const { proposedSolution, isTwoBaseline, customerFileEmpty } = _resolveReconciliationBaseline(customerFile, context);
+  if (!isTwoBaseline) {
+    return {
+      intent: 'BOM_RECONCILIATION', status: 'INPUT_REQUIRED',
+      code: customerFileEmpty ? 'ERR_EMPTY_CUSTOMER_TENDER' : 'CUSTOMER_TENDER_REQUIRED',
+      message: 'Supply the original nonempty customer tender for comparison with the scanned quote.'
+    };
+  }
+  const auditReport = verifyVendorBOM(context.vendorItems, proposedSolution, chassisInfo.catalogDir, { skipQuarantine: true });
+  return {
+    intent: 'BOM_RECONCILIATION', status: 'RECONCILIATION_COMPLETE',
+    isTwoBaselineComparison: true, customerFile, customerFileSha256, auditReport,
+    message: _formatReconciliationMessage(auditReport, true, '', chassisInfo.chassisKey)
   };
 }
 

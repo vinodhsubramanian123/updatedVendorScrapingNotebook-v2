@@ -151,6 +151,7 @@ async function _executeCopilotTool(name, args = {}, context = {}) {
     return executeRoutedQuery(String(args.query || ''), {
       ...context,
       chassisName: args.platform || context.chassisName,
+      knowledgeSyncReadOnly: true,
       onProgress: undefined,
       onLog: undefined
     });

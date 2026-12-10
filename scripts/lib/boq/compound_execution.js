@@ -451,6 +451,27 @@ function _propagateStepArtifacts(stepContext, result) {
   if (Array.isArray(result.rows)) stepContext.rows = result.rows;
 }
 
+function _completedStepStatus(result) {
+  const status = result?.status || '';
+  if (status === 'CANCELLED') return 'CANCELLED';
+  if (/FAILED|^ERROR$/.test(status)) return 'FAILED';
+  if (result?.deliveryBlocked || result?.requiresHumanClarification ||
+      /REQUIRED|BLOCKED|^READY_FOR_OCR$|^FILE_NOT_FOUND$|^EMPTY_OR_AMBIGUOUS_OCR$|^SIZING_DRAFT$/.test(status)) return 'BLOCKED';
+  return 'COMPLETED';
+}
+
+async function _haltAfterStepResult(step, index, result, status, state, options) {
+  if (status === 'CANCELLED') _markRemainingCancelled(state.plan.steps, index + 1, state.invocationLedger);
+  const out = _buildWorkflowEnvelope({
+    ...state, status, cancelled: status === 'CANCELLED',
+    blockerCode: result?.code || result?.status || null,
+    failedStep: status === 'FAILED' ? step.stepId : null,
+    blockedStep: status === 'BLOCKED' ? step : null
+  });
+  await _runSafeHooks(options, out, state.observerErrors);
+  return out;
+}
+
 function _resolveCompoundPlan(planOrQuery, context, options) {
   if (planOrQuery && typeof planOrQuery === 'object' && Array.isArray(planOrQuery.steps) && planOrQuery.planId) {
     return planOrQuery;
@@ -488,8 +509,10 @@ async function _runSingleWorkflowStep(step, index, state, options) {
   }
   try {
     const result = await _invokeStepOnce(step, state.stepContext, state.handlers, options.executeStep, state.invocationLedger);
-    state.invocationLedger[step.stepId].status = 'COMPLETED';
     state.stepResults[step.operation] = result;
+    const status = _completedStepStatus(result);
+    state.invocationLedger[step.stepId].status = status;
+    if (status !== 'COMPLETED') return _haltAfterStepResult(step, index, result, status, state, options);
     state.completedSteps.push(step.stepId);
     _propagateStepArtifacts(state.stepContext, result);
     return null;

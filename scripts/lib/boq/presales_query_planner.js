@@ -59,8 +59,8 @@ function _extractAccountingExclusions(accounting) {
   return out;
 }
 
-function _collectExclusions(text, context, questionStyle) {
-  const textExclusions = questionStyle ? [] : _extractTextExclusions(text);
+function _collectExclusions(text, context) {
+  const textExclusions = _extractTextExclusions(text);
   const accountingExclusions = _extractAccountingExclusions(context.requirementAccounting);
   const explicit = Array.isArray(context.exclusions)
     ? context.exclusions.map(item => (typeof item === 'string'
@@ -88,7 +88,7 @@ function _buildOrderedOperations(text, declared, resolution, modality, exclusion
   const entries = pool.map((intent, idx) => {
     const pos = _textOperationPosition(text, intent);
     const isOcrIntake = intent === 'OCR_QUOTE_INGESTION';
-    const orderRank = isOcrIntake && pos === null ? -1 : (pos !== null ? pos : 100000 + idx);
+    const orderRank = isOcrIntake && (modality.inspectionRequired || pos === null) ? -1 : (pos !== null ? pos : 100000 + idx);
     return { intent, role: roleOf(intent) || 'OBJECTIVE', orderRank, source: pos !== null ? 'TEXT_ORDER' : 'INFERRED_PIPELINE_ORDER' };
   });
   entries.sort((a, b) => a.orderRank - b.orderRank);
@@ -177,7 +177,7 @@ function planPresalesQuery(queryText = '', context = {}) {
   const ambiguities = clarificationIssues(resolution, context, modality, nodeCounts, invalidNodeCount, text, questionStyle);
   const capabilities = unique([resolution.objective, ...declared].filter(Boolean));
   const transforms = TRANSFORM_ORDER.filter(i => declared.includes(i) && i !== resolution.objective);
-  const exclusions = _collectExclusions(text, context, questionStyle);
+  const exclusions = _collectExclusions(text, context);
   const orderedOperations = _buildOrderedOperations(text, declared, resolution, modality, exclusions);
   const requirementRevisionSha256 = typeof context.requirementAccounting?.inputRevisionSha256 === 'string'
     ? context.requirementAccounting.inputRevisionSha256

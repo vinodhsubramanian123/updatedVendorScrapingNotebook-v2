@@ -264,7 +264,7 @@ function _classifyLifecycleAndClusterTracks(text, context, detectedPath) {
     };
   }
 
-  if (/\b(?:knowledge[\s-]sync|synchroniz(?:e|ation)\s*knowledge|sync\s*deltas?|sync\s*catalog|inspect\s*drift|knowledge\s*drift|post[\s-]flow\s*sync)\b/i.test(text) || context.intent === 'KNOWLEDGE_SYNC') {
+  if (/\b(?:knowledge[\s-]sync|synchroniz(?:e|ation)\s*knowledge|sync\s+(?:the\s+)?(?:deltas?|catalog|status|readiness|history)|inspect\s*drift|knowledge\s*drift|post[\s-]flow\s*sync)\b/i.test(text) || context.intent === 'KNOWLEDGE_SYNC') {
     return {
       intent: 'KNOWLEDGE_SYNC',
       confidence: 0.94,

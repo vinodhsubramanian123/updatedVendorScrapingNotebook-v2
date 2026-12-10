@@ -354,6 +354,26 @@ function CandidateReferenceSummary({ candidateRef }) {
   );
 }
 
+function CompoundWorkflowOutcome({ workflow }) {
+  if (!workflow) return null;
+  return (
+    <section aria-label="Workflow steps" className="rounded-lg border border-slate-200 p-3 text-xs space-y-2">
+      <p className="font-semibold">Workflow · {workflow.status}</p>
+      <ol className="space-y-1">
+        {workflow.steps.map(step => (
+          <li key={step.stepId} className="flex flex-wrap items-center gap-2">
+            <span>{INTENT_FRIENDLY_NAMES[step.operation] || step.operation}</span>
+            <span>{step.status}</span>
+            {step.result?.artifactUrl?.startsWith('/artifacts/temp/reconciliation/') && (
+              <a className="text-indigo-700 underline" href={step.result.artifactUrl} download>Download reconciled workbook</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export default function RoutedOutcome({ envelope, onExportExcel, onEvaluateCandidateBom, onFollowUp, busy = false, localOnly = false }) {
   if (!envelope) return null;
   const result = envelope.result || {};
@@ -376,6 +396,7 @@ export default function RoutedOutcome({ envelope, onExportExcel, onEvaluateCandi
         onExportExcel={showActions ? onExportExcel : null}
         onEvaluateCandidateBom={showActions ? onEvaluateCandidateBom : null}
       />
+      <CompoundWorkflowOutcome workflow={envelope.compoundWorkflow} />
 
       {envelope.providerFallbackNotice && (
         <p role="status" className="text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">

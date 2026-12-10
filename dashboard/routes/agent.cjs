@@ -158,7 +158,8 @@ async function _executeThreeTierPipeline({
   const detResult = await executeRoutedQuery(effectiveQuery, { ...context, signal, runId, onProgress: evt => onProgress({ ...evt, tier: 'DETERMINISTIC' }), onLog });
   const effectiveMode = context.effectivePolicy.offline ? 'DETERMINISTIC' : requestedMode;
 
-  if (signal.aborted || effectiveMode === 'DETERMINISTIC' || (effectiveMode === 'SMART_AUTO' && _isDeterministicSufficient(detResult, effectiveQuery))) {
+  if (signal.aborted || detResult.compoundWorkflow || detResult.classification?.intent === 'KNOWLEDGE_SYNC' ||
+      effectiveMode === 'DETERMINISTIC' || (effectiveMode === 'SMART_AUTO' && _isDeterministicSufficient(detResult, effectiveQuery))) {
     return { detResult, modeUsed: 'DETERMINISTIC', tierTrail, copilotRes: null, agyRes: null };
   }
 
@@ -275,7 +276,8 @@ router.post('/agent/query', async (req, res) => {
       });
     } catch (_) {}
     const isOfflineBlocked = payload.result?.status === 'OFFLINE_INPUT_REQUIRED';
-    code = (['ERROR', 'FAILED'].includes(payload.result?.status) || isOfflineBlocked || cancelled) ? 1 : 0;
+    const compoundIncomplete = payload.compoundWorkflow && payload.compoundWorkflow.status !== 'COMPLETED';
+    code = (compoundIncomplete || ['ERROR', 'FAILED'].includes(payload.result?.status) || isOfflineBlocked || cancelled) ? 1 : 0;
     onProgress({ percent: code === 0 ? 100 : undefined, stage: 'ROUTED_COMPLETE', tier: out.modeUsed, action: 'Routed result available' });
 
     broadcastSSE({ type: 'ROUTED_RESULT', runId, product: routedProduct, effectivePolicy: context.effectivePolicy, data: payload, cancellationRequested: cancelled });

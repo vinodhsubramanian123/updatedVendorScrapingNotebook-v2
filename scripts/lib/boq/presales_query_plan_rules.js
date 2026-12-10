@@ -12,7 +12,7 @@ const INTENT_RULES = Object.freeze([
   ['HETEROGENEOUS_TENDER_MODERNIZATION', 'OBJECTIVE', /\b(?:heterogeneous|mixed[\s-]domain|carrier\s+(?:fleet|nodes?)|tender\s+modernization|dirty\s+boq|loose\s+memory|spare\s+parts\s+absorption)\b/i],
   ['CROSS_VENDOR_TRANSFORMATION', 'OBJECTIVE', /\b(?:dell\s+to\s+hpe|cisco\s+to\s+hpe|lenovo\s+to\s+hpe|cross[\s-]vendor|transpile|(?:convert|transform|migrate|translate|map).*(?:dell|cisco|lenovo|supermicro))\b/i],
   ['WORKLOAD_DNA', 'TRANSFORM', /\b(?:sap\s*hana|vmware|vcf|vsphere|vdi|ai\s*inference|llm\s*inference|hft|high[\s-]frequency\s*trading|oltp|sql\s*server|big\s*data|workload\s*dna|resource\s*arbitration)\b/i],
-  ['VALUE_ENGINEERING', 'TRANSFORM', /\b(?:value\s*engineering|budget\s*optimi[sz]|optimize.*budget|budget.*optimi[sz]|reduce\s*capex|cost\s*reduction|right[\s-]size\s*cpu)\b/i],
+  ['VALUE_ENGINEERING', 'TRANSFORM', /\b(?:value\s*engineering|budget\s*optimi[sz]\w*|optimi[sz]e\s+(?:the\s+)?(?:deal|costs?|budget)|optimize.*budget|budget.*optimi[sz]|reduce\s*capex|cost\s*reduction|right[\s-]size\s*cpu)\b/i],
   ['LEAST_DELTA_SYNTHESIS', 'TRANSFORM', /\b(?:least[\s-]delta|minimal[\s-]mutation|minimum[\s-]change|least[\s-]change|rank\s*1l|alternative\s*topology)\b/i],
   ['MULTI_CLUSTER_TENDER', 'SCOPE', /\b(?:multi[\s-]cluster|3[\s-]tier|web[\s/]app[\s/]db|42u\s*rack|datacenter\s*rack\s*layout)\b/i],
   ['ADVERSARIAL_VALIDATION', 'TRANSFORM', /\b(?:adversarial|red[\s-]team|stress[\s-]test|boundary[\s-]fuzz|chaos[\s-]test)\b/i],

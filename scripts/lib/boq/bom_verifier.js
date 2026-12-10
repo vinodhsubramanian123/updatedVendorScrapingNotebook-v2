@@ -236,18 +236,23 @@ function validateRfpSizingCriteria(output, _context = {}) {
   return checks;
 }
 
+function _auditDimensions(report) {
+  return {
+    hasMatches: Array.isArray(report?.directMatches || report?.discrepancies?.exactMatches),
+    hasMissing: Array.isArray(report?.missingItems || report?.missingFromVendor || report?.discrepancies?.removedByVendor),
+    hasExtras: Array.isArray(report?.unsolicitedExtras || report?.addedByVendor || report?.discrepancies?.addedByVendor),
+    hasSubs: Array.isArray(report?.substitutions || report?.priceDeltas || report?.discrepancies?.uncatalogedSkus)
+  };
+}
+
 function validateBomReconciliationCriteria(output, _context = {}) {
   const checks = [];
   const report = output?.auditReport || output;
-
-  const hasMatches = Array.isArray(report?.directMatches);
-  const hasMissing = Array.isArray(report?.missingItems || report?.missingFromVendor || report?.discrepancies?.removedByVendor);
-  const hasExtras = Array.isArray(report?.unsolicitedExtras || report?.addedByVendor || report?.discrepancies?.addedByVendor);
-  const hasSubs = Array.isArray(report?.substitutions || report?.priceDeltas || report?.discrepancies?.uncatalogedSkus);
+  const dimensions = _auditDimensions(report);
   checks.push(
-    hasMatches && hasMissing && hasExtras && hasSubs
+    Object.values(dimensions).every(Boolean)
       ? makeCheck('C1', '4 Audit Dimensions Populated', 'BLOCK', 'PASSED', 'Reconciliation covers Matches, Missing Items, Unsolicited Extras, and Substitutions/Price Deltas.')
-      : makeCheck('C1', '4 Audit Dimensions Populated', 'BLOCK', 'FAILED', 'Reconciliation audit report is missing mandatory discrepancy dimensions.', { hasMatches, hasMissing, hasExtras, hasSubs })
+      : makeCheck('C1', '4 Audit Dimensions Populated', 'BLOCK', 'FAILED', 'Reconciliation audit report is missing mandatory discrepancy dimensions.', dimensions)
   );
 
   const netDelta = report?.netCapexDelta ?? report?.summary?.netPriceDeltaUsd;

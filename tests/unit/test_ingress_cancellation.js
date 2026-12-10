@@ -133,7 +133,7 @@ for (const reason of [null, false, Object.freeze({ code: 'ABORTED' })]) {
   test('BOQ maps exact cancellation reason without a secondary primitive crash: ' + String(reason), async () => {
     const controller = new AbortController(); controller.abort(reason);
     const handler = loadBoqHandler(async () => { throw reason; });
-    const result = await handler('evaluate', { items: [], signal: controller.signal });
+    const result = await handler('evaluate', { items: [{ sku: 'fixture' }], signal: controller.signal });
     assert.equal(result.status, 'CANCELLED');
     assert.equal(result.error, 'BOQ evaluation cancelled');
   });
@@ -143,7 +143,7 @@ test('BOQ unrelated failure during cancellation remains ERROR with evidence poin
   const controller = new AbortController(); controller.abort('cancel');
   const error = Object.assign(new Error('physical engine failure'), { traceId: 'trace', evidenceLogPath: 'ledger' });
   const handler = loadBoqHandler(async () => { throw error; });
-  const result = await handler('evaluate', { items: [], signal: controller.signal });
+  const result = await handler('evaluate', { items: [{ sku: 'fixture' }], signal: controller.signal });
   assert.equal(result.status, 'ERROR');
   assert.equal(result.error, error.message);
   assert.equal(result.traceId, 'trace');

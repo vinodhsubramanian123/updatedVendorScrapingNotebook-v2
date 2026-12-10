@@ -124,6 +124,14 @@ graph TD
   2. Flag: Added SKUs (unrequested extras), Missing SKUs (customer requirements dropped), Substituted SKUs (different CPU/memory tier), and Price differences.
   3. Ensure all internal components have `#0D1` / `-F21` FIO tags (`INV-25`).
 
+For a scanned vendor quote and the original customer tender, attach the scan first and the tender second. Request all four steps in one query. The dashboard lists each step and links the annotated workbook after export.
+
+```powershell
+node scripts/evaluators/route_query.js "Extract this scanned quote, reconcile it against the original tender, add commercial remarks, and export the workbook." --file quote.png --secondary-file tender.xlsx --chassis DL380_Gen12 --json
+```
+
+The workbook retains the tender's original cells, appends remarks and includes a reconciliation audit sheet. Scanned intake needs cloud OCR. A failed or blocked prerequisite stops the workflow and appears in its step list.
+
 ### Track 5: Catalog Intelligence & Price History
 - **Target**: Answering questions on SKU pricing trends, obsoleted parts, and recent scrape updates.
 - **Workflow**:

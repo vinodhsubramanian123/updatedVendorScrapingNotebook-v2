@@ -36,6 +36,7 @@ jobs:
           npm run lint:complexity
           npm run test:circular
           npm run test:skills
+          node scripts/maintenance/validate_skill_workflow_registry.js
           npm run test:deadcode
           if [ -f graphify-out/graph.json ]; then npm run verify:graph; fi
 
@@ -52,6 +53,7 @@ jobs:
           node --test tests/unit/test_m2_capture_baselines_promotion.js
           node tests/unit/test_topology_builder.js
           node tests/integration/test_dashboard_workflow_reliability.js
+          node --test tests/integration/test_scanned_reconciliation_workflow.js
 
       - name: Run Isolated Offline Browser Release Gate (Orders 1-5)
         env:
