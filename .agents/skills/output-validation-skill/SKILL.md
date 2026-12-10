@@ -9,9 +9,9 @@ description: >-
   (clic-portal-validation-skill).
 ---
 
-# 18-Point Output Validation & Acceptance Criteria Skill (`output-validation-skill`)
+# Output Validation & Pre-Presentation Acceptance Gate (`output-validation-skill`)
 
-**Purpose**: After the agent completes any presales pipeline execution, this skill mandates a structured self-check against the 18 programmatic criteria before presenting results. This prevents incomplete, inaccurate, or structurally deficient outputs from reaching the user.
+**Purpose**: After any presales pipeline execution completes, this skill enforces the deterministic **18-Point + `B19–B25` (`U1–U6`, `B1–B25`)** pre-presentation acceptance gate in [`bom_verifier.js`](../../../scripts/lib/boq/bom_verifier.js) before presenting results to the customer. This prevents incomplete, ungrounded, mathematically inconsistent, or structurally deficient outputs from reaching delivery.
 
 ---
 
@@ -32,7 +32,7 @@ Every output, regardless of track, MUST pass these universal checks:
 
 ## 📋 Track-Specific Acceptance Criteria
 
-### Track: BOQ Evaluation (18-Point Acceptance Gate)
+### Track: BOQ Evaluation (`U1–U6`, `B1–B25` Acceptance Gate)
 
 | # | Criterion | Validation Rule | Severity | Enforcement |
 |---|-----------|----------------|----------|-------------|
@@ -40,21 +40,27 @@ Every output, regardless of track, MUST pass these universal checks:
 | B2 | **At Least 1 Ranked Solution** | Output contains at least Rank 1 (or explicit `UNBUILDABLE` determination with rationale) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B3 | **No Duplicate Ranks** | Each rank number appears at most once (sub-paths like 1A/1B are allowed) | 🟡 WARN | Programmatic (`bom_verifier.js`) |
 | B4 | **Financial Table Present** | Every solution includes: SKU, Description, Qty, Unit List Price (USD), Extended Price (USD) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
-| B5 | **Total CapEx Computed** | Total CapEx Budget sum is present and equals the sum of Extended Prices (±$0.01 tolerance) | 🔴 BLOCK | Presales Presentation Gate |
+| B5 | **Total CapEx Computed** | When `pricingComplete === true`, stated total equals the sum of Extended Prices (±$0.01 tolerance) | 🔴 BLOCK | Programmatic (`boq_core_gates.js`) |
 | B6 | **Unresolved Prices Flagged** | If any SKU price could not be resolved, output states `(INCOMPLETE — N SKU(s) unresolved)` per `INV-33` | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B7 | **Dual-Brain Badges Present** | Output contains at least `[🧠 Deterministic Brain]` badge. RAG badge shows actual quality level per RAG Quality Gate | 🟡 WARN | Presales Presentation Gate |
 | B8 | **No Unsolicited Services** | Rank 1 solution does NOT contain installation/startup services unless customer explicitly requested them (`INV-32`) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B9 | **FIO Tags for CTO Components** | Internal components in CTO containers have `#0D1` / `-F21` annotation in the description or notes (`INV-25`) | 🟡 WARN | Presales Presentation Gate |
 | B10 | **Cluster Sizing (if multi-node)** | If tender has >1 server node, output includes: Total RU, Rack Count, Peak kW, Rail Kit coverage (`INV-29`) | 🟡 WARN | Presales Presentation Gate |
 | B11 | **Delta Report Present** | Output contains "Customer Asked → We Produced" delta comparison showing additions, removals, and substitutions | 🟡 WARN | Presales Presentation Gate |
-| B12 | **Mandatory Accessories Injected** | Secondary heatsink, fan kits, controller cables, and enablement kits are present where required by INV-26 through INV-31 | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
+| B12 | **Mandatory Accessories Injected** | Secondary heatsink, fan kits, controller cables, and enablement kits are present where required by `INV-26` through `INV-31` | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B13 | **NotebookLM Grounding & Degraded State Gate** | Ephemeral source validation and product notebook health verified (`INV-105`/`INV-140`). Cannot claim grounded certification if degraded or unverified | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B14 | **Single-Chassis Focus** | Output addresses exactly one primary target chassis platform per evaluation unit | 🟡 WARN | Programmatic (`bom_verifier.js`) |
 | B15 | **Delivery Bottleneck Feasibility** | Identifies component General Availability wave gaps and factory lead-time bottlenecks $\ge 21$ days (`INV-177`, `INV-180`) | 🟡 WARN | Programmatic (`bom_verifier.js`) |
 | B16 | **Zero Unmatched Customer SKUs** | All customer SKU-like tokens affirmatively matched in catalog or cleanly resolved; unmatched SKUs block delivery (`FP-1`) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B17 | **Zero Unresolved Customer Requirements** | Descriptive tender requirements lacking physical SKU resolution trigger hard delivery block (`INV-195`) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B18 | **Tender Quantity Conservation** | Mathematical line-by-line conservation ledger; residual deficits ($\Delta < 0$) block deliverable export (`INV-192`, `INV-196`) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
+| B19 | **Cryptographic CLIC Portal Receipt Gate** | Certified CLIC acceptance requires a current manifest-bound Tier-3 portal receipt (`INV-201`); absent receipts stay `PORTAL VALIDATION PENDING` | 🔴 BLOCK (for Tier-3 claim) | Programmatic (`bom_verifier.js`) |
+| B20 | **Turnkey Racking, Rail & Cabling Gate** | When customer RFPs mandate installation/racking/cabling, rail kits and matching optical/DAC cabling MUST be verified (`INV-228`) | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
 | B21 | **Production Lifecycle Gate** | Non-overrideable production deliverables must not rely on Obsolete/EOL/Discontinued SKUs without active replacement or explicit clearance/dual-track remark disclosure | 🔴 BLOCK | Programmatic (`bom_verifier.js`) |
+| B22 | **Requirement Accounting Gate** | Hard customer constraints MUST not be omitted, violated, or dropped without an unresolved blocker (`INV-245`, `SI-02`) | 🔴 BLOCK | Programmatic (`si_policy_gates.js`) |
+| B23 | **Material Claim Support & Contradiction Gate** | Material solution claims MUST carry matching Tier-1/Tier-2/Tier-3 evidence without unacknowledged contradictions (`INV-246`, `SI-03`) | 🔴 BLOCK | Programmatic (`si_policy_gates.js`) |
+| B24 | **Upstream Dependency Invalidation Gate** | Stale or invalidated catalog, rule, or source dependencies block export (`INV-250`, `SI-08`) | 🔴 BLOCK | Programmatic (`si_policy_gates.js`) |
+| B25 | **Composite Solution Containment Gate** | Multi-domain (`Server` + `SAN` + `Alletra`/`Tape`) and multi-cluster tenders MUST validate optics, fabric ports, rack U, and utility power containment (`INV-280`) | 🔴 BLOCK | Programmatic (`si_policy_gates.js`) |
 
 When reviewing a server BOM with an availability alternative, verify that the comparison includes shared order lines and that the slowest known lead time improves. Check the original and replacement SKU, quantity, lead time, and equivalent or upgrade classification. Mark the full-order component estimate incomplete when any lead time is missing. Use the exact candidate's OCA evidence for a live delivery estimate and its CLIC receipt for vendor acceptance. [Delivery lead-time invariants](../../../docs/INVARIANTS.md)
 
@@ -106,14 +112,12 @@ The agent MUST execute validation as the **final step** of every presales flow, 
 ### Step 1: Collect Output Artifact
 - Gather the complete response text, financial tables, badges, and structured data
 
-### Step 2: Run Universal Checks (U1–U5)
-- If any 🔴 BLOCK criterion fails → DO NOT present the output
-- Instead, report: `[⛔ OUTPUT VALIDATION FAILED: {criterion_id} — {description}]`
-- Attempt to self-heal (e.g., re-resolve prices, re-run missing aspect) and re-validate
+### Step 2: Run Universal Checks (`U1–U6`)
+- If any 🔴 BLOCK criterion fails → attempt bounded deterministic self-heal (max 3 attempts); if it still fails, set `customerDisposition = 'DELIVERY_BLOCKED_UNBUILDABLE'` and HALT presentation of uncertified deliverables.
 
-### Step 3: Run Track-Specific Checks
+### Step 3: Run Track-Specific Checks (`B1–B25`, `R1–R6`, `C1–C4`, `Q1–Q4`, `I1–I3`)
 - Apply the relevant track's criteria table
-- For 🔴 BLOCK failures: same as Step 2
+- For 🔴 BLOCK failures after self-heal: withhold customer deliverable export (`DeliveryAuthorization` denied) and emit `[⛔ OUTPUT VALIDATION FAILED: {criterion_id} — {description}]`
 - For 🟡 WARN failures: present the output with inline warnings: `[⚠️ {criterion_id}: {description}]`
 
 ### Step 4: Record in Execution Trace
@@ -121,13 +125,13 @@ The agent MUST execute validation as the **final step** of every presales flow, 
 - Record `allAcceptanceCriteriaMet: true/false` and list any failures
 
 ### Step 5: Present Final Output
-- If all criteria pass: present with full confidence badges
+- If all criteria pass: present deliverables with earned Tier-1/Tier-2/Tier-3 badges (`PORTAL VALIDATION PENDING` unless Tier-3 receipt is bound)
 - If WARN-only failures: present with degraded badges and explicit warnings
-- If BLOCK failures after self-heal attempt: present partial results with clear `[INCOMPLETE]` flags and explain what's missing
+- If BLOCK failures persist after max self-heal attempts: DO NOT present or export customer deliverables — return ONLY the blocked diagnostic summary (`customerDisposition = 'DELIVERY_BLOCKED_UNBUILDABLE'`, `[ERR_PRE_PRESENTATION_GATE_FAILED]`) listing the exact blocking deficits and remediation path (`HALT-OVS1`)
 
 ---
 
-Read [Normative Language Standard](../../rules/normative_language.md). Every output MUST pass the 18-point pre-presentation acceptance gate before presentation to the customer.
+Read [Normative Language Standard](../../rules/normative_language.md). Every output MUST pass the `U1–U6` + `B1–B25` pre-presentation acceptance gate before presentation to the customer.
 
 ## ⛔ HALT Conditions
 
@@ -152,7 +156,8 @@ When a BLOCK criterion fails, the agent MUST execute up to `MAX_REMEDIATION_ATTE
 | B2 (No Ranked Solution) | Relax constraints and attempt Rank 5 (Budget Minimized) synthesis |
 | R1 (Unresolved Roles) | Query NotebookLM for the missing component category to find candidate SKUs |
 | B12 (Missing Accessories) | Re-run conflict graph with expanded mandatory SKU injection |
-| B13 (Adversarial Check Missing) | Execute adversarial test harness via `node scripts/evaluators/adversarial_agent.js` and re-validate |
+| B13 (Grounding/Health Missing) | Verify `assertNotebookHealth()` and re-run RAG/local safety-net stage before certification |
+| B25 (Composite Containment Fail) | Run `validateCompositeSolutionContainment()` and synthesize missing SAN optics/cables/power links |
 
 ---
 
@@ -174,12 +179,11 @@ or
 
 ---
 
-## 🛡️ Multi-Agent Peer Review & Popperian Falsification Integration
+## 🛡️ Epistemic Verification & Post-Run Integration
 
-Before customer presentation or delivery sign-off:
-- **Epistemic Falsification Audit**: Consult [`epistemic-verification-skill`](../epistemic-verification-skill/SKILL.md) to execute rigorous Popperian falsification, negative-path counterexamples, and terminal 9-phase evidence ledger verification ([`evidence_ledger.js`](../../../scripts/lib/system/evidence_ledger.js)).
+Before customer presentation or delivery sign-off (`INV-72` excludes `codex` and `jules` from live customer BOQ flows):
+- **Epistemic Falsification Audit**: Consult [`epistemic-verification-skill`](../epistemic-verification-skill/SKILL.md) to execute deterministic Popperian falsification, negative-path counterexamples, and terminal 9-phase evidence ledger verification ([`evidence_ledger.js`](../../../scripts/lib/system/evidence_ledger.js)).
 - **Requirements, Evidence, Uncertainty & Benchmark Gates**: Enforce hard requirement coverage per [`requirements-accounting-skill`](../requirements-accounting-skill/SKILL.md), independent Tier-1/Tier-2/Tier-3 lane separation and contradiction preservation per [`claim-evidence-adjudication-skill`](../claim-evidence-adjudication-skill/SKILL.md), pre-ranking qualification and null price/lead-time preservation per [`decision-uncertainty-skill`](../decision-uncertainty-skill/SKILL.md), and factual `ENGINEERING` post-analysis verification per [`solution-quality-evaluation-skill`](../solution-quality-evaluation-skill/SKILL.md).
-- **Independent Codex Peer Review**: Consult [`codex-peer-review-skill`](../codex-peer-review-skill/SKILL.md) for asynchronous static peer review and architectural gap analysis.
 - **Macro Lifecycle Orchestration**: Consult [`orchestrator-workflow-skill`](../orchestrator-workflow-skill/SKILL.md) to integrate validation outcomes with the continuous learning loop.
 
 

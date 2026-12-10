@@ -43,7 +43,7 @@ Activate this skill:
 
 ## 📍 Where This Fits in the Presales Process
 
-- **Execution Phase**: **Phase 5 (Pre-Presentation Sanity Gate)**.
+- **Execution Phase**: **Phase 5–6 (`CANONICAL_EXECUTION_PHASES` Pre-Presentation Strategy & Adversarial Gate)**.
 - **Upstream Trigger**: Receives candidate Rank 1 / 5-Tier Strategy solutions from [`boq-eval-skill`](../boq-eval-skill/SKILL.md).
 - **Downstream Handoff**: If adversarial checks find violations, triggers automated remediation in the BOM before certifying the build for [`output-validation-skill`](../output-validation-skill/SKILL.md).
 - **Dual-Mode Operation**:

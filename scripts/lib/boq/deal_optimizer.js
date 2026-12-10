@@ -83,15 +83,16 @@ function _matchWorkloadProfile(gpuCount, driveCount, ramPerCore, maxCpuTdpWatts)
  * @returns {object} Workload profile
  */
 function classifyWorkloadProfile(items, evalResults = {}) {
-  const compute = evalResults.aspects?.compute || {};
-  const memory = evalResults.aspects?.memory || {};
-  const storage = evalResults.aspects?.storage || {};
-  const pcie = evalResults.aspects?.pcie || {};
+  const summary = evalResults.evalSummary || evalResults.aspects || {};
+  const compute = summary.compute || {};
+  const memory = summary.memory || {};
+  const storage = summary.storage || {};
+  const pcie = summary.pcie || {};
 
   const hasItems = Array.isArray(items) && items.length > 0;
   const dna = hasItems ? extractWorkloadDna(items) : null;
 
-  const hasAspect = _hasAspectEvidence(evalResults.aspects, compute, memory, storage, pcie);
+  const hasAspect = _hasAspectEvidence(summary, compute, memory, storage, pcie);
   const hasItem = _hasItemEvidence(dna);
 
   if (!hasAspect && !hasItem && !hasItems) {
@@ -463,9 +464,10 @@ function _sumBaselineBomCost(items, catalogData, chassisDir) {
 }
 
 function _runDealCheckers(items, evalResults, workload, catalogData, chassisDir) {
-  const compute = evalResults.aspects?.compute || {};
-  const power = evalResults.aspects?.power || {};
-  const support = evalResults.aspects?.support || {};
+  const summary = evalResults.evalSummary || evalResults.aspects || {};
+  const compute = summary.compute || {};
+  const power = summary.power || {};
+  const support = summary.support || {};
   const isHighCompute = workload.profile === 'COMPUTE_INTENSIVE_HPC' || workload.profile === 'AI_ML_ACCELERATED';
 
   const opportunities = [];
@@ -495,7 +497,32 @@ function _runDealCheckers(items, evalResults, workload, catalogData, chassisDir)
   return { opportunities, knownSavingsUsd, hasKnownSavings };
 }
 
+function _buildBlockedUnbuildableVeResult(reason) {
+  return {
+    status: 'BLOCKED_UNBUILDABLE',
+    code: 'ERR_VE_ON_UNBUILDABLE',
+    reason,
+    profile: 'BLOCKED_UNBUILDABLE',
+    workloadProfile: { profileName: 'BLOCKED_UNBUILDABLE', rationale: reason },
+    workloadTraits: [],
+    workloadDna: null,
+    hasQuotedPricing: false,
+    hasCompleteBaselinePricing: false,
+    baselineCapExUsd: null,
+    optimizedCapExUsd: null,
+    potentialSavingsUsd: null,
+    totalEstimatedSavingsUsd: null,
+    capexSavingsPercent: null,
+    opportunitiesCount: 0,
+    opportunities: [],
+    generatedAt: new Date().toISOString()
+  };
+}
+
 function analyzeDealValueEngineering(items, evalResults = {}, catalogData = null, chassisDir = null) {
+  if (evalResults?.isMathClean === false || evalResults?.isGraphClean === false) {
+    return _buildBlockedUnbuildableVeResult('INV-76 / HALT-VE1: Baseline BOM failed physical math or dependency checks.');
+  }
   const workload = classifyWorkloadProfile(items, evalResults);
   const { baselineTotalUsd, hasCompleteBaselinePricing } = _sumBaselineBomCost(items, catalogData, chassisDir);
   const { opportunities, knownSavingsUsd, hasKnownSavings } = _runDealCheckers(items, evalResults, workload, catalogData, chassisDir);
@@ -521,8 +548,8 @@ function analyzeDealValueEngineering(items, evalResults = {}, catalogData = null
     workloadDna: workload.workloadDna || null,
     hasQuotedPricing: items.some(it => typeof it.unitListPrice === 'number'),
     hasCompleteBaselinePricing,
-    baselineCapExUsd: effectiveBaseline ?? 0,
-    optimizedCapExUsd: optimizedTotalUsd ?? 0,
+    baselineCapExUsd: effectiveBaseline,
+    optimizedCapExUsd: optimizedTotalUsd,
     potentialSavingsUsd,
     totalEstimatedSavingsUsd: potentialSavingsUsd,
     capexSavingsPercent,

@@ -53,9 +53,9 @@ Activate this skill whenever:
 
 The engine operates through 4 sequential steps:
 
-### 1. Root-Cause Troublesome SKU Introspection (`cascading_impact_analyzer.js`)
+### 1. Root-Cause Troublesome SKU Introspection (`least_delta_combinator.js`)
 - Traces dependency edges backwards from injected fix kits to find the common parent SKU.
-- **Empty Result / Exit Path**: If `identifyTroublesomeSKUs()` returns an empty array:
+- **Empty Result / Exit Path**: If `identifyTroublesomeSkus()` returns an empty array:
   - Emit: `[LEAST_DELTA: No cascading troublesome SKUs detected — Rank 1 configuration is already minimal. Standard Rank 1 is optimal.]`
   - Record execution trace step with status `SKIPPED` and `reason: "NO_CASCADING_BLOAT"`.
   - Do NOT generate a redundant Rank 1L that is identical to Rank 1.
@@ -152,4 +152,4 @@ On dual-generation platforms (such as HPE ProLiant DL380 Gen11 supporting both 4
 
 ## Modular Facade & Constraint-Graph Closure (`INV-282`, `INV-286`)
 - `scripts/lib/conflict/least_delta_combinator.js` is a `< 800` LOC facade backed by `scripts/lib/conflict/least_delta/catalog_alternative_finder.js` and `scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js`.
-- Minimum-delta alternatives execute full buildability closure through `scripts/lib/conflict/catalog_rule_evaluator.js` and `scripts/lib/conflict/buildable_graph_solver.js` (`solveBuildableCandidate`), logging structured `logger.warn(...)` telemetry on lookup recovery failures.
+- Minimum-delta alternatives execute full buildability closure through `scripts/lib/conflict/catalog_rule_evaluator.js` and `scripts/lib/conflict/buildable_graph_solver.js` (`solveBuildableConfiguration`), logging structured `logger.warn(...)` telemetry on lookup recovery failures.

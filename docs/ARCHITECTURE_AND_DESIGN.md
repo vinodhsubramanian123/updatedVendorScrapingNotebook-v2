@@ -25,9 +25,7 @@ graph TD
         E -->|Simulate Build| D
     end
     subgraph "Phase 4: Synthesis & Output"
-        CG -->|If Confidence == 1.0| H[5-Tier Strategic Resolution Matrix]
-        E -->|Resolved Solution| H
-        H --> I[Dashboard Real-Time SSE Stream]
+        H[5-Tier Strategic Resolution Matrix] --> I[Dashboard Real-Time SSE Stream]
         H --> J[Corrected Excel BOM Export]
         H --> K[Telemetry & Action Ledger]
     end
@@ -344,8 +342,8 @@ graph TD
     end
 ```
 
-- **0-Cycle DAG Guarantee**: Verified via `npm run test:circular` across all 350+ project files.
-- **Complexity Caps**: CC $\le 20$ for high-level evaluators (`evalSupportManufacturing`, `evalPcieRiserSlots`, `evalStorageTriMode`, `evalNetworkingOcp`) and $\le 15$ for helper methods, with declarative lookup arrays replacing monolithic nested branches.
+- **0-Cycle DAG Guarantee**: Verified via `npm run test:circular` across all 890+ project files.
+- **Complexity Ratchet (`INV-287`)**: New and edited functions enforce the 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `nesting <= 4`; frozen legacy ceiling `<= 30`), with declarative lookup tables replacing monolithic nested branches.
 
 ---
 
@@ -426,7 +424,7 @@ flowchart TD
 
 ## 13. Grounding, Ephemeral Isolation & Evidence Ledger Architecture (`INV-90` to `INV-124`)
 - **Dual-Brain Epistemic Discipline (`INV-104` to `INV-106`)**: Truth is anchored strictly on disk verified by SHA-256 fingerprints, never in transient memory flags. Ephemeral candidate BOMs attached to NotebookLM are strictly isolated query inputs; self-citations evaluate to `UNKNOWN`. Loose truthiness (`!== false ? 'PASS' : 'FAIL'`) is strictly banned; missing checks evaluate to `UNKNOWN` or `ACTION_REQUIRED`.
-- **9-Phase Terminal Evidence Ledger (`INV-104`, `INV-131`)**: Every presales pipeline execution brings all 9 phases of the `EvidenceLedger` to a clean terminal status (`PASSED`, `FAILED`, `ACTION_REQUIRED`, `SKIPPED`). Phase 8 seals deliverables and Phase 9 records reflection and feedback absorption.
+- **9-Phase Terminal Evidence Ledger & Gates `B1–B25` (`INV-104`, `INV-131`, `INV-278`)**: Every presales pipeline execution advances all 9 canonical phases (`CANONICAL_EXECUTION_PHASES`) of the `EvidenceLedger` to a clean terminal status (`PASSED`, `FAILED`, `ACTION_REQUIRED`, `SKIPPED`, `NOT_REACHED`, `CANCELLED`). Phase 8 seals deliverables through the 18-point + `B19–B25` acceptance gates across 40 skills, 17 active + 2 quarantined products, and 20 MCP tools (`mcp_server.js`), and Phase 9 records reflection and feedback absorption.
 
 ## 14. Dual-Brain Grounding & Cryptographic Pre-Presentation Gate (`INV-125` to `INV-175`)
 - **Two-Tier Architecture (`INV-132` to `INV-134`)**: Scraping and knowledge pipelines produce two distinct, complementary tiers: (1) Deterministic physical core (26-sheet master `.xlsx`, `.csv`, `Catalog.json`, `Catalog_Rules.json`) for humans and presales engineers; (2) Semantic AI grounding payload (`notebook_sync_payload_*.md`) curated with architectural rules and inventory tables for Gemini RAG citations.
@@ -443,7 +441,7 @@ flowchart TD
 ## 16. Capability Bounds, Constraint-Graph Closure & Extensible Architecture (INV-281 to INV-286)
 
 - **Physical Min/Max Envelope Solver (`INV-281`)**: `scripts/lib/rules/hardware_envelope_solver.js` computes exact category `min`/`max` envelopes (OCP/PCIe ports across riser trees, CPUs, GPUs, Flex Slot `N+1` PSU bays capped via `_resolveMaxPsuBaysPerNode`, DIMMs, drive bays) from `platform_profiles.js` and declarative manifests; `compute_thermal.js` permits homogeneous cluster CPU splits only on integer socket multiples (`qty % socketsPerNode === 0`).
-- **5-Level Catalog Rule IR & Buildable Constraint Graph (`INV-282`, `INV-283`)**: `catalog_rule_evaluator.js` evaluates structured IR rules (`min_max_select`, `requires`, `mutually_exclusive`, `dependency_gate`, `portal_conditional`), and `buildable_graph_solver.js` (`solveBuildableCandidate`) enforces constraint closure across `solution_comparator.js` and `cross_vendor_transformer.js` without emitting silent `PASS` fallbacks.
+- **5-Level Catalog Rule IR & Buildable Constraint Graph (`INV-282`, `INV-283`)**: `catalog_rule_evaluator.js` evaluates structured IR rules (`min_max_select`, `requires`, `mutually_exclusive`, `dependency_gate`, `portal_conditional`), and `buildable_graph_solver.js` (`solveBuildableConfiguration`) enforces constraint closure across `solution_comparator.js` and `cross_vendor_transformer.js` without emitting silent `PASS` fallbacks.
 - **Tiered Gemini Routing & Negation-Guarded RAG (`INV-284`)**: `scripts/config/model_routing.json` + `resolveModelForTask` route LLM calls by task complexity (`ocr_vision`, `guardrail_fast`, `reasoning_deep`, `synthesis_structured`, `adversarial_audit`); Prompt `v4` (`guardrail_prompt.js`), `extractRagClaimsWithNegationGuard` (`eval_boq_rag_stage.js`), deterministic `trusted_query_v3` cache keys, and `multi_notebook_coordinator.js` harden cloud RAG grounding.
 - **Declarative Manifests, Adapter Registry & Facade Decomposition (`INV-285`, `INV-286`)**: `product_manifest_loader.js` deep-merges 17 schema-verified `scripts/config/products/*.json` manifests via `_mergeSubSection` (manifests winning over static JS, `INV-291`), `adapter_registry.js` dispatches `hpe`/`dell`/`huawei`/`cisco`/`lenovo` adapters (`isValidVendorSku`, `INV-292`), `onboard_product.js` automates catalog onboarding, and four decomposed `< 800` LOC facades (`solution_comparator.js`, `conflict_graph.js`, `resource_arbitrator.js`, `least_delta_combinator.js`) enforce `0` cycles, `0` orphans, and the 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `Nest <= 4`; legacy ceiling `<= 30`, `INV-287`).
 

@@ -201,7 +201,7 @@ class EvidenceLedger {
     if (!status) {
       throw new Error(`[INV-105 ZERO_DEFAULT_SUCCESS] completePhase(phaseNum=${phaseNum}) called without explicit status.`);
     }
-    const VALID_STATUSES = ['PASSED', 'FAILED', 'WARNING', 'SKIPPED', 'DEGRADED', 'ACTION_REQUIRED', 'RESOLVED', 'NOT_REACHED', 'NOT_RUN'];
+    const VALID_STATUSES = ['PASSED', 'FAILED', 'WARNING', 'SKIPPED', 'DEGRADED', 'ACTION_REQUIRED', 'RESOLVED', 'NOT_REACHED', 'NOT_RUN', 'CANCELLED'];
     if (!VALID_STATUSES.includes(status)) {
       throw new Error(`[INV-105] Invalid phase status "${status}". Allowed statuses: ${VALID_STATUSES.join(', ')}`);
     }

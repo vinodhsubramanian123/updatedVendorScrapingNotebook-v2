@@ -21,6 +21,7 @@ const { executeRoutedQuery } = require('../../scripts/evaluators/route_query.js'
 const { runPresalesCopilot } = require('../../scripts/lib/rag/presales_copilot_agent.js');
 const { checkAgyAvailability, runAgyEscalation } = require('../../scripts/lib/rag/agy_escalation_bridge.js');
 const { resolveModelForTask, getPoolStatus } = require('../../scripts/lib/system/gemini_rotator.js');
+const { cleanBaseSKU, isValidHpeSKU, buildCatalogSkuIndex } = require('../../scripts/lib/catalog/sku.js');
 const telemetryLib = require('../../scripts/lib/system/telemetry.js');
 
 const VALID_MODES = new Set(['SMART_AUTO', 'DETERMINISTIC', 'GEMINI_AGENT', 'AGY_DEEP']);
@@ -73,11 +74,53 @@ function _buildProviderFallbackNotice(requestedMode, modeUsed, effectivePolicy, 
   return null;
 }
 
+const TIER3_OVERCLAIM_RE = /\b(100%\s+clic|clic[\s-]*(?:accepted|certified|validated|verified|buildable))\b/i;
+const SKU_EXTRACT_RE = /\b([A-Z0-9]{3,8}-[A-Z0-9]{3,4}|[A-Z0-9]{6}|[A-Z0-9]{5,8}AAE|[HURS][A-Z0-9]{4,11})\b/g;
+
+function _collectKnownResultSkus(detResult) {
+  const known = new Set();
+  const res = detResult?.result || {};
+  for (const list of [res.items, res.candidateBOM, res.recommendedBom, res.generatedBoq]) {
+    if (!Array.isArray(list)) continue;
+    for (const row of list) {
+      const s = cleanBaseSKU(row?.sku || row?.['Product #'] || '');
+      if (s) known.add(s);
+    }
+  }
+  const cat = res.catalogData || res.chassisInfo?.catalogData;
+  if (cat) {
+    for (const key of buildCatalogSkuIndex(cat).keys()) known.add(key);
+  }
+  return { known, hasScopedCatalog: Boolean(cat) };
+}
+
+function _verifyAgentSynthesisOutput(agentAnswer, detResult) {
+  if (!agentAnswer || typeof agentAnswer !== 'string') return { answer: agentAnswer, audit: null };
+  const rawSkus = (agentAnswer.match(SKU_EXTRACT_RE) || []).filter(isValidHpeSKU).map(cleanBaseSKU);
+  const { known, hasScopedCatalog } = _collectKnownResultSkus(detResult);
+  const unverifiedSkus = (hasScopedCatalog && known.size > 0)
+    ? [...new Set(rawSkus.filter(s => !known.has(s)))]
+    : [];
+  const portalStatus = String(detResult?.result?.portalValidationStatus || '');
+  const isPortalAccepted = ['CLIC_ACCEPTED', 'CORRECTED_CANDIDATE_CLIC_ACCEPTED'].includes(portalStatus);
+  const unearnedClicClaim = !isPortalAccepted && TIER3_OVERCLAIM_RE.test(agentAnswer);
+  const warnings = [];
+  if (unearnedClicClaim) warnings.push('PORTAL_VALIDATION_PENDING: Live HPE CLIC receipt not recorded.');
+  if (unverifiedSkus.length > 0) warnings.push(`UNVERIFIED_SKUS_IN_SYNTHESIS: ${unverifiedSkus.join(', ')}`);
+  const footer = warnings.length > 0 ? `\n\n[Synthesis Verification: ${warnings.join(' | ')}]` : '';
+  return {
+    answer: footer && !agentAnswer.includes('[Synthesis Verification:') ? `${agentAnswer}${footer}` : agentAnswer,
+    audit: { passed: warnings.length === 0, unverifiedSkus, unearnedClicClaim, warnings }
+  };
+}
+
 function _buildAgentResponseEnvelope({
   detResult, runId, effectivePolicy, cancelled,
   requestedMode, modeUsed, tierTrail, copilotRes, agyRes
 }) {
-  const agentAnswer = agyRes?.answer || copilotRes?.answer || null;
+  const rawAgentAnswer = agyRes?.answer || copilotRes?.answer || null;
+  const verified = _verifyAgentSynthesisOutput(rawAgentAnswer, detResult);
+  const agentAnswer = verified.answer;
   const baseResult = detResult?.result ? { ...detResult.result } : {};
   if (agentAnswer) {
     baseResult.agentSynthesis = agentAnswer;
@@ -97,6 +140,7 @@ function _buildAgentResponseEnvelope({
     copilotModel: copilotRes?.model || null,
     recoveryEvents: copilotRes?.recoveryEvents || [],
     agentAnswer,
+    synthesisAudit: verified.audit,
     toolCallsUsed: copilotRes?.toolCallsUsed || [],
     agyEscalated: modeUsed === 'AGY_DEEP',
     agyStatus: agyRes?.status || null,
@@ -326,5 +370,7 @@ router.post('/feedback/analyze-with-agent', async (req, res) => {
     ...parsed
   });
 });
+
+router._verifyAgentSynthesisOutput = _verifyAgentSynthesisOutput;
 
 module.exports = router;

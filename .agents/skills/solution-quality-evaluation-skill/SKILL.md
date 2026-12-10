@@ -63,7 +63,7 @@ HALT-SQE2: If performReasoningPostAnalysis detects an unverified Tier-3 receipt 
 
 ## 4. Peer Skills
 - [`epistemic-verification-skill`](../epistemic-verification-skill/SKILL.md) — Falsification gates and terminal 9-phase ledger enforcement.
-- [`output-validation-skill`](../output-validation-skill/SKILL.md) — Operational 18-point pre-presentation acceptance execution.
+- [`output-validation-skill`](../output-validation-skill/SKILL.md) — Operational `U1–U6` + `B1–B25` pre-presentation acceptance execution.
 - [`execution-trace-skill`](../execution-trace-skill/SKILL.md) — Step-level evidence trace capture and ledger persistence.
 - [`code-quality-gate-skill`](../code-quality-gate-skill/SKILL.md) — Repository complexity, lint, DAG, and non-empty test matrix gates.
 
@@ -73,7 +73,7 @@ HALT-SQE2: If performReasoningPostAnalysis detects an unverified Tier-3 receipt 
 - [`test_si09_skills_and_registry.js`](../../../tests/unit/test_si09_skills_and_registry.js) — Engineering isolation, callable exports, and negative-path verification.
 
 ## 6. Evidence of Consumption
-- `ReasoningAnalysis` attached on evaluated payloads, `PrePresentationGateResult` check arrays (`U1..U6`, `B1..B21`), and schema-versioned v2 benchmark report metrics saved only when explicitly requested.
+- `ReasoningAnalysis` attached on evaluated payloads, `PrePresentationGateResult` check arrays (`U1..U6`, `B1..B25`), and schema-versioned v2 benchmark report metrics saved only when explicitly requested.
 
 ## 7. Offline Air-Gap & Tier-3 Vendor Acceptance Boundaries
 - **Offline Air-Gap Safety (`INV-235`)**: `performReasoningPostAnalysis` (with `persistLedger: false` / `isolatedMode: true` in tests), `verifyPrePresentationAcceptance`, and `runBenchmarkSuite` run deterministically offline without network or remote LLM access.

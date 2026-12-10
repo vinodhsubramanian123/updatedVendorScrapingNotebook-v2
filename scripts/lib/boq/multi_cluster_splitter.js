@@ -1199,6 +1199,15 @@ function _buildClusterWorkbookSheet(items, sheetTitle, outPath, statusFallback) 
  * @param {object|string} [options={}]
  * @returns {Array<object>} Generated cluster workbooks metadata
  */
+function _assertClusterQuantityConservation(opts, partitionResult) {
+  const strictConservation = opts.strictQuantityConservation === true || opts.strictDeliveryAuth === true ||
+    Boolean(opts.deliveryAuthorization || partitionResult.deliveryAuthorization) ||
+    process.env.STRICT_DELIVERY_AUTH === 'true';
+  if (strictConservation && opts.diagnostic !== true && opts.allowDeficit !== true && partitionResult.quantityConservation?.deficitCount > 0) {
+    throw new Error(`ERR_QUANTITY_CONSERVATION_VIOLATION: ${partitionResult.quantityConservation.deficitCount} item deficit(s) detected during multi-cluster partitioning.`);
+  }
+}
+
 function splitAndWriteClusterWorkbooks(inputFilePath, outputDirectory, options = {}) {
   const opts = typeof options === 'string' ? { chassis: options } : (options || {});
   if (!fs.existsSync(outputDirectory)) fs.mkdirSync(outputDirectory, { recursive: true });
@@ -1206,6 +1215,7 @@ function splitAndWriteClusterWorkbooks(inputFilePath, outputDirectory, options =
   const rawItems = Array.isArray(inputFilePath) ? inputFilePath : extractRawItemsFromWorkbook(inputFilePath);
   const partitionResult = analyzeAndPartitionClusters(rawItems);
   const detectedChassis = partitionResult.detectedChassis || detectChassisVariant(rawItems);
+  _assertClusterQuantityConservation(opts, partitionResult);
   _assertClusterDeliveryAuth(opts, partitionResult, rawItems, detectedChassis);
 
   const generatedWorkbooks = [];
@@ -1267,7 +1277,8 @@ if (require.main === module) {
   const jsonOut = args.includes('--json');
 
   try {
-    const result = splitAndWriteClusterWorkbooks(filePath, outDir);
+    const isDiagnostic = args.includes('--diagnostic');
+    const result = splitAndWriteClusterWorkbooks(filePath, outDir, { strictDeliveryAuth: !isDiagnostic, diagnostic: isDiagnostic });
 
     if (jsonOut) {
       console.log(JSON.stringify(result, null, 2));

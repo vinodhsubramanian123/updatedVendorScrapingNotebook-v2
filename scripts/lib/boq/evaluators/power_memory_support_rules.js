@@ -36,6 +36,11 @@ function _checkMixedPowerTypes(power, serverCount, errors, mathDeductions) {
     errors.push(reason);
     mathDeductions.push(reason);
   }
+  if (power.hasMixedWattagePsus && !isMultiClusterMatchedPsuTender) {
+    const reason = 'Power Architecture Conflict (INV-91): Configuration mixes disparate PSU wattages within a single node. Redundant PSUs must share identical wattage ratings.';
+    errors.push(reason);
+    mathDeductions.push(reason);
+  }
 }
 
 function _checkDcLugKit(power, serverCount, mandatorySkus, errors, mathDeductions, missingDependencies) {

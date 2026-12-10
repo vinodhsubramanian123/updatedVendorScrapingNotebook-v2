@@ -112,6 +112,16 @@ async function _runQuickSpecsTool(args = {}, context = {}) {
   const product = String(args.product || context.chassisName || '').trim();
   const question = String(args.query || '').trim();
   if (!question) return { error: 'query is required' };
+  if (product) {
+    try {
+      const { assertNotebookHealth, loadNotebookConfig } = require('../sync/knowledge_sync.js');
+      const health = assertNotebookHealth(loadNotebookConfig(), product);
+      if (health && health.isHealthy === false) {
+        const local = queryLocalKnowledgeBase(question, product);
+        return { ...local, status: 'DEGRADED_UNGROUNDED', degradedReason: health.degradationMode || health.reason };
+      }
+    } catch (_) { /* continue safely if health probe unavailable */ }
+  }
   const offline = isServerOffline() || context?.offline === true || context?.effectivePolicy?.offline === true;
   const entry = product ? getNotebookConfigEntry(product) : null;
   if (!offline && entry?.notebookId) {
@@ -336,5 +346,6 @@ async function runPresalesCopilot({
 module.exports = {
   COPILOT_TOOL_DECLARATIONS,
   evaluateCopilotEscalation,
-  runPresalesCopilot
+  runPresalesCopilot,
+  _runQuickSpecsTool
 };

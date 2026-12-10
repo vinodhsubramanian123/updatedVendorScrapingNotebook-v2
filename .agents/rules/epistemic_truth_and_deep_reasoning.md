@@ -94,23 +94,23 @@ This rule document governs all AI agents (Antigravity, Codex, Claude, subagents,
 
 ### Anti-Pattern 15: The "Manufactured Zero" Pricing Trap (Coerced Free Equipment)
 - **The Mistake**: Using `unitPriceUsd ?? 0` or converting unquoted/blank/null prices to `0`. In enterprise commercial procurement, \$0 means 100% free of charge, distorting deal margins, CapEx totals, and customer contracts.
-- **The Invariant (`INV-158`)**: Missing, blank, or unquoted prices MUST evaluate to `null` with `pricingComplete = false`. Commercial quotes must preserve `knownOrderSubtotalUsd` while reporting `totalOrderCostUsd = null` whenever line items lack confirmed prices. Confirmed free items (e.g. promotional bundles, standard included accessories) require explicit catalog provenance (`isConfirmedFreeSku`).
+- **The Invariant (`AP-15`, `INV-33`, `INV-292`)**: Missing, blank, or unquoted prices MUST evaluate to `null` with `pricingComplete = false`. Commercial quotes must preserve `knownOrderSubtotalUsd` while reporting `totalOrderCostUsd = null` whenever line items lack confirmed prices. Confirmed free items (e.g. promotional bundles, standard included accessories) require explicit catalog provenance (`isConfirmedFreeSku`).
 
 ### Anti-Pattern 16: The "Preference-to-Physical Rule" Poisoning Trap (Feedback Confusion)
 - **The Mistake**: Taking a human user's session disambiguation response (e.g., selecting `DL380 Gen12` over `DL360 Gen12`) and recording it as a permanent `HARDWARE_PHYSICAL_RULE` in the master knowledge base.
-- **The Invariant (`INV-159`)**: User tender preferences and platform selections MUST be quarantined in scoped preference stores (`user_platform_selection_store.js`). They must NEVER be promoted into physical hardware conflict rules or CLIC acceptance records without official vendor QuickSpecs documentation.
+- **The Invariant (`AP-16`, `INV-109`, `INV-118`)**: User tender preferences and platform selections MUST be quarantined in scoped preference stores (`user_platform_selection_store.js`). They must NEVER be promoted into physical hardware conflict rules or CLIC acceptance records without official vendor QuickSpecs documentation.
 
 ### Anti-Pattern 17: The "Prompt Clarification as Learned Memory" Trap (Superficial Learning)
 - **The Mistake**: Claiming a continuous learning delta or preference was "learned" merely because the agent passed the preference as prompt context into the LLM on subsequent turns.
-- **The Invariant (`INV-160`)**: Continuous learning and preference memory require demonstrated consumption by an unprimed, fresh Node process querying the normalized key from disk without prompt injection. If the runner only behaves correctly with injected prompt hints, it is conversational clarification, not architectural learning.
+- **The Invariant (`AP-17`, `INV-225`, `INV-263`)**: Continuous learning and preference memory require demonstrated consumption by an unprimed, fresh Node process querying the normalized key from disk without prompt injection. If the runner only behaves correctly with injected prompt hints, it is conversational clarification, not architectural learning.
 
 ### Anti-Pattern 18: The "Shallow Regex / Missing Owner" Capacity Trap (Loose Cable Inference)
 - **The Mistake**: Awarding component capacities (e.g., GPU auxiliary power connections) to unmapped or empty SKUs using fallback clauses like `!configuredSku || !cleanSku`, or using divergent formulas between component tallies and remedy injection.
-- **The Invariant (`INV-161`)**: Hardware enablement capacity requires exact SKU ownership. Enablement kits must be positive safe integers. Tallies and remedy quantities must use the exact same mathematical formula, and multi-node clusters must scale quantities exactly once.
+- **The Invariant (`AP-18`, `INV-196`)**: Hardware enablement capacity requires exact SKU ownership. Enablement kits must be positive safe integers. Tallies and remedy quantities must use the exact same mathematical formula, and multi-node clusters must scale quantities exactly once.
 
 ### Anti-Pattern 19: The "Destructive Process Abort" Lifecycle Trap (Orphaned Windows Locks)
 - **The Mistake**: Abruptly force-killing worker processes on evaluation cancellation, throwing unhandled rejections, leaving `.lock` files orphaned on Windows, and dropping intermediate evidence logs.
-- **The Invariant (`INV-162`)**: Cancellation must be cooperative and terminal. Aborted evaluations must return `status: 'CANCELLED'` (not fatal `'ERROR'`), bring the 9-phase ledger to a clean terminal state (`CANCELLED` / `SKIPPED`), and release all filesystem locks in unconditional `finally` blocks.
+- **The Invariant (`AP-19`, `INV-192`)**: Cancellation must be cooperative and terminal. Aborted evaluations must return `status: 'CANCELLED'` (not fatal `'ERROR'`), bring the 9-phase ledger to a clean terminal state (`CANCELLED` / `SKIPPED`), and release all filesystem locks in unconditional `finally` blocks.
 
 ### Anti-Pattern 20: The "Observational-Only Conservation" Trap (Passive Ledger)
 - **The Mistake**: Computing a quantity conservation ledger for diagnostic display, but allowing the export wrapper (`splitAndWriteClusterWorkbooks`) and acceptance gates to ignore the ledger. The customer asks for 60 servers with 480 DIMMs, the splitter outputs 450 DIMMs, and the system stamps the BOM as "100% buildable".
@@ -136,7 +136,7 @@ This rule document governs all AI agents (Antigravity, Codex, Claude, subagents,
    - Marketing strings like "100% Factory Buildable in CLIC" or "7/7 ASPECTS PASS" must NEVER be stamped statically in code or templates.
    - Every status claim MUST be dynamically derived from real evaluation receipts: `rank.evidence.allAspectsPass`, `rank.evidence.clicCertified`, `rank.evidence.groundedInQuickSpecs`.
 
-2. **Zero Checkins / Commits Without Explicit Human Consent**:
+2. **Zero Checkins / Commits Without Explicit Human Consent (`INV-295`)**:
    - AI agents MUST NOT execute `git commit`, `git add`, or `git push` unless explicitly instructed by the user.
    - When a milestone is completed, present the full verification evidence, test receipts, and diff summaries to the user, keeping the working tree clean and inspectable for independent 2nd-opinion reviews (Codex, Claude).
 

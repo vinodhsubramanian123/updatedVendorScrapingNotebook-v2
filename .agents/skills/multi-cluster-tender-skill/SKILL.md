@@ -43,7 +43,7 @@ Activate this skill whenever the customer inquiry matches ANY of these criteria:
 
 ## 📍 Where This Fits in the Presales Process
 
-- **Execution Phase**: **Phase 0 (Intake & Tender Pre-Processing)** and **Phase 6 (Datacenter Facility Sizing)**.
+- **Execution Phase**: **Phase 1 (`CANONICAL_EXECUTION_PHASES` Intake & Tender Pre-Processing)** and **Phase 5–6 (Strategy Synthesis & Datacenter Facility Sizing)**.
 - **Upstream Trigger**: Receives raw multi-server tender from user or [`presales-query-router`](../presales-query-router/SKILL.md).
 - **Downstream Handoff**: Passes discrete atomic cluster workbooks to [`boq-eval-skill`](../boq-eval-skill/SKILL.md) for 7-aspect physical math verification, then receives evaluated clusters back to synthesize datacenter rack and power totals.
 

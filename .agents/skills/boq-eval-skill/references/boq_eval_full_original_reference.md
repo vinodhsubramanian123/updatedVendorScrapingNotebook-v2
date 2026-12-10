@@ -8,7 +8,7 @@
 |---|---|
 | Evaluating a customer BOQ file | Sections 0–3 (entry points, stages, 7 aspects) |
 | RAG grounding & NotebookLM queries | Section 4 |
-| Invariant reference (INV-24 to INV-111) | Section 5 — jump to specific INV number |
+| Invariant reference (`INV-24` to `INV-295`) | Section 5 — jump to specific INV number |
 | Cognitive mandates & audit rules | Section 6 |
 | Support defaults & domain routing | Section 7 (learnings at end of file) |
 
@@ -25,7 +25,7 @@
 ### 🚀 Two Complementary Entry Points
 The solution supports two unified entry points tailored for different stages of the sales engineering workflow:
 
-| Metric / Capability | 🤖 Antigravity AI Agent (IDE / CLI / MCP) | 🖥️ React Web Dashboard (`localhost:5173`) |
+| Metric / Capability | 🤖 Antigravity AI Agent (IDE / CLI / MCP) | 🖥️ React Web Dashboard (`localhost:3000`) |
 | :--- | :--- | :--- |
 | **Primary Persona** | Lead Solution Architect & Pair Programmer (Vinodh) | Presales Engineer & Visual Quote Reviewer |
 | **Input Flexibility** | Raw paths, multi-sheet workbooks, obfuscated pastes, PDFs (via OCR), direct conversational queries | Drag-and-drop `.xlsx`, `.xls`, or plain text paste |
@@ -59,7 +59,7 @@ While the React Dashboard provides an exceptional visual interface for reviewing
    - **Service & Install Item Exclusion (Rule 44)**: OEM services like `HA113A1 5A6` ("HPE Proliant DL/ML Install SVC") containing chassis-like acronyms ("DL", "ML") are quarantined to prevent misclassification as server compute nodes.
    - **Spares & Order-Level Services Immunity (Rules 4 & 36)**: Order-level installation services (`HA113A1`), break-fix warranties (`HU4B2A3`), spares, and bulk accessories (`804943-B21` lift handles) remain scoped at `nodeMult = 1` and are never divided across nodes.
    - **Non-BOM Sheet Filtering**: Excludes non-BOM documentation tabs (Cover pages, T&Cs, Readmes) using `isNonBomSheet` (`INV-63`).
-   - **Strict Model Separation (`DL380a_Gen12` vs `DL380_Gen12`)**: `DL380a_Gen12` is a dedicated AI accelerator server supporting up to 8DW/16SW GPUs (`P75008-B21`/`P75002-B21` GPU Mode choices, `S3U30C` H200 GPUs, captive GPU risers). Quotes/BOQs specifying "DL380a" or GPU server SKUs MUST evaluate strictly against `outputs/ProLiant/Gen12/DL380a_Gen12` and dedicated NotebookLM notebook `DL380a` (`b233ec88-4682-4164-a801-3ee6ca649dc1`). Never route to standard `DL380_Gen12`.
+   - **Strict Model Separation (`DL380a_Gen12` vs `DL380_Gen12`)**: `DL380a_Gen12` is a dedicated AI accelerator server supporting up to 8DW/16SW GPUs (`P75008-B21`/`P75002-B21` GPU Mode choices, `S3U30C` H200 GPUs, captive GPU risers). Quotes/BOQs specifying "DL380a" or GPU server SKUs MUST evaluate strictly against `outputs/ProLiant/Gen12/DL380a_Gen12` and its dynamically resolved NotebookLM entry in `scripts/config/notebooks.json`. Never route to standard `DL380_Gen12`.
 2. **Deterministic 7-Aspect Physical Pre-Flight Math**:
    - Executes $O(1)$ indexed checks across: (1) Compute & Thermal TDP, (2) Memory Channel symmetry (1DPC/2DPC), (3) Storage Tri-Mode controllers & drive cages, (4) Networking & OCP slot constraints, (5) PCIe Riser card & slot capacity, (6) Power redundancy & -48VDC telco lug kits, (7) Support services & OS physical core multiplier licensing (`INV-28`).
    - **Intra-Category Mutual Exclusion (`INV-91`)**: Validates intra-category consistency prior to downstream checks: AC vs -48VDC telco power, Platinum vs Titanium PSU efficiency mixing (with even-pair cluster tolerance), wattage uniformity, Onsite (`HA114A1`) vs Remote (`HA454A1`) deployment contradiction, DDR4 vs DDR5 memory generation incompatibility, RDIMM vs LRDIMM module mixing, dual-socket CPU model uniformity, and LFF storage in SFF chassis.
@@ -74,15 +74,15 @@ While the React Dashboard provides an exceptional visual interface for reviewing
 4. **Alternate Parts & Form-Factor Bus Pivoting (Path B Principle)**:
    - When components conflict (e.g. customer requests 2x OCP NICs but also selects an OCP storage controller `MR408i-o`), the engine pivots the storage controller to PCIe standup (`MR416i-p` `P47777-B21`), freeing OCP Slot 1 to preserve 100% of requested networking.
    - Injects mandatory enablement kits dynamically resolved from `chassis_map.json`: secondary CPU heatsinks, internal SAS expanders, GPU auxiliary power cables, CE Mark Removal Kit (`INV-30`), and Primary Cable Kit (`INV-31`).
-5. **100% Partner Portal / CLIC Buildability Guarantee & Multi-Rank Deliverable**:
+5. **Local Pre-Flight Buildability & Tier-3 CLIC Portal Receipt Gate (`INV-201`)**:
    - Ensures internal CTO components carry `#0D1` / `-F21` FIO tags (`INV-25`). Standalone BTO components outside containers fail CLIC validation (Rules 81354490 & 91001655).
    - **CLIC Advice Ingestion & Divergent Multi-Path Resolution (`INV-93`)**: Ingests OCA/CLIC advice modals and workbooks via `parseClicAdviceExcel`. Isolates non-blocking advisory warnings from unbuildable errors. Parses rule stack traces to extract multiple valid remediation branches (e.g. SAS Expander vs 2nd Controller) into parallel sub-paths (Rank 1A, Rank 1B, Rank 1L least-delta).
    - **Autonomous Strategy Double-Check (`INV-97`)**: Before final serialization, the engine automatically attaches the multi-rank solution CSV as an ephemeral source in NotebookLM, double-checking that added enablement kits (cables, expanders, risers) satisfy QuickSpecs rules and newly learned deltas.
-   - **Tiered Multi-Brain Verification Safety Net**: Primary execution driven by Antigravity / Gemini 3.6 Flash, ground-truth anchored in Gemini NotebookLM (QuickSpecs/catalogs), and token-conservatively verified via OpenAI Codex (GPT-6 Astra Light) for critical walkthrough and diff reviews (fail-open / non-blocking).
+   - **Dual-Brain Customer Flow Segregation (`INV-72`)**: Primary execution is driven by Antigravity / Gemini 3.6 Flash and grounded in `gemini-notebook-mcp` against QuickSpecs and scraped catalogs (`codex`, `jules`, `notebooks`, and `data-agent-kit` are strictly excluded from customer BOQ flows).
    - **Deliverable Formats (Analytical Workbook vs Partner Portal Upload Sheet, `INV-99`)**:
      - **1. Analytical Engineering Workbook (`.xlsx`)**: Comprehensive 6-sheet workbook with 10-12 standardized columns (`Part No`, `Per-Node Qty`, `Node Multiplier`, `Total Qty`, `Description`, `Component Role`, `Unit Price`, `Extended Price`, `Physical Math Rationale`, `CLIC Status / Rule Trace`) for multi-rank strategic evaluation and architecture review.
-     - **2. Dedicated 7-Column Partner Portal Upload Sheet (`.xlsx` / `.csv`)**: Formatted to the strict 7-column OCA upload contract (`Item`, `Product #`, `Description`, `Qty`, `List Price`, `Ext Price`, `Category`) for direct, 100% error-free import into HPE OCA / Partner Portal.
-   - Zero quote is deemed valid unless it compiles with 0 errors in the vendor configurator.
+     - **2. Dedicated 7-Column Partner Portal Upload Sheet (`.xlsx` / `.csv`)**: Formatted to the strict 7-column OCA upload contract (`Part No`, `Qty`, `Set`, ` Description`, `Unit List Price (USD)`, `Extended Price (USD)`, `Portal / CLIC Status`) for direct import into HPE OCA / Partner Portal.
+   - Offline local checks and NotebookLM grounding NEVER constitute vendor acceptance; deliverables remain **`PORTAL VALIDATION PENDING`** until a manifest-bound live CLIC receipt is recorded (`INV-201`).
 6. **5-Tier Strategic Resolution Matrix Ranking & Least-Delta Optimization**:
    - **Rank 1 (Customer Intent Preserved — RECOMMENDED)**:
      - Closest possible build to customer request with minimum changes needed to achieve 100% buildability.
@@ -361,8 +361,8 @@ When a customer's requested parts cannot be directly built as drafted, the engin
 # Run BOQ evaluation with default chassis report auto-derived
 npm run eval:boq tests/fixtures/test_boq_dl380_gen12.csv
 
-# Run BOQ evaluation with explicit chassis variant override
-node scripts/evaluators/eval_boq.js tests/fixtures/test_boq_dl380_gen12.csv --chassis-variant LFF
+# Run BOQ evaluation with explicit chassis override
+node scripts/evaluators/eval_boq.js tests/fixtures/test_boq_dl380_gen12.csv --chassis DL380_Gen12
 
 # Run Multi-Cluster Tender Split & Parallel Evaluation
 node scripts/evaluators/eval_multi_boq.js /path/to/tender_rfq.xlsx
@@ -470,7 +470,7 @@ To ensure that neither humans nor autonomous agents repeat the blind spots ident
    - Tier 3: Live OCA/CLIC Portal Response = Official Vendor Acceptance Receipt.
    Never conflate Tier 1 or Tier 2 with Tier 3. Deliverables must label `PORTAL VALIDATION PENDING` until a live CLIC transaction occurs.
 4. **Zero Optimistic Falsification**: When an external service (LLM, RAG, API) is unavailable or offline, mark the stage as `ACTION_REQUIRED` or `INCOMPLETE`. Never fabricate a synthetic pass.
-5. **No Blind Checkins Without Full Matrix & Linter Certification**: Never commit code without certifying `npm test` (249 suites), `npm run lint:core` (0 warnings on 526 files with 95 rules), complexity gates ($CC \le 135$), and the 18-point pre-presentation acceptance gate (B1–B18, including Gate B17 Zero Unresolved Requirements and Gate B18 Tender Quantity Conservation).
+5. **No Blind Checkins Without Full Matrix & Linter Certification (`INV-287`, `INV-295`)**: Only commit or push when explicitly instructed by the user after certifying `npm test`, `npm run lint:all`, `npm run lint:complexity` (3D ratchet `CC <= 20`, `LOC <= 80`, `nesting <= 4`; frozen legacy ceiling `<= 30`), `npm run test:circular`, `npm run test:skills`, and the `U1–U6` + `B1–B25` pre-presentation acceptance gate (`bom_verifier.js`).
 
 
 

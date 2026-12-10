@@ -31,10 +31,13 @@ jobs:
           npm run lint
           npm run lint:core
 
-      - name: Cyclomatic Complexity <= 30 & Circular Dependency Gates
+      - name: 3D Maintainability Ratchet (CC<=20/LOC<=80/Nest<=4) & Circular Dependency Gates
         run: |
           npm run lint:complexity
           npm run test:circular
+          npm run test:skills
+          npm run test:deadcode
+          if [ -f graphify-out/graph.json ]; then npm run verify:graph; fi
 
       - name: Build Dashboard Production Bundle
         run: npm run build

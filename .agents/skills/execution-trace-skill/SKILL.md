@@ -59,7 +59,7 @@ Every agent-driven presales flow records an immutable 9-phase `EvidenceLedger` v
     "phase_1": {
       "phaseNumber": 1,
       "phaseName": "BOM Ingestion & Normalization",
-      "status": "PASSED | FAILED | WARNING | SKIPPED | DEGRADED | ACTION_REQUIRED | RESOLVED | NOT_REACHED | NOT_RUN",
+      "status": "PASSED | FAILED | WARNING | SKIPPED | DEGRADED | ACTION_REQUIRED | RESOLVED | NOT_REACHED | NOT_RUN | CANCELLED",
       "startedAt": "ISO-8601",
       "completedAt": "ISO-8601",
       "durationMs": 45,
@@ -81,7 +81,7 @@ Every agent-driven presales flow records an immutable 9-phase `EvidenceLedger` v
 
 The agent MUST verify each gate before proceeding to the next step. If a gate fails, the trace records the failure and the agent decides: continue with degraded confidence, or halt and report.
 
-### Track: BOQ Evaluation (7-Step Journey)
+### Track: BOQ Evaluation (8-Step Operational Checklist Mapped to 9 Canonical Phases)
 
 | Step | Name | Verification Gates | Fail Action |
 | :--- | :--- | :--- | :--- |
@@ -98,7 +98,7 @@ The agent MUST verify each gate before proceeding to the next step. If a gate fa
 
 | Step | Name | Verification Gates | Fail Action |
 | :--- | :--- | :--- | :--- |
-| **1** | Parse & Tokenize Requirements | ✅ At least 3 of 7 component roles detected (chassis, CPU, memory, storage, network, power, support) · ✅ Server model/generation resolved | HALT — ask for clarification |
+| **1** | Parse & Tokenize Requirements | ✅ At least 3 of 8 component roles detected (chassis, CPU, memory, storage controller, drives, network, power, support) · ✅ Server model/generation resolved | HALT — ask for clarification |
 | **2** | Resolve to Catalog SKUs | ✅ Every detected role has ≥1 candidate SKU · ✅ All candidate SKUs pass `isValidVendorSku()` / `isValidHpeSKU()` · ✅ Prices resolved for ≥80% of SKUs | WARN — flag unresolved roles |
 | **3** | Compile Baseline BOM | ✅ BOM has ≥5 line items · ✅ Chassis base SKU present · ✅ Output format matches eval_boq.js input schema (SKU, Qty, Description columns) | HALT — incomplete BOM |
 | **4** | Validate via 7-Aspect Engine | ✅ Pipe through BOQ Evaluation Track Steps 3-7 · ✅ All BOQ eval verification gates pass | Inherit BOQ eval fail actions |

@@ -15,7 +15,7 @@ Comply with [Normative Language Standard](../../rules/normative_language.md).
 
 ## 1. Source and evidence limits
 - **Only source**: [2026-10-20 SKU lifecycle and clearance audit](../../../docs/audits/2026-10-20-sku-lifecycle-and-presales-clearance-strategy.md). Every pattern below comes from it. The audit's live evidence is one DL380a Gen12 session, dated 2026-10-20; prices, badges, lead times and end dates MUST be re-read from the current catalog before quoting.
-- **Invariant labelling is unresolved**: root `AGENTS.md` labels this strategy `INV-179`, but `docs/INVARIANTS.md` defines `INV-179` as the Atomic Icon Principle (CLIC Rule 81322276). Cite the audit document, not an invariant number, until a human reconciles the two.
+- **Invariant clarification**: Cite this [2026-10-20 SKU lifecycle and clearance audit](../../../docs/audits/2026-10-20-sku-lifecycle-and-presales-clearance-strategy.md) (`INV-179` in `docs/INVARIANTS.md` is the Atomic Icon Principle for CLIC Rule 81322276).
 - The audit observed one clearance SKU at a 42.01% price drop. No general discount percentage, quote-validity period or disclaimer text is defined in the sources. Do not state one.
 
 ## ⛔ HALT Conditions
@@ -41,9 +41,9 @@ Present options side by side using `scripts/lib/boq/commercial_remarks.js`:
 A rigid rejection of a 90-Day-EOL SKU is counter-productive when stock can be committed immediately. Equally, a clearance SKU MUST NOT replace the production baseline unless the customer asked for it.
 
 ## 3. Engine touchpoints (from the audit, section 4)
-- [`lifecycle_replacement_engine.js`](../../../scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js) (`auditDiscontinuedTroublesomeSkus` and `_scoreActiveReplacementCandidate`, re-exported via [`least_delta_combinator.js`](../../../scripts/lib/conflict/least_delta_combinator.js)) checks customer inputs against `discontinued_skus.json`.
+- [`lifecycle_replacement_engine.js`](../../../scripts/lib/conflict/least_delta/lifecycle_replacement_engine.js) (`findBestAlternativeForDiscontinuedSku` and `scoreActiveReplacementCandidate`, re-exported via [`least_delta_combinator.js`](../../../scripts/lib/conflict/least_delta_combinator.js)) checks customer inputs against `discontinued_skus.json` and active replacement options.
 - [`catalog_and_clearance_handlers.js`](../../../scripts/lib/router/catalog_and_clearance_handlers.js) (`_handlePresalesClearanceStrategy`) routes dual-track clearance vs. active baseline inquiries, formatting remarks via [`commercial_remarks.js`](../../../scripts/lib/boq/commercial_remarks.js) (`formatDualTrackClearanceRemarks`).
-- `_scoreActiveReplacementCandidate` matches on capacity, interface, workload, form factor and historical budget anchor.
+- `scoreActiveReplacementCandidate` matches on capacity, interface, workload, form factor and historical budget anchor.
 - Rank 2 `MODERNIZED_ACTIVE_BASELINE` carries the active alternative.
 - Missing lead times stay `leadTimeDays: null` / `Unpublished by OCA`.
 

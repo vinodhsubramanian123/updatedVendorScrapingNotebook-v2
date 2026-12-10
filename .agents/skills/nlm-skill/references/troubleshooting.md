@@ -72,12 +72,12 @@ nlm login --check
    nlm login
    ```
 
-3. **Port conflict (port 9222 in use):**
-   The CLI automatically tries ports 9222-9231, but if all are blocked:
-   ```bash
-   lsof -i :9222
-   # Kill the process using the port
-   kill -9 <PID>
+3. **Port conflict on NotebookLM OpenClaw port (`18801`):**
+   Never `kill -9` Chrome processes on port `9222` (reserved strictly for HPE OCA `.chrome_sso_profile`, `INV-223`, `INV-227`). Inspect NLM port `18801` safely on Windows or POSIX:
+   ```powershell
+   # Windows PowerShell 5.1:
+   netstat.exe -ano -p tcp | Select-String ':18801'
+   npm.cmd run auth:nlm:heal
    ```
 
 ### Profile Issues

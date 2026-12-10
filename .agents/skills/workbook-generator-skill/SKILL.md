@@ -48,6 +48,9 @@ HALT-WBG1: If candidate solution contains 0 items or unbuildable rank:
 
 HALT-WBG2: If export contains duplicate 0D1/B19 companion modifier rows:
   emit [ERR_DUPLICATE_OCA_MODIFIER_ROWS] and deduplicate before serializing (INV-209).
+
+HALT-WBG3: If source rows have incomplete part lines, unsupported columns, invalid Set/Qty arithmetic, or if Tier-3 CLIC acceptance is claimed without a manifest-bound receipt:
+  emit [ERR_PORTAL_RECEIPT_OR_INPUT_INVALID] and block export or retain `PORTAL VALIDATION PENDING`.
 ```
 
 ---
@@ -106,7 +109,7 @@ Generated automatically on every evaluation for direct executive review and Part
   4. `Rank 3 - Balanced Optimal`: Sweet-spot 5-year TCO balance.
   5. `Rank 4 - Value Engineered`: Post-buildability CapEx/OpEx optimizations (up to 15% savings).
   6. `Rank 5 - Budget Minimized`: Lowest price point to achieve 100% buildable compliance.
-- **10 Standardized Columns**:
+- **12 Standardized Columns**:
   1. `Part No` (with `#0D1` / `-F21` FIO container tags for integrated components)
   2. `Per-Node Qty`
   3. `Node Multiplier` (Multi-node cluster server count)
@@ -115,8 +118,10 @@ Generated automatically on every evaluation for direct executive review and Part
   6. `Component Role`
   7. `Unit Price (USD)`
   8. `Extended Price (USD)` (Formula: `=D{row}*G{row}` with cached value)
-  9. `Physical Math Rationale` (Deterministic technical rule justification)
-  10. `CLIC Status / Rule Trace` (`Mandatory Rule Fix`, `100% Validated in CLIC`, `Strategy Tier Add-on`)
+  9. `Physical Math & Rule Engine Rationale` (Deterministic technical rule justification)
+  10. `Gemini NotebookLM Badge` (QuickSpecs / local RAG grounding status)
+  11. `Agentic Guardrail & Evals Trace` (Audit & delta trace)
+  12. `CLIC Status / Rule Trace` (`Mandatory Rule Fix`, `PORTAL VALIDATION PENDING` unless Tier-3 receipt bound, `Strategy Tier Add-on`)
 - **Formula Subtotal**: `=SUM(H4:H{n})` with cached CapEx sum.
 - **Companion Token-Dense CSV (`generateMultiRankSolutionCsv`)**: Flattened multi-rank representation optimized for NotebookLM ephemeral source ingestion without prompt character limits.
 
@@ -125,7 +130,7 @@ Required when importing multi-frame composite configurations (such as HPE Synerg
 - **Columns (starting at `A1`, zero trailing blank rows)**: `['Product #', 'Product Description', 'Qty', 'Config Name']` with numeric `Qty` cells (`t: 'n'`) and exact HPE whitespace-padded modifier strings preserved (`0D1`, `B19`, `HU4B2A3     TE1`).
 - For an explicit C2B import rejection, create the affected configuration natively or import sizer JSON. Use a separate UCID for independently uploadable configurations if a merged upload fails, and verify the final merged BOM by owner. On the tested DL380 Gen12 cacheless configuration, uploading base lines for the tertiary riser and backplane signal cable was sufficient for OCA to generate their `0D1` companions. Verify the final readback before relying on automatic companions for other options. [OCA import and readback procedure](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md#oca-import-and-readback)
 - **Sequential `Config Name` Numbering**: Name frame and module containers strictly sequentially (`Synergy 12000 Frame #1..#N`, `4-port Frame Link Module #1..#N`, `Synergy 480 Gen12 #1..#N`, `50Gb Interconnect #1..#N`, `100Gb Virtual #1..#N`, `32Gb/20 4SFP+ FC #1..#N`). Never duplicate `#1` across role names (`Master 1 #1` / `Master 2 #1`) or skip indices (`#1/#3/#5`). Multi-frame Master1, Master2, and Satellite frame FIO role lines belong inside the sequential frame containers.
-- **Mandatory Parent-Child Integer Divisibility (`validateOcaContainerDivisibility()`)**: Every non-AdHoc CTO `Config Name` compiles as one template multiplied by `parentQty`. Every non-service child row MUST satisfy `childQty % parentQty === 0` (for example, `1× 453154-B21` under `2× 876852-B21` FLM = `0.5`/unit triggers OCA ejection into extra Ad-Hoc containers, whereas `2/2 = 1.0` stays inside the FLM). Consolidate indivisible sub-items under one container or place them directly in **`Ad-Hoc #1`** without `0D1`.
+- **Mandatory Parent-Child Integer Divisibility (`validateOcaContainerDivisibility()` in `scripts/lib/boq/synergy_composite_evaluator.js`)**: Every non-AdHoc CTO `Config Name` compiles as one template multiplied by `parentQty`. Every non-service child row MUST satisfy `childQty % parentQty === 0` (for example, `1× 453154-B21` under `2× 876852-B21` FLM = `0.5`/unit triggers OCA ejection into extra Ad-Hoc containers, whereas `2/2 = 1.0` stays inside the FLM). Consolidate indivisible sub-items under one container or place them directly in **`Ad-Hoc #1`** without `0D1`.
 - **Segregated Connectivity & Services Layout**:
   - Keep factory-integrated (`0D1`) transceivers inside parent modules when divisible (`882251-B21` up to `max 8` in `100Gb Virtual #i`).
   - Place aggregated `HU4B2A3*` 3Y Tech Care Basic lines after the last frame's hardware, anchored to each owning product class's `#1` container.
@@ -170,15 +175,17 @@ When the workbook is generated, the agent MUST provide:
    - `Certified Hardware BOM` (Cleaned part numbers with `#0D1` tags and formula prices)
    - `7-Aspect Physical Audit` (Detailed physical math checks)
    - `Value Engineering` (Advisory deal optimizations)
-3. **CLIC Import Readiness Statement**:
-   Confirming that the BOM is formatted for 100% clean, error-free import into HPE OCA / Partner Portal.
+3. **Portal / CLIC Status Statement (`INV-201`)**:
+   Report `CLIC Verified` ONLY when a current manifest-bound Tier-3 portal receipt is present (`HALT-WBG3`); otherwise stamp `PORTAL VALIDATION PENDING` (confirming upload schema readiness only, never offline vendor acceptance).
 
 ---
 
-## 4. Autonomous Google Drive & ADC Authentication Lifecycle Pre-Check
+## Autonomous Google Drive & ADC Authentication Lifecycle Pre-Check
 
-Whenever a solution deliverable is to be synchronized or shared via Google Drive:
-1. **Mandatory Pre-Flight Token Health Audit (INV-90 Gate)**:
+*(For human Excel deliverables only — server notebooks use `"canonicalDriveEnabled": false` per `INV-132`/`INV-220`)*
+
+Whenever a human-facing solution deliverable workbook is synchronized or shared via Google Drive:
+1. **Mandatory Pre-Flight Token Health Audit (`INV-90` Gate)**:
    Every agent MUST run the pre-flight verification gate before attempting any cloud upload or generating deliverables:
    ```bash
    npm run auth:check

@@ -16,7 +16,7 @@
 ```bash
 # 1. Clone and install dependencies
 git clone <repo-url>
-cd vendorNotebookSolution
+cd updatedVendorScrapingNotebook-v2
 npm install
 
 # 2. Install Playwright Chromium binary (Required for E2E headless tests)
@@ -27,7 +27,7 @@ uv tool install notebooklm-mcp-cli
 uv tool install graphifyy
 ```
 
-> 💡 **Why `graphifyy` instead of `graphifyy[mcp]`**: Standard `graphifyy` provides pre-compiled universal wheels with both `graphify` and `graphify-mcp` executables, avoiding C/Rust OpenSSL compilation issues on older OSes (e.g. macOS Monterey) or lean Linux distributions without `libssl-dev`.
+> 💡 **Why `graphifyy` is installed cleanly as a Python wheel**: On macOS/Windows/Linux, PyPI package `graphifyy` installs both the `graphify` and `graphify-mcp` CLI binaries (using `uv tool install graphifyy`), avoiding OpenSSL compilation issues on older OSes without `libssl-dev`. Always run `npm run update:graph` in this repo after code edits to keep `graphify-out/graph.json` and skill graph links (`link_graphify.js`) synced.
 
 ### Cross-Machine Autonomous Migration (`npm run restore:env` & `npm run bundle:env`)
 If you are moving this repository across machines (MacBook Air with macOS 12.7 Monterey, Windows 10/11, or Linux Mint):
@@ -157,14 +157,14 @@ The MCP server `graphify-mcp` exposes 10 tools registered in `~/.gemini/antigrav
 
 ## 3. Live CDP Scraping & SSO Workflow
 
-The dashboard features a "Zero-Touch" browser launcher for CDP scraping. However, due to HPE Enterprise security, a manual authentication step is strictly required.
+The dashboard features an automated CDP browser launcher (`browser_launcher.js`) with saved-credential SSO (`navigate_oca.js` per `INV-89`). Initial first-time SSO / Duo setup or expired Okta sessions require interactive sign-in once into `.chrome_sso_profile`.
 
-**The Hybrid Workflow:**
-1. **Launch Browser:** Click the "Launch Scraper Browser" button in the UI. The backend (`/api/launch-browser`) spins up Google Chrome bound to port 9222 using a persistent local profile (`.chrome_sso_profile`).
-2. **Manual SSO:** The browser opens `partner.hpe.com`. You **must** log in manually and click the **"OCA Configurator"** link. Direct URL navigation to `oca.ext.hpe.com` will fail because it bypasses SAML token generation.
-3. **Scrape:** Once the OCA configurator is fully loaded, return to the dashboard and click "Start Scrape".
+**The Workflow:**
+1. **Launch Browser:** Click the "Launch Scraper Browser" button in the UI (or run `npm.cmd run oca:session -- "<Product>"`). The backend (`/api/launch-browser`) spawns Google Chrome bound to port `9222` using the persistent profile (`.chrome_sso_profile`).
+2. **SSO & Portal Navigation:** For initial setup or expired MFA, complete Okta/Duo SSO once on `partner.hpe.com`. Subsequent runs automatically click `#oktaSignInBtn`, enter OCA via Quick Links, and recover stale WebLogic tabs via Tab 1 (`INV-89`, `INV-173` — NEVER navigate directly to `oca.ext.hpe.com` or reload active OCA tabs).
+3. **Scrape:** Click "Start Scrape" (or run `npm run scrape -- "<Product>"`) once on the target OCA chassis tab.
 
-*Note for AI Agents:* Do not attempt to bypass this manual SSO step or hallucinate a fully automated login sequence for the HPE portal.
+*Note for AI Agents:* Follow `INV-89` / `INV-253` strictly: NEVER delete `.chrome_sso_profile`, NEVER `kill -9` port `9222`, and NEVER fabricate or bypass live enterprise Okta/MFA prompts.
 
 ---
 
@@ -191,8 +191,8 @@ The OCA scraping engine relies on dynamic JSON profiles to dictate product-speci
 |---|---|---|---|
 | Aspect Math | `npm run test:aspect_units` | 34 | 7 physical hardware math checkers (compute, memory, storage, pcie, power, chassis, support) |
 | BOQ Benchmarks | `npm run test:benchmarks` | 15 scenarios | Comprehensive BOQ evaluation with 100% recall/precision across all real-world edge cases |
-| Full Test Matrix | `npm test` | 249 suites | Full automated regression across Unit (179), Chaos (41), Integration (26), and E2E (3) tiers (100% PASS) |
-| Portfolio Audit | `npm run test:portfolio` | 8 product lines | Validates all catalog outputs across 5 families on disk against 7 guardrails |
+| Full Test Matrix | `npm test` | 340+ suites | Full automated regression across Unit, Chaos, Integration, and E2E tiers |
+| Portfolio Audit | `npm run test:portfolio` | 17 active + 2 quarantined | Validates all active catalog outputs across families on disk against guardrails |
 | Least-Delta Combinator | `node tests/unit/test_least_delta_combinator.js` | 10 tests | Validates troublesome SKU identification, cascade pruning, and dynamic catalog alternatives |
 | Decision Trace Ledger | `node tests/unit/test_decision_trace_ledger.js` | 10 tests | Validates structured reasoning chain, persistence, and 4-brain attribution |
 | Value Engineering | `node tests/unit/test_deal_optimizer.js` | 13 tests | Validates advisory deal optimizations (CPU, NIC, PSU, warranty) |
@@ -231,7 +231,7 @@ The Express backend (`dashboard/server.cjs`) modularly routes requests through `
 | `GET` | `/api/catalogs` | `routes/catalogs.cjs` | Lists all discovered catalog products and generation hierarchies |
 | `POST` | `/api/reconcile-quickspecs` | `routes/catalogs.cjs` | Reconciles QuickSpecs options against live OCA catalogs and emits guidance |
 | `GET` | `/api/reconcile-quickspecs/latest` | `routes/catalogs.cjs` | Retrieves latest reconciliation report and missing SKU counts |
-| `POST` | `/api/verify-vendor-bom` | `routes/evaluation.cjs` | Reconciles customer tender BOMs with vendor quotes (`verify_vendor_bom.js`) |
+| `POST` | `/api/verify-vendor-bom` | `routes/evaluation.cjs` | Reconciles customer tender BOMs with vendor quotes (`vendor_bom_verifier.js`) |
 | `GET` | `/api/notebook/quarantined-deltas` | `routes/notebook.cjs` | Lists quarantined feedback observations awaiting review |
 | `POST` | `/api/notebook/quarantined-deltas/:id/promote` | `routes/notebook.cjs` | Frictionless 1-click promotion of validated rules to catalog deltas and NLM |
 | `POST` | `/api/agent/query` | `routes/agent.cjs` | 3-tier presales copilot (`DETERMINISTIC` -> `GEMINI_AGENT` -> `AGY_DEEP`) with `OFFLINE_MODE` lock & recovery SSE |

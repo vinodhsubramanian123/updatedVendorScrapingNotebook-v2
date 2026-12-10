@@ -1,6 +1,6 @@
 'use strict';
 /**
- * scripts/lib/boq/bom_verifier.js — Pre-Presentation Acceptance Gate (U1–U6, B1–B24)
+ * scripts/lib/boq/bom_verifier.js — Pre-Presentation Acceptance Gate (U1–U6, B1–B25)
  *
  * Thin modular orchestrator delegating gate families to scripts/lib/boq/gates/*.
  * Conforms to output-validation-skill (.agents/skills/output-validation-skill/SKILL.md):
@@ -304,17 +304,31 @@ function validateFreeformQaCriteria(output, context = {}) {
   return checks;
 }
 
-function verifyPrePresentationAcceptance(outputArtifact, track = 'BOQ_EVALUATION', context = {}) {
-  const checks = [];
-  checks.push(...validateUniversalCriteria(outputArtifact, context));
+function _appendTrackSpecificChecks(checks, normTrack, outputArtifact, context) {
+  const trackMap = {
+    BOQ_EVALUATION: () => validateBoqEvaluationCriteria(outputArtifact, context),
+    RFP_SIZING_TO_BOM: () => validateRfpSizingCriteria(outputArtifact, context),
+    BOM_RECONCILIATION: () => validateBomReconciliationCriteria(outputArtifact, context),
+    FREEFORM_QA: () => validateFreeformQaCriteria(outputArtifact, context)
+  };
+  if (Object.hasOwn(trackMap, normTrack)) {
+    checks.push(...trackMap[normTrack]());
+  } else if (Object.hasOwn(SPECIALIZED_TRACK_VALIDATORS, normTrack)) {
+    const res = SPECIALIZED_TRACK_VALIDATORS[normTrack](outputArtifact, context);
+    checks.push(...(Array.isArray(res) ? res : [res]).filter(Boolean));
+  } else {
+    checks.push(makeCheck('TRACK_PROFILE', 'Track Specific Acceptance Profile', 'BLOCK', 'UNKNOWN', `No implemented delivery acceptance profile for ${normTrack}; universal diagnostics cannot certify this track.`));
+  }
+  if (['RFP_SIZING_TO_BOM', 'CROSS_VENDOR_TRANSFORMATION', 'MULTI_CLUSTER_TENDER'].includes(normTrack)) {
+    const turnkeyCheck = _checkTurnkeyDeploymentCompleteness(outputArtifact, context);
+    if (turnkeyCheck && turnkeyCheck.status !== 'NOT_APPLICABLE') checks.push(turnkeyCheck);
+  }
+}
 
+function verifyPrePresentationAcceptance(outputArtifact, track = 'BOQ_EVALUATION', context = {}) {
+  const checks = [...validateUniversalCriteria(outputArtifact, context)];
   const normTrack = String(track).toUpperCase().replace(/[\s-]/g, '_');
-  if (normTrack === 'BOQ_EVALUATION') checks.push(...validateBoqEvaluationCriteria(outputArtifact, context));
-  else if (normTrack === 'RFP_SIZING_TO_BOM') checks.push(...validateRfpSizingCriteria(outputArtifact, context));
-  else if (normTrack === 'BOM_RECONCILIATION') checks.push(...validateBomReconciliationCriteria(outputArtifact, context));
-  else if (normTrack === 'FREEFORM_QA') checks.push(...validateFreeformQaCriteria(outputArtifact, context));
-  else if (Object.hasOwn(SPECIALIZED_TRACK_VALIDATORS, normTrack)) checks.push(SPECIALIZED_TRACK_VALIDATORS[normTrack](outputArtifact, context));
-  else checks.push(makeCheck('TRACK_PROFILE', 'Track Specific Acceptance Profile', 'BLOCK', 'UNKNOWN', `No implemented delivery acceptance profile for ${normTrack}; universal diagnostics cannot certify this track.`));
+  _appendTrackSpecificChecks(checks, normTrack, outputArtifact, context);
 
   const blockers = checks.filter(c => c.severity === 'BLOCK' && (c.status === 'FAILED' || c.status === 'UNKNOWN' || c.status === 'ACTION_REQUIRED' || !c.passed));
   const warnings = checks.filter(c => c.severity === 'WARN' && (c.status === 'FAILED' || c.status === 'UNKNOWN' || c.status === 'ACTION_REQUIRED' || !c.passed));

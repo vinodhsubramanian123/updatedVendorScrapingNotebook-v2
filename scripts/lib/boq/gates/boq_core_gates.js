@@ -214,11 +214,30 @@ function _verifyUnresolvedPricesCheck(output, partsToCheck) {
   return makeCheck('B6', 'Unresolved Prices Flagged (INV-33)', 'BLOCK', 'PASSED', 'All referenced SKU prices are confirmed with list pricing.');
 }
 
+function _verifyFinancialArithmeticCheck(isUnbuildable, totalPrice, output, rankedSolutions) {
+  if (isUnbuildable || rankedSolutions.length === 0) {
+    return makeCheck('B5', 'Financial Arithmetic Integrity', 'BLOCK', 'NOT_APPLICABLE', 'No priced buildable candidate available for arithmetic sum check.');
+  }
+  const rank1 = rankedSolutions[0];
+  const stated = rank1.pricingComplete === true ? rank1.estimatedCostUsd : null;
+  if (typeof stated !== 'number' || !Number.isFinite(stated) || output?.hasUnresolvedPrices) {
+    return makeCheck('B5', 'Financial Arithmetic Integrity', 'BLOCK', 'NOT_APPLICABLE', 'Candidate pricing is incomplete/null; arithmetic reconciliation deferred.');
+  }
+  const diff = Math.abs(stated - totalPrice);
+  return diff <= 0.01
+    ? makeCheck('B5', 'Financial Arithmetic Integrity', 'BLOCK', 'PASSED', `Stated BOM total ($${stated.toFixed(2)}) matches sum of line items ($${totalPrice.toFixed(2)}).`)
+    : makeCheck('B5', 'Financial Arithmetic Integrity', 'BLOCK', 'FAILED', `Financial arithmetic mismatch: stated total $${stated.toFixed(2)} differs from line sum $${totalPrice.toFixed(2)} by $${diff.toFixed(2)}.`, { stated, lineSum: totalPrice, diff });
+}
+
 function _checkFinancialPricing(output) {
   const rankedSolutions = output?.conflictGraph?.rankedSolutions || output?.rankedSolutions || [];
   const isUnbuildable = output?.isMathClean === false || output?.isWholeSolutionValid === false || output?.status === 'UNBUILDABLE';
   const { totalPrice, partsCount, partsToCheck } = _calculateTotalBOMPrice(rankedSolutions, output);
-  return [_verifyFinancialTotalsCheck(isUnbuildable, totalPrice, partsCount), _verifyUnresolvedPricesCheck(output, partsToCheck)];
+  return [
+    _verifyFinancialTotalsCheck(isUnbuildable, totalPrice, partsCount),
+    _verifyFinancialArithmeticCheck(isUnbuildable, totalPrice, output, rankedSolutions),
+    _verifyUnresolvedPricesCheck(output, partsToCheck)
+  ];
 }
 
 function _checkUnsolicitedServices(output, context = {}) {

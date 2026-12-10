@@ -97,18 +97,48 @@ function _scaleCandidateItemForCluster(item, count, isBase = false) {
 
 function _resolveRfpSupportItem(chassisInfo, queryText) {
   const text = String(queryText || '');
-  if (!/\b(?:tech\s*care|foundation\s*care|support|warranty|service)\b/i.test(text)) return null;
+  if (/\b(?:no\s+support|without\s+support|hardware\s+only|exclude\s+support|exclude\s+service)\b/i.test(text)) return null;
   const { resolveManifestForKey } = require('../rules/product_manifest_loader.js');
   const manifest = resolveManifestForKey(chassisInfo?.chassisKey || '');
   const supportSku = manifest?.defaultSupportPolicy?.hardwareSupportSku;
   if (!supportSku) return null;
+  const explicitSla = /\b(?:tech\s*care|foundation\s*care|support|warranty|service)\b/i.test(text);
   return {
     sku: supportSku,
     quantity: 1,
     description: `HPE ${manifest.defaultSupportPolicy.durationYears || 3}-Year Tech Care Basic Service`,
     role: 'Service & Support',
-    confidence: 0.95
+    origin: explicitSla ? 'CUSTOMER_REQUESTED' : 'STANDARD_DEFAULT',
+    applyToAllIcons: false,
+    confidence: explicitSla ? 0.95 : 0.85
   };
+}
+
+function _collectSingleNodeRfpItems(chassisInfo, sizingResult, queryText) {
+  const singleNodeItems = [];
+  const baseSku = getBaseChassisSku(chassisInfo.chassisKey);
+  if (baseSku) {
+    singleNodeItems.push({ sku: baseSku, quantity: 1, description: `${chassisInfo.chassisKey} CTO Base Chassis` });
+  }
+  for (const r of (sizingResult.resolutions || [])) {
+    if (!r.appliedSku && (r.status === 'UNRESOLVED' || (r.confidence ?? 1) < 0.4)) continue;
+    const sku = r.appliedSku || r.candidates?.[0]?.sku;
+    if (!sku || !isValidHpeSKU(sku)) continue;
+    const isDraftCandidate = !r.appliedSku && r.status === 'NEEDS_HUMAN_CLARIFICATION';
+    singleNodeItems.push({
+      sku,
+      quantity: _inferResolutionQuantity(r),
+      description: r.candidates?.[0]?.description || r.input,
+      role: r.expectedRole,
+      confidence: r.confidence,
+      ...(isDraftCandidate ? { requiresClarification: true, selectionBasis: 'DRAFT_CANDIDATE' } : {})
+    });
+  }
+  const supportItem = _resolveRfpSupportItem(chassisInfo, queryText);
+  if (supportItem && !singleNodeItems.some(it => it.sku === supportItem.sku)) {
+    singleNodeItems.push(supportItem);
+  }
+  return { singleNodeItems, baseSku };
 }
 
 function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount, queryText = '') {
@@ -116,43 +146,13 @@ function _buildRfpCandidateItems(chassisInfo, rawLines, serverCount, queryText =
   if (!chassisInfo.catalogData) {
     return { sizingResult: null, candidateItems: [], evaluation: null, evalDurationMs: 0 };
   }
-
   const sizingResult = resolveRequirementIntent({
     rawLines,
     unresolvedRequirements,
     catalogData: chassisInfo.catalogData,
     productConfirmed: true
   });
-
-  const singleNodeItems = [];
-  const baseSku = getBaseChassisSku(chassisInfo.chassisKey);
-  if (baseSku) {
-    singleNodeItems.push({
-      sku: baseSku,
-      quantity: 1,
-      description: `${chassisInfo.chassisKey} CTO Base Chassis`
-    });
-  }
-
-  for (const r of (sizingResult.resolutions || [])) {
-    if (!r.appliedSku && r.status === 'NEEDS_HUMAN_CLARIFICATION') continue;
-    const sku = r.appliedSku || r.candidates?.[0]?.sku;
-    if (sku && isValidHpeSKU(sku)) {
-      singleNodeItems.push({
-        sku,
-        quantity: _inferResolutionQuantity(r),
-        description: r.candidates?.[0]?.description || r.input,
-        role: r.expectedRole,
-        confidence: r.confidence
-      });
-    }
-  }
-
-  const supportItem = _resolveRfpSupportItem(chassisInfo, queryText);
-  if (supportItem && !singleNodeItems.some(it => it.sku === supportItem.sku)) {
-    singleNodeItems.push(supportItem);
-  }
-
+  const { singleNodeItems, baseSku } = _collectSingleNodeRfpItems(chassisInfo, sizingResult, queryText);
   const count = (typeof serverCount === 'number' && serverCount > 0) ? serverCount : 1;
   const candidateItems = singleNodeItems.map((item, idx) =>
     _scaleCandidateItemForCluster(item, count, idx === 0 && Boolean(baseSku))
@@ -387,6 +387,15 @@ function _parseClusterNodeCount(queryText, context) {
   return nodeMatch ? parseInt(nodeMatch[1], 10) : (context.serverCount || 1);
 }
 
+function _evaluateRfpSizingPilotSafe(queryText, workloadDemand, serverCount, chassisInfo) {
+  try {
+    const { evaluateWorkloadSizingPilot } = require('../conflict/sizing/workload_demand.js');
+    return evaluateWorkloadSizingPilot(workloadDemand || queryText, { totalNodes: serverCount }, { platform: chassisInfo?.chassisKey });
+  } catch (_) {
+    return null;
+  }
+}
+
 async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCatalog(queryText, context), runEvaluationPipeline = null) {
   if (ALLETRA_MP_CATALOGS.has(chassisInfo.chassisKey)) {
     return _buildAlletraMpSizingHandoff(queryText, chassisInfo);
@@ -396,6 +405,7 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
   const rawLines = _parseRfpRawLines(queryText);
   const { extractWorkloadDemand } = require('../conflict/sizing/workload_demand.js');
   const workloadDemand = extractWorkloadDemand(queryText, { serverCount });
+  const workloadSizingPilot = _evaluateRfpSizingPilotSafe(queryText, workloadDemand, serverCount, chassisInfo);
   const intakeMs = Math.max(1, Date.now() - tIntake);
 
   const tBuild = Date.now();
@@ -409,10 +419,13 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
   const status = candidateItems.length === 0 ? 'REQUIRES_HUMAN_CLARIFICATION' : (evaluatedSolution?.status || (evaluatedSolution ? 'EVALUATION_COMPLETE' : 'SIZING_DRAFT'));
   const effectivePolicy = _resolveContextPolicy(context, { defaultOffline: false, includeRagOnly: false });
   const { missingRequirements, requiresClarification } = _buildRfpMissingRequirements(chassisInfo, candidateItems);
+  const pilotMissing = Array.isArray(workloadSizingPilot?.missingCriticalInputs) ? workloadSizingPilot.missingCriticalInputs : [];
+  const combinedMissing = [...new Set([...missingRequirements, ...pilotMissing])];
+  const finalClarification = requiresClarification || Boolean(workloadSizingPilot?.extrapolationRefused && pilotMissing.length > 0);
   const { rankClarificationsByValueOfInformation, collectScopedIntakeTrapAdvisories } = require('../conflict/sizing/voi_clarification_ranker.js');
-  const { prioritizedClarifications } = rankClarificationsByValueOfInformation(missingRequirements, { serverCount });
+  const { prioritizedClarifications } = rankClarificationsByValueOfInformation(combinedMissing, { serverCount });
   const scopedIntakeTraps = collectScopedIntakeTrapAdvisories(chassisInfo?.chassisKey, { chassisDir: chassisInfo?.catalogDir });
-  const candidateReference = _buildRfpCandidateReference(context, chassisInfo, candidateItems, serverCount, traceId, effectivePolicy, missingRequirements, requiresClarification);
+  const candidateReference = _buildRfpCandidateReference(context, chassisInfo, candidateItems, serverCount, traceId, effectivePolicy, combinedMissing, finalClarification);
 
   return {
     intent: 'RFP_SIZING_TO_BOM',
@@ -426,12 +439,13 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
     items: candidateItems,
     clusterSizing: evaluation?.clusterSizing || null,
     workloadDemand,
+    workloadSizingPilot,
     sizingRequirements: sizingResult?.intent || null,
     categoryCoverage: sizingResult?.categoryCoverage || null,
     resolutions: sizingResult?.resolutions || [],
     constructionPlan: sizingResult?.constructionPlan || [],
-    requiresHumanClarification: requiresClarification,
-    missingRequirements,
+    requiresHumanClarification: finalClarification,
+    missingRequirements: combinedMissing,
     prioritizedClarifications,
     scopedIntakeTraps,
     candidateBOM: candidateItems,
@@ -492,10 +506,20 @@ function _normalizeUncatalogedSkus(skus = []) {
   });
 }
 
+function _readSafeCustomerBaselineItems(customerFile, targetSheet) {
+  const parsedDetailed = require('../boq/boq_evaluator').parseAndConsolidateBOQDetailed('', customerFile, targetSheet);
+  if (Array.isArray(parsedDetailed?.items) && parsedDetailed.items.length > 0) return parsedDetailed.items;
+  try {
+    return readRoutedItems({ filePath: customerFile, targetSheet });
+  } catch (err) {
+    if (/Nonempty structured BOM items/i.test(err.message || '')) return [];
+    throw err;
+  }
+}
+
 function _resolveReconciliationBaseline(customerFile, context) {
   if (customerFile && fs.existsSync(customerFile)) {
-    const parsedDetailed = require('../boq/boq_evaluator').parseAndConsolidateBOQDetailed('', customerFile, context.targetSheet);
-    const baseItems = parsedDetailed?.items?.length ? parsedDetailed.items : readRoutedItems({ filePath: customerFile, targetSheet: context.targetSheet });
+    const baseItems = _readSafeCustomerBaselineItems(customerFile, context.targetSheet);
     if (Array.isArray(baseItems) && baseItems.length > 0) {
       const nodeMult = Number(context.nodeMultiplier || context.nodes || 1);
       const { isGlobalItem } = require('../boq/configuration_context');
@@ -526,6 +550,16 @@ function _handleBomReconciliation(queryText, context) {
 
   if (vendorFile && fs.existsSync(vendorFile)) {
     const { proposedSolution, isTwoBaseline, customerFileEmpty } = _resolveReconciliationBaseline(customerFile, context);
+    if (customerFileEmpty) {
+      return {
+        intent: 'BOM_RECONCILIATION',
+        status: 'FAILED',
+        code: 'ERR_EMPTY_CUSTOMER_TENDER',
+        isTwoBaselineComparison: false,
+        message: 'GATE-R1 HALT [ERR_EMPTY_CUSTOMER_TENDER]: Provided customer tender file parsed 0 hardware items; cannot compare against vendor quote.',
+        suggestedAction: 'SUPPLY_NONEMPTY_CUSTOMER_TENDER'
+      };
+    }
     const skipQuarantine = context.skipQuarantine === true || process.env.NODE_ENV === 'test';
     const auditReport = isTwoBaseline
       ? verifyVendorBOM(path.resolve(vendorFile), proposedSolution, chassisInfo.catalogDir, { skipQuarantine })
@@ -571,13 +605,24 @@ function _handleBomReconciliation(queryText, context) {
   };
 }
 
-async function _handleHeterogeneousTenderModernization(queryText, context) {
-  const { HeterogeneousTenderModernizer } = require('../boq/heterogeneous_tender_modernizer.js');
-  const modernizer = new HeterogeneousTenderModernizer({
-    defaultServerPlatform: context.targetPlatform || context.chassisName,
-    strictZeroJargon: true
-  });
+function _parseSpreadsheetTables(filePath) {
+  try {
+    const XLSX = require('xlsx-js-style');
+    const workbook = XLSX.readFile(filePath);
+    const { parseSkuLines } = require('../boq/boq_parser.js');
+    return workbook.SheetNames.map(name => {
+      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: '' });
+      const flatLines = rows.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).filter(l => l.trim().length > 0);
+      const parsed = parseSkuLines(flatLines);
+      return { title: name, items: parsed.items || [] };
+    }).filter(table => table.items.length > 0);
+  } catch (fileErr) {
+    logger.warn('HETEROGENEOUS_TENDER', `Failed to parse workbook ${filePath}: ${fileErr.message}`);
+    return null;
+  }
+}
 
+function _extractHeterogeneousTables(context) {
   let parsedTables = context.tables || context.sheets;
   if (!parsedTables && Array.isArray(context.items) && context.items.length > 0) {
     parsedTables = [{ title: context.title || 'Tender Items', items: context.items, multiplier: context.multiplier || 1 }];
@@ -586,23 +631,21 @@ async function _handleHeterogeneousTenderModernization(queryText, context) {
     const ext = path.extname(context.filePath).toLowerCase();
     if (ext === '.json') {
       const data = JSON.parse(fs.readFileSync(context.filePath, 'utf8'));
-      parsedTables = data.tables || data.sheets || (Array.isArray(data) ? data : data.items ? [{ items: data.items }] : null);
-    } else if (['.xlsx', '.xls', '.csv'].includes(ext)) {
-      try {
-        const XLSX = require('xlsx-js-style');
-        const workbook = XLSX.readFile(context.filePath);
-        const { parseSkuLines } = require('../boq/boq_parser.js');
-        parsedTables = workbook.SheetNames.map(name => {
-          const rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: '' });
-          const flatLines = rows.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).filter(l => l.trim().length > 0);
-          const parsed = parseSkuLines(flatLines);
-          return { title: name, items: parsed.items || [] };
-        }).filter(table => table.items.length > 0);
-      } catch (fileErr) {
-        logger.warn('HETEROGENEOUS_TENDER', `Failed to parse workbook ${context.filePath}: ${fileErr.message}`);
-      }
+      return data.tables || data.sheets || (Array.isArray(data) ? data : data.items ? [{ items: data.items }] : null);
     }
+    if (['.xlsx', '.xls', '.csv'].includes(ext)) return _parseSpreadsheetTables(context.filePath);
   }
+  return parsedTables;
+}
+
+async function _handleHeterogeneousTenderModernization(queryText, context) {
+  const { HeterogeneousTenderModernizer } = require('../boq/heterogeneous_tender_modernizer.js');
+  const modernizer = new HeterogeneousTenderModernizer({
+    defaultServerPlatform: context.targetPlatform || context.chassisName,
+    strictZeroJargon: true
+  });
+
+  const parsedTables = _extractHeterogeneousTables(context);
 
   if (!parsedTables || (Array.isArray(parsedTables) && !parsedTables.length)) {
     return {
@@ -635,6 +678,7 @@ async function _handleHeterogeneousTenderModernization(queryText, context) {
       }))
     },
     deliverables,
+    compositeContainment: deliverables?.compositeContainment || null,
     deliverableSummary: {
       productionSystemsCount: categorized.servers.length + categorized.storage.length + categorized.sanFabric.length + categorized.tapeBackup.length,
       carrierNodesCount: carrierFleet.carrierPools.reduce((sum, p) => sum + p.chassisCount, 0),
@@ -791,7 +835,9 @@ function _buildCrossVendorCandidateRef(context, targetChassis, chassisInfo, node
 function _evaluateCrossVendorBomIfRequested(targetChassis, chassisInfo, transformResult, context) {
   if (!targetChassis || !transformResult.candidateBom.length) return { parityGaps: [], evaluatedSolution: null };
   const parityGaps = _computeCompetitorParityGaps(transformResult.competitorSpec, transformResult.candidateBom);
-  if (!context.continueEvaluation) return { parityGaps, evaluatedSolution: null };
+  if (context.skipEvaluation === true || (!context.continueEvaluation && !chassisInfo?.catalogData)) {
+    return { parityGaps, evaluatedSolution: null };
+  }
   try {
     return {
       parityGaps,

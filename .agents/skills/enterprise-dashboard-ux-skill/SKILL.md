@@ -10,7 +10,7 @@ description: >-
 
 > **Standard Scope**: Enterprise management consoles, dense technical data tables, multi-step agentic workflows, live SSE execution streams, and multi-tier presales copilot dashboards.
 > For landing pages, portfolios, or marketing redesigns, use [`design-taste-frontend`](../design-taste-frontend/SKILL.md).
-> **Normative Standard**: All rules in this skill follow [Normative Language Standard](../../rules/normative_language.md) and architecture contracts [`AGENTS.md`](../../../AGENTS.md) (`INV-111`, `INV-278`, `INV-286`).
+> **Normative Standard**: All rules in this skill follow [Normative Language Standard](../../rules/normative_language.md) and architecture contracts [`AGENTS.md`](../../../AGENTS.md) (`INV-278`, `INV-286`, `INV-295`).
 
 ---
 
@@ -76,6 +76,7 @@ All multi-step agentic executions (Deterministic, Gemini Copilot, Antigravity De
   - Immediate execution on `Enter` / `⌘Enter` / `Ctrl+Enter`; multi-line input on `Shift+Enter`.
 - **Contrast & Native Controls**:
   - High-contrast text (`>= 4.5:1`) on all inputs, selects, and buttons in both themes.
+  - Custom buttons (`.btn-primary`, `.btn-secondary`) MUST define explicit `:disabled` styling (`opacity: 0.5; cursor: not-allowed;`) so unavailable states are visually unmistakable.
   - Native `<select>` elements MUST inherit theme `color-scheme` and surface background variables in both Light and Dark modes.
 - **Motion Bounds**:
   - GPU transitions between `120ms` and `350ms` cubic-bezier (`transform`, `opacity`).

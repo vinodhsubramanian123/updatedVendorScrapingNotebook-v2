@@ -34,8 +34,8 @@ nlm --version           # Check installed version
 
 ## Critical Rules (Read First!)
 
-1. **Authenticate when needed & verify proactively (`INV-181`, `INV-227`)**: Verify credentials headlessly using `npm run auth:nlm:check` or `nlm login --profile default --check` before long operations. Probes are strictly read-only and non-destructive. If stale or expired (including exit-0 expiration messages), run `npm run auth:nlm:heal` (or `npm run auth:nlm:fix` / `node scripts/maintenance/check_nlm_auth.js --heal`). This launches dedicated NlmInteractiveChrome on port 18801 and executes non-interactive OpenClaw CDP login `nlm login --profile default --provider openclaw --cdp-url http://127.0.0.1:18801 --storage file --force` (completely bypassing OS keystore `[y/N]` prompts). Follow with the MCP `refresh_auth` tool. Saved cookies remain usable for 7–14 days.
-2. **Dedicated Port 18801 vs. OCA Port 9222 Isolation (`INV-227`)**: Port 9222 is reserved strictly for HPE OCA Partner Portal scraping (`INV-223`). NotebookLM interactive and headless authentication is segregated to port 18801 with dedicated profile `%LOCALAPPDATA%\NlmInteractiveChrome`. Health probes never terminate processes on port 9222 or unlink locks; dedicated browser startup preserves profile locks, and outer supervisor timeouts are leased at $\ge 120$s with asynchronous spawn error handling.
+1. **Authenticate proactively (`INV-181`, `INV-227`, `INV-269`)**: Verify credentials headlessly using `npm run auth:nlm:check` or `nlm login --profile default --check` before long operations. Probes are strictly read-only and non-destructive. If stale or expired (including exit-0 expiration messages), run `npm run auth:nlm:heal` (or `npm run auth:nlm:fix` / `node scripts/maintenance/check_nlm_auth.js --heal`). This launches WMI-detached Chrome on port `18801` using the unified profile `~/.notebooklm-mcp-cli/chrome-profiles/<profile>` (`getNlmProfileDir`) and executes non-interactive OpenClaw CDP login `nlm login --profile default --provider openclaw --cdp-url http://127.0.0.1:18801 --storage file --force` (completely bypassing OS keystore `[y/N]` prompts). Follow with the MCP `refresh_auth` tool. Saved cookies remain usable for 7–14 days.
+2. **Dedicated Port 18801 vs. OCA Port 9222 Isolation (`INV-227`, `INV-269`)**: Port `9222` is reserved strictly for HPE OCA Partner Portal scraping (`INV-223`). NotebookLM interactive and headless authentication is segregated to port `18801` sharing the unified Chrome profile directory `~/.notebooklm-mcp-cli/chrome-profiles/<profile>` (`Local State` + `Default/Network/Cookies` migrated once from legacy `%LOCALAPPDATA%\NlmInteractiveChrome` via `syncLegacyInteractiveProfile()`). Health probes never terminate processes on port `9222` or unlink locks; dedicated browser startup preserves profile locks, registers PIDs into `~/.notebooklm-mcp-cli/chrome-port-map.json`, and leases outer supervisor timeouts at $\ge 120$s.
 3. **Google Cloud OAuth 7-Day Refresh Token Cliff**: When the GCP project's OAuth Consent Screen is in "Testing" mode, Google Cloud automatically expires OAuth 2.0 refresh tokens after exactly 7 days (168 hours). Setting Publishing Status to "In Production" in Google Cloud Console eliminates the 7-day cliff permanently. For routine Google Drive/Sheets token re-authorization, run `npm run auth:heal`.
 4. **Do not confuse network failures with expired auth**: `auth_status="unverified"` means the probe was inconclusive. Check connectivity or try an API call before asking the user to log in again.
 5. **Auto-Authentication Recovery**: The CLI includes automatic 3-layer auth recovery (CSRF refresh -> Token reload -> Headless Auth) and 3x server error retries. Most errors are handled automatically. You only need to run `npm run auth:nlm:heal` if all recovery layers fail.
@@ -144,7 +144,7 @@ mcp__gemini-notebook-mcp__save_auth_tokens(cookies="<cookie_header>")
 
 ```bash
 npm run auth:nlm:heal               # Recommended: Launches dedicated Chrome on 18801 & logs in via openclaw CDP
-npm run auth:nlm:open               # Launches persistent NlmInteractiveChrome window on port 18801
+npm run auth:nlm:open               # Launches persistent unified-profile Chrome window on port 18801
 npm run auth:nlm:login              # Re-authenticates via openclaw CDP on port 18801
 nlm login --check                   # Validate current session
 nlm login --profile default --provider openclaw --cdp-url http://127.0.0.1:18801  # Direct external CDP provider
@@ -808,7 +808,7 @@ Negative values are clamped to `0` (unlimited) with a warning. Invalid values fa
 
 ### 17. Antigravity IDE Integration & Dashboard Observability
 
-For solutions running the Antigravity React Dashboard (`http://localhost:5173`), the NotebookLM status and RAG metrics are explicitly tied to the UI.
+For solutions running the Antigravity React Dashboard (`http://localhost:3000`), the NotebookLM status and RAG metrics are explicitly tied to the UI.
 
 #### Available Health & Sync Endpoints:
 - `GET /api/test-notebooklm`: Verifies `nlm --version` health and configuration. Used by the `TelemetryCard.jsx` to render real-time connection status (HEALTHY / UNAVAILABLE).
@@ -962,15 +962,15 @@ When using Gemini NotebookLM for HPE server architecture, QuickSpecs grounding, 
   - Invoke `processPortalFeedback` (`scripts/lib/feedback/feedback_loop.js`) or `promoteQuarantinedDelta` to record the verified fact as a `KnowledgeDelta`.
   - This delta is persisted into `catalog_deltas.json` and synced to the `master_knowledge_registry.json`, guaranteeing that confidence scores improve for future evaluations.
 
-### 3. 3-Tier Fallback Chain
+### 3. 3-Level Grounding Fallback Chain (Distinct from 4-Tier Epistemic Discipline)
 ```
-[Tier 1: Cloud NotebookLM RAG] (QuickSpecs PDFs + Master Scraped Catalogs)
+[Fallback Level 1: Cloud NotebookLM RAG] (Epistemic Tier 2 Document Grounding — QuickSpecs PDFs + Master Catalogs)
         │
         ▼ (on timeout / budget cap / unverified auth)
-[Tier 2: Local RAG Dual-Layer Search] (Local catalog JSONs + Master Knowledge Registry)
+[Fallback Level 2: Local RAG Dual-Layer Search] (Offline Local Knowledge Fallback — Catalog JSONs + Master Registry)
         │
         ▼ (on ambiguity / missing SKU / conflict)
-[Tier 3: Deterministic Rule Engine + HITL Escalation] (7 Physical Aspect Checkers + Human Confirmation)
+[Fallback Level 3: Deterministic Physical Engine + HITL Escalation] (Epistemic Tier 1 Physical Sanity — 7 Aspect Checkers + Human Confirmation)
 ```
 
 ### 4. Ephemeral Solution Source Validation Pattern (`INV-24`)

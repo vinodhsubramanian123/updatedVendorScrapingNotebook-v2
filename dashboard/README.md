@@ -5,17 +5,23 @@ The dashboard is a full-stack React + Vite + Express web application providing r
 
 ```
 dashboard/
-├── server.cjs                 ← Express backend coordinator (port 5173 / API endpoints)
-├── routes/                    ← Modular Express route handlers
-│   ├── evalRoutes.cjs         ← BOQ upload, parsing, evaluation & matrix APIs
-│   ├── scraperRoutes.cjs      ← Scraper trigger, browser launch & SSE progress stream
-│   ├── historyRoutes.cjs      ← Telemetry history, run details & audit logs
-│   ├── statusRoutes.cjs       ← Portfolio status & system health
-│   └── reconcileRoutes.cjs    ← Vendor BOM reconciliation & diff viewer
-├── services/                  ← Core backend services
-│   ├── taskManager.cjs        ← Mutex-safe background child process execution
+├── server.cjs                 ← Express + Vite middleware server (port 3000)
+├── routes/                    ← Modular Express route handlers (7 modules)
+│   ├── agent.cjs              ← 3-tier presales copilot & feedback quarantine analysis
+│   ├── catalogs.cjs           ← Portfolio catalog discovery, pricing/lifecycle & QuickSpecs diff
+│   ├── evaluation.cjs         ← BOQ evaluation, matrix recompute, query routing & BOM verification
+│   ├── intelligence.cjs       ← Multi-notebook fanout & reasoning analytics APIs
+│   ├── notebook.cjs           ← NotebookLM health, sync telemetry & quarantined delta promotion
+│   ├── sse.cjs                ← Server-Sent Events live task & progress streams
+│   └── tasks.cjs              ← Background scraper, onboarding & task cancellation APIs
+├── services/                  ← Core backend services (7 modules)
+│   ├── catalogCounts.cjs      ← Active portfolio catalog counting utilities
+│   ├── errorHandler.cjs       ← Centralized error handler with standard envelopes
+│   ├── notebookConfig.cjs     ← Notebook configuration & mapping helpers
 │   ├── pathGuard.cjs          ← Path traversal and input sanitization guards
-│   └── errorHandler.cjs       ← Centralized error handler with error envelopes
+│   ├── policyResolver.cjs     ← Server offline/local-only policy enforcement
+│   ├── runState.cjs           ← Saved run persistence and inspection
+│   └── taskManager.cjs        ← Mutex-safe background child process execution
 ├── src/                       ← React frontend
 │   ├── components/            ← Modular UI components
 │   │   ├── header/            ← Chassis selector, search, nav tabs

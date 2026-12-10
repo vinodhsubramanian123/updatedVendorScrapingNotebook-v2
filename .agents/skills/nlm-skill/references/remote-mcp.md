@@ -80,4 +80,4 @@ research; queries; Studio creation/status; and metadata operations.
 - Public multi-user, organization-wide, VPS, container, reverse-proxy, and
   tunnel deployments are not supported turnkey configurations.
 
-The full repository guide is `docs/REMOTE_MCP.md`.
+For end-to-end MCP tool integration in this workspace, see [SKILL.md](../SKILL.md) and [command_reference.md](command_reference.md).

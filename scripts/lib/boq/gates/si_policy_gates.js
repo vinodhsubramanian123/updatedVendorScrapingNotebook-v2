@@ -1,6 +1,6 @@
 'use strict';
 /**
- * scripts/lib/boq/gates/si_policy_gates.js — Lifecycle, SI Policy Gates (B21–B24), and Specialized Track Validators
+ * scripts/lib/boq/gates/si_policy_gates.js — Lifecycle, SI Policy Gates (B21–B25), and Specialized Track Validators
  */
 
 const { cleanBaseSKU, buildCatalogSkuIndex, classifyLifecycleState } = require('../../catalog/sku.js');
@@ -318,13 +318,20 @@ const SPECIALIZED_TRACK_VALIDATORS = Object.freeze({
   },
   HETEROGENEOUS_TENDER_MODERNIZATION: (output) => {
     const valid = Boolean(output?.carrierFleetSummary && output?.deliverableSummary);
-    return makeCheck('HT1', 'Heterogeneous Tender Categorization', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
-      valid ? 'Carrier fleet and dual deliverable summaries verified.' : 'Structured multi-domain tender tables required before modernization.');
+    const checks = [makeCheck('HT1', 'Heterogeneous Tender Categorization', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
+      valid ? 'Carrier fleet and dual deliverable summaries verified.' : 'Structured multi-domain tender tables required before modernization.')];
+    const b25 = _checkCompositeContainmentGate(output);
+    if (b25) checks.push(b25);
+    return checks;
   },
   CROSS_VENDOR_TRANSFORMATION: (output) => {
-    const valid = Boolean(output?.competitorSpec && Array.isArray(output?.recommendedBom || output?.candidateBom));
+    if (output?.status === 'CATALOG_UNAVAILABLE' || output?.code === 'ERR_CATALOG_UNAVAILABLE') {
+      return makeCheck('CV1', 'Cross-Vendor Spec & Target Mapping', 'BLOCK', 'FAILED', 'Target HPE platform catalog is unavailable for cross-vendor mapping.');
+    }
+    const bom = output?.recommendedBom || output?.candidateBom;
+    const valid = Boolean(output?.competitorSpec && Array.isArray(bom) && (bom.length > 0 || output?.recommendedBom === undefined));
     return makeCheck('CV1', 'Cross-Vendor Spec & Target Mapping', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
-      valid ? 'Competitor specification and HPE transformation mapping verified.' : 'Cross-vendor transformation requires structured competitor spec and target chassis.');
+      valid ? 'Competitor specification and HPE transformation mapping verified.' : 'Cross-vendor transformation requires structured competitor spec and non-empty target mapping.');
   },
   WORKLOAD_DNA: (output) => {
     const valid = Boolean(output?.dna && typeof output.dna.primaryWorkload === 'string');
@@ -343,8 +350,16 @@ const SPECIALIZED_TRACK_VALIDATORS = Object.freeze({
   },
   MULTI_CLUSTER_TENDER: (output) => {
     const valid = Boolean(output?.clusterAnalysis && Number.isSafeInteger(output.clusterAnalysis.totalServers) && output.clusterAnalysis.totalServers >= 1);
-    return makeCheck('MC1', 'Cluster Sizing & Rack Analysis', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
-      valid ? `Cluster analysis verified for ${output.clusterAnalysis.totalServers} node(s).` : 'Explicit server count and scoped product catalog required for multi-cluster sizing.');
+    const checks = [makeCheck('MC1', 'Cluster Sizing & Rack Analysis', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
+      valid ? `Cluster analysis verified for ${output.clusterAnalysis.totalServers} node(s).` : 'Explicit server count and scoped product catalog required for multi-cluster sizing.')];
+    const qc = output?.quantityConservation || output?.clusterAnalysis?.quantityConservation;
+    if (qc?.deficitCount > 0) {
+      checks.push(makeCheck('B18', 'Tender Quantity Conservation (INV-196)', 'BLOCK', 'FAILED',
+        `Multi-cluster split dropped ${qc.deficitCount} item(s). Delivery blocked per INV-196.`));
+    }
+    const b25 = _checkCompositeContainmentGate(output);
+    if (b25) checks.push(b25);
+    return checks;
   },
   ADVERSARIAL_VALIDATION: (output) => {
     const valid = Boolean(output?.evaluation && Array.isArray(output?.generatedBoq));
@@ -372,9 +387,28 @@ const SPECIALIZED_TRACK_VALIDATORS = Object.freeze({
       valid ? 'Knowledge synchronization / drift inspection verified.' : 'Knowledge synchronization failed or returned no drift/sync evidence.');
   },
   PRESALES_CLEARANCE_STRATEGY: (output) => {
-    const hasDualTrack = Boolean(output && (output.productionBaseline || output.clearanceOption || Array.isArray(output.advisories)));
+    if (output?.code === 'ERR_NO_ACTIVE_BASELINE') {
+      return makeCheck('PC1', 'Dual-Track Clearance vs Production Baseline', 'BLOCK', 'ACTION_REQUIRED',
+        'Clearance SKU lacks a qualified active production baseline replacement.');
+    }
+    const hasDualTrack = Boolean(output && (output.productionBaseline || output.clearanceOption || (Array.isArray(output.advisories) && output.advisories.length > 0)));
     return makeCheck('PC1', 'Dual-Track Clearance vs Production Baseline', 'BLOCK', hasDualTrack ? 'PASSED' : 'ACTION_REQUIRED',
       hasDualTrack ? 'Dual-track clearance and active production baseline strategy verified.' : 'Clearance strategy output requires production baseline and/or clearance advisories.');
+  },
+  TURNKEY_RACKING_CABLING: (output) => {
+    const passed = output?.turnkeyAudit?.status === 'PASSED';
+    return makeCheck('B20', 'Turnkey Racking, Cabling & Optical Completeness', 'BLOCK', passed ? 'PASSED' : (output?.turnkeyAudit?.status || 'ACTION_REQUIRED'),
+      output?.turnkeyAudit?.detail || 'Turnkey racking, rail kits, and cabling completeness required.');
+  },
+  SELF_CORRECTION_COUNTERFACTUAL: (output) => {
+    const hasProofs = Array.isArray(output?.counterfactualRepairProofs) && output?.status !== 'ACTION_REQUIRED';
+    return makeCheck('SC2', 'Counterfactual Self-Correction Trail', 'BLOCK', hasProofs ? 'PASSED' : 'ACTION_REQUIRED',
+      hasProofs ? 'Counterfactual repair proofs verified.' : 'BOM items or BOQ file required for counterfactual repair analysis.');
+  },
+  HARDWARE_ENVELOPE_ANALYTICS: (output) => {
+    const valid = Boolean(output?.envelope && output?.platformId);
+    return makeCheck('HE1', 'Hardware Capability Envelope Bounds', 'BLOCK', valid ? 'PASSED' : 'ACTION_REQUIRED',
+      valid ? `Hardware envelope verified for ${output.platformId}.` : 'Scoped platform manifest required to compute hardware envelope.');
   },
   SOLUTION_COMPARISON: (output) => {
     const matrix = output?.comparisonMatrix;
@@ -402,6 +436,7 @@ module.exports = {
   _checkRequirementAccountingGate,
   _checkClaimAdjudicationGate,
   _checkDependencyInvalidationGate,
+  _checkCompositeContainmentGate,
   _validateSolutionIntelligencePolicyChecks,
   SPECIALIZED_TRACK_VALIDATORS
 };

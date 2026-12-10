@@ -32,6 +32,32 @@ const { verifyCurrentPortalReceipt } = require('./portal_receipt.js');
 const { toClickableFileUri, toReportLink } = require('../system/uri_helper.js');
 const { projectCustomerDecision } = require('./decision_projection.js');
 
+function _appendHeaderFreshnessBanner(ctx) {
+  const freshnessAudit = ctx.catalogAudit?.freshness || ctx.evalResults?.catalogAudit?.freshness;
+  if (!freshnessAudit?.stale72hWarning) return '';
+  return `\n> ⚠️ **[\`${freshnessAudit.warningCode || 'STALE_72H_WARN'}\`]** Scoped catalog is ${freshnessAudit.ageInDays ?? '>3'} day(s) old (\`PORTAL_CONDITIONAL\` assertions suppressed pending resync).\n`;
+}
+
+function _buildDeliveryBlockedBanner(ctx, evalResults) {
+  const isAuthBlocked = evalResults?.acceptanceGate?.isValid === false || ctx.isAuthValid === false;
+  const isDeliveryBlocked = evalResults?.customerDisposition === 'DELIVERY_BLOCKED_UNBUILDABLE' || evalResults?.customerDisposition === 'ACTION_REQUIRED' || isAuthBlocked;
+  if (!isDeliveryBlocked) return '';
+  const disposition = evalResults?.customerDisposition || (evalResults?.isMathClean === false ? 'DELIVERY_BLOCKED_UNBUILDABLE' : 'ACTION_REQUIRED');
+  const reason = evalResults?.deliveryError || 'Cryptographic DeliveryAuthorization is invalid or missing for this candidate manifest.';
+  let md = `\n> [!CAUTION]\n> **DELIVERY BLOCKED: ${disposition}**  \n> This evaluation report is uncertified and blocked from presentation export.  \n> Reason: ${reason}\n`;
+  if (Array.isArray(evalResults?.counterfactualRepairProofs) && evalResults.counterfactualRepairProofs.length > 0) {
+    md += `\n### 🔧 Deterministic Counterfactual Repair Proofs (Path to 100% Buildability)\n\n`;
+    md += `| Issue Type | Root Cause | Required Hardware Deltas | Mathematical Proof | Resulting Status |\n`;
+    md += `|---|---|---|---|---|\n`;
+    for (const proof of evalResults.counterfactualRepairProofs) {
+      const deltasStr = (proof.requiredHardwareDeltas || []).map(d => `**${d.action}** ${d.quantity}x \`${d.sku || 'N/A'}\` (${d.description})`).join('<br>');
+      md += `| \`${proof.issueType}\` | ${proof.rootCause} | ${deltasStr} | ${proof.mathematicalProof} | **${proof.resultingStatus}** |\n`;
+    }
+    md += `\n`;
+  }
+  return md;
+}
+
 function _buildHeaderSection(ctx) {
   const { inputFile, catalogData, notebookId, evalResults, targetBudgetUsd, notebookDegradedMode } = ctx;
   const chassisLabel = (catalogData && catalogData.metadata && catalogData.metadata.chassis) || 'HPE ProLiant BOQ';
@@ -62,26 +88,8 @@ function _buildHeaderSection(ctx) {
     const msg = degradedMessages[notebookDegradedMode] || `⚠️ **DEGRADED MODE: ${notebookDegradedMode}**`;
     md += `\n> ${msg}\n`;
   }
-
-  const isAuthBlocked = evalResults?.acceptanceGate?.isValid === false || ctx.isAuthValid === false;
-  const isDeliveryBlocked = evalResults?.customerDisposition === 'DELIVERY_BLOCKED_UNBUILDABLE' || evalResults?.customerDisposition === 'ACTION_REQUIRED' || isAuthBlocked;
-  if (isDeliveryBlocked) {
-    const disposition = evalResults?.customerDisposition || (evalResults?.isMathClean === false ? 'DELIVERY_BLOCKED_UNBUILDABLE' : 'ACTION_REQUIRED');
-    const reason = evalResults?.deliveryError || 'Cryptographic DeliveryAuthorization is invalid or missing for this candidate manifest.';
-    md += `\n> [!CAUTION]\n> **DELIVERY BLOCKED: ${disposition}**  \n> This evaluation report is uncertified and blocked from presentation export.  \n> Reason: ${reason}\n`;
-
-    if (Array.isArray(evalResults?.counterfactualRepairProofs) && evalResults.counterfactualRepairProofs.length > 0) {
-      md += `\n### 🔧 Deterministic Counterfactual Repair Proofs (Path to 100% Buildability)\n\n`;
-      md += `| Issue Type | Root Cause | Required Hardware Deltas | Mathematical Proof | Resulting Status |\n`;
-      md += `|---|---|---|---|---|\n`;
-      for (const proof of evalResults.counterfactualRepairProofs) {
-        const deltasStr = (proof.requiredHardwareDeltas || []).map(d => `**${d.action}** ${d.quantity}x \`${d.sku || 'N/A'}\` (${d.description})`).join('<br>');
-        md += `| \`${proof.issueType}\` | ${proof.rootCause} | ${deltasStr} | ${proof.mathematicalProof} | **${proof.resultingStatus}** |\n`;
-      }
-      md += `\n`;
-    }
-  }
-
+  md += _appendHeaderFreshnessBanner(ctx);
+  md += _buildDeliveryBlockedBanner(ctx, evalResults);
   md += `\n---\n\n`;
   return md;
 }

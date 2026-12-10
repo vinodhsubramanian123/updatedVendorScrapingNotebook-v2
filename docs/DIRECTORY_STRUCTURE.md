@@ -1,15 +1,15 @@
 # Canonical Repository Directory Structure
 
-This document provides the complete, authoritative mapping of the entire `vendorNotebookSolution` workspace.
+This document provides the complete, authoritative mapping of the `updatedVendorScrapingNotebook-v2` workspace.
 
 ```
-vendorNotebookSolution/
+updatedVendorScrapingNotebook-v2/
 ├── .agents/                               ← Agent rules, schemas, and specialized workflow skills
-│   ├── AGENTS.md                          ← Core system architecture & agent directives (INV-1 to INV-200)
+│   ├── AGENTS.md                          ← Customizations root reference (INV-0 to INV-295)
 │   ├── DATA_DICTIONARY.md                 ← JSON schemas & pipeline contracts
-│   ├── PORTFOLIO_STATUS.md                ← Live portfolio intelligence state of health (10 canonical products)
-│   └── skills/                            ← 34 Specialized workflow skills
-│       ├── adversarial-validation-skill/  ← Enterprise chaos red-teaming & 10 failure mode checks
+│   ├── PORTFOLIO_STATUS.md                ← Live portfolio intelligence state of health (17 active + 2 quarantined legacy stubs)
+│   └── skills/                            ← 40 Specialized workflow skills
+│       ├── adversarial-validation-skill/  ← Enterprise chaos red-teaming & 11 failure mode checks
 │       ├── bom-reconciliation-skill/      ← Customer tender vs partner quote reconciler
 │       ├── boq-eval-skill/                ← 7-aspect physical math & pre-flight BOQ validation
 │       ├── boq-remarks-reconciliation-skill/ ← Commercial remarks annotation & quantity bridging
@@ -34,7 +34,7 @@ vendorNotebookSolution/
 │       ├── oca-portal-navigator/          ← Partner portal auto-navigator
 │       ├── ocr-quote-ingestion-skill/     ← Multimodal Gemini Vision OCR for quotes
 │       ├── orchestrator-workflow-skill/   ← Macro continuous learning lifecycle
-│       ├── output-validation-skill/       ← Pre-presentation 18-point acceptance criteria gate (B1–B18)
+│       ├── output-validation-skill/       ← Pre-presentation 18-point + B19–B25 acceptance criteria gate (U1–U6, B1–B25)
 │       ├── presales-clearance-strategy-skill/ ← Dual-track 90-day clearance vs active production baseline strategy
 │       ├── presales-query-router/         ← Presales intent query classifier with dynamic dispatch
 │       ├── rfp-sizing-synthesizer/        ← Unstructured sizing specs to starting BOM
@@ -44,7 +44,7 @@ vendorNotebookSolution/
 │       ├── workbook-generator-skill/      ← Standardized 7-column upload sheets & workbooks
 │       └── workload-dna-skill/            ← Enterprise app workload matching & slot arbitration
 │
-├── scripts/                               ← Primary operational scripts & CLI tools
+├── scripts/                               ← Primary operational scripts & CLI tools (20 MCP tools in mcp_server.js)
 │   ├── scrapers/                          ← 10-stage solution & storage CDP scrapers
 │   ├── evaluators/                        ← 7-aspect BOQ math evaluators, route_query.js & strategy synthesizers
 │   ├── catalogs/                          ← Catalog compiler, reconcile_quickspecs_oca.js, diff engine & Excel generators
@@ -73,7 +73,7 @@ vendorNotebookSolution/
 │   │   └── index.js                       ← Master barrel re-export
 │   └── README.md                          ← Scripts directory guide
 │
-├── tests/                                 ← 249 isolated test suites across 4 tiers (100% PASS)
+├── tests/                                 ← 346+ isolated test suites across 4 tiers (Unit, Chaos, Integration, E2E)
 │   ├── unit/                              ← 179 suites: aspect registry, schemas, sku resolver, lifecycle engine, boundary review, failure recovery
 │   ├── chaos/                             ← 41 suites: chaos failure modes, memory fuzz, mutex tests, offline pipeline resilience
 │   ├── integration/                       ← 26 suites: multi-chassis BOM audits, portfolio Excel, 15-scenario BOQ benchmarks
@@ -118,7 +118,7 @@ vendorNotebookSolution/
 │   └── README.md                          ← Outputs lifecycle guide
 │
 ├── docs/                                  ← Consolidated project documentation
-│   ├── INVARIANTS.md                      ← Canonical catalog of all 200 Technical Invariants (INV-1 to INV-200)
+│   ├── INVARIANTS.md                      ← Canonical catalog of all Technical Invariants (INV-0 to INV-295)
 │   ├── ARCHITECTURE_AND_DESIGN.md         ← Core architecture, Dual-Brain paradigm & diagrams
 │   ├── WORKFLOWS_AND_LEARNINGS.md         ← E2E pipelines, agentic guardrails & 80 comprehensive learnings
 │   ├── DEVELOPER_GUIDE.md                 ← Local dev, testing tiers, debugging playbook, and API guide

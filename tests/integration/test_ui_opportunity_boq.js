@@ -126,7 +126,7 @@ async function runTest() {
     }
 
     // Click Stage 3 Aspect Math
-    const stage3Card = page.locator('text=03').first();
+    const stage3Card = page.locator('[role="button"]:has-text("03")').first();
     if (await stage3Card.count() > 0) {
       await stage3Card.click();
       await page.waitForTimeout(300);
@@ -139,7 +139,7 @@ async function runTest() {
     }
 
     // Click Stage 4 Solution Ranking
-    const stage4Card = page.locator('text=04').first();
+    const stage4Card = page.locator('[role="button"]:has-text("04")').first();
     if (await stage4Card.count() > 0) {
       await stage4Card.click();
       await page.waitForTimeout(300);

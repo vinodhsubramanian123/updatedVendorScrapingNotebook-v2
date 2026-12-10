@@ -14,10 +14,10 @@ description: >-
 This skill establishes non-negotiable code quality, cyclomatic complexity, static analysis, and verification boundaries for all automated agents, subagents, and human contributors operating on this codebase.
 
 - **3-Dimensional Maintainability Ratchet (`CC <= 15` target / `<= 20` cap, `LOC <= 80`, `maxNesting <= 4`) (`INV-229`, `INV-230`, `INV-233`, `INV-234`, `INV-235`, `INV-287`)**: Every new and edited function MUST comply with `CC <= 20` (target `<= 15`), `LOC <= 80`, and `maxNesting <= 4` via `scripts/maintenance/analyze_complexity.js --ratchet` and `scripts/config/complexity_ratchet_baseline.json` (which freezes legacy `21–30` functions strictly at or below baseline, never above `CC 30`). `analyze_complexity.js` strips comments, string/template literals, and regex literals before brace-depth and branch tracking (`INV-277`).
-- **Zero Lint Warnings**: `oxlint` across both core scripts (`npm run lint:core`) and `dashboard/` (`npm run lint`) MUST return 0 warnings and 0 errors.
-- **Clean DAG (0 Circular Dependencies)**: The module graph across 710+ files MUST remain a strict directed acyclic graph (`npm run test:circular`), alongside Vitest (`npm --workspace dashboard test -- --run`) and the offline Playwright CI release gate ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), `test_dashboard_browser_e2e.js`, `test_dashboard_full_portfolio_e2e.js`).
+- **Zero Lint Warnings**: `oxlint` across both core scripts (`npm run lint:core`), `dashboard/` (`npm run lint`), and the unified gate (`npm run lint:all`) MUST return 0 warnings and 0 errors.
+- **Clean DAG (0 Circular Dependencies)**: The module graph across 890+ files MUST remain a strict directed acyclic graph (`npm run test:circular`), alongside Vitest (`npm --workspace dashboard test -- --run`) and the offline Playwright CI release gate ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), `test_dashboard_browser_e2e.js`, `test_dashboard_full_portfolio_e2e.js`).
 - **Non-Empty Isolated Test Discovery (`INV-129`, `INV-218`)**: Every domain test suite MUST discover and execute $>0$ tests; silent passes with 0 assertions or 0 suites are strictly failed.
-- **Zero Unverified Check-Ins (`INV-111`)**: Agents MUST NEVER execute `git commit` or `git push` without explicit, unambiguous human user instruction.
+- **Zero Unverified Check-Ins (`INV-295`)**: Agents MUST NEVER execute `git commit` or `git push` without explicit, unambiguous human user instruction.
 - **Documentation Integrity**: Existing docstrings, JSDoc headers, and architectural comments MUST be preserved during refactoring.
 - **Normative Directives**: Comply with [Normative Language Standard](../../rules/normative_language.md).
 
@@ -26,13 +26,13 @@ This skill establishes non-negotiable code quality, cyclomatic complexity, stati
 ## ⛔ HALT Conditions
 
 ```
-HALT-CQG1: If any function exceeds cyclomatic complexity >30:
+HALT-CQG1: If any function violates the 3D ratchet (new/edited CC > 20, LOC > 80, maxNesting > 4; or legacy CC > 30):
   emit [ERR_COMPLEXITY_EXCEEDED] and HALT. Refactor function into smaller sub-helpers.
-  Verification: npm run test:complexity
+  Verification: npm run lint:complexity
 
-HALT-CQG2: If oxlint detects any lint warnings or errors in scripts/ or tests/:
+HALT-CQG2: If oxlint detects any lint warnings or errors in scripts/, tests/, or dashboard/:
   emit [ERR_LINT_VIOLATIONS] and HALT. Fix all warnings before completing task.
-  Verification: npm run lint:core
+  Verification: npm run lint:all
 
 HALT-CQG3: If analyze_circular_deps.js detects any cyclic module dependencies:
   emit [ERR_CIRCULAR_DEPENDENCY] and HALT. Break cycles using dependency injection or utility extraction.

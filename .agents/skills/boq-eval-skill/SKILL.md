@@ -4,8 +4,8 @@ description: >-
   **HPE-ONLY evaluation** of customer BOQs, hardware lists, and Excel quotes (.xlsx/.xls/.csv) against
   HPE ProLiant/Synergy/Alletra/Cray/StoreEver catalogs using 7-aspect physical pre-checks. For
   Cisco/Dell/cross-vendor work, use cross-vendor-transformation-skill. For freeform Q&A or sizing
-  without SKUs, use presales-query-router. ALWAYS called via presales-query-router first for intent
-  classification — do NOT invoke directly from raw user input without routing. **DO call for**:
+  without SKUs, use presales-query-router. Typically dispatched via presales-query-router, or invoked
+  directly when the user supplies concrete HPE part numbers or a tabular tender file. **DO call for**:
   concrete part numbers or tabular tender files that need the 7-aspect physical evaluation and
   ranked strategy matrix. **DO NOT call for**: freeform Q&A or sizing without SKUs (presales-query-router),
   or non-HPE tenders (cross-vendor-transformation-skill).
@@ -17,7 +17,7 @@ description: >-
 This skill directs the deterministic evaluation of customer hardware configurations, BOM spreadsheets (`.xlsx`/`.xls`), and text quotes against live HPE OCA catalogs and QuickSpecs rules.
 
 - **Dual-Brain Pipeline**: Deterministic local physical rule engine (7 aspects) + Agentic Grounding (Gemini NotebookLM RAG via `gemini-notebook-mcp`).
-- **Tool Segregation (`INV-72`)**: Customer BOQ flow MUST use ONLY [`eval_boq.js`](../../../scripts/evaluators/eval_boq.js) via `runEvaluationPipeline()` and `evaluateBOQMultiAspect()`, the 7-aspect checkers, and `gemini-notebook-mcp`. Never invoke `jules` (CI/CD only) or `data-agent-kit`.
+- **Tool Segregation (`INV-72`)**: Customer BOQ flow MUST use ONLY [`eval_boq.js`](../../../scripts/evaluators/eval_boq.js) via `runEvaluationPipeline()` and `evaluateBOQMultiAspect()`, the 7-aspect checkers, and `gemini-notebook-mcp`. Never invoke `jules`, `codex`, `notebooks`, or `data-agent-kit` inside customer BOQ flows.
 - **Zero-Ad-Hoc Invariant**: Never write one-off evaluation scripts. Always route through canonical [`eval_boq.js`](../../../scripts/evaluators/eval_boq.js) or [`route_query.js`](../../../scripts/evaluators/route_query.js).
 - **Normative Directives**: Comply with [Normative Language Standard](../../rules/normative_language.md).
 
@@ -69,7 +69,7 @@ HALT-BOQ4: If any customer SKU is unmatched in the catalog (customer unmatched S
    - **The Zero-Rank Invariant**: Unbuildable configurations receive ZERO rank and are excluded from customer deliverables.
 7. **Value Engineering & CapEx/OpEx Optimization (`INV-75`, `INV-76`)**:
    - Evaluated strictly AFTER 100% buildability is confirmed (`value-engineering-skill`).
-8. **18-Point Pre-Presentation Gate & Dual Deliverable Generation (`INV-99`, `INV-128`)**:
+8. **Pre-Presentation Gate (`U1–U6`, `B1–B25`) & Dual Deliverable Generation (`INV-99`, `INV-128`)**:
    - Emits Analytical Engineering Workbook (`.xlsx`) and standardized 7-Column Partner Portal upload sheet.
    - Cryptographic `DeliveryAuthorization` certificate required for export. Deliverables remain `PORTAL VALIDATION PENDING` until a clean live CLIC receipt (0 errors, 0 unbuildables, and resolved advisories) is recorded (`INV-201`, `INV-241`, Gate B19); `0`-error builds with open CLIC warnings preserve warning counts and retain `PORTAL VALIDATION PENDING`.
 
@@ -84,8 +84,8 @@ node scripts/evaluators/eval_boq.js --file path/to/customer_boq.xlsx
 # Evaluate with explicit platform override
 node scripts/evaluators/eval_boq.js --file path/to/quote.xlsx --chassis DL380_Gen12
 
-# Multi-cluster tender decomposition & parallel evaluation
-node scripts/lib/boq/multi_cluster_splitter.js --file path/to/tender.xlsx
+# Multi-cluster tender decomposition & parallel evaluation (positional file path)
+node scripts/lib/boq/multi_cluster_splitter.js path/to/tender.xlsx
 ```
 
 ---
@@ -111,4 +111,4 @@ node scripts/lib/boq/multi_cluster_splitter.js --file path/to/tender.xlsx
 
 ### Revision-bound & constraint-graph delivery
 
-Enforce deterministic 5-level rule IR (`scripts/lib/conflict/catalog_rule_evaluator.js`), buildable SKU constraint-graph closure (`scripts/lib/conflict/buildable_graph_solver.js` -> `solveBuildableCandidate`), and exact category capability bounds (`scripts/lib/rules/hardware_envelope_solver.js`) before finalizing candidate topologies. Follow [the catalog evidence contract](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md) for production lifecycle and delivery. A supply-constrained part requires confirmation or an applicable replacement. Re-evaluate when the bound catalog, services, or rules revision changes before exporting.
+Enforce deterministic 5-level rule IR (`scripts/lib/conflict/catalog_rule_evaluator.js`), buildable SKU constraint-graph closure (`scripts/lib/conflict/buildable_graph_solver.js` -> `solveBuildableConfiguration`), and exact category capability bounds (`scripts/lib/rules/hardware_envelope_solver.js`) before finalizing candidate topologies. Follow [the catalog evidence contract](../../../docs/CATALOG_EVIDENCE_AND_LEARNING.md) for production lifecycle and delivery. A supply-constrained part requires confirmation or an applicable replacement. Re-evaluate when the bound catalog, services, or rules revision changes before exporting.

@@ -46,6 +46,26 @@ const SKU_RE = /\b[A-Z0-9]{5,7}-B21\b|\b[A-Z0-9]{5,6}AAE?\b/g;
 const SKU_ALLOW = new Set(['P99999-B21', '900000-B21']);
 const NPM_RUN_RE = /npm(?:\.cmd)?\s+run\s+([a-zA-Z0-9:_-]+)/g;
 const CODE_PATH_RE = /(?:scripts|dashboard|tests|docs|\.agents)\/[A-Za-z0-9_.\-/]+\.(?:json|jsx|cjs|mjs|ts|md|js)(?![A-Za-z0-9_])/g;
+const DOC_PATH_RE = /(?:scripts|dashboard|tests|docs|\.agents)\/[A-Za-z0-9_.\-/]+\.(?:json|jsx|cjs|mjs|ts|md|js)(?![A-Za-z0-9_])/g;
+const DRIFTED_EXPORTS = [
+  'solveBuildableCandidate',
+  'mapSourceItemToTargetSku',
+  'identifyTroublesomeSKUs',
+  'auditDiscontinuedTroublesomeSkus',
+  '_scoreActiveReplacementCandidate',
+  'verifyKnowledgeReachability',
+  'syncProductNotebook',
+  'searchLocalRAG'
+];
+const CHARTER_AND_DOC_FILES = [
+  'AGENTS.md',
+  'GEMINI.md',
+  '.agents/AGENTS.md',
+  '.agents/rules/graphify.md',
+  '.agents/rules/epistemic_truth_and_deep_reasoning.md',
+  '.agents/rules/normative_language.md',
+  'dashboard/README.md'
+];
 
 function readSafe(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
@@ -205,16 +225,66 @@ function checkNpmScripts(body, knownNpmScripts, issues) {
   }
 }
 
-function checkCodePathRefs(body, issues) {
+function checkCodePathRefs(body, issues, rootDir = PROJECT_ROOT) {
   const seen = new Set();
   for (const m of body.matchAll(CODE_PATH_RE)) {
     const relPath = m[0];
     if (seen.has(relPath) || /[*<{]|example/i.test(relPath)) continue;
     seen.add(relPath);
-    if (!fs.existsSync(path.join(PROJECT_ROOT, relPath))) {
+    if (!fs.existsSync(path.join(rootDir, relPath))) {
       issues.push(`missing referenced file path: ${relPath}`);
     }
   }
+}
+
+function checkDriftedExports(body, issues) {
+  for (const symbol of DRIFTED_EXPORTS) {
+    if (new RegExp(`\\b${symbol}\\b`).test(body)) {
+      issues.push(`cites removed/renamed export "${symbol}"`);
+    }
+  }
+}
+
+function _scanDocsForStraySkillFiles(dir, acc = [], rootDir = PROJECT_ROOT) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) _scanDocsForStraySkillFiles(full, acc, rootDir);
+    else if (entry.name === 'SKILL.md') acc.push(path.relative(rootDir, full).replace(/\\/g, '/'));
+  }
+  return acc;
+}
+
+function _checkDocDriftMarkers(relFile, text, issues, rootDir = PROJECT_ROOT) {
+  const docPaths = text.match(DOC_PATH_RE) || [];
+  for (const relPath of new Set(docPaths)) {
+    if (/[*<{]|example/i.test(relPath)) continue;
+    if (!fs.existsSync(path.join(rootDir, relPath))) {
+      issues.push(`${relFile}: missing referenced path "${relPath}"`);
+    }
+  }
+  if (/graphify-out\/wiki\/index\.md/i.test(text)) issues.push(`${relFile}: cites nonexistent graphify-out/wiki/index.md`);
+  if (/\bP55415-B21\b/.test(text)) issues.push(`${relFile}: contains phantom SKU P55415-B21`);
+  if (/CC\s*(?:<=|\\le)\s*135\b/.test(text)) issues.push(`${relFile}: contains stale CC <= 135 ceiling`);
+  if (/kill\s+-9[\s\S]{0,80}9222/i.test(text) || /9222[\s\S]{0,80}kill\s+-9/i.test(text)) {
+    issues.push(`${relFile}: contains unsafe kill -9 targeting port 9222`);
+  }
+}
+
+function validateCharterAndDocIntegrity(repoRoot = PROJECT_ROOT) {
+  const issues = [];
+  for (const relFile of CHARTER_AND_DOC_FILES) {
+    const fullPath = path.join(repoRoot, relFile);
+    if (!fs.existsSync(fullPath)) {
+      issues.push(`missing required charter/doc file: ${relFile}`);
+      continue;
+    }
+    _checkDocDriftMarkers(relFile, readSafe(fullPath), issues, repoRoot);
+  }
+  for (const stray of _scanDocsForStraySkillFiles(path.join(repoRoot, 'docs'), [], repoRoot)) {
+    issues.push(`stray SKILL.md outside .agents/skills/: ${stray}`);
+  }
+  return { ok: issues.length === 0, issues };
 }
 
 function validateSkill(dirName, ctx) {
@@ -236,6 +306,7 @@ function validateSkill(dirName, ctx) {
     checkGenerationSkuDrift(body, issues);
     checkNpmScripts(body, ctx.npmScripts, issues);
     checkCodePathRefs(body, issues);
+    checkDriftedExports(body, issues);
     checkBanned(body, warnings);
   }
   const refDir = path.join(SKILLS_DIR, dirName, 'references');
@@ -246,6 +317,9 @@ function validateSkill(dirName, ctx) {
       checkInvariants(refBody, ctx.invariants, issues);
       checkSkus(refBody, ctx.skus, issues);
       checkGenerationSkuDrift(refBody, issues);
+      checkNpmScripts(refBody, ctx.npmScripts, issues);
+      checkCodePathRefs(refBody, issues);
+      checkDriftedExports(refBody, issues);
     }
   }
   return { dirName, issues, warnings };
@@ -260,15 +334,18 @@ function runValidation({ strictWarnings = true, quiet = false } = {}) {
   const dirs = fs.readdirSync(SKILLS_DIR).filter(d => fs.statSync(path.join(SKILLS_DIR, d)).isDirectory());
   const results = dirs.map(d => validateSkill(d, ctx));
   const failed = results.filter(r => r.issues.length || (strictWarnings && r.warnings.length));
+  const docParity = validateCharterAndDocIntegrity(PROJECT_ROOT);
   if (!quiet) {
     for (const r of results) {
       const bad = r.issues.length || (strictWarnings && r.warnings.length);
       console.log(`${bad ? 'FAIL' : 'PASS'}  ${r.dirName}`);
       [...r.issues, ...(strictWarnings ? r.warnings : [])].forEach(m => console.log(`      - ${m}`));
     }
-    console.log(`\nSkills: ${results.length} | Passed: ${results.length - failed.length} | Failed: ${failed.length} | known INV: ${ctx.invariants.size} | known SKUs: ${ctx.skus.size}`);
+    if (!docParity.ok) docParity.issues.forEach(m => console.log(`FAIL  [doc-parity] ${m}`));
+    else console.log('PASS  [charter-and-doc-parity]');
+    console.log(`\nSkills: ${results.length} | Passed: ${results.length - failed.length} | Failed: ${failed.length} | Doc Issues: ${docParity.issues.length} | known INV: ${ctx.invariants.size} | known SKUs: ${ctx.skus.size}`);
   }
-  return { ok: failed.length === 0, total: results.length, failed: failed.length, results };
+  return { ok: failed.length === 0 && docParity.ok, total: results.length, failed: failed.length, docParity, results };
 }
 
 if (require.main === module) {
@@ -276,4 +353,4 @@ if (require.main === module) {
   process.exit(ok ? 0 : 1);
 }
 
-module.exports = { runValidation, validateSkill, parseFrontmatter };
+module.exports = { runValidation, validateSkill, validateCharterAndDocIntegrity, parseFrontmatter };

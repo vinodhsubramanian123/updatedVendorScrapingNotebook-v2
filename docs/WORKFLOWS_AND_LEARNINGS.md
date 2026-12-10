@@ -18,9 +18,9 @@ Engineering knowledge from checkpoint `15f283a` and handoff `9544722`. These are
 | A named-product canary succeeded while source-list freshness indicators disagreed. | A citation and product name do not prove the latest revision was indexed. Dedicated stale checks were added, but content/fingerprint verification and contradictory CLI responses still need investigation. |
 | Cloud failures occurred after local promotion; some CLI messages still claimed complete synchronization. | Keep local promotion, cloud pending, cloud verification and metadata persistence separate. A retry must update all completion ledgers. Do not infer success from a generic closing banner. |
 | Audit/test failures were prematurely called fixture mismatches. | Inspect implementation and fixture evidence before changing assertions. Unknown form factors and legacy schemas may reveal real defects. Do not lower thresholds merely to obtain green results. |
-| Large changes remained uncommitted through repeated review cycles. | Commit and push coherent tested milestones, with explicit partial status when unresolved. Maintain a concise handoff and saved raw evidence so other agents can resume without re-analysis. |
+| Large changes remained uncommitted through repeated review cycles. | Present full verification evidence and commit/push ONLY when explicitly instructed by the user (`INV-295`). Maintain a concise handoff and saved raw evidence so other agents can resume without re-analysis. |
 
-Latest measured verification (Certified 2026-10-03): **193+ suites PASSED (100.0%)** (126+ unit, 41 chaos, 26+ integration) plus 3/3 Playwright headless E2E browser suites; `oxlint` 0 warnings/0 errors on 111 files; clean dashboard production build; and all functions passing the cyclomatic complexity gate ($CC \le 135$). See `docs/CONTINUATION_CHECKPOINT.md` and `docs/audits/2026-10-03-master-architectural-hardening.md`.
+Latest measured verification (`2026-12-08`): Full test matrix across Unit, Chaos, Integration, and E2E tiers; `oxlint` 0 warnings/0 errors (`npm run lint:all`); clean dashboard production build; and all functions passing the 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `nesting <= 4` on new/edited functions; frozen legacy baseline `<= 30`, `INV-287`). See [`docs/CONTINUATION_CHECKPOINT.md`](CONTINUATION_CHECKPOINT.md) and [`docs/audits/2026-11-26-end-to-end-intelligence-graph-and-extensibility-closure.md`](audits/2026-11-26-end-to-end-intelligence-graph-and-extensibility-closure.md).
 
 All four product notebooks received restricted-source canaries; product learnings must strictly follow the scoped feedback pipeline. Universal rules reside in `outputs/history/master_knowledge_registry.json`, while chassis-specific rules reside in `outputs/{Family}/{Gen}/{Model}/catalog_deltas.json` and are synced exclusively to that product's target Notebook ID.
 
@@ -34,7 +34,7 @@ To achieve maximum intelligence, resilience, and verification without friction o
    - Serves as the primary execution brain and pair programmer.
    - Orchestrates the Dual-Brain evaluation pipeline: local 7-aspect deterministic physical math + `gemini-notebook-mcp` cloud RAG queries.
    - Manages atomic file operations (`fs_compat.js`), dynamic catalog diffs (`diff_catalog.js`), and live scraping execution (`scrape_oca_solution.js`).
-   - Maintains cyclomatic complexity ($CC \le 135$) and 0-warning linter discipline.
+   - Maintains 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `nesting <= 4` per `INV-287`) and 0-warning linter discipline (`npm run lint:all`).
 2. **OpenAI Codex / ChatGPT Plus Plugin / Claude (Independent Verification & Red-Teaming Auditor)**:
    - Acts as the adversarial reviewer and code quality auditor.
    - Audits git diffs, challenges assumptions, verifies edge-case test matrices, and red-teams configuration proposals.
@@ -242,7 +242,7 @@ When a BOQ evaluation results in low confidence or physical constraint violation
 ## 7. DL380 Gen12 Combinations Suite & Positive/Negative Hardware Matrix Learnings
 - **Positive Valid Baseline**: Valid DL380 Gen12 configurations with symmetric 16-DIMM DDR5, dual Xeon CPUs, and redundant PSUs yield a 100% PASS with 0 violations and >90% baseline confidence.
 - **Negative Thermal Auto-Injection**: Processors exceeding 240W TDP (`P74573-B21` / `P73299-B21`) trigger thermal aspect violations. The autonomous guardrail auto-resolves and injects `P48820-B21` (High Performance Fan Kit) into Rank 1 solutions.
-- **Negative Storage Battery Auto-Injection**: Tri-mode RAID controllers (`MR416i-o` `P55415-B21`) trigger write-back cache warnings. The engine auto-injects `P01366-B21` (96W Smart Storage Battery).
+- **Negative Storage Battery Auto-Injection**: Tri-mode RAID controllers (`MR416i-p` `P47777-B21`) trigger write-back cache warnings. The engine auto-injects `P01366-B21` (96W Smart Storage Battery).
 - **Negative Power DC Lug Auto-Injection**: Telco -48VDC power supplies (`865434-B21` / `P17081-B21`) mandate DC terminal lug connectors for electrical safety. The engine auto-injects `P36877-B21`.
 - **Negative Memory Topology Channel Math**: 9 DIMMs across dual sockets triggers unbalanced channel warnings and interleaving penalties.
 
@@ -939,7 +939,7 @@ When a BOQ evaluation results in low confidence or physical constraint violation
 
 - **Root-Cause Troublesome SKU Detection**:
   - In enterprise configurations, a customer SKU can force the rule engine to inject multiple cascading dependency kits (e.g. an 8-port controller with 16 drives requiring a SAS expander `P48835-B21`, extra internal cabling, and high-performance fans; or an OCP controller colliding with requested dual OCP NICs).
-  - Rather than blindly forcing all downstream additions, `scripts/lib/conflict/least_delta_combinator.js` detects the troublesome component and evaluates whether substituting it with a direct functional alternative (e.g. a direct 16-port Tri-Mode controller `P55415-B21`) allows pruning the entire cascading dependency tree.
+  - Rather than blindly forcing all downstream additions, `scripts/lib/conflict/least_delta_combinator.js` detects the troublesome component and evaluates whether substituting it with a direct functional alternative (e.g. a direct 16-port Tri-Mode controller `P47777-B21`) allows pruning the entire cascading dependency tree.
 - **Dynamic Catalog Alternative Search (`findBestAlternativeInCatalog`)**:
   - Indexes all live catalog SKUs dynamically via `buildCatalogSkuIndex(catalogData)` to discover viable replacement options sharing the same component role, interface, and form factor.
   - Revalidates candidate parts via `revalidateCandidateParts()` in `strategy_synthesizer.js` to guarantee 100% buildability before generating the candidate.
@@ -1350,7 +1350,7 @@ To ensure verified accuracy while maintaining token efficiency and non-blocking 
 ├─────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Tier 1: Antigravity / Gemini 3.6 Flash (Primary Lead Execution Architect)                       │
 │ - Drives local dual-brain pipeline, 7 physical aspect checkers, and conflict graph synthesis     │
-│ - Enforces atomic file operations, 0-warning lints, and cyclomatic complexity gates (CC <= 135) │
+│ - Enforces atomic file operations, 0-warning lints, and 3D ratchet gates (CC <= 20, LOC <= 80, Nest <= 4) │
 ├─────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Tier 2: Gemini NotebookLM (Authoritative Intent & Ground-Truth Brain)                           │
 │ - Authoritative repository for QuickSpecs PDFs, 22-sheet catalogs, and KnowledgeDeltas         │
@@ -1711,7 +1711,7 @@ Rather than applying brittle one-off regexes or hardcoded price patches, the arc
 ### 4. Certified Verification Matrix (2026-09-18)
 - **Full Test Matrix**: **166/166 suites PASSED (100.0%)** (100 unit, 40 chaos, 26 integration) in 466.56s.
 - **OxLint Gate**: 0 warnings, 0 errors across 110 files.
-- **Cyclomatic Complexity**: All 1,005 functions within acceptable CC threshold ($CC \le 135$).
+- **Cyclomatic Complexity**: Governed by `INV-287` 3D maintainability ratchet (`CC <= 20`, `LOC <= 80`, `Nest <= 4` on new/edited functions; frozen legacy baseline `<= 30`).
 - **Canonical 20-Node DL380a BOQ Evaluation**:
   - **35 / 35 SKUs Priced (100% Coverage, 0 Missing Prices)**.
   - Baseline BOM Total: **$30,221,966.40 USD** ($1,511,098.32 USD per node).
@@ -1825,7 +1825,7 @@ Read `docs/audits/2026-10-01-vendor-scraping-and-grounding-remediation.md` befor
 
 ## 2026-10-03 — Master Architectural Hardening, Transactional Recovery & Failure Boundaries (`INV-141` through `INV-156`)
 
-Read `docs/audits/2026-10-03-master-architectural-hardening.md` and `docs/audits/2026-10-03-transaction-recovery-fixes.md`:
+See [`docs/audits/2026-10-03-master-architectural-hardening-and-evidence-integrity.md`](audits/2026-10-03-master-architectural-hardening-and-evidence-integrity.md) and [`docs/audits/2026-11-26-end-to-end-intelligence-graph-and-extensibility-closure.md`](audits/2026-11-26-end-to-end-intelligence-graph-and-extensibility-closure.md):
 1. **Catalog Integrity & Promotion Atomicity (`INV-141`, `INV-142`, `INV-152`)**: Complete coverage validation, multi-snapshot history preservation, journaled two-phase commit rollback, active-owner PID lock checks, path containment validation, and orphan staging cleanup.
 2. **DAG Execution & Warning Separation (`INV-143`, `INV-153`)**: Production lifecycle engine enforces directed acyclic execution where informational warnings (`WARN`) never abort diagnostic pipelines, preserving full physical pre-checks.
 3. **Transactional Deliverable Export (`INV-144`, `INV-151`)**: Staged multi-file atomic commit with rollforward journal rollback guarantees all four presentation artifacts (.xlsx, .csv, portal .xlsx, .md) commit atomically. Status is set to `PRESENTATION_READY` only after atomic filesystem commit succeeds.

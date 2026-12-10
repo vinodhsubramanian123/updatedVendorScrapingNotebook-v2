@@ -41,7 +41,7 @@ HALT-OCR2: If all configured Gemini API keys are exhausted without valid OCR ext
 
 ## 📍 Where This Fits in the Presales Process
 
-- **Execution Phase**: **Phase 0 (Intake & Pre-Processing)**.
+- **Execution Phase**: **Phase 1 (`CANONICAL_EXECUTION_PHASES` Intake, Ingestion & Pre-Processing)**.
 - **Upstream Trigger**: User supplies an image or scanned document file.
 - **Downstream Handoff**: Converts visual document into a normalized tabular array of `{ sku, description, quantity, unitPriceUsd }` and hands off to [`presales-query-router`](../presales-query-router/SKILL.md) or [`boq-eval-skill`](../boq-eval-skill/SKILL.md).
 

@@ -50,4 +50,4 @@ Hardware descriptions often embed technical specification tokens that look like 
 
 ## 7. Strict Model Isolation (`DL380a_Gen12` vs `DL380_Gen12`)
 - `DL380a_Gen12` is a dedicated AI accelerator server supporting up to 8DW/16SW GPUs (`P75008-B21`/`P75002-B21` GPU Mode choices, `S3U30C` H200 GPUs, captive GPU risers).
-- Quotes/BOQs specifying "DL380a" or GPU server SKUs **MUST** evaluate strictly against `outputs/ProLiant/Gen12/DL380a_Gen12` and dedicated NotebookLM notebook `DL380a` (`b233ec88-4682-4164-a801-3ee6ca649dc1`). Never route to standard `DL380_Gen12`.
+- Quotes/BOQs specifying "DL380a" or GPU server SKUs **MUST** evaluate strictly against `outputs/ProLiant/Gen12/DL380a_Gen12` and its dynamically resolved NotebookLM entry in `scripts/config/notebooks.json`. Never route to standard `DL380_Gen12`.

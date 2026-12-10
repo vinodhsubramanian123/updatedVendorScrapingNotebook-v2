@@ -67,42 +67,39 @@ function _buildFreeformFeasibilityCheck(queryText, chassisInfo, answerText) {
   };
 }
 
+async function _queryCloudNotebookIfHealthy(chassisName, queryText, policy, ragTimeoutMs) {
+  if (policy.offline || !chassisName || chassisName === 'UNKNOWN_PRODUCT') {
+    return { ragResult: null, isCloudGrounded: false, cloudSource: null, notebookDegraded: null };
+  }
+  try {
+    const { assertNotebookHealth, loadNotebookConfig } = require('../sync/knowledge_sync.js');
+    const nbHealth = assertNotebookHealth(loadNotebookConfig(), chassisName, logger);
+    if (nbHealth && nbHealth.isHealthy === false) {
+      return { ragResult: null, isCloudGrounded: false, cloudSource: null, notebookDegraded: nbHealth.degradationMode || 'DEGRADED_UNGROUNDED' };
+    }
+    const { resolveProductNotebookId } = require('../sync/nlm_solution_source_validator.js');
+    const { executeNotebookQuery } = require('../notebook/notebook_query_utils.js');
+    const notebookId = resolveProductNotebookId(chassisName);
+    if (!notebookId) return { ragResult: null, isCloudGrounded: false, cloudSource: null, notebookDegraded: null };
+    const queryRes = await executeNotebookQuery(notebookId, queryText, {
+      context: { chassis: chassisName }, timeout: ragTimeoutMs, offline: false, offlineMode: false, effectivePolicy: policy
+    });
+    if (queryRes && queryRes.answer && !queryRes.isFallback) {
+      return { ragResult: queryRes, isCloudGrounded: queryRes.isCloudGrounded, cloudSource: queryRes.source, notebookDegraded: null };
+    }
+  } catch (err) {
+    logger.debug('ROUTE_QUERY', `Notebook query failed for ${chassisName}, falling back to local RAG: ${err?.message}`);
+  }
+  return { ragResult: null, isCloudGrounded: false, cloudSource: null, notebookDegraded: null };
+}
+
 async function _handleFreeformQa(queryText, context) {
   const chassisInfo = getChassisCatalog(queryText, context);
   const chassisName = context.chassisName || context.model || chassisInfo.chassisKey;
-  let ragResult = null;
-  let isCloudGrounded = false;
-  let cloudSource = null;
-
   const policy = _resolveContextPolicy(context, { defaultOffline: false, includeRagOnly: true });
   const ragTimeoutMs = parseInt(process.env.RAG_TIMEOUT_MS || '120000', 10);
-  if (!policy.offline && chassisName && chassisName !== 'UNKNOWN_PRODUCT') {
-    try {
-      const { resolveProductNotebookId } = require('../sync/nlm_solution_source_validator.js');
-      const { executeNotebookQuery } = require('../notebook/notebook_query_utils.js');
-      const notebookId = resolveProductNotebookId(chassisName);
-      if (notebookId) {
-        const queryRes = await executeNotebookQuery(notebookId, queryText, {
-          context: { chassis: chassisName },
-          timeout: ragTimeoutMs,
-          offline: false,
-          offlineMode: false,
-          effectivePolicy: policy
-        });
-        if (queryRes && queryRes.answer && !queryRes.isFallback) {
-          ragResult = queryRes;
-          isCloudGrounded = queryRes.isCloudGrounded;
-          cloudSource = queryRes.source;
-        }
-      }
-    } catch (err) {
-      logger.debug('ROUTE_QUERY', `Notebook query failed for ${chassisName}, falling back to local RAG: ${err?.message}`);
-    }
-  }
-
-  if (!ragResult) {
-    ragResult = queryLocalKnowledgeBase(queryText, chassisName);
-  }
+  const cloud = await _queryCloudNotebookIfHealthy(chassisName, queryText, policy, ragTimeoutMs);
+  const ragResult = cloud.ragResult || queryLocalKnowledgeBase(queryText, chassisName);
 
   const { analyzeCategoryDependencies, getCategoryDependencyMatrix } = require('../catalog/category_dependencies.js');
   const categoryMatrixHits = getCategoryDependencyMatrix(queryText.replace(/\?/g, '').trim()).slice(0, 4);
@@ -119,10 +116,11 @@ async function _handleFreeformQa(queryText, context) {
     chassis: chassisName,
     catalogDir: chassisInfo.catalogDir,
     catalogAudit: chassisInfo.catalogAudit || null,
+    ...(cloud.notebookDegraded ? { degradedMode: true, degradedReason: cloud.notebookDegraded } : {}),
     answer: ragResult.answer,
     citations: ragResult.citations || [],
-    source: cloudSource || 'Local RAG Dual-Layer Search & Master Knowledge Registry',
-    isCloudGrounded: Boolean(isCloudGrounded),
+    source: cloud.cloudSource || 'Local RAG Dual-Layer Search & Master Knowledge Registry',
+    isCloudGrounded: Boolean(cloud.isCloudGrounded),
     effectivePolicy: policy,
     feasibilityCheck: _buildFreeformFeasibilityCheck(queryText, chassisInfo, ragResult.answer),
     ...(categoryDependencies ? { categoryDependencies } : {})
@@ -473,6 +471,28 @@ function _handleCatalogIntelligence(queryText, context) {
   };
 }
 
+function _composeDualTrackCommercialRemarks(sku, recommendation, productionEligible, leadTimeDays) {
+  const { formatDualTrackClearanceRemarks } = require('../boq/commercial_remarks.js');
+  const deliveryRiskNote = leadTimeDays === null
+    ? `Lead time unpublished for ${sku}; verify stock before delivery commitment.`
+    : '';
+  const dualTrack = formatDualTrackClearanceRemarks({
+    clearanceSku: sku,
+    productionSku: recommendation?.replacement?.sku || (productionEligible ? sku : ''),
+    deliveryRiskNote
+  });
+  const productionRemark = recommendation?.commercialRemarks.production ||
+    (productionEligible ? `${sku} has no recorded lifecycle warning in the scoped catalog.` : dualTrack.productionRemark);
+  const clearanceRemark = recommendation?.commercialRemarks.original || dualTrack.clearanceRemark;
+  const deliveryRiskRemark = dualTrack.deliveryRiskRemark;
+  return {
+    productionRemark,
+    clearanceRemark,
+    deliveryRiskRemark,
+    summary: [productionRemark, clearanceRemark, ...(deliveryRiskRemark ? [deliveryRiskRemark] : [])]
+  };
+}
+
 function _buildClearanceAdvisoryForSku(sku, catalogIndex, chassisInfo, generatePresalesLifecycleAdvisories) {
   const { getLifecycleRecommendation } = require('../conflict/resolution_matrix.js');
   const { isActiveLifecycleCandidate } = require('../conflict/least_delta_combinator.js');
@@ -489,9 +509,6 @@ function _buildClearanceAdvisoryForSku(sku, catalogIndex, chassisInfo, generateP
   const lc = item?.lifecycleState;
   const productionEligible = !recommendation && isActiveLifecycleCandidate(item);
   const leadTimeDays = extractCatalogItemLeadTime(item?.skuData)?.days ?? null;
-  const productionRemark = recommendation?.commercialRemarks.production ||
-    (productionEligible ? `${sku} has no recorded lifecycle warning in the scoped catalog.` : 'No production baseline was established.');
-  const clearanceRemark = recommendation?.commercialRemarks.original || 'No clearance flag was found for this SKU.';
   return {
     sku,
     description,
@@ -502,7 +519,7 @@ function _buildClearanceAdvisoryForSku(sku, catalogIndex, chassisInfo, generateP
     recommendedProductionSku: recommendation?.replacement?.sku || null,
     versionAdvisory,
     recommendation,
-    commercialRemarks: { productionRemark, clearanceRemark, deliveryRiskRemark: null, summary: [productionRemark, clearanceRemark] }
+    commercialRemarks: _composeDualTrackCommercialRemarks(sku, recommendation, productionEligible, leadTimeDays)
   };
 }
 
@@ -530,11 +547,15 @@ function _handlePresalesClearanceStrategy(queryText, context) {
     _buildClearanceAdvisoryForSku(sku, catalogIndex, chassisInfo, generatePresalesLifecycleAdvisories)
   );
   const primary = advisories[0] || null;
+  const clearanceTrack = advisories.filter(a => a.clearanceEligible);
+  const productionTrack = advisories.filter(a => a.productionEligible || a.recommendedProductionSku);
+  const missingActiveBaseline = clearanceTrack.length > 0 && productionTrack.length === 0;
   return {
     chassis: chassisInfo.chassisKey,
     targetSku,
-    clearanceTrack: advisories.filter(a => a.clearanceEligible),
-    productionTrack: advisories.filter(a => a.productionEligible || a.recommendedProductionSku),
+    clearanceTrack,
+    productionTrack,
+    ...(missingActiveBaseline ? { code: 'ERR_NO_ACTIVE_BASELINE' } : {}),
     advisories,
     lifecycleRecommendations: advisories.map(advisory => advisory.recommendation).filter(Boolean),
     commercialRemarks: primary?.commercialRemarks || {

@@ -58,7 +58,7 @@ description: >-
      - `advisories`: Mixing rules, isolation gates.
   3. The `strategy_synthesizer.js` and `least_delta_combinator.js` actively apply the rule to produce candidate ranks.
 
-- ⛔ **Reachability Fail-Hard Gate**: If `verifyKnowledgeReachability()` returns `reachableCount === 0` for a product profile that has known KnowledgeDeltas recorded on disk:
+- ⛔ **Reachability Fail-Hard Gate**: If `verifyKnowledgeRuleReachability()` (`scripts/lib/feedback/continuous_learning_verifier.js`) returns `reachableCount === 0` for a product profile that has known KnowledgeDeltas recorded on disk:
   - Emit: `[ERR_KNOWLEDGE_UNREACHABLE: Learned rules exist in catalog_deltas.json but active_knowledge_router found 0 reachable rules for chassis <id>.]`
   - Action: Halt evaluation until reachability is restored via `npm run sync:knowledge` and `npm run sync:running-knowledge` or taxonomy fix. Never proceed with evaluation in a degraded state where learned rules are silently dropped.
 
@@ -71,9 +71,9 @@ description: >-
 
 ### 4. Ephemeral Scratchpad Isolation vs Sealed Master State (`INV-24`, `INV-128`)
 - **Zero Premature Master Writes**: Candidate evaluations, exploratory tests, and draft syntheses MUST execute against in-memory state or temporary scratchpads (`os.tmpdir()`).
-- Master files (`master_knowledge_registry.json`, `Catalog_Rules.json`, `notebook_sync_payload_*.md`) may **ONLY** be modified via `safeWriteJsonAtomic` after an evaluation passes the 18-Point Delivery Gate (`DeliveryAuthorization`) or receives explicit human approval. This prevents unverified candidate errors from permanently poisoning ground truth.
+- Master files (`master_knowledge_registry.json`, `Catalog_Rules.json`, `notebook_sync_payload_*.md`) may **ONLY** be modified via `safeWriteJsonAtomic` after an evaluation passes the `U1–U6` + `B1–B25` Delivery Gate (`DeliveryAuthorization`) or receives explicit human approval. This prevents unverified candidate errors from permanently poisoning ground truth.
 
-### 5. Up-Front Disambiguation to Autonomous Promotion Protocol (`INV-73`, `INV-111`)
+### 5. Up-Front Disambiguation to Autonomous Promotion Protocol (`INV-73`, `INV-279`)
 - When a customer inquiry exhibits ambiguity (confidence $< 0.95$, multiple matching chassis, or ambiguous cluster counts):
   1. **Triage Gate**: Prompt the user with numbered, structured choices via `ask_question`.
   2. **Ingestion**: Ingest the human decision into `feedback_loop.js` (`processPortalFeedback()`) with explicit scope taxonomy and reasoning.
@@ -103,7 +103,7 @@ All multi-rank deliverables (`*_MultiRank_Solutions.xlsx`) must feature 12 stand
 11. `Agentic Guardrail & Evals Trace` (what was checked, flagged, modernized, or pruned)
 12. `CLIC Status / Rule Trace` (CLIC validation code & rule ID)
 
-Sheet 1 (`Executive Summary & Aspects`) must include the **Dual-Brain & NotebookLM Comprehensive Verification Audit Table** verifying 100% buildability and grounding across all 5 strategy ranks.
+- Note on Portal Status: Column 12 (`CLIC Status / Rule Trace`) records `PORTAL VALIDATION PENDING` unless a current manifest-bound Tier-3 CLIC portal receipt (`INV-201`) confirms live acceptance. Sheet 1 (`Executive Summary & Aspects`) reflects actual Dual-Brain pass/fail counts rather than hardcoded acceptance claims.
 
 ---
 

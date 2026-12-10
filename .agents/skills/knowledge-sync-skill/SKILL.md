@@ -93,15 +93,11 @@ node scripts/lib/sync/knowledge_sync.js --json
 > **Single Source of Truth (SSOT)**: The canonical mapping of product identities to cloud NotebookLM notebooks is maintained in `scripts/config/notebooks.json`. Never hardcode static UUID literals in operational scripts or agent instructions. Always resolve dynamically via `getNotebookId(chassisId)` or read directly from `scripts/config/notebooks.json`.
 
 Supported products dynamically mapped in `scripts/config/notebooks.json`:
-- `DL380_Gen12` / `DL380_Gen12_SFF` (ProLiant Gen12) → *Dl 380 Spec Gen 12*
-- `DL380_Gen11` (ProLiant Gen11) → *DL380 Gen 11*
-- `DL380a_Gen12` (ProLiant Gen12 AI Accelerator) → *DL380a* (Dedicated AI GPU Server)
-- `DL145_Gen11` (ProLiant Gen11 Edge Compute) → *Dl145*
-- `DL580_Gen12` (ProLiant Gen12 4-Socket Mission Critical) → *DL580 Gen 12*
-- `SY480_Gen12` / `SY100Gb_F32_Module` (Synergy 12000 Frame) → *Synergy 12000 Frame*
-- `Alletra_Storage_System` (Storage MP) → *HPE Alletra Storage MP QuickSpecs*
-- `MSL3040_Tape` (StoreEver Tape) → *HPE StoreEver MSL3040 Tape Library*
-- `GX5000_General_RACK` (Cray Supercomputing) → *GX5000 Supercomputing Rack*
+- `DL380_Gen12`, `DL360_Gen12`, `DL380a_Gen12`, `DL580_Gen12`, `DL380_Gen11`, `DL360_Gen11`, `DL385_Gen11`, `DL145_Gen11` (ProLiant Gen11/Gen12)
+- `Alletra_MP_B10000`, `Alletra_MP_X10000` (Flagship Alletra Storage MP)
+- `SY480_Gen12`, `SY100Gb_F32_Module`, `Synergy_12000_Frame`, `Synergy_4Port_Frame_Link_Module`, `Synergy_Brocade_64Gb_FC_Module` (Synergy)
+- `SN3600B_FC` (SAN Switch) & `MSL3040_Tape` (StoreEver Tape)
+- Quarantined Legacy Stubs (2): `Alletra_Storage_System`, `GX5000_General_RACK` (excluded from active grounding; mapped in `scripts/config/notebooks.json`)
 
 > [!NOTE]
 > **Strict Product Firewall (`INV-79` & `INV-72`)**: `DL380a_Gen12` is a distinct AI GPU architecture with its own dedicated notebook. Inquiries, catalogs, or knowledge sync operations for "DL380a" or "DL 380a" MUST NEVER route to standard `DL380_Gen12`. Always check `notebooks.json` before querying.
@@ -186,10 +182,10 @@ To prevent cross-product knowledge contamination while ensuring universal lesson
 │      charter.md                                  │                                                     │
 │                                                  │                                                     │
 │ 2. Cloud Destination:                            │ 2. Cloud Destination:                               │
-│    - Shared Google Doc (ID: 1TNdR_1A-IH7UQo8g...)│    - Dedicated Google Sheet per product generation  │
-│    - Mounted as runningKnowledgeDocId across ALL │      (driveSheetId in scripts/config/notebooks.json)│
-│      10 product notebooks in NotebookLM          │    - Dedicated Notebook ID per product generation    │
-│                                                  │      (e.g., DL380a: b233ec88-4682-4164...)          │
+│    - Shared Google Doc (`runningKnowledgeDocId`  │    - Human-facing Google Sheet (when enabled via  │
+│      resolved from `scripts/config/notebooks.json`)│      `publishDriveWorkbook` / `driveSheetId`)     │
+│    - Synced across all 17 active product         │    - Dedicated Notebook ID resolved dynamically   │
+│      notebooks (`2` quarantined stubs excluded)  │      from `scripts/config/notebooks.json`         │
 │                                                  │                                                     │
 │ 3. Update Mechanism:                             │ 3. Update Mechanism:                                │
 │    - Non-destructive deduplication (INV-13)      │    - Master Catalog Tab ('All SKUs'): FULL REPLACE  │
@@ -212,11 +208,13 @@ node scripts/catalogs/sync_all_registered_catalogs.js
 # 2. Compile, deduplicate, and generate master running knowledge charters
 node scripts/services/running_knowledge_sync.js
 
-# 3. Audit post-flow sync and inspect knowledge drift across all 10 product generations
+# 3. Audit post-flow sync and inspect knowledge drift across all active registered products
 node -e "
+const { loadNotebookConfig } = require('./scripts/lib/sync/knowledge_sync.js');
 const { triggerPostFlowSync } = require('./scripts/lib/sync/post_flow_sync.js');
-const products = ['DL380_Gen12', 'DL380_Gen11', 'DL380a_Gen12', 'DL145_Gen11', 'DL580_Gen12', 'SY480_Gen12', 'MSL3040_Tape', 'GX5000_General_RACK', 'SY100Gb_F32_Module', 'Alletra_Storage_System'];
-for (const p of products) {
+const { notebooks = {} } = loadNotebookConfig();
+for (const [p, entry] of Object.entries(notebooks)) {
+  if (entry.archivedStub) continue;
   const res = triggerPostFlowSync(p, 'AUDIT');
   console.log(p, 'Drift:', res.driftStatus, 'Unsynced:', res.unSyncedDeltasCount);
 }
@@ -261,5 +259,5 @@ Follow [Shared Runtime Conditional Discovery Contract](../../../docs/RUNTIME_CON
 See [the post-check-in review](../../../docs/audits/2026-10-01-post-checkin-scraping-review.md). Ambient tracking may be selectable SKU rows; the row adapter is implemented and restoration failures are fatal. Distinguish collapsed layout from unavailable status: S3U30C existed at 30C but was unavailable on P73282-B21; at tested 27C the restriction disappeared. Do not infer an allowed <=30C gate or all lower temperatures. NotebookLM row counts and fingerprints do not replace content: the semantic projection now retains displayed sheet data with shared-text references and full-content readback. The four scoped advisory lessons were cloud-verified in the exact DL380 Gen12 notebook; full catalog republishing remains separate.
 
 ### Composite Pillar & Staging Isolation (`INV-236`)
-- `knowledge_sync.js:_scanDeltasDir` ignores `.`-prefixed hidden directories and `.promotion.` staging backup directories so ephemeral staging backups never contaminate live `catalog_deltas.json` scans or `assertPayloadProductIsolation`.
+- `knowledge_sync.js:_scanDeltasDir` ignores `.`-prefixed hidden directories and `.promotion.` staging backup directories so ephemeral staging backups never contaminate live `catalog_deltas.json` scans or `assertPayloadProductIsolation` (`nlm_sync_client.js`, invoked by `sync_payload_builder.js`).
 - `running_knowledge_sync.js` merges only the fields it owns into `notebooks.json` so shared sync passes never overwrite freshly committed per-product sync/verification state.

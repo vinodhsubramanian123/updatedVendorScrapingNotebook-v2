@@ -5,7 +5,7 @@ description: >-
   **DO call for**: Grounded Cloud RAG queries against official vendor QuickSpecs and master catalogs,
   ephemeral candidate solution validation, in-flight auth auto-healing, and notebook source synchronization.
   **DO NOT call for**: General BOQ math checks (use boq-eval-skill), spreadsheet formatting (use workbook-generator-skill),
-  or intent classification (use presales-query-router).
+  catalog knowledge sync workflows (use knowledge-sync-skill), or intent classification (use presales-query-router).
 ---
 
 # Gemini Notebook CLI & MCP Expert (`nlm-skill`)
@@ -27,7 +27,7 @@ HALT-NLM1: If nlm login --check fails and autoHeal: true fails to acquire tokens
   Do NOT loop infinitely or prompt user for interactive browser login.
 
 HALT-NLM2: If NotebookLM cloud query times out or returns HTTP 503/429 repeatedly:
-  emit [ERR_NLM_QUERY_TIMEOUT] and route to local_rag_search.js (Tier 2 Fallback).
+  emit [ERR_NLM_QUERY_TIMEOUT] and route to local_rag_search.js (Fallback Level 2: Local Dual-Layer RAG).
   Preserve trace health and mark deliverable as DEGRADED_UNGROUNDED.
 
 HALT-NLM3: If candidate ephemeral source cannot be detached after validation (INV-24):
@@ -72,15 +72,15 @@ npm run auth:nlm:heal
   - Escalate to the human architect with conflicting evidence.
   - Persist confirmed resolution via `quarantined_deltas.js` / `feedback_loop.js`.
 
-### C. 3-Tier Fallback Chain
+### C. 3-Level Grounding Fallback Chain (Distinct from 4-Tier Epistemic Discipline)
 ```
-[Tier 1: Cloud NotebookLM RAG] (QuickSpecs PDFs + Master Scraped Catalogs)
+[Fallback Level 1: Cloud NotebookLM RAG] (Epistemic Tier 2 Document Grounding — QuickSpecs PDFs + Master Catalogs)
         │
         ▼ (on timeout / budget cap / auth failure)
-[Tier 2: Local RAG Dual-Layer Search] (Local catalog JSONs + Master Knowledge Registry)
+[Fallback Level 2: Local RAG Dual-Layer Search] (Offline Local Knowledge Fallback — Catalog JSONs + Master Registry)
         │
         ▼ (on ambiguity / missing SKU / conflict)
-[Tier 3: Deterministic Rule Engine + HITL Escalation] (7 Physical Aspect Checkers)
+[Fallback Level 3: Deterministic Physical Engine + HITL Escalation] (Epistemic Tier 1 Physical Sanity — 7 Aspect Checkers)
 ```
 
 ### D. Ephemeral Solution Source Validation Pattern (`INV-24`)

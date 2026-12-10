@@ -384,7 +384,14 @@ function _loadAndAuditCatalogData(chassisDir, isExplicitTestPath) {
 
   if (!catalogData) throw new Error(`ERR_MISSING_CATALOG: ${catalogPath}`);
   const { auditCatalogFreshness, verifyTabularIntegrity } = require('../../catalog/catalog_freshness_guard.js');
-  const catalogAudit = { freshness: auditCatalogFreshness(catalogData), integrity: verifyTabularIntegrity(catalogData) };
+  const freshness = auditCatalogFreshness(catalogData);
+  const ageDays = Number(freshness?.ageInDays ?? 0);
+  if (ageDays > 3 || freshness?.freshnessStatus === 'STALE_WARNING') {
+    freshness.stale72hWarning = true;
+    freshness.warningCode = 'STALE_72H_WARN';
+    freshness.portalConditionalSuppressed = true;
+  }
+  const catalogAudit = { freshness, integrity: verifyTabularIntegrity(catalogData) };
   if (!catalogAudit.integrity.isValid) throw new Error(`ERR_CATALOG_INTEGRITY: ${catalogAudit.integrity.errors.join('; ')}`);
   if (['UNKNOWN', 'INVALID_FUTURE_DATE', 'CRITICAL_OUTDATED'].includes(catalogAudit.freshness.freshnessStatus) && !isExplicitTestPath) {
     throw new Error(`ERR_CATALOG_FRESHNESS: ${catalogAudit.freshness.freshnessStatus}`);
@@ -480,6 +487,14 @@ function _prepareEvaluationOutputPath(chassisDir, inputBase, targetSheetName, ex
   return explicitOutputPath || path.join(defaultReportsDir, `BOQ_Evaluation_${fileSuffix}.md`);
 }
 
+function _buildIntakeTenderText(options, parsedBoq) {
+  const coverNoteText = (parsedBoq.coverNoteRecords || [])
+    .map(r => (typeof r === 'string' ? r : (r?.text || r?.rawLine || r?.note || '')))
+    .filter(Boolean)
+    .join('\n');
+  return [options.tenderText, options.userPrompt, coverNoteText].filter(Boolean).join('\n');
+}
+
 async function ingestAndConsolidateBoq(options) {
   const inMemory = !options.inputFile && (Array.isArray(options.inputItems) || typeof options.rawText === 'string');
   if (!inMemory && (!options.inputFile || !fs.existsSync(options.inputFile))) {
@@ -517,7 +532,7 @@ async function ingestAndConsolidateBoq(options) {
     quantityBasis: candidateReference?.quantityBasis || (serverCount > 1 ? 'CLUSTER_MULTIPLIED' : 'SINGLE_NODE'),
     parentRunId: options.parentRunId || parsedBoq.parentRunId || null,
     candidateDigest: options.candidateDigest || parsedBoq.candidateDigest || null,
-    candidateReference, inputFile, chassisDir, chassisPrefix, chassisDetection, detectedChassisName,
+    candidateReference, tenderText: _buildIntakeTenderText(options, parsedBoq), inputFile, chassisDir, chassisPrefix, chassisDetection, detectedChassisName,
     notebookId, notebookDegradedMode, notebookHealth, outputPath, catalogData, requirementResolution,
     unmatchedSkus: parsedBoq.unmatchedSkus || [], unresolvedRequirements: parsedBoq.unresolvedRequirements || [],
     ocrMetadata, catalogAudit, catalogEvidence, stage1ParsingMs

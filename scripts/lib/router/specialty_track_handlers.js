@@ -295,6 +295,27 @@ function _evaluatePartitionedClusters(partitionResult, scope) {
     });
 }
 
+function _buildMultiClusterResponse({ scope, count, totalRackUnits, rackUnits, watts, partitionResult, perClusterEvaluations }) {
+  return {
+    intent: 'MULTI_CLUSTER_TENDER',
+    status: 'DRAFT_VALIDATION_REQUIRED',
+    chassis: scope.chassisKey,
+    compositeContainment: partitionResult?.compositeContainment || null,
+    quantityConservation: partitionResult?.quantityConservation || null,
+    clusterAnalysis: {
+      totalServers: count,
+      totalRackUnits,
+      rackCount: totalRackUnits != null && rackUnits != null ? Math.ceil(totalRackUnits / rackUnits) : null,
+      powerEnvelopeKw: watts != null ? count * watts / 1000 : null,
+      discoveredClusters: partitionResult?.clusters || null,
+      clusterCount: partitionResult?.clusters?.length || 1,
+      perClusterEvaluations,
+      quantityConservation: partitionResult?.quantityConservation || null
+    },
+    message: 'Rack and power estimates use explicit product height and supplied site/power inputs. Blade enclosure and multi-tier relationships require separate sizing.'
+  };
+}
+
 async function _handleMultiClusterTender(queryText, context) {
   const scope = requireScopedCatalog(queryText, context);
   const profile = getChassisMap()[scope.chassisKey];
@@ -310,22 +331,7 @@ async function _handleMultiClusterTender(queryText, context) {
   if (watts != null && (!Number.isFinite(watts) || watts <= 0)) throw new Error('nodePowerWatts must be positive.');
   const uHeight = profile?.uHeight;
   const totalRackUnits = Number.isFinite(uHeight) && uHeight > 0 ? count * uHeight : null;
-  return {
-    intent: 'MULTI_CLUSTER_TENDER',
-    status: 'DRAFT_VALIDATION_REQUIRED',
-    chassis: scope.chassisKey,
-    clusterAnalysis: {
-      totalServers: count,
-      totalRackUnits,
-      rackCount: totalRackUnits != null && rackUnits != null ? Math.ceil(totalRackUnits / rackUnits) : null,
-      powerEnvelopeKw: watts != null ? count * watts / 1000 : null,
-      discoveredClusters: partitionResult?.clusters || null,
-      clusterCount: partitionResult?.clusters?.length || 1,
-      perClusterEvaluations,
-      quantityConservation: partitionResult?.quantityConservation || null
-    },
-    message: 'Rack and power estimates use explicit product height and supplied site/power inputs. Blade enclosure and multi-tier relationships require separate sizing.'
-  };
+  return _buildMultiClusterResponse({ scope, count, totalRackUnits, rackUnits, watts, partitionResult, perClusterEvaluations });
 }
 
 async function _handleSolutionComparison(queryText, context) {
@@ -387,6 +393,64 @@ async function _handleHardwareEnvelopeAnalytics(queryText, context) {
   };
 }
 
+async function _handleTurnkeyRackingCabling(queryText, context) {
+  const { _checkTurnkeyDeploymentCompleteness } = require('../boq/gates/turnkey_racking_gates.js');
+  const items = Array.isArray(context.items) ? context.items : (context.filePath && fs.existsSync(context.filePath) ? readRoutedItems(context) : []);
+  if (items.length === 0) {
+    return {
+      intent: 'TURNKEY_RACKING_CABLING',
+      skillTarget: 'turnkey-racking-cabling-skill',
+      status: 'ACTION_REQUIRED',
+      missingRequirements: ['BOM items or BOQ file'],
+      requiresHumanClarification: true,
+      message: 'Provide BOM line items or a BOQ file path to audit rail kits, optical transceivers, and cabling completeness.'
+    };
+  }
+  const scope = getChassisCatalog(queryText, context);
+  const turnkeyAudit = _checkTurnkeyDeploymentCompleteness(
+    { items, chassis: scope.chassisKey, serverCount: context.serverCount, userPrompt: queryText },
+    { ...context, userPrompt: queryText, tenderText: context.tenderText || `${queryText} turnkey racking cabling`, serverCount: context.serverCount }
+  );
+  return {
+    intent: 'TURNKEY_RACKING_CABLING',
+    skillTarget: 'turnkey-racking-cabling-skill',
+    chassis: scope.chassisKey,
+    items,
+    turnkeyAudit,
+    status: turnkeyAudit.status === 'PASSED' ? 'VERIFIED' : turnkeyAudit.status,
+    message: turnkeyAudit.detail
+  };
+}
+
+async function _handleSelfCorrectionCounterfactual(queryText, context) {
+  const items = Array.isArray(context.items) ? context.items : (context.filePath && fs.existsSync(context.filePath) ? readRoutedItems(context) : []);
+  if (items.length === 0) {
+    return {
+      intent: 'SELF_CORRECTION_COUNTERFACTUAL',
+      skillTarget: 'self-correction-counterfactual-skill',
+      status: 'ACTION_REQUIRED',
+      missingRequirements: ['BOM items or BOQ file'],
+      requiresHumanClarification: true,
+      message: 'Provide BOM line items or a BOQ file path to derive counterfactual repair proofs and backtracking trail.'
+    };
+  }
+  const scope = requireScopedCatalog(queryText, context);
+  const evaluation = evaluateBOQMultiAspect(items, { chassis: scope.chassisKey, catalogData: scope.catalogData, targetDir: scope.catalogDir });
+  const { generateCounterfactualRepairProofs } = require('../system/counterfactual_repair.js');
+  const counterfactualRepairProofs = evaluation.counterfactualRepairProofs || generateCounterfactualRepairProofs(evaluation);
+  return {
+    intent: 'SELF_CORRECTION_COUNTERFACTUAL',
+    skillTarget: 'self-correction-counterfactual-skill',
+    chassis: scope.chassisKey,
+    items: evaluation.items || items,
+    evaluation,
+    counterfactualRepairProofs,
+    selfCorrectionTrail: evaluation.conflictGraph?.selfCorrectionTrail || [],
+    status: evaluation.isMathClean === true ? 'CLEAN_NO_REPAIR_NEEDED' : 'REPAIR_PROOFS_DERIVED',
+    message: `Derived ${counterfactualRepairProofs.length} counterfactual repair proof(s) for ${scope.chassisKey}.`
+  };
+}
+
 module.exports = {
   _handleWorkloadDna,
   _handleValueEngineering,
@@ -398,5 +462,7 @@ module.exports = {
   _handleRemarksReconciliation,
   _handleMultiClusterTender,
   _handleSolutionComparison,
-  _handleHardwareEnvelopeAnalytics
+  _handleHardwareEnvelopeAnalytics,
+  _handleTurnkeyRackingCabling,
+  _handleSelfCorrectionCounterfactual
 };

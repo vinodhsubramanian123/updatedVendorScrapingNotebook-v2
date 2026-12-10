@@ -76,10 +76,10 @@ Each failure mode has a mandatory automated fix baked into the lifecycle stages 
 Jules works best with **atomic, single-subsystem tasks**. Never send monolithic multi-concern prompts.
 
 ### Rules:
-1. **One subsystem per session**: e.g. Aspect Math, DOM Extractor, Strategy Fuzzer, BOM Parser, Knowledge Sync.
+1. **One subsystem per session**: Aspect Math, DOM Extractor, Strategy Fuzzer, BOM Parser, or Knowledge Sync.
 2. **Explicit target files**: Name the exact source files to read AND the test file to create.
 3. **Deterministic pass criteria**: State `node --test tests/<tier>/test_<name>.js` and `npm run test:all`.
-4. **Clean baseline**: Push latest `main` commit before dispatching.
+4. **Clean baseline**: Verify clean git state and existing remote synchronization (`git status`) before dispatching. Only commit or push when explicitly instructed by the user (`INV-295`).
 
 ### Dispatch via MCP (PREFERRED):
 ```
@@ -149,7 +149,7 @@ FOR EACH active_session:
      → Session is unrecoverable. Log the failure. Proceed to Stage 7 (Archive).
      → If the task is still needed, create a new session (Stage 8).
 
-AFTER HEAVYWEIGHT OPERATIONS (merge, commit, push, test:all):
+AFTER HEAVYWEIGHT OPERATIONS (merge, test:all):
   → IMMEDIATELY re-inspect ALL remaining active sessions (don't wait for next heartbeat)
   → This eliminates the 4+ minute blind spot during merge conflict resolution (F9)
 
@@ -172,7 +172,7 @@ After any heavyweight operation (merge/test:all), IMMEDIATELY re-inspect all oth
 
 ### Decision Authority:
 Antigravity is the Lead Architect. It makes ALL decisions autonomously based on:
-- System invariants (INV-1 through INV-42)
+- System invariants (`INV-0` through `INV-295`, including `INV-295` Git Check-In Discipline and `INV-72` Tool Segregation)
 - Data dictionary schemas (`.agents/DATA_DICTIONARY.md`)
 - Repository design patterns
 - Test certification requirements
@@ -210,18 +210,18 @@ call_mcp_tool(jules, get_code_review_context, {
 
 # Step 2: If files were changed, review the actual diffs
 call_mcp_tool(jules, show_code_diff, {sessionId})
-# Or for a specific file:
-call_mcp_tool(jules, show_code_diff, {sessionId, file: "tests/chaos/test_example.js"})
+# Or for a specific file in the session diff:
+call_mcp_tool(jules, show_code_diff, {sessionId, file: "<targetFile>"})
 ```
 
 ### Integration Rules:
 - If Jules created test files or source fixes in its sandbox:
   1. Extract the file contents from the diff.
-  2. Write them locally using `write_to_file`.
+  2. Write them locally using `write_file`.
   3. Run `node --test tests/<tier>/test_<name>.js` locally.
   4. Run `npm run test:all` for full regression.
-  5. Run `npm run lint` for zero warnings.
-  6. Only if ALL pass: `git add . && git commit && git push origin main`.
+  5. Run `npm run lint:all` for zero warnings.
+  6. Keep changes staged/uncommitted for inspection; execute `git commit` or `git push` ONLY when explicitly instructed by the user (`INV-295`).
 
 ### If Jules produced 0 file changes:
 - The work was likely completed locally by Antigravity.
@@ -240,25 +240,24 @@ When Jules opens a Pull Request:
 
 ### Verification Checklist:
 1. **Check for open PRs**: `node scripts/services/jules_task_manager.js prs`
-2. **Artifact hygiene**: Inspect `git diff --stat` — no `outputs/history/*.json` dumps, no temp files (INV-7).
-3. **Full regression**: `npm run test:all && npm test && npm run lint` — all must pass 100%.
-4. **Merge**: `git merge <branch> --no-ff -m "..."` or cherry-pick specific commits.
-5. **Push**: `git push origin main`.
+2. **Artifact hygiene**: Inspect `git diff --stat` — no `outputs/history/*.json` dumps, no temp files (`INV-7`).
+3. **Full regression (Windows PowerShell 5.1)**: `npm.cmd run test:all; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm.cmd test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npm.cmd run lint:all` — all MUST pass 100%.
+4. **Local integration**: Apply/cherry-pick verified PR changes into the workspace, verify tests pass, and execute `git commit`/`git push` ONLY after explicit human approval (`INV-295`).
 
-**NEVER prune branches or archive sessions until the merge to main is verified and pushed.**
+**NEVER prune remote branches or archive PR sessions until integration on `main` is explicitly authorized and verified.**
 
 ---
 
 ## 9. Stage 6: Remote Branch Pruning (INV-11)
 
-**ONLY execute AFTER Stage 5 merge is verified on main.**
+**ONLY execute AFTER Stage 5 merge is authorized by the user and verified on `main`.**
 
-```bash
+```powershell
 node scripts/services/jules_task_manager.js prune
 ```
 
 Verify cleanup:
-```bash
+```powershell
 git fetch origin --prune
 git branch -r  # MUST show only origin/main and origin/HEAD (all completed branches pruned)
 ```
@@ -269,7 +268,7 @@ git branch -r  # MUST show only origin/main and origin/HEAD (all completed branc
 
 **ONLY execute AFTER Stages 4-6 are complete.**
 
-```bash
+```powershell
 node scripts/services/jules_task_manager.js archive-completed
 ```
 
@@ -286,9 +285,9 @@ call_mcp_tool(jules, list_sessions, {pageSize: 20})
 After completing the full lifecycle for all sessions, the agent MUST scan for remaining work:
 
 ### Gap Scan Checklist:
-1. Are there uncovered test areas? (Check test coverage gaps in `tests/`)
-2. Are there unverified invariants? (Check INV-1 through INV-42)
-3. Are there pending TODOs in the codebase? (`grep -r "TODO\|FIXME\|HACK" scripts/ dashboard/`)
+1. Uncovered test areas in `tests/`
+2. Unverified invariants across `INV-0` through `INV-295`
+3. Pending markers in code (`Select-String -Path scripts/,dashboard/ -Pattern "TODO|FIXME|HACK" -Recurse`)
 4. Are there new product families to onboard?
 5. Are there performance bottlenecks to stress-test?
 
@@ -324,11 +323,11 @@ call_mcp_tool(jules, get_session_state, {sessionId: "<id>"})
 # 4. For completed sessions with code changes:
 call_mcp_tool(jules, get_code_review_context, {sessionId: "<id>", format: "detailed", detail: "full"})
 call_mcp_tool(jules, show_code_diff, {sessionId: "<id>"})
-# → Extract, test locally, commit to main
+# → Extract, run lint:all + tests locally; hold git commit/push for explicit user instruction (INV-295)
 
-# 5. Check PRs and merge if needed
+# 5. Check PRs and integrate verified diffs when authorized
 run_command("node scripts/services/jules_task_manager.js prs")
-# → Merge verified PRs, push to main
+# → Integrate verified PRs on explicit approval (INV-295)
 
 # 6. Prune branches AFTER merge
 run_command("node scripts/services/jules_task_manager.js prune")

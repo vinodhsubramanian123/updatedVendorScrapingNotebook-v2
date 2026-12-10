@@ -1,4 +1,4 @@
-# Modular 6-Aspect Physical Math & 5-Level Conflict Graph Reference Guide
+# Modular 7-Aspect Physical Math & 5-Level Conflict Graph Reference Guide
 
 ## 1. Physical Math Formulas
 

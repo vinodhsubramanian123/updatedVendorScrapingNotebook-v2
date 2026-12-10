@@ -48,23 +48,24 @@ Whenever the user submits a message, file, or quote, classify the input into the
 
 ```mermaid
 graph TD
-    A["User Input Received (Chat / File / Paste)"] --> B{"Is input an image (.png/.jpg) or scanned PDF?"}
+    A["User Input Received (Chat / File / Paste)"] --> B{"Image (.png/.jpg) or Scanned PDF?"}
     B -- "Yes" --> B1["Route to ocr-quote-ingestion-skill"]
-    B1 --> C
-    B -- "No" --> C{"Contains Tabular SKUs or Spreadsheet?"}
-    
-    C -- "Yes (.xlsx / .csv / SKU Table)" --> D{"Multiple nodes (>1 server) or multi-sheet?"}
-    D -- "Yes (>1 server / multi-cluster)" --> D1["Route to multi-cluster-tender-skill"]
-    D -- "No (Single Server)" --> E{"Two BOMs to Compare?"}
-    E -- "Yes (Customer vs Quote)" --> F["Route to bom-reconciliation-skill"]
-    E -- "No (Single Tender)" --> G["Route to boq-eval-skill"]
-    
-    C -- "No SKUs Present" --> H{"Application-Specific Workload?<br>(SAP HANA, VMware VCF, VDI, AI)"}
+    B1 --> X
+    B -- "No" --> X{"Two BOMs (Vendor vs Customer)?"}
+    X -- "Yes" --> F["Route to bom-reconciliation-skill"]
+    X -- "No" --> XV{"Explicit Non-HPE / Competitor Conversion?"}
+    XV -- "Yes" --> XVS["Route to cross-vendor-transformation-skill"]
+    XV -- "No" --> C{"Tabular SKUs / Spreadsheet?"}
+    C -- "Yes" --> D{"Mixed Domains / Multi-Node (>1 server)?"}
+    D -- "Yes (Multi-Cluster HPE)" --> D1["Route to multi-cluster-tender-skill"]
+    D -- "Yes (Mixed Domains / Loose Spares)" --> D2["Route to heterogeneous-tender-modernizer"]
+    D -- "No (Single Server / BOQ)" --> G["Route to boq-eval-skill"]
+    C -- "No SKUs Present" --> H{"Application Workload?<br>(SAP HANA, VMware VCF, VDI, AI)"}
     H -- "Yes" --> H1["Route to workload-dna-skill"]
     H -- "No" --> I{"Capacity Sizing Requirements?<br>(Cores, RAM GB, TB Storage, Speed)"}
-    I -- "Yes (RFP / Tender Sizing)" --> J["Route to rfp-sizing-synthesizer"]
-    I -- "No" --> K{"Price Trail, Scrape Diff or Lifecycle?"}
-    K -- "Yes" --> L["Route to catalog-intelligence-skill"]
+    I -- "Yes" --> J["Route to rfp-sizing-synthesizer"]
+    I -- "No" --> K{"Price Trail, Bounds or Clearance/Lifecycle?"}
+    K -- "Yes" --> L["Route to catalog-intelligence-skill / presales-clearance-strategy-skill"]
     K -- "No" --> M["Route to nlm-skill (QuickSpecs Grounded Q&A)"]
 ```
 
@@ -78,7 +79,7 @@ graph TD
   - **`DL380a_Gen12` (AI Accelerator Server)**: 8DW/16SW high-density GPU server; requires dedicated captive GPU risers (`P74685-B21`), GPU Mode FIO configurations (`P75008-B21` 8DW, `P75002-B21` 4DW), and up to 8x 2400W/3200W Titanium PSUs. Uses dedicated NotebookLM notebook for `DL380a` (resolved dynamically from `scripts/config/notebooks.json`) and catalog `DL380a_Gen12_Catalog.json`.
   - **`DL380_Gen12` (Standard Enterprise 2U)**: General compute 2U server; uses NotebookLM notebook for `DL380 Gen12` (resolved dynamically from `scripts/config/notebooks.json`) and catalog `DL380_Gen12_Catalog.json`.
   - **`DL380_Gen11`**: Previous generation 2U server; uses NotebookLM notebook for `DL380 Gen11` (resolved dynamically from `scripts/config/notebooks.json`).
-  - **`DL360_Gen11` (1U Dense Compute)**: 1U flagship rack server (base chassis `P52499-B21`); requires dedicated 1U heatsinks, LP/FH riser options, and certified 1U cabling. Catalog `DL360_Gen11_Catalog.json` (619 priced SKUs).
+  - **`DL360_Gen11` (1U Dense Compute)**: 1U flagship rack server (base chassis `P52499-B21`); requires dedicated 1U heatsinks, LP/FH riser options, and certified 1U cabling. Resolved dynamically via `DL360_Gen11_Catalog.json`.
   - **`SY480_Gen12` (Synergy Compute Blade)**: 2-socket compute module (`P68217-B21`) for HPE Synergy 12000 Frame. NEVER conflate with Synergy interconnect modules (`SY100Gb_F32_Module`).
   - **NEVER** conflate "DL380a" with standard "DL380", or Synergy compute blades with fabric interconnects. Notebook IDs MUST ALWAYS be resolved at runtime via `getNotebookId(chassisId)` from `scripts/config/notebooks.json` — never hardcoded as static UUID literals.
 - **Workflow**:
@@ -189,7 +190,7 @@ When the agent classifies intent, it MUST construct a **structured handoff paylo
     "1. Parse NL requirements into sizingRequirements object",
     "2. Call requirement_intent_resolver.js to map roles → catalog SKUs",
     "3. Compile structured BOM CSV/JSON",
-    "4. Verify: all 7 roles resolved, all SKUs valid, prices available",
+    "4. Verify: all 8 roles resolved (when requested), all SKUs valid, prices resolved or preserved as null",
     "5. Pipe into eval_boq.js for 7-aspect validation",
     "6. Present 5-Tier Strategy Matrix from eval output"
   ]
@@ -212,10 +213,10 @@ When the agent classifies intent, it MUST construct a **structured handoff paylo
     "physicalAspects": { "passes": 7, "warnings": 0, "failures": 0 },
     "strategyMatrix": [{ "rank": "1A", "confidence": 0.95, "totalCapEx": 45230.00 }],
     "deltaReport": { "additions": [], "removals": [], "substitutions": [] },
-    "badges": ["DETERMINISTIC_PASSED", "CLOUD_NLM_VERIFIED", "CLIC_BUILDABLE"],
+    "badges": ["DETERMINISTIC_PASSED", "CLOUD_NLM_VERIFIED", "PORTAL_VALIDATION_PENDING"],
     "financialTable": [{ "sku": "...", "qty": 1, "unitPrice": 0.00, "extPrice": 0.00 }]
   },
-  "executionCommand": "node scripts/evaluators/eval_boq.js <filePath> [--chassis-variant <variant>]"
+  "executionCommand": "node scripts/evaluators/eval_boq.js --file <filePath> [--chassis <productKey>]"
 }
 ```
 
@@ -302,10 +303,10 @@ If any verification gate fails, the agent MUST:
 
 ---
 
-## ⚡ Autonomous Dispatch & Up-Front Ambiguity Triage (`INV-73`, `INV-98`)
+## ⚡ Autonomous Dispatch & Up-Front Ambiguity Triage (`INV-73`)
 - **Zero Tool Hesitation**: Do NOT ask the user "Which tool to use?" or "Do you have permission?". Autonomously classify the intent and execute via canonical dispatchers.
-- **Up-Front Ambiguity Triage**: Clarify in the initial turn ONLY if critical structural ambiguity exists (e.g., completely unmapped platform or contradictory chassis quantities where confidence $< 0.95$). Never guess or hallucinate.
-- **Honest Observability**: Output explicit badges (`[🧠 Deterministic Brain: PASSED]`, `[📚 Cloud NLM Verified]`, `[🛡️ CLIC/OCA 100% Buildable]`).
+- **Up-Front Ambiguity Triage**: Clarify in the initial turn ONLY when critical structural ambiguity exists (`AMBIGUOUS_PRODUCT`, `AMBIGUOUS_QUERY`, `GENERATION_MISMATCH`, missing cluster multiplier, or contradictory physical chassis constraints) — numeric classification confidence alone (such as `0.8` on unambiguous `FREEFORM_QA`) MUST NOT trigger clarification. Never guess or hallucinate.
+- **Honest Observability**: Output explicit badges (`[🧠 Deterministic Brain: PASSED]`, `[📚 CLOUD_NLM_VERIFIED]`, `[🛡️ PORTAL VALIDATION PENDING]` unless a Tier-3 CLIC receipt is bound).
 - **Financial Transparency**: All solutions must include SKU, Description, Qty, Unit List Price, Extended List Price, and Total CapEx Budget in USD.
 - **Execution Tracing**: Every flow MUST produce a structured execution trace per [`execution-trace-skill`](../execution-trace-skill/SKILL.md).
 - **Output Validation**: Every output MUST pass acceptance criteria per [`output-validation-skill`](../output-validation-skill/SKILL.md) before presentation.

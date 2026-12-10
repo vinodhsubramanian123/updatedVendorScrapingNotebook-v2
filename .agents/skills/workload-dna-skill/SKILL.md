@@ -41,7 +41,7 @@ Activate this skill whenever:
 
 ## 📍 Where This Fits in the Presales Process
 
-- **Execution Phase**: **Phase 1 (Intent & Workload Profiling)** and **Phase 2 (Contested Resource Arbitration)**.
+- **Execution Phase**: **Phase 1 (`CANONICAL_EXECUTION_PHASES` Intent & Workload Profiling)** and **Phase 4 (Conflict Graph & Contested Resource Arbitration)**.
 - **Upstream Trigger**: Receives application specs from [`presales-query-router`](../presales-query-router/SKILL.md) or raw item lists from [`boq-eval-skill`](../boq-eval-skill/SKILL.md).
 - **Downstream Handoff**: Feeds optimized hardware role constraints to [`rfp-sizing-synthesizer`](../rfp-sizing-synthesizer/SKILL.md) and [`value-engineering-skill`](../value-engineering-skill/SKILL.md), routes incomplete or unprofiled workload demand through [`decision-uncertainty-skill`](../decision-uncertainty-skill/SKILL.md), and routes typed slot/hardware constraint failures through [`constraint-diagnosis-skill`](../constraint-diagnosis-skill/SKILL.md).
 
@@ -49,7 +49,7 @@ Activate this skill whenever:
 
 ## 🔬 The 6 Enterprise Workload DNA Profiles
 
-The profiling engine ([`workload_dna.js`](../../../scripts/lib/conflict/workload_dna.js)) invokes `extractWorkloadDna()` to classify workloads into 6 distinct profiles:
+The profiling engine ([`workload_dna.js`](../../../scripts/lib/conflict/workload_dna.js)) invokes `extractWorkloadDna()` to classify workloads into 6 deterministic DNA profiles (extended with `BIG_DATA_KAFKA` as a 7th reference family in [`workload_profiles.js`](../../../scripts/lib/conflict/sizing/workload_profiles.js)):
 
 | Workload Profile | Primary Constraint | Optimal Hardware Topology | Key Rules Enforced |
 |:---|:---|:---|:---|

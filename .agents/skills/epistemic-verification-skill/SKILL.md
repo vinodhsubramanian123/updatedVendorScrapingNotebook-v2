@@ -11,12 +11,12 @@ description: >-
 # Epistemic Verification & Popperian Falsification Gate (`epistemic-verification-skill`)
 
 ## 1. Purpose & Core Authority
-This skill establishes deterministic falsification protocols to ensure that all evaluations, code changes, and agentic workflows are **100% mathematically sound, non-hallucinated, factually grounded, and non-repudiable on disk** (`INV-104` to `INV-111`, `INV-191`, `INV-202`, `INV-215`, `INV-229`, `INV-230`).
+This skill establishes deterministic falsification protocols to ensure that all evaluations, code changes, and agentic workflows are **100% mathematically sound, non-hallucinated, factually grounded, and non-repudiable on disk** (`INV-104`–`INV-110`, `INV-191`, `INV-202`, `INV-215`, `INV-287`, `INV-295`).
 
 - **Non-Repudiation on Disk (`INV-104`)**: Truth exists in persistent files on disk verified by SHA-256 fingerprints, never in transient in-memory flags.
 - **Zero Default Success (`INV-105`)**: Loose `!== false ? 'PASS' : 'FAIL'` evaluation is strictly prohibited. Missing checks MUST evaluate to `'UNKNOWN'` or `'NOT_EVALUATED'`.
 - **Zero Self-Citation (`INV-106`)**: Ephemeral candidate BOMs attached to NotebookLM are query inputs only; self-citations evaluate to `UNKNOWN`.
-- **Universal CC $\le 30$ Ceiling (`INV-229`, `INV-230`)**: Whole-repository cyclomatic complexity ceiling strictly $\le 30$.
+- **3D Maintainability Ratchet (`INV-287`)**: New and edited functions MUST pass `CC <= 20`, `LOC <= 80`, `maxNesting <= 4` (frozen legacy ceiling `CC <= 30`) via `npm run lint:complexity`.
 - **Normative Directives**: Comply with [Normative Language Standard](../../rules/normative_language.md).
 
 ---
@@ -60,7 +60,7 @@ HALT-EPI3: If a test suite reports 0 assertions or 0 discovered suites (INV-129)
   - `HARDWARE_PHYSICAL_RULE` $\rightarrow$ Certified ONLY with official QuickSpecs citation or CLIC error receipt.
 
 ### Gate 5: The 9-Phase Terminal Ledger Gate
-- Every presales pipeline run MUST bring all 9 phases of the `EvidenceLedger` to terminal status (`PASSED`, `FAILED`, `ACTION_REQUIRED`, `SKIPPED`, `NOT_REACHED`).
+- Every presales pipeline run MUST bring all 9 phases of the `EvidenceLedger` to terminal status (`PASSED`, `FAILED`, `ACTION_REQUIRED`, `SKIPPED`, `NOT_REACHED`, `CANCELLED`).
 - Verification: `node scripts/maintenance/audit_evidence_health.js --save`
 
 ---
@@ -77,8 +77,8 @@ node scripts/maintenance/analyze_complexity.js --fail-on-breach --max-cc=20 --ma
 # 3. Static circular dependency analysis (clean DAG)
 node scripts/maintenance/analyze_circular_deps.js
 
-# 4. Core oxlint verification (0 warnings, 0 errors)
-npm run lint:core
+# 4. Full oxlint verification across scripts/, tests/, and dashboard/ (0 warnings, 0 errors)
+npm run lint:all
 
 # 5. Affected domain regression suite
 npm run test:domain <domain_name>
@@ -90,4 +90,4 @@ npm run test:domain <domain_name>
 - [Code Quality Gate Skill](../code-quality-gate-skill/SKILL.md)
 - [Self-Correction & Counterfactual Skill](../self-correction-counterfactual-skill/SKILL.md)
 - [Evidence Ledger Service](../../../scripts/lib/system/evidence_ledger.js)
-- [Master System Invariants Directory (INV-104 to INV-111, INV-229, INV-230)](../../../docs/INVARIANTS.md)
+- [Master System Invariants Directory (`INV-104`–`INV-110`, `INV-287`, `INV-295`)](../../../docs/INVARIANTS.md)

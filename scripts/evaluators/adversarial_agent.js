@@ -125,6 +125,30 @@ Format each item exactly like this:
   }
 }
 
+function auditEnterpriseFailureModes(evalResult = {}) {
+  const errors = evalResult.errors || [];
+  const missing = evalResult.missingDependencies || [];
+  const issueText = m => `${m.reasoning || m.reason || ''} ${m.sku || ''}`;
+  const failureModesAudited = [
+    { id: 1, name: 'Dual-Socket Heatsink Isolation', aspectId: 'aspect_1', passed: !errors.some(e => /heatsink/i.test(e)) },
+    { id: 2, name: 'Tri-Mode SAS Expander & Port Saturation', aspectId: 'aspect_3', passed: !errors.some(e => /expander|port.*saturation/i.test(e)) },
+    { id: 3, name: 'Storage Controller Enablement Cabling', aspectId: 'aspect_3', passed: !missing.some(m => /cable|enablement/i.test(issueText(m))) },
+    { id: 4, name: 'GPU Auxiliary Power & Cables', aspectId: 'aspect_4', passed: !missing.some(m => /gpu.*power|aux.*cable/i.test(issueText(m))) },
+    { id: 5, name: 'Thermal Envelope & High-Performance Fans', aspectId: 'aspect_1', passed: !missing.some(m => /fan.*kit|cooling/i.test(issueText(m))) },
+    { id: 6, name: 'EU Ecodesign ErP Lot 9 PSU Compliance', aspectId: 'aspect_4', passed: !errors.some(e => /erp lot 9|ce mark/i.test(e)) },
+    { id: 7, name: 'PCIe Riser Power & Expansion Limits', aspectId: 'aspect_3', passed: !missing.some(m => /riser.*cable/i.test(issueText(m))) },
+    { id: 8, name: 'Memory Topology & Channel Balance', aspectId: 'aspect_2', passed: !errors.some(e => /memory|dimm|channel/i.test(e)) },
+    { id: 9, name: '-48VDC Power Supply Lug Kits', aspectId: 'aspect_4', passed: !missing.some(m => /lug.*kit|terminal/i.test(issueText(m))) },
+    { id: 10, name: 'OS Physical Core Multiplier License Deficit', aspectId: 'aspect_5', passed: !errors.some(e => /license.*core/i.test(e)) },
+    { id: 11, name: 'Anti-Hallucination & Conditional SKU Disclosure', aspectId: 'aspect_6', passed: !errors.some(e => /uncataloged|hallucinat|conditional|selector|placeholder/i.test(e)) && !missing.some(m => /uncataloged|conditional|selector|placeholder/i.test(issueText(m))) }
+  ];
+  return {
+    passed: failureModesAudited.every(f => f.passed),
+    failureModesAudited,
+    failedModes: failureModesAudited.filter(f => !f.passed)
+  };
+}
+
 function scrutinizeCandidateBOM(candidateItems = [], options = {}) {
   if (!Array.isArray(candidateItems) || candidateItems.length === 0) {
     return {
@@ -146,21 +170,7 @@ function scrutinizeCandidateBOM(candidateItems = [], options = {}) {
   const errors = evalResult.errors || [];
   const missing = evalResult.missingDependencies || [];
   const aspectChecks = evalResult.aspectChecks || [];
-
-  const issueText = m => `${m.reasoning || m.reason || ''} ${m.sku || ''}`;
-  const failureModesAudited = [
-    { id: 1, name: 'Dual-Socket Heatsink Isolation', aspectId: 'aspect_1', passed: !errors.some(e => /heatsink/i.test(e)) },
-    { id: 2, name: 'Tri-Mode SAS Expander & Port Saturation', aspectId: 'aspect_3', passed: !errors.some(e => /expander|port.*saturation/i.test(e)) },
-    { id: 3, name: 'Storage Controller Enablement Cabling', aspectId: 'aspect_3', passed: !missing.some(m => /cable|enablement/i.test(issueText(m))) },
-    { id: 4, name: 'GPU Auxiliary Power & Cables', aspectId: 'aspect_4', passed: !missing.some(m => /gpu.*power|aux.*cable/i.test(issueText(m))) },
-    { id: 5, name: 'Thermal Envelope & High-Performance Fans', aspectId: 'aspect_1', passed: !missing.some(m => /fan.*kit|cooling/i.test(issueText(m))) },
-    { id: 6, name: 'EU Ecodesign ErP Lot 9 PSU Compliance', aspectId: 'aspect_4', passed: !errors.some(e => /erp lot 9|ce mark/i.test(e)) },
-    { id: 7, name: 'PCIe Riser Power & Expansion Limits', aspectId: 'aspect_3', passed: !missing.some(m => /riser.*cable/i.test(issueText(m))) },
-    { id: 8, name: 'Memory Topology & Channel Balance', aspectId: 'aspect_2', passed: !errors.some(e => /memory|dimm|channel/i.test(e)) },
-    { id: 9, name: '-48VDC Power Supply Lug Kits', aspectId: 'aspect_4', passed: !missing.some(m => /lug.*kit|terminal/i.test(issueText(m))) },
-    { id: 10, name: 'OS Physical Core Multiplier License Deficit', aspectId: 'aspect_5', passed: !errors.some(e => /license.*core/i.test(e)) },
-    { id: 11, name: 'Anti-Hallucination & Conditional SKU Disclosure', aspectId: 'aspect_6', passed: !errors.some(e => /uncataloged|hallucinat|conditional|selector|placeholder/i.test(e)) && !missing.some(m => /uncataloged|conditional|selector|placeholder/i.test(issueText(m))) }
-  ];
+  const { failureModesAudited } = auditEnterpriseFailureModes(evalResult);
 
   const totalIssues = errors.length + missing.length;
   const isCompliant = totalIssues === 0;
@@ -329,6 +339,7 @@ module.exports = {
   runDeterministicAdversarialSuite,
   evaluateAdversarialInjection,
   scrutinizeCandidateBOM,
+  auditEnterpriseFailureModes,
   REPRODUCIBLE_ADVERSARIAL_SUITES
 };
 

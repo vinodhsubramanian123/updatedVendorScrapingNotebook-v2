@@ -196,7 +196,7 @@ Saved in `outputs/{Family}/{Gen}/{Model}/history/catalog_deltas.json` and consol
 {
   "deltaId": "DELTA-1786707392133",
   "chassis": "DL380_Gen12",
-  "affectedSku": "P55415-B21",
+  "affectedSku": "P47777-B21",
   "requiredDependencySku": "P01366-B21",
   "scope": "FAMILY_GEN",
   "scopeTaxonomy": "FAMILY_GEN",
@@ -317,12 +317,16 @@ Saved in `outputs/history/pipeline_telemetry.json` and updated after each evalua
         "POWER_REDUNDANCY": 0,
         "ACCESSORY_CABLE": 0
       },
-      "stageBreakdown": {
-        "stage1ParsingMs": 45,
-        "stage2AspectMathMs": 120,
-        "stage3RAGConsultationMs": 210,
-        "stage4GeminiVerificationMs": 180,
-        "stage5ResolutionMatrixMs": 65
+      "phaseBreakdownMs": {
+        "phase1IntakeMs": 45,
+        "phase2ActiveKnowledgeMs": 12,
+        "phase3PhysicalMathMs": 120,
+        "phase4ConflictGraphMs": 85,
+        "phase5ModernizationMs": 30,
+        "phase6StrategyMatrixMs": 95,
+        "phase7NotebookRagMs": 210,
+        "phase8OutputDeliveryMs": 40,
+        "phase9ReflectionMs": 25
       },
       "ragFallbackUsed": false,
       "notebookLmMode": "NOTEBOOK_LM_CLOUD",
@@ -364,11 +368,11 @@ Saved in `outputs/history/decision_traces.json` via `scripts/lib/conflict/decisi
         {
           "step": "STEP_LEAST_DELTA_CASCADE_PRUNE",
           "ruleId": "RULE-LEAST-DELTA-STORAGE-CASCADE",
-          "sku": "P55415-B21",
+          "sku": "P47777-B21",
           "role": "controller",
-          "triggerReason": "8-port controller P55415-B21 with 16 drives required SAS expander cascade; substituted with 16-port Tri-Mode controller",
+          "triggerReason": "8-port controller with 16 drives required SAS expander cascade; substituted with 16-port Tri-Mode controller",
           "sourceBrain": "DETERMINISTIC_PHYSICAL_MATH",
-          "humanExplanation": "Replaced 8-port controller with 16-port P55415-B21, pruning P48835-B21 SAS expander and auxiliary Y-cables.",
+          "humanExplanation": "Replaced 8-port controller with 16-port P47777-B21, pruning P48835-B21 SAS expander and auxiliary Y-cables.",
           "timestamp": "2026-09-12T10:00:00.200Z"
         }
       ],
@@ -397,7 +401,7 @@ Synthesized by `scripts/lib/conflict/least_delta_combinator.js` and embedded in 
       "role": "storage_expander",
       "reason": "Expander card requires multiple backplane cables and consumes PCIe riser slot",
       "cascadingParts": ["P48918-B21", "P48820-B21"],
-      "recommendedAlternative": "P55415-B21",
+      "recommendedAlternative": "P47777-B21",
       "prunableAccessories": ["P48835-B21", "P48918-B21"]
     }
   ],
@@ -407,10 +411,10 @@ Synthesized by `scripts/lib/conflict/least_delta_combinator.js` and embedded in 
     "replacementsCount": 1,
     "netMutations": 2
   },
-  "sharedIntelligenceReasoning": "Substituted 8-port controller with 16-port Tri-Mode controller P55415-B21, eliminating SAS expander P48835-B21 and extra cabling while preserving 16-drive storage intent.",
+  "sharedIntelligenceReasoning": "Substituted 8-port controller with 16-port Tri-Mode controller P47777-B21, eliminating SAS expander P48835-B21 and extra cabling while preserving 16-drive storage intent.",
   "items": [
     { "sku": "P73282-B21", "quantity": 1, "description": "HPE ProLiant DL380 Gen12 SFF CTO Server" },
-    { "sku": "P55415-B21", "quantity": 1, "description": "HPE MR416i-o Gen12 SPDM Storage Controller" }
+    { "sku": "P47777-B21", "quantity": 1, "description": "HPE MR416i-p Gen11 x16 Lanes 8GB Cache PCI SPDM Storage Controller" }
   ],
   "isCandidateCertified": true
 }

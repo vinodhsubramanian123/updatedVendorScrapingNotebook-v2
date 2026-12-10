@@ -79,7 +79,7 @@ graph TD
   - Exposes **Confidence Breakdown Tooltips** to drill down into specific physical mismatch penalties.
 
 ### 4. Grounded Gemini Notebook Validation (RAG) & Ephemeral Source Validation
-- **Actor**: [`nlm-skill`](../../nlm-skill/SKILL.md), [`boq-eval-skill`](../../boq-eval-skill/SKILL.md) & **React Dashboard** (`http://localhost:5173`)
+- **Actor**: [`nlm-skill`](../../nlm-skill/SKILL.md), [`boq-eval-skill`](../../boq-eval-skill/SKILL.md) & **React Dashboard** (`http://localhost:3000`)
 - **Action**: 
   - Initiates parallel, non-blocking asynchronous queries to Gemini NotebookLM to cross-reference identified physical constraints against vendor spec sheets.
   - **Autonomous Solution Strategy Double-Check (INV-97)**: Once the 5-Tier Strategy Matrix is generated, the newly synthesized Rank 1 and Rank 1L solutions are automatically verified against the product NotebookLM notebook (using ephemeral solution source validation) to double-check that added enablement kits (cables, SAS expanders, auxiliary GPU power) comply with QuickSpecs and newly learned rules.
@@ -127,7 +127,7 @@ graph TD
 | **Adversarial Chaos Validation** | [`adversarial-validation-skill`](../../adversarial-validation-skill/SKILL.md) | Enterprise chaos red-teaming: [`adversarial_agent.js`](../../../../scripts/evaluators/adversarial_agent.js). |
 | **Multimodal Vision OCR** | [`ocr-quote-ingestion-skill`](../../ocr-quote-ingestion-skill/SKILL.md) | Vision OCR for PDF/image quotes: [`ocr_service.js`](../../../../scripts/lib/ocr/ocr_service.js). |
 | **Deliverables & Workbook Export** | [`workbook-generator-skill`](../../workbook-generator-skill/SKILL.md) | 12-column workbooks & CSV companions: [`generate_boq_xlsx.js`](../../../../scripts/lib/boq/generate_boq_xlsx.js). |
-| **Output Acceptance Gate** | [`output-validation-skill`](../../output-validation-skill/SKILL.md) | Pre-presentation 18-point acceptance criteria check (B1–B18): [`bom_verifier.js`](../../../../scripts/lib/boq/bom_verifier.js). |
+| **Output Acceptance Gate** | [`output-validation-skill`](../../output-validation-skill/SKILL.md) | Pre-presentation acceptance criteria check (`U1–U6`, `B1–B25`): [`bom_verifier.js`](../../../../scripts/lib/boq/bom_verifier.js). |
 | **Dual-Brain RAG & Grounding** | [`nlm-skill`](../../nlm-skill/SKILL.md) | Gemini NotebookLM RAG verification: [`agentic_guardrail.js`](../../../../scripts/lib/rag/agentic_guardrail.js). |
 | **Multi-Agent Jules Delegation** | [`jules-autonomous-protocol`](../../jules-autonomous-protocol/SKILL.md) | Autonomous PR review: [`jules_task_manager.js`](../../../../scripts/services/jules_task_manager.js). |
 | **Frontend UI/UX & Aesthetics** | [`design-taste-frontend`](../../design-taste-frontend/SKILL.md) | Anti-slop UI aesthetics: [`App.jsx`](../../../../dashboard/src/App.jsx). |
@@ -139,7 +139,7 @@ graph TD
 | **Heterogeneous Multi-Domain Modernization** | [`heterogeneous-tender-modernizer`](../../heterogeneous-tender-modernizer/SKILL.md) | Mixed-domain tender planning & carrier allocation: [`heterogeneous_tender_modernizer.js`](../../../../scripts/lib/boq/heterogeneous_tender_modernizer.js). |
 | **Commercial Remarks & Reconciliation Hierarchy** | [`boq-remarks-reconciliation-skill`](../../boq-remarks-reconciliation-skill/SKILL.md) | Auditable commercial remarks & quantity bridges: [`commercial_remarks.js`](../../../../scripts/lib/boq/commercial_remarks.js). |
 | **Popperian Falsification & Epistemic Audit** | [`epistemic-verification-skill`](../../epistemic-verification-skill/SKILL.md) | Negative-path falsification & terminal 9-phase evidence ledger: [`evidence_ledger.js`](../../../../scripts/lib/system/evidence_ledger.js). |
-| **Codex Autonomous Peer Review** | [`codex-peer-review-skill`](../../codex-peer-review-skill/SKILL.md) | Independent static peer review, commit audits, and gap analysis: [`SKILL.md`](../../codex-peer-review-skill/SKILL.md). |
+| **Codex Autonomous Peer Review (`INV-72` Engineering-Only)** | [`codex-peer-review-skill`](../../codex-peer-review-skill/SKILL.md) | Independent static peer review, commit audits, and gap analysis (strictly excluded from customer BOQ flows): [`SKILL.md`](../../codex-peer-review-skill/SKILL.md). |
 
 ---
 
@@ -201,10 +201,10 @@ To maximize velocity and offload heavy validation without human friction:
    - Inspect all authored changesets and git diffs (`git diff --stat origin/main..<branch>`).
    - Guard against unwanted build artifacts (`outputs/history/*.json` dumps, temp test files) before integrating.
    - Verify that all architectural invariants (domain directories, sync/async contracts, atomic writes) are strictly maintained.
-4. **Full Automated Certification (INV-16 & INV-17)**:
-   - Run the full test suite (`npm run test:all`) across all 18 test tiers.
-   - Run portfolio certification (`npm test`) across all 7/7 product lines.
-   - Verify zero lint errors (`npm run lint`).
+4. **Full Automated Certification (INV-16 & INV-17, `INV-287`)**:
+   - Run the full test suite (`npm run test:all`) across all tiers.
+   - Run portfolio certification (`npm run test:portfolio`) across all `17` active + `2` quarantined product lines (`npm test` for isolated matrix).
+   - Verify zero lint errors (`npm run lint:all`) and 3D maintainability ratchet (`npm run lint:complexity`).
    - Run dashboard component tests (`npm --workspace dashboard test -- --run`).
 5. **Post-Merge Remote Branch Pruning (INV-11 & INV-18)**:
    - Use cross-platform pure Node.js REST API inspection (`npm run jules:prs`) to discover and track all open and closed pull requests with zero dependency on `gh` binary.

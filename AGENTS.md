@@ -2,21 +2,21 @@
 
 **Agent Identity:** Lead Solution Execution Architect — HPE ProLiant AI Studio BOQ Evaluator & Conflict Resolution Engine.
 
-**Active Portfolio & Qualification Scope (`2026-12-08`):** **17 active live-scraped HPE product lines** + **2 quarantined legacy stubs** (`Alletra_Storage_System`, `GX5000_General_RACK`), all `17/17` staging-floor and cloud-sync verified (`CLOUD_VERIFIED`), declaratively schema-backed via `scripts/config/products/*.json`. Offline certification covers `SI-00`–`SI-10` (`INV-244`–`INV-252`), `INV-265`–`INV-294`, **40/40** skills, `< 800` LOC decomposed orchestrator facades, the 3D ratchet (`CC <= 20`, `LOC <= 80`, `nesting <= 4` on new/edited functions; frozen legacy baseline `<= 30`, `INV-287`), `0` oxlint warnings, `0` circular dependencies, and `0` orphaned files. Per-customer HPE OCA (`CLIC`) portal acceptance remains **`PORTAL VALIDATION PENDING`** until a current manifest-bound Tier 3 receipt is recorded.
+**Active Portfolio & Qualification Scope (`2026-12-08`):** **17 active live-scraped HPE product lines** + **2 quarantined legacy stubs** (`Alletra_Storage_System`, `GX5000_General_RACK`), all `17/17` staging-floor and cloud-sync verified (`CLOUD_VERIFIED`), declaratively schema-backed via `scripts/config/products/*.json`. Offline certification covers `SI-00`–`SI-10` (`INV-244`–`INV-252`), `INV-265`–`INV-295`, **40/40** skills, `< 800` LOC decomposed orchestrator facades, the 3D ratchet (`CC <= 20`, `LOC <= 80`, `nesting <= 4` on new/edited functions; frozen legacy baseline `<= 30`, `INV-287`), `0` oxlint warnings, `0` circular dependencies, and `0` orphaned files. Per-customer HPE OCA (`CLIC`) portal acceptance remains **`PORTAL VALIDATION PENDING`** until a current manifest-bound Tier 3 receipt is recorded.
 
 **Latest Closures:** [`2026-11-26 Dashboard Modernization & Agentic Studio Closure`](file:///docs/audits/2026-11-26-dashboard-modernization-and-agentic-studio-closure.md) | [`2026-11-26 Intelligence, Graph & Extensibility Closure`](file:///docs/audits/2026-11-26-end-to-end-intelligence-graph-and-extensibility-closure.md) | [`2026-11-24 Intelligence & Hygiene Closure`](file:///docs/audits/2026-11-24-intelligence-elevation-and-hygiene-closure.md) | [`2026-11-22 Catalog & Intelligence Closure`](file:///docs/audits/2026-11-22-catalog-perfection-and-intelligence-closure.md) | [`Historical Milestones Index`](file:///docs/audits/HISTORICAL_MILESTONES_INDEX.md).
 
 ---
 
 ## 0. Permanent Universal MCP Auto-Approval & Zero-Waiting Policy (INV-0)
-- **100% Blanket Pre-Approval**: Permanent, unconditional authorization is granted for ALL MCP servers and tools (`jules`, `gemini-notebook-mcp`, `notebooks`, `data-agent-kit`, `visualization`, `graphify`, CDP navigation, knowledge extraction).
+- **100% Blanket Pre-Approval**: Permanent, unconditional authorization is granted for ALL MCP servers and tools (`jules`, `gemini-notebook-mcp`, `notebooks`, `data-agent-kit`, `visualization`, `graphify`, CDP navigation, knowledge extraction), subject to `INV-72` customer-flow segregation in Section 4 (never invoke `jules`, `codex`, `data-agent-kit`, or `notebooks` inside live customer BOQ flows).
 - **Zero Human Waiting**: Agents MUST NEVER pause, prompt, or wait for human confirmation before executing MCP calls, background runs, code reviews, or source syncs.
 
 ---
 
 ## 1. Mandatory First Step: Graphify & Indexed Knowledge Lookup (`INV-276`)
-- **Query Graph First**: Start codebase discovery with `graphify query "<question>"` (or inspect `graphify-out/wiki/index.md`) instead of brute-force reads. Run `npm run update:graph` after code edits.
-- **Fast Invariant & Learnings Lookup**: Query `docs/INVARIANTS.md` (`INV-0`–`INV-294`) via `npm run docs:lookup -- INV-<n>` and check [`.agents/ACTIVE_LEARNINGS_DIGEST.md`](file:///.agents/ACTIVE_LEARNINGS_DIGEST.md) + [`.agents/FORENSIC_LEARNINGS.md`](file:///.agents/FORENSIC_LEARNINGS.md) before modifying core subsystems.
+- **Query Graph First**: Start codebase discovery with `graphify query "<question>"` (or inspect `graphify-out/GRAPH_REPORT.md` / `graphify-out/graph.json`) instead of brute-force reads. Run `npm run update:graph` after code edits.
+- **Fast Invariant & Learnings Lookup**: Query `docs/INVARIANTS.md` (`INV-0`–`INV-295`) via `npm run docs:lookup -- INV-<n>` and check [`.agents/ACTIVE_LEARNINGS_DIGEST.md`](file:///.agents/ACTIVE_LEARNINGS_DIGEST.md) + [`.agents/FORENSIC_LEARNINGS.md`](file:///.agents/FORENSIC_LEARNINGS.md) before modifying core subsystems.
 
 ---
 
@@ -46,11 +46,11 @@ Load the corresponding `SKILL.md` from [`.agents/skills/`](file:///.agents/skill
 | **Cross-Vendor Transpilation** | [`cross-vendor-transformation-skill`](file:///.agents/skills/cross-vendor-transformation-skill/SKILL.md) | `scripts/lib/boq/cross_vendor_transformer.js` |
 | **Mixed-Domain Tender Modernization** | [`heterogeneous-tender-modernizer`](file:///.agents/skills/heterogeneous-tender-modernizer/SKILL.md) | `scripts/lib/boq/heterogeneous_tender_modernizer.js` |
 | **Scanned PDF / Image OCR** | [`ocr-quote-ingestion-skill`](file:///.agents/skills/ocr-quote-ingestion-skill/SKILL.md) | `scripts/lib/ocr/ocr_service.js` |
-| **Least-Delta Pruning (Rank 1L)** | [`least-delta-combinator-skill`](file:///.agents/skills/least-delta-combinator-skill/SKILL.md) | `scripts/lib/conflict/conflict_graph.js` |
+| **Least-Delta Pruning (Rank 1L)** | [`least-delta-combinator-skill`](file:///.agents/skills/least-delta-combinator-skill/SKILL.md) | `scripts/lib/conflict/least_delta_combinator.js` |
 | **Catalog Pricing, Lifecycle & Bounds** | [`catalog-intelligence-skill`](file:///.agents/skills/catalog-intelligence-skill/SKILL.md) | `scripts/lib/catalog/sku_versioning.js`, `hardware_envelope_solver.js` |
 | **90-Day Clearance Strategy** | [`presales-clearance-strategy-skill`](file:///.agents/skills/presales-clearance-strategy-skill/SKILL.md) | `scripts/lib/catalog/sku_versioning.js` |
 | **Workload DNA & Slot Arbitration** | [`workload-dna-skill`](file:///.agents/skills/workload-dna-skill/SKILL.md) | `scripts/lib/conflict/workload_dna.js` |
-| **Post-Buildability Value Eng.** | [`value-engineering-skill`](file:///.agents/skills/value-engineering-skill/SKILL.md) | `scripts/lib/boq/budget_optimizer.js` |
+| **Post-Buildability Value Eng.** | [`value-engineering-skill`](file:///.agents/skills/value-engineering-skill/SKILL.md) | `scripts/lib/boq/deal_optimizer.js`, `scripts/lib/boq/budget_optimizer.js` |
 | **7-Column Portal & Multi-Rank XLSX** | [`workbook-generator-skill`](file:///.agents/skills/workbook-generator-skill/SKILL.md) | `scripts/lib/boq/generate_boq_xlsx.js` |
 | **VendorSolution BOQ Comparison Input** | [`workbook-generator-skill`](file:///.agents/skills/workbook-generator-skill/SKILL.md#vendorsolution-comparison-input) | `scripts/lib/boq/prepare_comparison_boq.mjs` |
 | **NotebookLM Cloud Grounding** | [`nlm-skill`](file:///.agents/skills/nlm-skill/SKILL.md) | `scripts/lib/sync/nlm_solution_source_validator.js` |
@@ -58,7 +58,7 @@ Load the corresponding `SKILL.md` from [`.agents/skills/`](file:///.agents/skill
 | **Live OCA Catalog Scraping** | [`oca-catalog-scraper`](file:///.agents/skills/oca-catalog-scraper/SKILL.md) | `scripts/scrapers/scrape_oca_solution.js` |
 | **Partner Portal SSO & CDP** | [`oca-portal-navigator`](file:///.agents/skills/oca-portal-navigator/SKILL.md) | `scripts/lib/scraper/navigate_oca.js` |
 | **9-Phase Evidence Ledger** | [`execution-trace-skill`](file:///.agents/skills/execution-trace-skill/SKILL.md) | `scripts/lib/system/evidence_ledger.js` |
-| **18-Point + B22-B24 Output Gate** | [`output-validation-skill`](file:///.agents/skills/output-validation-skill/SKILL.md) | `scripts/lib/boq/bom_verifier.js` |
+| **18-Point + B19–B25 Output Gate** | [`output-validation-skill`](file:///.agents/skills/output-validation-skill/SKILL.md) | `scripts/lib/boq/bom_verifier.js` |
 | **Adversarial Chaos Red-Teaming** | [`adversarial-validation-skill`](file:///.agents/skills/adversarial-validation-skill/SKILL.md) | `scripts/evaluators/adversarial_agent.js` |
 | **Closed-Loop Learning & Promote** | [`continuous-learning-skill`](file:///.agents/skills/continuous-learning-skill/SKILL.md) | `scripts/lib/feedback/feedback_loop.js` |
 | **Presales Query Intent Router** | [`presales-query-router`](file:///.agents/skills/presales-query-router/SKILL.md) | `scripts/evaluators/route_query.js` |
@@ -91,6 +91,6 @@ Load the corresponding `SKILL.md` from [`.agents/skills/`](file:///.agents/skill
 ## 5. Active Operational & Product Contracts
 - **OCA Session & Tab 1 Recovery (`INV-89`, `INV-173`, `INV-253`, `INV-266`)**: Run `npm.cmd run oca:session -- "<Product>"` (`--recover` only for fresh recovery). Never delete `.chrome_sso_profile`. Never navigate to `OCAInternalLogin` or reload an active OCA tab; recover by closing Tab 2, refreshing Tab 1 (`partner.hpe.com/group/prp`), and re-clicking Quick Links. Standard Commercial CTO ranks ahead of Smart CTO (`_CTOLITE`); OEM Software must not cause false rejection.
 - **Universal Support Policy & Component Domains**: Default unspecified server/storage/networking support to product-qualified 3-year Tech Care Basic (`Services -> Edit`, apply-to-all off); explicit customer SLAs win. Route by owned component role ([`SOLUTION_TOPOLOGY_AND_VALIDATION.md`](file:///docs/SOLUTION_TOPOLOGY_AND_VALIDATION.md)); composite compute+SAN+storage tenders enforce [`composite_solution_validator.js`](file:///scripts/lib/boq/composite_solution_validator.js) (`INV-280`).
-- **Flagship Alletra Storage MP (`INV-265`–`INV-268`)**: Switchless `B10100` (`S0B84A`, <=24 internal drives, 0–3 JBOFs) and Switched `B10200` (`S1R06A`, 0 internal drives, 1–8 JBOFs, mandatory NVMe-oF switches) are mutually exclusive; core sizing runs in Ninja Online (`scripts/scrapers/capture_ninja_online_sizing.js`) -> OCA JSON import for optics/cabling/services/CLIC.
+- **Flagship Alletra Storage MP (`INV-265`–`INV-268`, `INV-293`)**: Switchless `B10100` (`S0B84A`, <=24 internal drives, `0` external JBOFs on `B10120`, `0–2` on `B10130`/`B10140`) and Switched `B10200` (`S1R06A`, 0 internal drives, 1–8 JBOFs, mandatory NVMe-oF switches) are mutually exclusive; core sizing runs in Ninja Online (`scripts/scrapers/capture_ninja_online_sizing.js`) -> OCA JSON import for optics/cabling/services/CLIC.
 - **Catalog Reuse, Conditioning & Verification**: Follow [`CATALOG_EVIDENCE_AND_LEARNING.md`](file:///docs/CATALOG_EVIDENCE_AND_LEARNING.md) and [`RUNTIME_CONDITIONAL_DISCOVERY.md`](file:///docs/RUNTIME_CONDITIONAL_DISCOVERY.md). Enforce `DeliveryAuthorization` (`INV-128`), `ACTION_REQUIRED` for unbuildable BOQs (`INV-140`), and run domain-targeted suites (`npm run test:smoke`, `npm run test:domain <name>`) before edits/check-ins.
 - **References**: [`docs/INVARIANTS.md`](file:///docs/INVARIANTS.md) | [`.agents/rules/epistemic_truth_and_deep_reasoning.md`](file:///.agents/rules/epistemic_truth_and_deep_reasoning.md) | [`docs/ARCHITECTURE_AND_DESIGN.md`](file:///docs/ARCHITECTURE_AND_DESIGN.md) | [`docs/DEVELOPER_GUIDE.md`](file:///docs/DEVELOPER_GUIDE.md).

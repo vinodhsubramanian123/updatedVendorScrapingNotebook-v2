@@ -50,7 +50,9 @@ let {
   _handleRemarksReconciliation,
   _handleMultiClusterTender,
   _handleSolutionComparison,
-  _handleHardwareEnvelopeAnalytics
+  _handleHardwareEnvelopeAnalytics,
+  _handleTurnkeyRackingCabling,
+  _handleSelfCorrectionCounterfactual
 } = require('../lib/router/specialty_track_handlers.js');
 
 // Retained verbatim slice for tests/unit/test_ingress_cancellation.js (BOQ -> OCR boundary).
@@ -109,6 +111,8 @@ async function _handleBoqEvaluation(queryText, context) {
   const commonArgs = {
     chassisDir: context.chassisDir || (chassisInfo?.catalogDir || undefined),
     targetSheetName: context.targetSheet || undefined,
+    userPrompt: queryText,
+    tenderText: context.tenderText || queryText,
     signal: context.signal, traceId: context.traceId, JSON_MODE: true, OFFLINE_MODE: policy.offline, effectivePolicy: policy
   };
   if (context.filePath && fs.existsSync(context.filePath)) return _runBoqPipelineSafe({ ...commonArgs, inputFile: context.filePath }, context);
@@ -131,76 +135,45 @@ async function _handleOcrQuoteIngestion(queryText, context) {
   return handleOcrQuoteIngestion(queryText, context, _continueOcrDownstreamIfRequested);
 }
 
+function _buildIntentDispatchTable(queryText, context, chassisInfo) {
+  return {
+    SOLUTION_COMPARISON: () => _handleSolutionComparison(queryText, context),
+    CROSS_VENDOR_TRANSFORMATION: () => _handleCrossVendorTransformation(queryText, context),
+    HETEROGENEOUS_TENDER_MODERNIZATION: () => _handleHeterogeneousTenderModernization(queryText, context),
+    FREEFORM_QA: () => _handleFreeformQa(queryText, context),
+    BOQ_EVALUATION: () => _handleBoqEvaluation(queryText, context),
+    OCR_QUOTE_INGESTION: () => _handleOcrQuoteIngestion(queryText, context),
+    CATALOG_INTELLIGENCE: () => _handleCatalogIntelligence(queryText, context),
+    RFP_SIZING_TO_BOM: () => _handleRfpSizing(queryText, context, chassisInfo || undefined, require('./eval_boq.js').runEvaluationPipeline),
+    BOM_RECONCILIATION: () => _handleBomReconciliation(queryText, context),
+    WORKLOAD_DNA: () => _handleWorkloadDna(queryText, context),
+    VALUE_ENGINEERING: () => _handleValueEngineering(queryText, context),
+    LEAST_DELTA_SYNTHESIS: () => _handleLeastDeltaSynthesis(queryText, context),
+    WORKBOOK_GENERATION: () => _handleWorkbookGeneration(queryText, context, _handleBoqEvaluation),
+    REMARKS_RECONCILIATION: () => _handleRemarksReconciliation(queryText, context),
+    MULTI_CLUSTER_TENDER: () => _handleMultiClusterTender(queryText, context),
+    ADVERSARIAL_VALIDATION: () => _handleAdversarialValidation(queryText, context, require('./adversarial_agent.js')),
+    CONTINUOUS_LEARNING: () => _handleContinuousLearning(queryText, context),
+    KNOWLEDGE_SYNC: () => _handleKnowledgeSync(queryText, context),
+    PRESALES_CLEARANCE_STRATEGY: () => _handlePresalesClearanceStrategy(queryText, context),
+    HARDWARE_ENVELOPE_ANALYTICS: () => _handleHardwareEnvelopeAnalytics(queryText, context),
+    TURNKEY_RACKING_CABLING: () => _handleTurnkeyRackingCabling(queryText, context),
+    SELF_CORRECTION_COUNTERFACTUAL: () => _handleSelfCorrectionCounterfactual(queryText, context)
+  };
+}
+
 async function _dispatchIntentHandler(classification, queryText, context, chassisInfo) {
-  switch (classification.intent) {
-    case 'SOLUTION_COMPARISON':
-      return await observeActualInvocation('_handleSolutionComparison', __filename, () => _handleSolutionComparison(queryText, context));
-
-    case 'CROSS_VENDOR_TRANSFORMATION':
-      return await observeActualInvocation('_handleCrossVendorTransformation', __filename, () => _handleCrossVendorTransformation(queryText, context));
-
-    case 'HETEROGENEOUS_TENDER_MODERNIZATION':
-      return await observeActualInvocation('_handleHeterogeneousTenderModernization', __filename, () => _handleHeterogeneousTenderModernization(queryText, context));
-
-    case 'FREEFORM_QA':
-      return await observeActualInvocation('_handleFreeformQa', __filename, () => _handleFreeformQa(queryText, context));
-
-    case 'BOQ_EVALUATION':
-      return await observeActualInvocation('_handleBoqEvaluation', __filename, () => _handleBoqEvaluation(queryText, context));
-
-    case 'OCR_QUOTE_INGESTION':
-      return await observeActualInvocation('_handleOcrQuoteIngestion', __filename, () => _handleOcrQuoteIngestion(queryText, context));
-
-    case 'CATALOG_INTELLIGENCE':
-      return observeActualInvocation('_handleCatalogIntelligence', __filename, () => _handleCatalogIntelligence(queryText, context));
-
-    case 'RFP_SIZING_TO_BOM':
-      return await observeActualInvocation('_handleRfpSizing', __filename, () => _handleRfpSizing(queryText, context, chassisInfo || undefined, require('./eval_boq.js').runEvaluationPipeline));
-
-    case 'BOM_RECONCILIATION':
-      return observeActualInvocation('_handleBomReconciliation', __filename, () => _handleBomReconciliation(queryText, context));
-
-    case 'WORKLOAD_DNA':
-      return await observeActualInvocation('_handleWorkloadDna', __filename, () => _handleWorkloadDna(queryText, context));
-
-    case 'VALUE_ENGINEERING':
-      return await observeActualInvocation('_handleValueEngineering', __filename, () => _handleValueEngineering(queryText, context));
-
-    case 'LEAST_DELTA_SYNTHESIS':
-      return await observeActualInvocation('_handleLeastDeltaSynthesis', __filename, () => _handleLeastDeltaSynthesis(queryText, context));
-
-    case 'WORKBOOK_GENERATION':
-      return await observeActualInvocation('_handleWorkbookGeneration', __filename, () => _handleWorkbookGeneration(queryText, context, _handleBoqEvaluation));
-
-    case 'REMARKS_RECONCILIATION':
-      return await observeActualInvocation('_handleRemarksReconciliation', __filename, () => _handleRemarksReconciliation(queryText, context));
-
-    case 'MULTI_CLUSTER_TENDER':
-      return await observeActualInvocation('_handleMultiClusterTender', __filename, () => _handleMultiClusterTender(queryText, context));
-
-    case 'ADVERSARIAL_VALIDATION':
-      return await observeActualInvocation('_handleAdversarialValidation', __filename, () => _handleAdversarialValidation(queryText, context, require('./adversarial_agent.js')));
-
-    case 'CONTINUOUS_LEARNING':
-      return await observeActualInvocation('_handleContinuousLearning', __filename, () => _handleContinuousLearning(queryText, context));
-
-    case 'KNOWLEDGE_SYNC':
-      return await observeActualInvocation('_handleKnowledgeSync', __filename, () => _handleKnowledgeSync(queryText, context));
-
-    case 'PRESALES_CLEARANCE_STRATEGY':
-      return await observeActualInvocation('_handlePresalesClearanceStrategy', __filename, () => _handlePresalesClearanceStrategy(queryText, context));
-
-    case 'HARDWARE_ENVELOPE_ANALYTICS':
-      return await observeActualInvocation('_handleHardwareEnvelopeAnalytics', __filename, () => _handleHardwareEnvelopeAnalytics(queryText, context));
-
-    default:
-      return {
-        intent: classification.intent,
-        skillTarget: classification.skillTarget,
-        instructions: `Engage ${classification.skillTarget} to process: ${classification.rationale}`,
-        promptContext: queryText
-      };
+  const table = _buildIntentDispatchTable(queryText, context, chassisInfo);
+  const runner = table[classification.intent];
+  if (runner) {
+    return observeActualInvocation(runner.name || classification.intent, __filename, runner);
   }
+  return {
+    intent: classification.intent,
+    skillTarget: classification.skillTarget,
+    instructions: `Engage ${classification.skillTarget} to process: ${classification.rationale}`,
+    promptContext: queryText
+  };
 }
 
 // CP7b report-only proposal. Disabled until independently verified CP0/CP6r parity.
@@ -315,15 +288,22 @@ function _buildDispatchErrorResponse(dispatchErr, context, classification, trace
   };
 }
 
+function _buildGateEvalContext(responseData, context, chassisInfoForConf) {
+  const promptText = context.userPrompt || responseData.query || '';
+  return {
+    ...context,
+    userPrompt: promptText,
+    tenderText: context.tenderText || promptText || responseData.tenderText || '',
+    catalogData: context.catalogData || responseData.catalogData || responseData.chassisInfo?.catalogData || chassisInfoForConf?.catalogData,
+    catalogDir: context.catalogDir || responseData.catalogDir || responseData.chassisInfo?.catalogDir || chassisInfoForConf?.catalogDir
+  };
+}
+
 function _attachAcceptanceGate(responseData, classification, context, chassisInfoForConf) {
   if (!responseData || typeof responseData !== 'object') return;
   try {
     const { verifyPrePresentationAcceptance } = require('../lib/boq/bom_verifier.js');
-    const evalContext = {
-      ...context,
-      catalogData: context.catalogData || responseData.catalogData || responseData.chassisInfo?.catalogData || chassisInfoForConf?.catalogData,
-      catalogDir: context.catalogDir || responseData.catalogDir || responseData.chassisInfo?.catalogDir || chassisInfoForConf?.catalogDir
-    };
+    const evalContext = _buildGateEvalContext(responseData, context, chassisInfoForConf);
     const acceptance = responseData.acceptanceGate || verifyPrePresentationAcceptance(responseData, classification.intent, evalContext);
     responseData.acceptanceGate = {
       status: acceptance.status,
@@ -336,7 +316,7 @@ function _attachAcceptanceGate(responseData, classification, context, chassisInf
     const DELIVERABLE_BLOCKABLE_INTENTS = new Set([
       'BOQ_EVALUATION', 'RFP_SIZING_TO_BOM', 'BOM_RECONCILIATION',
       'CROSS_VENDOR_TRANSFORMATION', 'HETEROGENEOUS_TENDER_MODERNIZATION',
-      'LEAST_DELTA_SYNTHESIS', 'PRESALES_CLEARANCE_STRATEGY'
+      'LEAST_DELTA_SYNTHESIS', 'PRESALES_CLEARANCE_STRATEGY', 'MULTI_CLUSTER_TENDER'
     ]);
     if (acceptance.isValid === false && DELIVERABLE_BLOCKABLE_INTENTS.has(classification.intent)) {
       responseData.deliveryBlocked = true;

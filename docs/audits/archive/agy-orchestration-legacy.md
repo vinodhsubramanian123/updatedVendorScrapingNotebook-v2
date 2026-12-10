@@ -1,7 +1,4 @@
----
-name: antigravity-cli-orchestration
-description: Delegate authorized coding, testing and review work to Antigravity through the agy CLI, with bounded briefs, isolated files, verified receipts and efficient conversation continuation. Use when coordinating agy with Codex, not for ordinary Gemini API or NotebookLM requests.
----
+> **ARCHIVED LEGACY PROTOCOL (`2026-12-08`)**: Superseded by root [`AGENTS.md`](../../../AGENTS.md), `INV-72` (Tool Segregation), `INV-278` (Canonical 9-Phase Reasoning), and [`.agents/skills/codex-peer-review-skill/SKILL.md`](../../../.agents/skills/codex-peer-review-skill/SKILL.md). Retained only as an engineering archive without active skill registration.
 
 # Antigravity CLI orchestration
 
@@ -12,8 +9,6 @@ Use Antigravity as an execution partner with inspectable outputs. Codex retains 
 At first use on a machine, inspect `Get-Command agy -All`, `agy --help` and `agy models`. Record the executable, supported arguments and chosen model in the task record. Repeat discovery when the installation changes or an invocation fails, rather than on every assignment.
 
 The user's preference observed on 7 October 2026 is **Gemini 3.8 Flash High**, exposed as `gemini-3.8-flash-high`. Verify availability; an explicit later user preference takes precedence. Do not silently switch providers, models or reasoning levels.
-
-Read [CLI operation and evidence](references/cli-operation.md) for invocation, timeout and receipt details. These are locally observed behaviors, not promises about future CLI versions.
 
 ## Choose work by dependency and risk
 

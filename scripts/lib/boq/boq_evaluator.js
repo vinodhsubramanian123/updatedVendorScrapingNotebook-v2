@@ -613,6 +613,23 @@ function _prepareMultiAspectRequirements(parsed, sourceFilePath, options) {
   return { requirementResolution, requirementAccounting };
 }
 
+function _computeCompositeAndVe(effectiveItems, result, options, resolvedTargetDir) {
+  let compositeContainment = null;
+  try {
+    const containment = require('./composite_solution_validator.js').validateCompositeSolutionContainment(effectiveItems, options);
+    if (containment?.isCompositeMultiDomain) compositeContainment = containment;
+  } catch (_) {}
+  let valueEngineering = null;
+  try {
+    const dealOptimizer = require('./deal_optimizer.js');
+    const veEval = (result.isMathClean === true && result.isGraphClean === true)
+      ? result
+      : { ...result, isMathClean: result.isMathClean, isGraphClean: result.isGraphClean };
+    valueEngineering = dealOptimizer.analyzeDealValueEngineering(effectiveItems, veEval, options.catalogData, resolvedTargetDir);
+  } catch (_) {}
+  return { compositeContainment, valueEngineering };
+}
+
 function evaluateBOQMultiAspect(filePathOrText, options = {}) {
   const catalogFreshness = _checkMultiAspectFreshness(options);
   const parsed = parseAndConsolidateBOQDetailed(filePathOrText, options.filePath || '', options.targetSheet || null);
@@ -647,9 +664,8 @@ function evaluateBOQMultiAspect(filePathOrText, options = {}) {
     }
   }
   const effectiveItems = result.items || items;
-  let valueEngineering = null;
-  try { valueEngineering = require('./deal_optimizer.js').analyzeDealValueEngineering(effectiveItems, result, options.catalogData, resolvedTargetDir); } catch (_) {}
-  return { ...result, items: effectiveItems, requirementResolution, requirementAccounting, valueEngineering, catalogFreshness };
+  const { compositeContainment, valueEngineering } = _computeCompositeAndVe(effectiveItems, result, options, resolvedTargetDir);
+  return { ...result, items: effectiveItems, requirementResolution, requirementAccounting, valueEngineering, catalogFreshness, ...(compositeContainment ? { compositeContainment } : {}) };
 }
 
 setPhysicalMathValidator((items, catalogData, targetDir, options = {}) => evaluatePhysicalMath(items, catalogData, targetDir, { ...options, baseConfigurationOnly: true, skipGraphValidation: true, skipLifecycle: true }));

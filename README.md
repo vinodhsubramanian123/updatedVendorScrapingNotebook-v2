@@ -62,7 +62,7 @@ When switching to any laptop (Linux Mint, Windows, or MacBook Air):
 1. **Clone the repository and install npm dependencies:**
    ```bash
    git clone <repo-url>
-   cd vendorNotebookSolution
+   cd updatedVendorScrapingNotebook-v2
    npm install
    ```
 
@@ -108,7 +108,7 @@ npm run auth:check
 # 3. Run the complete isolated test matrix (all unit, chaos, and integration suites)
 npm test
 ```
-**Expected Outcome**: 8/8 Guardrails PASS, Google ADC & Drive VALID, 162/162 Test Suites PASS (100.0%).
+**Expected Outcome**: 8/8 Guardrails PASS, Google ADC & Drive VALID, full isolated test matrix PASS.
 
 ## 🚀 Quick Start
 
@@ -120,7 +120,7 @@ npm test
    ```bash
    node scripts/evaluators/eval_boq.js tests/fixtures/test_boq_dl380_gen12.csv --chassis outputs/ProLiant/Gen12/DL380_Gen12
    ```
-3. Run all test suites (50+ test suites across 4 tiers, 100% pass):
+3. Run all test suites across 4 tiers (346+ test files):
    ```bash
    npm run test:all
    ```

@@ -320,10 +320,14 @@ function _revalidateAndRankCandidates(evalResults, ingestCtx, evidenceLedger) {
   for (const candidate of validatedCandidates) _revalidateSingleCandidate(candidate, ingestCtx);
   const publishedCandidates = _pruneUnbuildableAvailabilityAlternatives(evalResults, validatedCandidates);
   const manifestSha256 = solutionFingerprint(evalResults);
+  const { auditEnterpriseFailureModes } = require('../../../evaluators/adversarial_agent.js');
+  const rank1Target = publishedCandidates[0]?.finalValidation || evalResults;
+  evalResults.adversarialScrutiny = auditEnterpriseFailureModes(rank1Target);
   evalResults.adversarialGateResult = {
     kind: 'DETERMINISTIC_FINAL_CANDIDATE_REVALIDATION',
     manifestSha256,
     candidateResults: validatedCandidates.map(c => ({ rank: c.rank, passed: c.physicalMathClean, validation: c.finalValidation })),
+    adversarialScrutiny: evalResults.adversarialScrutiny,
     passed: publishedCandidates.length > 0 && publishedCandidates.every(c => c.physicalMathClean)
   };
   evalResults.adversarialGatePassed = evalResults.adversarialGateResult.passed;

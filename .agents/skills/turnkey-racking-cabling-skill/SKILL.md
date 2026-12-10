@@ -17,7 +17,7 @@ Comply with [Normative Language Standard](../../rules/normative_language.md). Ev
 
 ```
 HALT-TRC1: If the RFP mandates installation, racking and cabling and no rail kit for the exact chassis is in the manifest:
-  emit [ERR_MISSING_RAIL_KIT] and block the 18-point pre-presentation gate until a catalog-verified rail kit is present.
+  emit [ERR_MISSING_RAIL_KIT] and block the pre-presentation acceptance gate (B20) until a catalog-verified rail kit is present.
 
 HALT-TRC2: If an open SFP28 cage has neither a matching optical transceiver nor a DAC cable in the manifest:
   emit [ERR_UNMATCHED_OPTICAL_ENDPOINT] and block the gate. Do NOT guess the transceiver; read it from the catalog.
@@ -60,5 +60,5 @@ HPE OCA validates module bays and per-module port caps but **does not flag missi
 
 ## 4. Related
 - [BOM Verifier & Pre-Presentation Gate](../../../scripts/lib/boq/bom_verifier.js) via `verifyPrePresentationAcceptance()`
-- [boq-eval-skill](../boq-eval-skill/SKILL.md) for the 18-point gate.
+- [boq-eval-skill](../boq-eval-skill/SKILL.md) and [output-validation-skill](../output-validation-skill/SKILL.md) for the `U1–U6` + `B1–B25` acceptance gate (`B20`).
 - [multi-cluster-tender-skill](../multi-cluster-tender-skill/SKILL.md) for rack and power totals.

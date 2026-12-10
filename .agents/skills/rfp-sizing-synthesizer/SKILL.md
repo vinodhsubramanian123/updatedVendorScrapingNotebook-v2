@@ -13,7 +13,7 @@ When a customer or sales engineer provides a tender wishlist without HPE part nu
 
 ---
 
-## 🏗️ 7-Component Sizing & Architectural Mapping Rules
+## 🏗️ 8-Component Sizing & Architectural Mapping Rules
 
 ### 1. Base Chassis & Generation Selection
 - **Gen12 (Intel Xeon 5th/6th Gen or AMD EPYC 9005)**: Default flagship for all new dual-socket tenders (`DL380_Gen12` or `DL380a_Gen12` for GPU-dense workloads).
@@ -101,7 +101,7 @@ When a customer or sales engineer provides a tender wishlist without HPE part nu
 - **Windows Server 2025 Standard / Datacenter**:
   - 16 physical cores minimum per server.
   - Extra cores require 2-core / 4-core / 16-core add-on packs ($(\text{Total Sockets} \times \text{Cores per Socket}) - 16$).
-- **Support Care**: Default to standard 3-year Tech Care Basic/Essential without bundling unrequested startup installation services (`INV-32`).
+- **Support Care**: Default unspecified support to standard 3-year Tech Care Basic (`HU4B2A30C4V` or scoped manifest/catalog equivalent) unless the customer explicitly requests a different tier/term or opts out of support (`no support`, `hardware only`); never bundle unrequested installation services (`INV-32`).
 
 ---
 
@@ -143,7 +143,7 @@ HU4B2A30C4V,1,HPE 3Y Tech Care Basic Hardware Only Support (DL380 Gen12)
 | `Qty` | Integer quantity per atomic server node | Must be ≥1, integer only |
 | `Description` | Human-readable component description | Must not be empty |
 
-### 7 Component Roles (ALL Must Be Present)
+### 8 Component Roles (ALL Requested Roles Must Be Resolved)
 
 | Role | Required | Example SKU | Notes |
 |------|----------|-------------|-------|

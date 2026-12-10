@@ -29,6 +29,8 @@ description: >-
 | HALT Conditions | §8 |
 | Local RAG Fallback | §9 |
 | Integration Wiring | §10 |
+| Google OAuth In-Production Requirement | §11 |
+| Server-Side Air-Gap & Source Inventory Contract | §12 |
 
 ---
 
@@ -42,7 +44,7 @@ Activate this skill when ANY of the following is true:
 | Customer BOQ for product gen with catalog age > 72 hours | `staleWarning72h: true` | HIGH |
 | `auditCatalogFreshness()` returns `STALE_WARNING` or `CRITICAL_OUTDATED` | `catalog_freshness_guard.js` | HIGH |
 | NotebookLM notebook `cloudSyncState === 'FAILED'` | `notebooks.json` | HIGH |
-| `assertNotebookHealth()` returns unhealthy | `nlm_solution_source_validator.js` | HIGH |
+| `assertNotebookHealth()` returns unhealthy | `knowledge_sync.js` | HIGH |
 | User/agent explicitly requests catalog resync for a specific product gen | User intent or BOQ route | MEDIUM |
 | `outputs/history/product_generation_metadata.json` missing or corrupt | `product_metadata_manager.js` | MEDIUM |
 | Catalog JSON modified timestamp doesn't match `scrapeTimestamp` in metadata | Integrity check | MEDIUM |
@@ -73,7 +75,7 @@ const meta = await getProductGenerationMetadata('DL380_Gen12');
   "generation": "Gen12",
   "lastScrapeDate": "2026-08-13T07:26:36.949Z",
   "ageInDays": 47,
-  "freshnessStatus": "STALE_WARNING",
+  "freshnessStatus": "CRITICAL_OUTDATED",
   "needsResync": true,
   "staleWarning72h": true,
   "totalUniqueSKUs": 605,
@@ -205,19 +207,14 @@ await commitSuccessfulResyncMetadata({
 Immediately after successful `commitSuccessfulResyncMetadata()`:
 
 ```javascript
-const { syncProductNotebook } = require('./scripts/lib/sync/knowledge_sync.js');
+const { syncToNotebookLM } = require('./scripts/lib/sync/knowledge_sync.js');
 
-await syncProductNotebook({
-  productKey: 'DL380_Gen12',
-  notebookId: meta.notebookId,          // resolved from notebooks.json
-  catalogPath: meta.catalogPath,
-  forceResync: true
-});
+await syncToNotebookLM(meta.notebookId, 'DL380_Gen12', { forceResync: true });
 ```
 
 ### 4.4 Post-Sync Verification
 
-After `syncProductNotebook()` completes:
+After `syncToNotebookLM()` completes:
 
 1. Re-read `scripts/config/notebooks.json`
 2. Verify `lastSyncedAt` has been updated to within the last 60 seconds
@@ -274,11 +271,11 @@ Every evaluation deliverable MUST include:
 ### 6.1 Invoke `assertNotebookHealth()`
 
 ```javascript
-const { assertNotebookHealth } =
-  require('./scripts/lib/sync/nlm_solution_source_validator.js');
+const { assertNotebookHealth, loadNotebookConfig } =
+  require('./scripts/lib/sync/knowledge_sync.js');
 
-const health = await assertNotebookHealth('DL380_Gen12');
-// Returns: { healthy: boolean, cloudSyncState: string, degradedReason?: string }
+const health = assertNotebookHealth(loadNotebookConfig(), 'DL380_Gen12');
+// Returns: { healthy: boolean, degradedMode: string | null, cloudSyncState: string, degradedReason?: string }
 ```
 
 ### 6.2 Health States
@@ -351,11 +348,9 @@ HALT-DM6: Never activate this skill during Jules CI/CD flows (INV-72).
 When `assertNotebookHealth()` returns `healthy: false` AND user opts to proceed:
 
 ```javascript
-const { searchLocalRAG } = require('./scripts/lib/rag/local_rag_search.js');
+const { queryLocalKnowledgeBase } = require('./scripts/lib/rag/local_rag_search.js');
 
-const results = await searchLocalRAG({
-  query: 'DL380 Gen12 GPU enablement kit',
-  productKey: 'DL380_Gen12',
+const results = queryLocalKnowledgeBase('DL380 Gen12 GPU enablement kit', 'DL380_Gen12', {
   maxResults: 5
 });
 ```
@@ -381,8 +376,8 @@ const results = await searchLocalRAG({
 | :--- | :--- |
 | `scripts/lib/catalog/product_metadata_manager.js` | Per-product-gen metadata SSOT |
 | `scripts/lib/catalog/catalog_freshness_guard.js` | `auditCatalogFreshness()` + `normalizeCatalogMetadata()` |
-| `scripts/lib/sync/nlm_solution_source_validator.js` | `assertNotebookHealth()`, `resolveProductNotebookId()` |
-| `scripts/lib/sync/knowledge_sync.js` | Post-resync notebook sync |
+| `scripts/lib/sync/nlm_solution_source_validator.js` | `validateSolutionWithEphemeralSource()`, `resolveProductNotebookId()` |
+| `scripts/lib/sync/knowledge_sync.js` | `assertNotebookHealth()`, `syncToNotebookLM()`, post-resync notebook sync |
 | `scripts/config/notebooks.json` | Notebook ID SSOT — read after commit to verify |
 | `scripts/lib/rag/local_rag_search.js` | Local RAG fallback |
 | `scripts/lib/system/fs_compat.js` | `safeWriteJsonAtomic()` for all JSON writes |
