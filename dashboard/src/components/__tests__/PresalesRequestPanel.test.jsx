@@ -90,6 +90,28 @@ describe('PresalesRequestPanel presales handoff & scope preservation', () => {
     expect(api.requestJson).not.toHaveBeenCalled();
   });
 
+  it('submits clarification to the saved run after recovering the original tab state', async () => {
+    const runId = 'query_pending_quote';
+    const presalesResume = { runId, status: 'WAITING_FOR_CLARIFICATION', resumable: true, completedCount: 1 };
+    window.sessionStorage.setItem('presales.ownedRunId', runId);
+    api.requestJson.mockResolvedValueOnce({
+      run: { runId, presalesResume, queryResult: { data: {
+        runId, query: 'Evaluate this quote', presalesResume,
+        result: { status: 'ACTION_REQUIRED' },
+        clarificationPrompt: { type: 'PLATFORM_CHOICE', question: 'Choose platform', options: ['DL360 Gen12'] }
+      } } }
+    });
+    api.postJson.mockResolvedValueOnce({ runId, result: { status: 'SUCCESS' }, presalesResume: { runId, resumable: false } });
+
+    render(<PresalesRequestPanel localOnly />);
+    expect(await screen.findByText('1 completed step saved')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'DL360 Gen12' }));
+    await waitFor(() => expect(api.postJson).toHaveBeenCalledWith(
+      `/api/query/resume/${runId}`, { clarification: 'DL360 Gen12', context: {} }, expect.any(Object)
+    ));
+    expect(window.sessionStorage.getItem('presales.ownedRunId')).toBe(runId);
+  });
+
   it('preserves originating product, nodeCount, quantityBasis, parentRunId and global/per-node scope across header product change', async () => {
     const onEvaluateBoq = vi.fn().mockResolvedValue({});
     const candidateRef = {

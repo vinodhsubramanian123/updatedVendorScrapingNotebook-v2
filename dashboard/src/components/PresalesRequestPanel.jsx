@@ -202,38 +202,41 @@ async function runCandidateEvaluation(result, onEvaluateBoq, localOnly) {
   if (payload) await onEvaluateBoq(payload);
 }
 
-function usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, activeRunIdRef) {
-  const initiallyOwned = useRef(activeRunId);
-  const recoverRunById = async (runId, signal) => {
-    if (!runId) return;
-    try {
-      const data = await requestJson(`/api/run/${encodeURIComponent(runId)}`, { signal });
-      if (signal?.aborted || activeRunIdRef.current !== runId) return;
-      const run = data?.run || data;
-      if (!run) return;
-      if (run.queryResult) {
-        setResult(run.queryResult.data || run.queryResult);
-      } else if (run.status === 'INTERRUPTED') {
-        setError(`Previous presales run (${runId}) was interrupted by backend restart.`);
-      } else if (run.status === 'CANCELLED') {
-        setError(`Presales run (${runId}) was cancelled.`);
-      }
-    } catch (err) {
-      if (!signal?.aborted && err?.status !== 404) setError(err.message);
+async function recoverPresalesRun(runId, signal, { activeRunIdRef, setResult, setRecovery, setError }) {
+  if (!runId) return;
+  try {
+    const data = await requestJson(`/api/run/${encodeURIComponent(runId)}`, { signal });
+    if (signal.aborted || activeRunIdRef.current !== runId) return;
+    const run = data?.run || data;
+    if (!run) return;
+    setRecovery(run.presalesResume || run.queryResult?.data?.presalesResume || null);
+    if (run.queryResult) {
+      setResult(run.queryResult.data || run.queryResult);
+    } else if (run.status === 'INTERRUPTED' && !run.presalesResume?.resumable) {
+      setError(`Previous presales run (${runId}) was interrupted by backend restart.`);
+    } else if (run.status === 'CANCELLED') {
+      setError(`Presales run (${runId}) was cancelled.`);
     }
-  };
+  } catch (err) {
+    if (!signal.aborted && err?.status !== 404) setError(err.message);
+  }
+}
 
+function usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, activeRunIdRef, setRecovery) {
+  const initiallyOwned = useRef(activeRunId);
   useEffect(() => {
     const controller = new AbortController();
+    const recoverRunById = runId => recoverPresalesRun(runId, controller.signal, { activeRunIdRef, setResult, setRecovery, setError });
     if (activeRunId && activeRunId === initiallyOwned.current) {
       initiallyOwned.current = null;
-      void recoverRunById(activeRunId, controller.signal);
+      void recoverRunById(activeRunId);
     }
     const onRoutedResult = event => {
       const detail = event?.detail;
       if (!detail || !activeRunIdRef.current) return;
       if (detail.runId !== activeRunIdRef.current) return;
       setResult(detail.data || detail);
+      setRecovery((detail.data || detail).presalesResume || null);
     };
     const onReopenResult = event => {
       const detail = event?.detail;
@@ -246,14 +249,15 @@ function usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, a
       }
       setError(null);
       setResult(detail.data || detail);
+      setRecovery((detail.data || detail).presalesResume || null);
     };
     const onSnapshotReconnect = () => {
-      if (activeRunIdRef.current) void recoverRunById(activeRunIdRef.current, controller.signal);
+      if (activeRunIdRef.current) void recoverRunById(activeRunIdRef.current);
     };
     const onTaskCompleted = event => {
       const detail = event?.detail;
       if (detail?.runId && detail.runId === activeRunIdRef.current) {
-        void recoverRunById(detail.runId, controller.signal);
+        void recoverRunById(detail.runId);
       }
     };
 
@@ -268,13 +272,42 @@ function usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, a
       window.removeEventListener('dashboard-sse-snapshot', onSnapshotReconnect);
       window.removeEventListener('dashboard-task-completed', onTaskCompleted);
     };
-  }, [activeRunId, setResult, setError, setActiveRunId, activeRunIdRef]);
+  }, [activeRunId, setResult, setError, setActiveRunId, activeRunIdRef, setRecovery]);
+}
+
+async function submitPresalesResume(runId, clarification, { primary, secondary, pinnedProductId }) {
+  const context = {};
+  if (primary) context.filePath = (await uploadBoqFile(primary)).filepath;
+  if (secondary) context.secondaryFilePath = (await uploadBoqFile(secondary)).filepath;
+  if (pinnedProductId) context.chassisName = pinnedProductId;
+  return postJson(`/api/query/resume/${encodeURIComponent(runId)}`, { clarification, context }, { timeoutMs: 15 * 60 * 1000 });
+}
+
+async function runResume(clarification, params) {
+  const { activeRunIdRef, submitting, setBusy, setError, setRecovery, query } = params;
+  const runId = activeRunIdRef.current;
+  if (!runId || submitting.current) return;
+  submitting.current = true;
+  setBusy(true);
+  setError(null);
+  try {
+    const envelope = await submitPresalesResume(runId, clarification, params);
+    if (activeRunIdRef.current !== runId) return;
+    setRecovery(envelope.presalesResume || null);
+    _recordAgentTurnResult(envelope, envelope.query || query, params);
+  } catch (err) {
+    if (activeRunIdRef.current === runId) setError(err.message);
+  } finally {
+    submitting.current = false;
+    setBusy(false);
+  }
 }
 
 function usePresalesRunner(query, product, primary, secondary, localOnly, onEvaluateBoq, pinnedProductId, mode) {
   const initialRunId = readSessionValue(SESSION_PRESALES_RUN_KEY);
   const [plan, setPlan] = useState(null);
   const [result, setResult] = useState(null);
+  const [recovery, setRecovery] = useState(null);
   const [turns, setTurns] = useState(() => readSessionJson(SESSION_PRESALES_TURNS_KEY, []));
   const turnsRef = useRef(turns);
   const [agyConvId, setAgyConvId] = useState(() => readSessionValue(SESSION_PRESALES_AGY_CONV_KEY));
@@ -298,13 +331,14 @@ function usePresalesRunner(query, product, primary, secondary, localOnly, onEval
     setError(null);
   }, [query, primary, secondary, localOnly, pinnedProductId]);
 
-  usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, activeRunIdRef);
+  usePresalesSnapshot(setResult, setError, activeRunId, setActiveRunId, activeRunIdRef, setRecovery);
 
   const classify = (overrideQuery) => {
     const cleanOverride = typeof overrideQuery === 'string' ? overrideQuery : undefined;
     return runClassification({ query: cleanOverride ?? query, product, primary, secondary, localOnly, activeRunIdRef, revision, setBusy, setError, setPlan, setResult });
   };
   const executePlan = (next, overrideQuery) => {
+    setRecovery(null);
     const cleanOverride = typeof overrideQuery === 'string' ? overrideQuery : undefined;
     return runExecution({
       plan: next, mode, sessionId, revision, primary, query: cleanOverride ?? query, localOnly, onEvaluateBoq,
@@ -336,12 +370,18 @@ function usePresalesRunner(query, product, primary, secondary, localOnly, onEval
     writeSessionValue(SESSION_PRESALES_TURNS_KEY, null);
     writeSessionValue(SESSION_PRESALES_AGY_CONV_KEY, null);
     setResult(null);
+    setRecovery(null);
     setPlan(null);
   };
+
+  const resume = (clarification = '') => runResume(clarification, {
+    primary, secondary, pinnedProductId, query, activeRunIdRef, submitting, setBusy, setError,
+    setRecovery, setResult, agyConvIdRef, setAgyConvId, turnsRef, setTurns
+  });
   const exportExcel = () => runExportExcel(result, product, setError);
   const evaluateCandidateBom = () => runCandidateEvaluation(result, onEvaluateBoq, localOnly);
 
-  return { plan, result, turns, busy, error, classify, execute, resetSession, exportExcel, evaluateCandidateBom };
+  return { plan, result, recovery: recovery || result?.presalesResume, turns, busy, error, classify, execute, resume, resetSession, exportExcel, evaluateCandidateBom };
 }
 
 function PresalesInputControls({ query, setQuery, primary, setPrimary, secondary, setSecondary, localOnly, setLocalOnly, serverOffline, onKeyDown }) {
@@ -457,11 +497,15 @@ export default function PresalesRequestPanel({ product: initialProduct, catalogs
   const localOnly = Boolean(serverOffline || (localOnlyProp ?? localOnlyPreference));
   const setLocalOnly = onLocalOnlyChange || setLocalOnlyPreference;
 
-  const { plan, result, turns, busy, error, classify, execute, resetSession, exportExcel, evaluateCandidateBom } = usePresalesRunner(
+  const { plan, result, recovery, turns, busy, error, classify, execute, resume, resetSession, exportExcel, evaluateCandidateBom } = usePresalesRunner(
     query, product, primary, secondary, localOnly, onEvaluateBoq, pinnedProductId, mode
   );
 
   const handleFollowUp = (replyText) => {
+    if (recovery?.resumable && !isTaskRunning) {
+      void resume(replyText);
+      return;
+    }
     const original = result?.query || query;
     const platform = result?.result?.code === 'PLATFORM_CLARIFICATION_REQUIRED';
     const label = platform ? 'Target HPE Platform' : 'Additional details';
@@ -543,7 +587,14 @@ export default function PresalesRequestPanel({ product: initialProduct, catalogs
       />
       {error && <p role="alert" className="text-sm text-rose-800 bg-rose-50 p-2 rounded-lg border border-rose-200">{error}</p>}
       <AgentConversationThread turns={turns} envelope={result} onNewSession={() => { setPending(null); setQuery(''); setPrimary(null); setSecondary(null); resetSession(); }} />
-      <RoutedOutcome localOnly={localOnly} envelope={result} onExportExcel={exportExcel} onEvaluateCandidateBom={evaluateCandidateBom} onFollowUp={handleFollowUp} busy={busy} />
+      {recovery?.resumable && !isTaskRunning && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" className="btn-secondary" disabled={busy} onClick={() => void resume()}>Resume saved run</button>
+          <span>{recovery.completedCount} completed {recovery.completedCount === 1 ? 'step' : 'steps'} saved</span>
+        </div>
+      )}
+      {recovery?.code === 'INTERRUPTED_STEP_NEEDS_REVIEW' && <p role="status" className="text-xs">Review the interrupted action before retrying this run.</p>}
+      <RoutedOutcome localOnly={localOnly} envelope={result} onExportExcel={exportExcel} onEvaluateCandidateBom={evaluateCandidateBom} onFollowUp={handleFollowUp} busy={busy || isTaskRunning} />
     </section>
   );
 }

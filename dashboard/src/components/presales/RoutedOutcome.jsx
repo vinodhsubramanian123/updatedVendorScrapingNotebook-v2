@@ -363,7 +363,7 @@ function CompoundWorkflowOutcome({ workflow }) {
         {workflow.steps.map(step => (
           <li key={step.stepId} className="flex flex-wrap items-center gap-2">
             <span>{INTENT_FRIENDLY_NAMES[step.operation] || step.operation}</span>
-            <span>{step.status}</span>
+            <span>{step.reused ? 'Restored' : step.status}</span>
             {step.result?.artifactUrl?.startsWith('/artifacts/temp/reconciliation/') && (
               <a className="text-indigo-700 underline" href={step.result.artifactUrl} download>Download reconciled workbook</a>
             )}

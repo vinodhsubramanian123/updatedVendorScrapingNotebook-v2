@@ -117,14 +117,14 @@ const DOMAIN_METADATA = {
     name: 'Presales Router & Skill Handlers',
     icon: '🧭',
     description: 'Query classification, skill boundaries, presales dispatch, OCR and tender modernization routing',
-    matcher: p => /query_router|route_query|presales_skill|skill_boundaries|presales_skills_chaos/i.test(p)
+    matcher: p => /query_router|route_query|presales_skill|skill_boundaries|presales_skills_chaos|presales_resume/i.test(p)
   },
   core: {
     id: 'core',
     name: 'Core Architecture & Invariants',
     icon: '🏛️',
     description: 'System invariants, schemas, orchestrator, BOM verifier, evidence truth, and catalog refresh contracts',
-    matcher: p => /all_system_invariants|evaluation_orchestrator|schemas|bom_verifier|evidence_workflow|catalog_refresh_contract|decision_trace|core_workflow_contracts|workflow_contract|product_metadata_manager|portal_receipt|post_hardening_boundary_review|unreachable_modules_gate|test_m[0-5]_/i.test(p)
+    matcher: p => /all_system_invariants|evaluation_orchestrator|schemas|bom_verifier|evidence_workflow|catalog_refresh_contract|decision_trace|core_workflow_contracts|workflow_contract|product_metadata_manager|portal_receipt|post_hardening_boundary_review|unreachable_modules_gate|instruction_enforcement|test_m[0-5]_/i.test(p)
   },
   smoke: {
     id: 'smoke',
@@ -133,6 +133,15 @@ const DOMAIN_METADATA = {
     description: 'Curated fast regression across core subsystems (~10 seconds)',
     matcher: p => /test_all_system_invariants|test_aspect_compute_thermal|test_boq_preprocessor|test_sync_knowledge|test_schemas|test_conditional_visibility|test_composite_topology|test_knowledge_governance/i.test(p)
   }
+};
+
+// Catch-all so no test file is silently unreachable from every `--domain` run.
+DOMAIN_METADATA.unclassified = {
+  id: 'unclassified',
+  name: 'Unclassified (No Other Domain)',
+  icon: '🧩',
+  description: 'Every test file that no other functional domain matcher claims; keeps domain runs exhaustive',
+  matcher: p => !Object.entries(DOMAIN_METADATA).some(([key, d]) => key !== 'unclassified' && d.matcher(p))
 };
 
 const ORDERED_TIER_KEYS = ['unit', 'chaos', 'integration', 'e2e'];

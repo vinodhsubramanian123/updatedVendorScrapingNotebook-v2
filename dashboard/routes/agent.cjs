@@ -18,6 +18,7 @@ const {
 } = require('../services/taskManager.cjs');
 const { resolveQueryContext, _resolveRequestedRunId } = require('./evaluation.cjs');
 const { executeRoutedQuery } = require('../../scripts/evaluators/route_query.js');
+const { executeNewPresalesQuery } = require('../services/presalesCheckpoint.cjs');
 const { runPresalesCopilot } = require('../../scripts/lib/rag/presales_copilot_agent.js');
 const { checkAgyAvailability, runAgyEscalation } = require('../../scripts/lib/rag/agy_escalation_bridge.js');
 const { resolveModelForTask, getPoolStatus } = require('../../scripts/lib/system/gemini_rotator.js');
@@ -155,7 +156,9 @@ async function _executeThreeTierPipeline({
   effectiveQuery, requestedMode, context, runId, agyConversationId, priorTurns, signal, onProgress, onLog, onEvent
 }) {
   const tierTrail = ['DETERMINISTIC'];
-  const detResult = await executeRoutedQuery(effectiveQuery, { ...context, signal, runId, onProgress: evt => onProgress({ ...evt, tier: 'DETERMINISTIC' }), onLog });
+  const detResult = await executeNewPresalesQuery(effectiveQuery, {
+    ...context, signal, runId, onProgress: evt => onProgress({ ...evt, tier: 'DETERMINISTIC' }), onLog
+  }, executeRoutedQuery);
   const effectiveMode = context.effectivePolicy.offline ? 'DETERMINISTIC' : requestedMode;
 
   if (signal.aborted || detResult.compoundWorkflow || detResult.classification?.intent === 'KNOWLEDGE_SYNC' ||
@@ -248,6 +251,7 @@ router.post('/agent/query', async (req, res) => {
   broadcastSSE({ type: 'TASK_STARTED', task: 'PRESALES_QUERY', runId, product: routedProduct, tier: 'DETERMINISTIC', effectivePolicy: context.effectivePolicy });
 
   let code = 1;
+  let actionRequired = false;
   try {
     const onProgress = ({ percent, stage, action, tier }) => broadcastSSE({
       type: 'PROGRESS', task: 'PRESALES_QUERY', runId, percent, currentStep: stage, stage, action, tier
@@ -276,6 +280,7 @@ router.post('/agent/query', async (req, res) => {
       });
     } catch (_) {}
     const isOfflineBlocked = payload.result?.status === 'OFFLINE_INPUT_REQUIRED';
+    actionRequired = ['WAITING_FOR_CLARIFICATION', 'BLOCKED'].includes(payload.presalesResume?.status);
     const compoundIncomplete = payload.compoundWorkflow && payload.compoundWorkflow.status !== 'COMPLETED';
     code = (compoundIncomplete || ['ERROR', 'FAILED'].includes(payload.result?.status) || isOfflineBlocked || cancelled) ? 1 : 0;
     onProgress({ percent: code === 0 ? 100 : undefined, stage: 'ROUTED_COMPLETE', tier: out.modeUsed, action: 'Routed result available' });
@@ -286,10 +291,11 @@ router.post('/agent/query', async (req, res) => {
     }
     return res.json(payload);
   } catch (err) {
-    return sendErrorResponse(res, 500, err, { source: 'AGENT_ROUTER' });
+    return sendErrorResponse(res, err.status || 500, err, { source: 'AGENT_ROUTER', code: err.code });
   } finally {
-    const cancelled = Boolean(abortController.signal.aborted || isCancellationRequested(runId));
-    broadcastSSE({ type: 'TASK_COMPLETED', task: 'PRESALES_QUERY', runId, code, durationMs: Date.now() - startTime, cancelled });
+    const interrupted = abortController.signal.reason?.code === 'PRESALES_SERVER_RESTART';
+    const cancelled = !interrupted && Boolean(abortController.signal.aborted || isCancellationRequested(runId));
+    broadcastSSE({ type: 'TASK_COMPLETED', task: 'PRESALES_QUERY', runId, code, actionRequired, interrupted, durationMs: Date.now() - startTime, cancelled });
     releaseTaskMutex(runId);
   }
 });

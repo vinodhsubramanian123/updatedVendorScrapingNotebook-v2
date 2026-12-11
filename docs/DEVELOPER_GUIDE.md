@@ -103,7 +103,7 @@ npm run dev
 | `npm --workspace dashboard test -- --run` | Run frontend component & service Vitest suites |
 | `OFFLINE_MODE=1 LOCAL_EVAL_ONLY=1 node scripts/maintenance/test_dashboard_browser_e2e.js` | Run isolated headless Playwright release gate (Orders 1–5) & write `dashboard_release_evidence.json` |
 | `OFFLINE_MODE=1 LOCAL_EVAL_ONLY=1 node tests/e2e/test_dashboard_full_portfolio_e2e.js` | Run isolated offline Playwright portfolio & DL385 Gen11 topology E2E check |
-| `npm test` | Run complete isolated test matrix (249 suites across Unit, Chaos, Integration tiers) |
+| `npm test` | Run complete isolated test matrix (350 suites across Unit, Chaos, Integration, and E2E tiers, grouped into functional domains plus `--domain unclassified`) |
 | `npm run test:portfolio` | Run portfolio verification audit (`verify_all.js`) across 17 active live-scraped product lines + 2 quarantined legacy stubs |
 | `npm run status` | Display unified observability dashboard overview (`observability_status.js`) |
 | `npm run status:sync` | Re-sync live portfolio state and generate `.agents/PORTFOLIO_STATUS.md` |

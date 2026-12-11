@@ -508,16 +508,33 @@ async function _runSingleWorkflowStep(step, index, state, options) {
     return out;
   }
   try {
+    await options.checkpoint?.startStep(step);
     const result = await _invokeStepOnce(step, state.stepContext, state.handlers, options.executeStep, state.invocationLedger);
     state.stepResults[step.operation] = result;
     const status = _completedStepStatus(result);
     state.invocationLedger[step.stepId].status = status;
     if (status !== 'COMPLETED') return _haltAfterStepResult(step, index, result, status, state, options);
+    await options.checkpoint?.completeStep(step, result);
     state.completedSteps.push(step.stepId);
     _propagateStepArtifacts(state.stepContext, result);
     return null;
   } catch (err) {
     return _handleStepFailure(err, step, state, options);
+  }
+}
+
+function _restoreCompletedSteps(state, restored) {
+  for (const [index, saved] of (restored || []).entries()) {
+    const step = state.plan.steps[index];
+    if (step?.stepId !== saved.stepId || step.operation !== saved.operation) {
+      throw new Error('Saved presales steps do not match the current workflow.');
+    }
+    state.stepResults[step.operation] = saved.result;
+    state.completedSteps.push(step.stepId);
+    state.invocationLedger[step.stepId] = {
+      stepId: step.stepId, operation: step.operation, invocations: 1, status: 'COMPLETED', reused: true
+    };
+    _propagateStepArtifacts(state.stepContext, saved.result);
   }
 }
 
@@ -541,7 +558,8 @@ async function executeCompoundWorkflow(planOrQuery, context = {}, options = {}) 
     return out;
   }
 
-  for (let i = 0; i < plan.steps.length; i++) {
+  _restoreCompletedSteps(state, options.checkpoint?.completed());
+  for (let i = state.completedSteps.length; i < plan.steps.length; i++) {
     const haltOutcome = await _runSingleWorkflowStep(plan.steps[i], i, state, options);
     if (haltOutcome) return haltOutcome;
   }

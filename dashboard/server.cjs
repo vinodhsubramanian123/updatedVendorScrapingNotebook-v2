@@ -182,6 +182,7 @@ async function initAndStartServer() {
   const server = app.listen(PORT, '127.0.0.1', () => {
     console.log(`⚡ HPE OCA Dashboard Server Bridge running on http://127.0.0.1:${PORT}`);
     console.log(`📁 Static artifacts served from: ${OUTPUTS_DIR}`);
+    void evaluationRouter.resumeInterruptedPresales().catch(error => console.warn('Presales startup recovery:', error.message));
   });
   server.keepAliveTimeout = 65000;
   server.headersTimeout = 66000;
@@ -189,7 +190,7 @@ async function initAndStartServer() {
   // Graceful shutdown — prevent zombie processes on SIGTERM
   const shutdown = () => {
     const activeTask = getActiveTask();
-    activeTask?.abortController?.abort(new Error('Dashboard shutting down'));
+    activeTask?.abortController?.abort(Object.assign(new Error('Dashboard shutting down'), { code: 'PRESALES_SERVER_RESTART' }));
     if (activeTask?.process) {
       try { activeTask.process.kill('SIGTERM'); } catch (_) {}
     }

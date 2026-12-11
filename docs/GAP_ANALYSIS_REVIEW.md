@@ -1,3 +1,5 @@
+> **Historical Archive Notice (`2026-12-11`):** This review is a point-in-time snapshot. Code excerpts (including the phantom SKU `P55415-B21`, replaced by `P47777-B21`) are preserved verbatim for audit history and are not current guidance. See [`docs/INVARIANTS.md`](INVARIANTS.md) for live rules.
+
 # Deep Gap Analysis Review — What Was Done, What's Missing, What Needs Fixing
 
 After a line-by-line audit of every new module, every integration point, the dashboard frontend, all test suites, and the implementation plan, here is an honest assessment of what was genuinely completed, what was half-wired, and what real gaps remain.

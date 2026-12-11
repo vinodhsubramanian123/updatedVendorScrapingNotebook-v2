@@ -43,6 +43,8 @@ function _collectProtectedTempPaths(retainedInput, now, maxAgeMs) {
   const protectedPaths = new Set();
   if (retainedInput) protectedPaths.add(path.resolve(retainedInput));
   try {
+    const { protectedPresalesAttachments } = require('../services/presalesCheckpoint.cjs');
+    for (const file of protectedPresalesAttachments()) protectedPaths.add(path.resolve(file));
     for (const run of runsById.values()) {
       const ref = run?.inputDescriptor?.filepath;
       if (!ref) continue;
@@ -1117,6 +1119,54 @@ function resolveQueryContext(input) {
   return context;
 }
 
+async function _runRoutedPresalesAttempt(query, context, resume = null) {
+  const { executeNewPresalesQuery } = require('../services/presalesCheckpoint.cjs');
+  const { executeRoutedQuery } = require('../../scripts/evaluators/route_query.js');
+  const { runId } = context;
+  if (isTaskRunning()) throw Object.assign(new Error('Another workflow is currently running'), { status: 409 });
+  const startTime = Date.now();
+  const abortController = new AbortController();
+  const product = context.chassisName || (context.chassisDir ? path.basename(context.chassisDir) : null);
+  context.signal = abortController.signal;
+  context.onProgress = ({ percent, stage, action }) => broadcastSSE({
+    type: 'PROGRESS', task: 'PRESALES_QUERY', runId, percent, currentStep: stage, stage, action
+  });
+  context.onLog = text => broadcastSSE({ type: 'LOG', task: 'PRESALES_QUERY', runId, text, stream: 'stdout' });
+  _setActiveTask({ type: 'PRESALES_QUERY', runId, startTime, abortController, product });
+  broadcastSSE({ type: 'TASK_STARTED', task: 'PRESALES_QUERY', runId, product, resumed: Boolean(resume), effectivePolicy: context.effectivePolicy });
+  let code = 1;
+  let actionRequired = false;
+  try {
+    const result = resume
+      ? resume.complete(await executeRoutedQuery(query, context, resume.checkpoint))
+      : await executeNewPresalesQuery(query, context, executeRoutedQuery);
+    const cancelled = Boolean(abortController.signal.aborted || isCancellationRequested(runId) || result.result?.status === 'CANCELLED');
+    result.runId = runId;
+    result.effectivePolicy = context.effectivePolicy;
+    result.cancellationRequested = cancelled;
+    const blocked = result.result?.status === 'OFFLINE_INPUT_REQUIRED';
+    const compoundIncomplete = result.compoundWorkflow && result.compoundWorkflow.status !== 'COMPLETED';
+    actionRequired = ['WAITING_FOR_CLARIFICATION', 'BLOCKED'].includes(result.presalesResume?.status);
+    code = (compoundIncomplete || ['ERROR', 'FAILED'].includes(result.result?.status) || blocked || cancelled) ? 1 : 0;
+    context.onProgress({ percent: code === 0 ? 100 : undefined, stage: 'ROUTED_COMPLETE', action: 'Presales query result available' });
+    broadcastSSE({ type: 'ROUTED_RESULT', runId, product, effectivePolicy: context.effectivePolicy, data: result, cancellationRequested: cancelled });
+    return result;
+  } finally {
+    const interrupted = abortController.signal.reason?.code === 'PRESALES_SERVER_RESTART';
+    const cancelled = !interrupted && Boolean(abortController.signal.aborted || isCancellationRequested(runId));
+    broadcastSSE({ type: 'TASK_COMPLETED', task: 'PRESALES_QUERY', runId, code, actionRequired, interrupted, durationMs: Date.now() - startTime, cancelled });
+    releaseTaskMutex(runId);
+  }
+}
+
+function _sendRoutedPresalesResult(res, result) {
+  if (result.result?.status !== 'OFFLINE_INPUT_REQUIRED') return res.json(result);
+  return res.status(422).json({
+    ...result, status: 'OFFLINE_INPUT_REQUIRED', error: result.result.error,
+    remediationAction: result.result.remediationAction || 'Provide pasted text or upload CSV/XLSX.'
+  });
+}
+
 router.post('/query/route', async (req, res) => {
   if (isTaskRunning()) return sendErrorResponse(res, 409, 'Another workflow is currently running', { source: 'EVALUATION_ROUTER' });
   const { query, context: inputContext } = req.body || {};
@@ -1133,50 +1183,37 @@ router.post('/query/route', async (req, res) => {
   if (idCheck.errorStatus) {
     return sendErrorResponse(res, idCheck.errorStatus, idCheck.errorMessage, { source: 'EVALUATION_ROUTER', code: idCheck.errorCode });
   }
-  const runId = idCheck.runId;
-  context.runId = runId;
-
-  const startTime = Date.now();
-  const abortController = new AbortController();
-  const routedProduct = context.chassisName || (context.chassisDir ? path.basename(context.chassisDir) : null);
-  _setActiveTask({ type: 'PRESALES_QUERY', runId, startTime, abortController, product: routedProduct });
-  broadcastSSE({ type: 'TASK_STARTED', task: 'PRESALES_QUERY', runId, product: routedProduct, effectivePolicy: context.effectivePolicy });
-  let code = 1;
+  context.runId = idCheck.runId;
   try {
-    const { executeRoutedQuery } = require('../../scripts/evaluators/route_query.js');
-    const onProgress = ({ percent, stage, action }) => broadcastSSE({
-      type: 'PROGRESS', task: 'PRESALES_QUERY', runId, percent, currentStep: stage, stage, action
-    });
-    const onLog = (text) => broadcastSSE({
-      type: 'LOG', task: 'PRESALES_QUERY', runId, text: `🧭 [ROUTER] ${text}`, stream: 'stdout'
-    });
-    const result = await executeRoutedQuery(effectiveQuery, { ...context, signal: abortController.signal, runId, onProgress, onLog });
-    onProgress({ percent: 100, stage: 'ROUTED_COMPLETE', action: 'Presales query routing complete' });
-    const cancelled = Boolean(abortController.signal.aborted || isCancellationRequested(runId) || result?.result?.status === 'CANCELLED');
-    result.runId = runId;
-    result.effectivePolicy = context.effectivePolicy;
-    result.cancellationRequested = cancelled;
-    const isOfflineInputBlocked = result.result?.status === 'OFFLINE_INPUT_REQUIRED';
-    const compoundIncomplete = result.compoundWorkflow && result.compoundWorkflow.status !== 'COMPLETED';
-    code = (compoundIncomplete || ['ERROR', 'FAILED'].includes(result.result?.status) || isOfflineInputBlocked || cancelled) ? 1 : 0;
-    broadcastSSE({ type: 'ROUTED_RESULT', runId, product: routedProduct, effectivePolicy: context.effectivePolicy, data: result, cancellationRequested: cancelled });
-    if (isOfflineInputBlocked) {
-      return res.status(422).json({
-        ...result,
-        status: 'OFFLINE_INPUT_REQUIRED',
-        error: result.result.error,
-        remediationAction: result.result.remediationAction || 'Provide pasted text or upload CSV/XLSX.'
-      });
-    }
-    res.json(result);
+    return _sendRoutedPresalesResult(res, await _runRoutedPresalesAttempt(effectiveQuery, context));
   } catch (err) {
-    sendErrorResponse(res, 500, err, { source: 'EVALUATION_ROUTER' });
-  } finally {
-    const cancelled = Boolean(abortController.signal.aborted || isCancellationRequested(runId));
-    broadcastSSE({ type: 'TASK_COMPLETED', task: 'PRESALES_QUERY', runId, code, durationMs: Date.now() - startTime, cancelled });
-    releaseTaskMutex(runId);
+    return sendErrorResponse(res, err.status || 500, err, { source: 'EVALUATION_ROUTER', code: err.code });
   }
 });
+
+function _resumeRoutedPresales(runId, input) {
+  const { resumePresalesQuery } = require('../services/presalesCheckpoint.cjs');
+  return resumePresalesQuery(runId, input, resolveQueryContext, (query, context, checkpoint, complete) =>
+    _runRoutedPresalesAttempt(query, context, { checkpoint, complete }));
+}
+
+router.post('/query/resume/:runId', async (req, res) => {
+  if (isTaskRunning()) return sendErrorResponse(res, 409, 'Another workflow is currently running', { source: 'EVALUATION_ROUTER' });
+  try {
+    return _sendRoutedPresalesResult(res, await _resumeRoutedPresales(req.params.runId, req.body || {}));
+  } catch (error) {
+    return sendErrorResponse(res, error.status || 500, error, { source: 'EVALUATION_ROUTER', code: error.code });
+  }
+});
+
+async function resumeInterruptedPresales() {
+  const { pendingPresalesRuns } = require('../services/presalesCheckpoint.cjs');
+  for (const runId of pendingPresalesRuns()) {
+    if (isTaskRunning()) return;
+    try { await _resumeRoutedPresales(runId, {}); }
+    catch (error) { console.warn(`Could not resume presales run ${runId}: ${error.message}`); }
+  }
+}
 
 router.post('/query/classify', (req, res) => {
   try {
@@ -1220,3 +1257,4 @@ router.post('/query/classify', (req, res) => {
 module.exports = router;
 module.exports.resolveQueryContext = resolveQueryContext;
 module.exports._resolveRequestedRunId = _resolveRequestedRunId;
+module.exports.resumeInterruptedPresales = resumeInterruptedPresales;

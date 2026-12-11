@@ -1,4 +1,4 @@
-# Portfolio State of Health (Auto-Generated: 2026-12-10)
+# Portfolio State of Health (Auto-Generated: 2026-12-11)
 
 This document is dynamically generated from on-disk catalog metadata and `scripts/config/catalog_coverage_profiles.json` by `scripts/maintenance/generate_portfolio_status.js`.
 

@@ -86,6 +86,7 @@
     "test:domain:catalog": "node scripts/maintenance/run_test_matrix.js --domain catalog",
     "test:domain:conflict": "node scripts/maintenance/run_test_matrix.js --domain conflict",
     "test:domain:guardrail": "node scripts/maintenance/run_test_matrix.js --domain guardrail",
+    "test:domain:router": "node scripts/maintenance/run_test_matrix.js --domain router",
     "test:aspects": "node tests/integration/test_all_aspects.js",
     "test:benchmarks": "node tests/integration/test_boq_eval_benchmarks.js",
     "test:rotator": "node tests/unit/test_gemini_rotator.js",

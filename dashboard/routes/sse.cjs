@@ -56,6 +56,18 @@ router.get(['/run/:runId', '/runs/:runId'], (req, res) => {
       }
     } catch (_) {}
   }
+  try {
+    const recovery = require('../services/presalesCheckpoint.cjs').readPresalesRecovery(runId);
+    if (recovery) {
+      run = { ...(run || { runId, task: 'PRESALES_QUERY', status: 'INTERRUPTED' }), presalesResume: recovery.summary };
+      if (recovery.envelope && (!run.queryResult || (run.status === 'INTERRUPTED' && recovery.summary.status === 'COMPLETED'))) {
+        run.queryResult = { runId, data: { ...recovery.envelope, runId } };
+        if (recovery.summary.status === 'COMPLETED') run.status = 'COMPLETED';
+      }
+    }
+  } catch (error) {
+    console.warn(`Could not inspect presales recovery for ${runId}: ${error.message}`);
+  }
   if (!run) return res.status(404).json({ error: 'Run not found', runId });
   res.json({ run, ...run });
 });

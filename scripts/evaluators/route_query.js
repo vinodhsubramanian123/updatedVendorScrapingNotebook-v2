@@ -177,17 +177,18 @@ async function _dispatchIntentHandler(classification, queryText, context, chassi
 }
 
 // CP7b report-only proposal. Disabled until independently verified CP0/CP6r parity.
-async function executeRoutedQuery(queryText = '', context = {}) {
-  return observeRouterEntry(__filename, queryText, () => _executeRoutedQueryWithShadow(queryText, context));
+async function executeRoutedQuery(queryText = '', context = {}, checkpoint) {
+  return observeRouterEntry(__filename, queryText, () => _executeRoutedQueryWithShadow(queryText, context, checkpoint));
 }
 
-async function _executeRoutedQueryWithShadow(queryText = '', context = {}) {
-  if (process.env.PRESALES_QUERY_SHADOW !== '1') return _executeLegacyRoutedQuery(queryText, context);
+async function _executeRoutedQueryWithShadow(queryText = '', context = {}, checkpoint) {
+  const execute = (query, input) => _executeLegacyRoutedQuery(query, input, checkpoint);
+  if (process.env.PRESALES_QUERY_SHADOW !== '1') return execute(queryText, context);
   let observe;
   try { observe = require('../lib/boq/presales_query_shadow.js').executeWithQueryShadow; }
-  catch { return _executeLegacyRoutedQuery(queryText, context); }
-  if (typeof observe !== 'function') return _executeLegacyRoutedQuery(queryText, context);
-  return observe(queryText, context, _executeLegacyRoutedQuery);
+  catch { return execute(queryText, context); }
+  if (typeof observe !== 'function') return execute(queryText, context);
+  return observe(queryText, context, execute);
 }
 
 function _resolvePlatformSelectionMemory(queryText, initialPlatform, context) {
@@ -332,18 +333,23 @@ function _attachAcceptanceGate(responseData, classification, context, chassisInf
   }
 }
 
-function _prepareRoutedWorkflow(queryText, context) {
+function _prepareRoutedWorkflow(queryText, context, savedOperations) {
   const { planPresalesQuery } = require('../lib/boq/presales_query_planner.js');
   const { buildCompoundExecutionPlan } = require('../lib/boq/compound_execution.js');
   const quotePath = context.filePath || context.file || context.vendorFilePath;
   const planContext = quotePath ? { ...context, filePath: quotePath } : context;
   const plan = planPresalesQuery(queryText, planContext);
   const usesScannedInput = ['IMAGE_REQUIRING_INSPECTION', 'PDF_REQUIRING_INSPECTION'].includes(plan.inputModality.kind);
-  const executablePlan = usesScannedInput || plan.inputModality.requestedOcr ? plan : {
+  const handlesOwnCompetitorOcr = plan.objective === 'CROSS_VENDOR_TRANSFORMATION';
+  const keepOcrStep = (usesScannedInput || plan.inputModality.requestedOcr) && !handlesOwnCompetitorOcr;
+  let executablePlan = keepOcrStep ? plan : {
     ...plan,
     inputModality: { ...plan.inputModality, inspectionRequired: false },
     orderedOperations: plan.orderedOperations.filter(step => step.operation !== 'OCR_QUOTE_INGESTION')
   };
+  if (savedOperations?.length) {
+    executablePlan = { ...executablePlan, orderedOperations: savedOperations };
+  }
   plan.compoundExecutionPlan = buildCompoundExecutionPlan(executablePlan, planContext);
   return plan;
 }
@@ -362,14 +368,14 @@ function _workflowStepContext(step, context) {
   return common;
 }
 
-async function _runPlannedStep(step, context, queryText, chassisInfo) {
+async function _runPlannedStep(step, context, queryText, chassisInfo, checkpoint) {
   const prior = context.previousResults;
   const reconciliation = prior.BOM_RECONCILIATION;
   if (step.operation === 'REMARKS_RECONCILIATION' && reconciliation?.customerFileSha256) {
     return require('../lib/boq/reconciliation_workbook.js').annotateReconciledTender(reconciliation, context.targetSheet);
   }
   if (step.operation === 'WORKBOOK_GENERATION' && reconciliation?.customerFileSha256 && prior.REMARKS_RECONCILIATION?.cells) {
-    return require('../lib/boq/reconciliation_workbook.js').writeReconciledTenderWorkbook(reconciliation, prior.REMARKS_RECONCILIATION);
+    return require('../lib/boq/reconciliation_workbook.js').writeReconciledTenderWorkbook(reconciliation, prior.REMARKS_RECONCILIATION, checkpoint?.artifactKey(step));
   }
   if (step.operation === 'WORKBOOK_GENERATION' && prior.VALUE_ENGINEERING && !prior.VALUE_ENGINEERING.validatedCandidate?.items?.length) {
     return { status: 'VALIDATION_REQUIRED', code: 'OPTIMIZED_CANDIDATE_REQUIRED', message: 'Review and validate an optimized candidate before exporting it.' };
@@ -384,21 +390,24 @@ async function _runPlannedStep(step, context, queryText, chassisInfo) {
   return result;
 }
 
-async function _dispatchRoutedPlan(classification, queryText, context, chassisInfo, plan) {
+async function _dispatchRoutedPlan(classification, queryText, context, chassisInfo, plan, checkpoint) {
   const { steps, excludedOperations } = plan;
   const excluded = excludedOperations.includes(classification.intent);
   if (excluded && classification.intent === 'KNOWLEDGE_SYNC' && steps.length <= 1) {
     return { responseData: await _dispatchIntentHandler(classification, queryText, { ...context, knowledgeSyncReadOnly: true }, chassisInfo) };
   }
-  if ((steps.length < 2 || context.executeCompoundSteps === false) && !excluded) {
+  if ((steps.length < 2 || context.executeCompoundSteps === false) && !excluded && !checkpoint?.operations()?.length) {
+    await checkpoint?.startStep({ stepId: classification.intent, operation: classification.intent });
     return { responseData: await _dispatchIntentHandler(classification, queryText, context, chassisInfo) };
   }
   if (!steps.length || (excluded && context.executeCompoundSteps === false)) {
     return { responseData: { status: 'ACTION_REQUIRED', code: 'OPERATION_EXCLUDED', message: 'The requested action is excluded.' } };
   }
   const { executeCompoundWorkflow } = require('../lib/boq/compound_execution.js');
+  checkpoint?.prepare(plan, chassisInfo);
   const workflow = await executeCompoundWorkflow(plan, context, {
-    executeStep: (step, stepContext) => _runPlannedStep(step, stepContext, queryText, chassisInfo)
+    checkpoint,
+    executeStep: (step, stepContext) => _runPlannedStep(step, stepContext, queryText, chassisInfo, checkpoint)
   });
   return { responseData: _projectWorkflowResponse(workflow, classification.intent), workflow };
 }
@@ -422,7 +431,7 @@ function _projectWorkflowResponse(workflow, primaryIntent) {
   };
 }
 
-async function _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, plan) {
+async function _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, plan, checkpoint) {
   if (context.signal?.aborted) {
     const abortErr = context.signal.reason instanceof Error
       ? context.signal.reason
@@ -435,7 +444,7 @@ async function _executeClassifiedOrAbortDispatch(classification, queryText, cont
   }
   const scored = _deriveClassificationConfidence(queryText, context, classification, chassisInfoForConf);
   try {
-    const { responseData, workflow } = await _dispatchRoutedPlan(classification, queryText, context, chassisInfoForConf, plan);
+    const { responseData, workflow } = await _dispatchRoutedPlan(classification, queryText, context, chassisInfoForConf, plan, checkpoint);
     if (context.signal?.aborted && responseData && typeof responseData === 'object') {
       responseData.status = 'CANCELLED';
       responseData.cancellationRequested = true;
@@ -514,7 +523,7 @@ function _attachRoutedSolutionIntelligence(envelope, classification, responseDat
   } catch { /* non-blocking if partial response cannot project */ }
 }
 
-async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
+async function _executeLegacyRoutedQuery(queryText = '', context = {}, checkpoint) {
   const t0 = Date.now();
   const resolvedPolicy = _resolveContextPolicy(context, { defaultOffline: false });
   context = {
@@ -524,8 +533,9 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
     offlineMode: resolvedPolicy.offline,
     ...(resolvedPolicy.offline ? { enableCloudValidation: false } : {})
   };
-  context.catalogSearchRequest = context.filePath || context.file ? null : _compileCatalogSearch(queryText, context);
-  const classification = classifyQueryIntent(queryText, context, context.catalogSearchRequest);
+  const routingQuery = checkpoint?.originalQuery() ?? queryText;
+  context.catalogSearchRequest = context.filePath || context.file ? null : _compileCatalogSearch(routingQuery, context);
+  const classification = classifyQueryIntent(routingQuery, context, context.catalogSearchRequest);
   const phase1Ms = Math.max(0, Date.now() - t0);
   _emitRouteMilestone(context, 15, 'INTENT_CLASSIFIED', `Intent: ${classification.intent} (conf ${classification.confidence ?? 'n/a'})`);
   const startTime = Date.now();
@@ -538,8 +548,8 @@ async function _executeLegacyRoutedQuery(queryText = '', context = {}) {
   _emitRouteMilestone(context, 35, 'PLATFORM_RESOLVED', `Platform: ${chassisInfoForConf?.product || chassisInfoForConf?.chassisDir || 'GLOBAL'}`);
 
   const tDispatch = Date.now();
-  const queryPlan = _prepareRoutedWorkflow(queryText, context);
-  const dispatched = await _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, queryPlan.compoundExecutionPlan);
+  const queryPlan = _prepareRoutedWorkflow(queryText, context, checkpoint?.operations());
+  const dispatched = await _executeClassifiedOrAbortDispatch(classification, queryText, context, chassisInfoForConf, unresolvedAmbiguity, traceId, queryPlan.compoundExecutionPlan, checkpoint);
   const phase3Ms = Math.max(0, Date.now() - tDispatch);
   const responseData = dispatched.responseData;
   traceId = responseData?.traceId || traceId;
@@ -594,6 +604,7 @@ function _attachCompoundOutcome(envelope, workflow) {
     planId: workflow.planId, status: workflow.status, blockerCode: workflow.blockerCode,
     steps: workflow.plan.steps.map(({ stepId, operation }) => ({
       stepId, operation, status: workflow.invocationLedger[stepId]?.status || 'NOT_REACHED',
+      ...(workflow.invocationLedger[stepId]?.reused ? { reused: true } : {}),
       result: workflow.stepResults[operation]
     }))
   };

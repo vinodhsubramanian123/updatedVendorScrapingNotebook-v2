@@ -111,7 +111,7 @@ function appendAuditSheet(workbook, auditReport) {
   return workbook.SheetNames.at(-1);
 }
 
-function writeReconciledTenderWorkbook(reconciliation, annotation) {
+function writeReconciledTenderWorkbook(reconciliation, annotation, artifactKey) {
   const { workbook, sha256, content } = readTender(reconciliation.customerFile);
   if (sha256 !== reconciliation.customerFileSha256) throw new Error('The customer tender changed after annotation. Reconcile the current revision before export.');
   const sheet = workbook.Sheets[annotation.sheetName];
@@ -123,14 +123,19 @@ function writeReconciledTenderWorkbook(reconciliation, annotation) {
     ? require('./reconciliation_ooxml.js').updateOriginalXlsx(content, workbook, annotation, auditSheet)
     : XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx', cellStyles: true });
   const directory = path.resolve(__dirname, '../../../outputs/temp/reconciliation');
-  const fileName = `reconciled-tender-${crypto.randomUUID()}.xlsx`;
+  const fileName = `reconciled-tender-${artifactKey || crypto.randomUUID()}.xlsx`;
   const exportPath = path.join(directory, fileName);
+  const temporaryPath = `${exportPath}.${crypto.randomUUID()}.tmp`;
   fs.mkdirSync(directory, { recursive: true });
   try {
-    fs.writeFileSync(`${exportPath}.tmp`, contents, { flag: 'wx' });
-    fs.renameSync(`${exportPath}.tmp`, exportPath);
+    if (!artifactKey || !fs.existsSync(exportPath)) {
+      fs.writeFileSync(temporaryPath, contents, { flag: 'wx' });
+      fs.renameSync(temporaryPath, exportPath);
+    } else if (!fs.readFileSync(exportPath).equals(contents)) {
+      throw new Error('The existing workbook differs from the saved run inputs. Review the artifact before retrying export.');
+    }
   } finally {
-    fs.rmSync(`${exportPath}.tmp`, { force: true });
+    fs.rmSync(temporaryPath, { force: true });
   }
   return {
     status: 'RECONCILIATION_WORKBOOK_GENERATED', exportPath, fileName,

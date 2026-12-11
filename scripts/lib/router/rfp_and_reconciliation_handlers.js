@@ -396,6 +396,21 @@ function _evaluateRfpSizingPilotSafe(queryText, workloadDemand, serverCount, cha
   }
 }
 
+function _mergeRfpClarificationRequirements(missingRequirements, requiresClarification, workloadSizingPilot) {
+  const family = workloadSizingPilot?.workloadFamily || 'UNKNOWN';
+  const hasExplicitWorkload = family !== 'UNKNOWN' && workloadSizingPilot?.extrapolationRefused;
+  const hasMissingHwRoles = requiresClarification || workloadSizingPilot?.sizingStatus === 'SIZING_DRAFT_SCENARIO_RANGE';
+  const includePilotMissing = Boolean(workloadSizingPilot?.extrapolationRefused) && (hasExplicitWorkload || hasMissingHwRoles);
+  const pilotMissing = includePilotMissing && Array.isArray(workloadSizingPilot?.missingCriticalInputs)
+    ? workloadSizingPilot.missingCriticalInputs
+    : [];
+  const combinedMissing = [...new Set([...missingRequirements, ...pilotMissing])];
+  return {
+    combinedMissing,
+    finalClarification: requiresClarification || (includePilotMissing && pilotMissing.length > 0)
+  };
+}
+
 async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCatalog(queryText, context), runEvaluationPipeline = null) {
   if (ALLETRA_MP_CATALOGS.has(chassisInfo.chassisKey)) {
     return _buildAlletraMpSizingHandoff(queryText, chassisInfo);
@@ -419,9 +434,7 @@ async function _handleRfpSizing(queryText, context, chassisInfo = getChassisCata
   const status = candidateItems.length === 0 ? 'REQUIRES_HUMAN_CLARIFICATION' : (evaluatedSolution?.status || (evaluatedSolution ? 'EVALUATION_COMPLETE' : 'SIZING_DRAFT'));
   const effectivePolicy = _resolveContextPolicy(context, { defaultOffline: false, includeRagOnly: false });
   const { missingRequirements, requiresClarification } = _buildRfpMissingRequirements(chassisInfo, candidateItems);
-  const pilotMissing = Array.isArray(workloadSizingPilot?.missingCriticalInputs) ? workloadSizingPilot.missingCriticalInputs : [];
-  const combinedMissing = [...new Set([...missingRequirements, ...pilotMissing])];
-  const finalClarification = requiresClarification || Boolean(workloadSizingPilot?.extrapolationRefused && pilotMissing.length > 0);
+  const { combinedMissing, finalClarification } = _mergeRfpClarificationRequirements(missingRequirements, requiresClarification, workloadSizingPilot);
   const { rankClarificationsByValueOfInformation, collectScopedIntakeTrapAdvisories } = require('../conflict/sizing/voi_clarification_ranker.js');
   const { prioritizedClarifications } = rankClarificationsByValueOfInformation(combinedMissing, { serverCount });
   const scopedIntakeTraps = collectScopedIntakeTrapAdvisories(chassisInfo?.chassisKey, { chassisDir: chassisInfo?.catalogDir });

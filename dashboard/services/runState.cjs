@@ -274,6 +274,14 @@ function _captureTaskStarted(event) {
   const resultField = resultFieldByTask[event.task];
   if (resultField && latestTaskId) latestRunByResult.set(resultField, latestTaskId);
   const createdRun = getOrCreateRun(event.runId, activeInfo);
+  if (event.resumed) {
+    createdRun.status = 'RUNNING';
+    createdRun.stage = 'RESUMING';
+    createdRun.effectivePolicy = activeInfo.effectivePolicy;
+    createdRun.cancellationRequested = false;
+    createdRun.interruptedAt = null;
+    createdRun.error = null;
+  }
   persistRunRecord(createdRun);
 }
 
@@ -341,9 +349,16 @@ function _captureRoutedEvent(targetRun, event, scoped) {
 
 function _captureTaskCompleted(targetRun, event, runId) {
   if (targetRun) {
-    if (event.cancelled || targetRun.status === 'CANCELLED') {
+    if (event.interrupted) {
+      targetRun.status = 'INTERRUPTED';
+      targetRun.stage = 'INTERRUPTED';
+      targetRun.interruptedAt = Date.now();
+    } else if (event.cancelled || targetRun.status === 'CANCELLED') {
       targetRun.status = 'CANCELLED';
       targetRun.stage = 'CANCELLED';
+    } else if (event.actionRequired) {
+      targetRun.status = 'ACTION_REQUIRED';
+      targetRun.stage = 'CLARIFICATION_REQUIRED';
     } else if (event.code === 0) {
       const nextStatus = targetRun.status === 'ACTION_REQUIRED' ? 'ACTION_REQUIRED' : 'COMPLETED';
       targetRun.status = nextStatus;

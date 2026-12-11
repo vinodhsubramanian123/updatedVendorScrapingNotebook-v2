@@ -73,7 +73,7 @@ updatedVendorScrapingNotebook-v2/
 │   │   └── index.js                       ← Master barrel re-export
 │   └── README.md                          ← Scripts directory guide
 │
-├── tests/                                 ← 346+ isolated test suites across 4 tiers (Unit, Chaos, Integration, E2E)
+├── tests/                                 ← 350 isolated test suites across 4 tiers (Unit, Chaos, Integration, E2E)
 │   ├── unit/                              ← 179 suites: aspect registry, schemas, sku resolver, lifecycle engine, boundary review, failure recovery
 │   ├── chaos/                             ← 41 suites: chaos failure modes, memory fuzz, mutex tests, offline pipeline resilience
 │   ├── integration/                       ← 26 suites: multi-chassis BOM audits, portfolio Excel, 15-scenario BOQ benchmarks
@@ -84,7 +84,7 @@ updatedVendorScrapingNotebook-v2/
 ├── dashboard/                             ← Full-stack React + Vite + Express UI
 │   ├── server.cjs                         ← Express backend coordinator
 │   ├── routes/                            ← Modular Express route handlers (evaluation, catalogs, notebook)
-│   ├── services/                          ← taskManager, pathGuard, errorHandler
+│   ├── services/                          ← taskManager, pathGuard, errorHandler, presalesCheckpoint, runState
 │   ├── src/                               ← Modular React frontend application
 │   │   ├── App.jsx                        ← Main app shell with custom hooks
 │   │   ├── main.jsx                       ← Vite entry point
