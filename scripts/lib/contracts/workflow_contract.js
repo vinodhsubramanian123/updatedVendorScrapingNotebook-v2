@@ -262,6 +262,21 @@ function issueDeliveryAuthorization(params = {}) {
  * @returns {boolean}
  */
 function verifyDeliveryAuthorization(auth, currentFingerprint, options = {}) {
+  return verifyDeliveryAuthorizationAt(auth, currentFingerprint, options, Date.now());
+}
+
+function verifyExpiredDeliveryAuthorization(auth, currentFingerprint, options = {}) {
+  return Date.parse(auth?.expiresAt) <= Date.now() &&
+    verifyDeliveryAuthorizationAt(auth, currentFingerprint, options, Date.parse(auth.issuedAt));
+}
+
+function isDeliveryAuthorizationCurrent(auth, now) {
+  const expiry = Date.parse(auth.expiresAt);
+  const issued = Date.parse(auth.issuedAt);
+  return expiry > issued && expiry - issued <= 3600000 && now < expiry && now >= issued - 5000;
+}
+
+function verifyDeliveryAuthorizationAt(auth, currentFingerprint, options, now) {
   if (!auth || typeof auth !== 'object') return false;
   const parseResult = DeliveryAuthorizationSchema.safeParse(auth);
   if (!parseResult.success) return false;
@@ -275,12 +290,7 @@ function verifyDeliveryAuthorization(auth, currentFingerprint, options = {}) {
     return false;
   }
 
-  // Validate freshness window
-  const expiry = Date.parse(auth.expiresAt);
-  const issued = Date.parse(auth.issuedAt);
-  if (isNaN(expiry) || isNaN(issued)) return false;
-  const now = Date.now();
-  if (expiry <= issued || expiry - issued > 3600000 || now >= expiry || now < (issued - 5000)) return false;
+  if (!isDeliveryAuthorizationCurrent(auth, now)) return false;
 
   // Validate chassisKey scope if specified
   if (options.chassisKey) {
@@ -463,6 +473,7 @@ module.exports = {
   WorkflowResultSchema,
   issueDeliveryAuthorization,
   verifyDeliveryAuthorization,
+  verifyExpiredDeliveryAuthorization,
   assertDeliveryAuthorization,
   adaptAcceptanceDecision,
   toStageResult,

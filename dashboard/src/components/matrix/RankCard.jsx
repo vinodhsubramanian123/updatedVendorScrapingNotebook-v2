@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Award, Check, Info, MessageSquare, Download, Loader, Sparkles, ShieldCheck, Copy, CheckCircle, Zap, Brain, GitFork, ChevronDown, ChevronUp, XCircle } from 'lucide-react';
 import { getCategoryStyle } from '../../utils/categoryStyles';
 import ClosureStatusStrip from './ClosureStatusStrip.jsx';
+import CandidateClicPanel from './CandidateClicPanel.jsx';
 import { formatPrice, extendedPrice } from '../../services/pricing.js';
 import { humanizeEnum } from '../../utils/formatters.js';
 import MarkdownText from '../MarkdownText.jsx';
@@ -501,6 +502,7 @@ function RankCardActions({
 
 export default function RankCard({
   tier,
+  runId,
   isExpanded,
   onToggleExpand,
   onCopyBom,
@@ -559,6 +561,7 @@ export default function RankCard({
         onOpenVendorVerification={onOpenVendorVerification}
         onOpenRejectionModal={onOpenRejectionModal}
       />
+      {runId && tier.physicalMathClean === true && <CandidateClicPanel key={runId} runId={runId} rank={tier.rank} />}
     </div>
   );
 }

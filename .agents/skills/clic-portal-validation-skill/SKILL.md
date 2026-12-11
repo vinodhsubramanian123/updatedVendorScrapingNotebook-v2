@@ -59,6 +59,14 @@ HALT-CLIC3: If CLIC response contains unbuildable errors:
 - **CLI Inspection & E2E Commands**: Run `npm run inspect:session` (`scripts/scrapers/inspect_oca_session.js`), `npm run inspect:clic` (`scripts/scrapers/visual_clic_inspector.js`), `npm run parse:clic` (`scripts/scrapers/parse_clic_modal.js`), and `npm run test:clic` (`tests/e2e/test_live_clic.js`).
 - **False-Green Guard**: Selectors MUST exclude `"Expand All"` / `"Collapse All"` buttons, avoid invalid `:contains(...)` selectors, filter WebLogic session-keepalive dialogs, and read visible header `Config Status` (`UNBUILDABLE` blocks any clean pass claim).
 
+### Saved dashboard candidates
+
+1. Open **Live HPE CLIC** for a saved, physically clean HPE rank in the Resolution Matrix or routed presales result. Download its four-column OCA import workbook. Import the exact BOM, preserve the requested configuration name and selectors, save it, and leave the saved UCID open in the authenticated OCA tab.
+2. Submit that UCID. The dashboard verifies the full native BOM and selectors, runs CLIC, and reads the BOM again. The portal check must be fresh and clean. The private dashboard evidence store keeps both BOM observations, the native CLIC result, and their SHA-256 binding to the saved rank.
+3. Choose **Resume delivery**. Export independently verifies the receipt and the existing customer delivery gate. The workbook identifies the verified UCID and manifest SHA-256. A restart can reuse a valid receipt. A changed candidate, stale evidence, or interrupted CLIC attempt requires a fresh check.
+
+This workflow supports a single owning configuration per rank. Multi-owner and nested configurations require a scoped owner-by-owner capture.
+
 ---
 
 ## 3. Deliverable State Invariant

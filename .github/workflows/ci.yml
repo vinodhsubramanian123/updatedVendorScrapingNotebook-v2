@@ -53,7 +53,7 @@ jobs:
           node --test tests/unit/test_m2_capture_baselines_promotion.js
           node tests/unit/test_topology_builder.js
           node tests/integration/test_dashboard_workflow_reliability.js
-          node --test tests/integration/test_scanned_reconciliation_workflow.js tests/integration/test_presales_resume.js
+          node --test tests/integration/test_scanned_reconciliation_workflow.js tests/integration/test_presales_resume.js tests/integration/test_saved_candidate_clic.js
 
       - name: Run Charter-Enforcement, Domain Contract & SI-10 Quality Gates
         run: |

@@ -9,6 +9,15 @@ const parsePrice = value => /^\d+(?:,\d{3})*(?:\.\d+)?$/.test(String(value ?? ''
 const canonicalScope = scope => JSON.stringify(scope, (_key, value) => value && typeof value === 'object' && !Array.isArray(value)
   ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
 
+function parsePortalClicSummary(text = '') {
+  const match = String(text).match(/Overall Status:\s*([^\r\n]+?)\s+Unbuildables\s*:?\s*(\d+)\s+Errors\s*:?\s*(\d+)\s+Warnings\s*:?\s*(\d+)\s+Process control\s*:?\s*(\d+)\b/i);
+  if (!match) return null;
+  const [, status, unbuildables, errors, warnings, processControl] = match;
+  const ruleIds = [...new Set([...String(text).matchAll(/\bRule\s+(?:ID|Number)\s*:?\s*(\d{6,12})\b/gi)].map(row => row[1]))];
+  return { status: status.trim().toUpperCase(), unbuildables: Number(unbuildables), errors: Number(errors),
+    warnings: Number(warnings), processControl: Number(processControl), ruleIds };
+}
+
 function serializeManifest(rows) {
   const totals = new Map();
   for (const row of rows) {
@@ -27,15 +36,17 @@ function _verifyReceiptTimestampsAndStatus(bom, check) {
   const times = [Date.parse(bom.capturedAt), Date.parse(check.capturedAt)];
   if (times.some(time => !Number.isFinite(time) || time > Date.now() + 60000)) return null;
   if (/partial BOM/i.test(bom.text || '')) return null;
-  if (!/Overall Status:\s*OK\s*Unbuildables\s*0\s*Errors:\s*0\s*Warnings:\s*0\s*Process control\s*0/.test(check.text || '')) return null;
+  const summary = parsePortalClicSummary(check.text);
+  if (!summary || summary.status !== 'OK' || summary.unbuildables || summary.errors || summary.warnings || summary.processControl) return null;
   if (Math.abs(Date.parse(bom.capturedAt) - Date.parse(check.capturedAt)) > 15 * 60000) return null;
   if (times.some(time => Date.now() - time > 24 * 3600000)) return null;
   return times;
 }
 
 function _parseReceiptBomTable(bom) {
-  const table = (bom.tables || []).find(t => t.rows?.length > 1 && t.rows[0].includes('Hierarchy') && t.rows[0].includes('Unit Price (USD)'));
-  if (!table) return null;
+  const tables = (bom.tables || []).filter(t => t.rows?.length > 1 && t.rows[0].includes('Hierarchy') && t.rows[0].includes('Unit Price (USD)'));
+  if (tables.length !== 1) return null;
+  const [table] = tables;
   const h = table.rows[0];
   const requiredHeaders = ['Qty', 'Product #', 'Product Description', 'Config Name', 'Unit Price (USD)', 'Ext. Price (USD)'];
   if (!requiredHeaders.every(name => h.includes(name))) return null;
@@ -249,5 +260,7 @@ module.exports = {
   readPortalReceipt,
   receiptMatches,
   normalizeSku,
-  serializeManifest
+  serializeManifest,
+  parsePortalBom: _parseReceiptBomTable,
+  parsePortalClicSummary
 };

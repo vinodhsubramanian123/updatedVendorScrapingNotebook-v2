@@ -114,8 +114,8 @@ const { safeParseEvalResult } = require('../../scripts/lib/system/schemas.js');
 const { spawnObservedChild } = require('../../scripts/lib/system/observed_child_process.js');
 const { projectCustomerDecision, isStrictDocumentReviewVerified } = require('../../scripts/lib/boq/decision_projection.js');
 
-function _projectDecisionSafe(evalObj) {
-  return typeof projectCustomerDecision === 'function' ? projectCustomerDecision(evalObj) : null;
+function _projectDecisionSafe(evalObj, options) {
+  return typeof projectCustomerDecision === 'function' ? projectCustomerDecision(evalObj, options) : null;
 }
 
 function _isDocReviewVerifiedSafe(docReview) {
@@ -712,11 +712,94 @@ function _resolveServerRunForExport(requestedRunId) {
 }
 
 function _extractStoredEvalFromRun(serverRun) {
-  const top = serverRun?.result?.data || serverRun?.data || serverRun?.result || null;
+  const routed = serverRun?.queryResult?.data?.result;
+  const routedEvaluation = routed?.evalResults || routed?.conflictGraph ? routed : routed?.evaluatedSolution || routed?.evaluation;
+  const top = serverRun?.result?.data || serverRun?.data || serverRun?.result || routedEvaluation || null;
   if (!top || typeof top !== 'object') return { top: null, evalObj: null };
   const inner = top.evalResults && typeof top.evalResults === 'object' ? top.evalResults : top;
   return { top, evalObj: inner };
 }
+
+function _getSavedClicSelection(runId, rawRank) {
+  const { buildSavedClicCandidate, clicError } = require('../../scripts/lib/boq/saved_clic_candidate.js');
+  const { isServerOffline } = require('../../scripts/lib/system/policy_resolver.js');
+  const serverRun = _resolveServerRunForExport(runId);
+  if (!serverRun) throw clicError('RUN_NOT_FOUND', 'The saved evaluation run was not found.', 404);
+  const { top, evalObj } = _extractStoredEvalFromRun(serverRun);
+  if (!evalObj || ['RUNNING', 'CANCELLED', 'INTERRUPTED'].includes(serverRun.status) ||
+      evalObj.isContractInvalid || top?.isContractInvalid) {
+    throw clicError('CANDIDATE_MISSING', 'Select a completed evaluation run with a saved candidate.');
+  }
+  let rank;
+  try { rank = _parseStrictRankTier(rawRank); }
+  catch (error) { throw clicError('INVALID_RANK', error.message, 422); }
+  const selected = _getRankedSolutions(evalObj, { allowRawFallback: false, preferRankedList: true }).find(entry => Number(entry.rank) === rank);
+  if (!selected) throw clicError('UNSUPPORTED_RANK', 'This rank is absent from the saved evaluation.', 422);
+  const dependencyStates = [top?.dependencyInvalidation, evalObj.dependencyInvalidation, catalogEvidenceBoundary(evalObj.catalogEvidence)].map(dependencyAcceptanceState);
+  if (dependencyStates.some(state => state === 'STALE_INVALIDATED' || state === 'UNKNOWN')) {
+    throw clicError('CLIC_DEPENDENCIES_STALE', 'Re-evaluate the candidate against the current catalog before validating it in OCA.');
+  }
+  const offline = isServerOffline() || [serverRun, top, evalObj].some(data => data?.offlineMode === true || data?.effectivePolicy?.offline === true);
+  return { candidate: buildSavedClicCandidate({ runId, rank, evaluation: evalObj, candidate: selected }), offline };
+}
+
+function _sendClicError(res, error, runId) {
+  const known = typeof error.status === 'number';
+  const busy = error.message?.startsWith('WORKFLOW_BUSY');
+  return sendErrorResponse(res, busy ? 409 : known ? error.status : 500,
+    busy ? 'Another CLIC validation is already running.' : known ? error.message : 'Could not complete the saved candidate validation.',
+    { source: 'SAVED_CANDIDATE_CLIC', code: busy ? 'CLIC_WORKFLOW_BUSY' : error.code,
+      context: error.details, runId });
+}
+
+router.get('/runs/:runId/clic/:rank', (req, res) => {
+  try {
+    const { candidate, offline } = _getSavedClicSelection(req.params.runId, req.params.rank);
+    const { candidateClicStatus } = require('../services/candidateClic.cjs');
+    return res.json({ ...candidateClicStatus(candidate), offline, configurationName: candidate.configurationName,
+      baseSku: candidate.baseSku, chassis: candidate.chassis, manifestSha256: candidate.manifestSha256 });
+  } catch (error) { return _sendClicError(res, error, req.params.runId); }
+});
+
+router.get('/runs/:runId/clic/:rank/import-workbook', (req, res) => {
+  try {
+    const { candidate } = _getSavedClicSelection(req.params.runId, req.params.rank);
+    const XLSX = require('xlsx-js-style');
+    const workbook = XLSX.utils.book_new();
+    const rows = [['Product #', 'Product Description', 'Qty', 'Config Name'],
+      ...candidate.rows.map(row => [row.portalSku, row.description, row.quantity, candidate.configurationName])];
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(rows), 'OCA Import BOM');
+    res.attachment(`OCA-validation-rank-${candidate.rank}.xlsx`);
+    return res.send(XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' }));
+  } catch (error) { return _sendClicError(res, error, req.params.runId); }
+});
+
+router.post('/runs/:runId/clic/:rank', async (req, res) => {
+  const { runId, rank } = req.params;
+  const { parseUcid, clicError } = require('../../scripts/lib/boq/saved_clic_candidate.js');
+  const { validateSavedCandidate } = require('../services/candidateClic.cjs');
+  let jobId;
+  let code = 1;
+  const abortController = new AbortController();
+  try {
+    const { candidate, offline } = _getSavedClicSelection(runId, rank);
+    if (offline) throw clicError('CLIC_OFFLINE_BLOCKED', 'Live CLIC is unavailable for this local-only evaluation.');
+    const ucid = parseUcid(req.body?.ucid);
+    if (isTaskRunning()) throw clicError('CLIC_WORKFLOW_BUSY', 'Wait for the active dashboard workflow to finish.');
+    jobId = `clic_${crypto.randomUUID()}`;
+    _setActiveTask({ type: 'CLIC_VALIDATION', runId: jobId, abortController, startTime: Date.now(), product: candidate.chassis });
+    broadcastSSE({ type: 'TASK_STARTED', task: 'CLIC_VALIDATION', runId: jobId, product: candidate.chassis });
+    const result = await validateSavedCandidate(candidate, ucid, { signal: abortController.signal });
+    code = 0;
+    return res.json({ ...result, runId, rank: candidate.rank });
+  } catch (error) { return _sendClicError(res, error, runId); }
+  finally {
+    if (jobId) {
+      broadcastSSE({ type: 'TASK_COMPLETED', task: 'CLIC_VALIDATION', runId: jobId, code, cancelled: abortController.signal.aborted });
+      releaseTaskMutex(jobId);
+    }
+  }
+});
 
 function _normalizeItemSignatureList(items) {
   if (!Array.isArray(items)) return [];
@@ -776,6 +859,45 @@ function _verifyStoredDeliveryAuth(reqBody, storedTop, storedEval, storedProduct
     }
   }
   return { ok: true, storedAuth, authChassis, tier };
+}
+
+function _getLiveClicExport(runId, tier, required) {
+  const { readRecord, currentCandidateReceipt } = require('../services/candidateClic.cjs');
+  if (!required && !readRecord(runId, tier)) return null;
+  const { candidate } = _getSavedClicSelection(runId, tier);
+  return { candidate, receipt: currentCandidateReceipt(candidate, { required: true }) };
+}
+
+function _getRenewableClicAuth(authCheck, evaluation, top, body) {
+  if (authCheck.ok || authCheck.code === 'CANDIDATE_BLOCKED') return authCheck;
+  const { verifyExpiredDeliveryAuthorization } = require('../../scripts/lib/contracts/workflow_contract.js');
+  const gate = evaluation.acceptanceGate || top?.acceptanceGate;
+  const previous = evaluation.deliveryAuthorization || top?.deliveryAuthorization;
+  if (gate?.isValid !== true || !previous || body.deliveryAuthorization) return authCheck;
+  const { chassisKey } = previous;
+  const renewable = verifyExpiredDeliveryAuthorization(previous, deliveryFingerprint(evaluation), { chassisKey, profile: 'BOQ_EVALUATION' });
+  return renewable ? { ok: true, authChassis: chassisKey } : authCheck;
+}
+
+function _bindClicDelivery(evaluation, top, storedCandidate, live, authCheck, body) {
+  const currentAuth = _getRenewableClicAuth(authCheck, evaluation, top, body);
+  if (!currentAuth.ok) return currentAuth;
+  const { receipt, candidate } = live;
+  const { issueDeliveryAuthorization } = require('../../scripts/lib/contracts/workflow_contract.js');
+  const acceptanceGate = evaluation.acceptanceGate || top?.acceptanceGate;
+  const scope = { chassis: candidate.chassis, baseSku: candidate.baseSku, configurationName: candidate.configurationName,
+    configurationId: receipt.configurationId, selectors: candidate.selectors, serverCount: candidate.serverCount };
+  const boundRank = { ...storedCandidate, portalValidationStatus: receipt.status, portalReceipt: receipt, clicReadbackScope: scope };
+  // The customer writer receives only the authorized rank. No sibling rank
+  // inherits vendor acceptance from the selected candidate's receipt.
+  const bound = { ...evaluation, acceptanceGate, rankedSolutions: [boundRank],
+    conflictGraph: { ...evaluation.conflictGraph, rankedSolutions: [boundRank], recommendedSolutions: [boundRank] } };
+  const authChassis = currentAuth.authChassis;
+  const storedAuth = issueDeliveryAuthorization({ manifestFingerprint: deliveryFingerprint(bound), chassisKey: authChassis,
+    acceptanceDecision: { isApproved: true, profile: 'BOQ_EVALUATION' } });
+  const portalEvidence = { ...scope, portalValidationStatus: receipt.status, portalReceipt: receipt,
+    items: candidate.rows.map(row => ({ sku: row.sku, quantity: row.quantity, quantityScope: 'global' })) };
+  return { ok: true, authChassis, storedAuth, portalEvidence, evaluation: { ...bound, deliveryAuthorization: storedAuth } };
 }
 
 function _buildCandidateAndWorkbookDigests(requestedRunId, authChassis, tier, candidateItems, exportPath) {
@@ -868,7 +990,14 @@ router.post(['/export-boq', '/export-boq-xlsx'], (req, res) => {
     return sendErrorResponse(res, 409, `Candidate mismatch: ${mismatchReason}`, { source: 'EVALUATION_ROUTER', code: 'CANDIDATE_MISMATCH', runId: requestedRunId });
   }
 
-  const authCheck = _verifyStoredDeliveryAuth(body, storedTop, storedEval, storedProduct, tier, storedCandidate);
+  let authCheck = _verifyStoredDeliveryAuth(body, storedTop, storedEval, storedProduct, tier, storedCandidate);
+  let live;
+  try {
+    live = _getLiveClicExport(requestedRunId, tier, body.requireLiveClic === true);
+    if (live) authCheck = _bindClicDelivery(storedEval, storedTop, storedCandidate, live, authCheck, body);
+  } catch (error) {
+    return _sendClicError(res, error, requestedRunId);
+  }
   if (!authCheck.ok) {
     return sendErrorResponse(res, authCheck.status, authCheck.error, { source: 'EVALUATION_ROUTER', code: authCheck.code, runId: requestedRunId });
   }
@@ -881,7 +1010,7 @@ router.post(['/export-boq', '/export-boq-xlsx'], (req, res) => {
   const exportPath = path.join(exportDir, exportFilename);
 
   try {
-    generateProfessionalBOQ(storedEval, exportPath, authCheck.authChassis, tier, {
+    generateProfessionalBOQ(authCheck.evaluation || storedEval, exportPath, authCheck.authChassis, tier, {
       diagnostic: false,
       chassisKey: authCheck.authChassis,
       profile: 'BOQ_EVALUATION'
@@ -892,10 +1021,11 @@ router.post(['/export-boq', '/export-boq-xlsx'], (req, res) => {
 
   const { candidateSha256, workbookSha256 } = _buildCandidateAndWorkbookDigests(requestedRunId, authCheck.authChassis, tier, candidateItems, exportPath);
   const reviewState = _resolveExportDocumentReviewState(storedEval, storedTop);
-  const combinedProjectionInput = _combineStoredProjectionInput(storedTop, storedEval);
-  const solutionIntelligence = _projectDecisionSafe(combinedProjectionInput);
+  const combinedProjectionInput = _combineStoredProjectionInput(storedTop, authCheck.evaluation || storedEval);
+  const solutionIntelligence = _projectDecisionSafe(combinedProjectionInput, { rankPortalEvidence: authCheck.portalEvidence });
   const evidenceState = {
-    vendorAcceptance: storedEval.portalValidationStatus || storedTop?.portalValidationStatus || 'PORTAL_VALIDATION_PENDING',
+    vendorAcceptance: live?.receipt.status || storedEval.portalValidationStatus || storedTop?.portalValidationStatus || 'PORTAL_VALIDATION_PENDING',
+    ...(live ? { ucid: live.receipt.configurationId, clicManifestSha256: live.receipt.manifestSha256, clicCapturedAt: live.receipt.capturedAt } : {}),
     candidateDocumentReview: reviewState,
     deliveryAuthorization: 'AUTHORIZED',
     deliveryTokenPrefix: String(authCheck.storedAuth.token).slice(0, 22)

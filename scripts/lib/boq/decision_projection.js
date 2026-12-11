@@ -227,7 +227,7 @@ function _resolveDocumentGroundingState(ctx, hasData, isOffline) {
 
 function _resolveLiveVendorState(ctx, options) {
   try {
-    const verified = verifyCurrentPortalReceipt(ctx.ev, options);
+    const verified = verifyCurrentPortalReceipt(options.rankPortalEvidence || ctx.ev, options);
     if (verified && (verified.manifestSha256 || verified.status === 'CLIC_ACCEPTED')) {
       return 'CLIC_ACCEPTED';
     }

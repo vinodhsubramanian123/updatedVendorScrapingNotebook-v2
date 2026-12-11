@@ -241,6 +241,7 @@ function MatrixTiersBody({
         <RankCard
           key={tier.rank}
           tier={tier}
+          runId={evalResults.runId}
           isExpanded={!!expandedParts[tier.rank]}
           onToggleExpand={(rank) => setExpandedParts(prev => ({ ...prev, [rank]: !prev[rank] }))}
           onCopyBom={handleCopyBomText}

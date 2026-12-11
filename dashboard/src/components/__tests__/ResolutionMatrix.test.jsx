@@ -55,6 +55,35 @@ describe('ResolutionMatrix', () => {
     expect(screen.getByText('$10,000')).toBeInTheDocument();
   });
 
+  it('resumes delivery for the same saved rank after live CLIC succeeds', async () => {
+    const url = '/api/runs/run_saved_clic/clic/1';
+    const fetchMock = vi.fn(async (endpoint, options) => {
+      if (endpoint === url && options.method === 'POST') return { ok: true, json: async () => ({
+        portalValidationStatus: 'CLIC_ACCEPTED', ucid: '5158914524-01', capturedAt: '2026-12-11T08:30:00Z'
+      }) };
+      if (endpoint === url) return { ok: true, json: async () => ({
+        portalValidationStatus: 'PORTAL_VALIDATION_PENDING', configurationName: 'Presales-396a0192'
+      }) };
+      return { ok: true, json: async () => ({ downloadPath: '/artifacts/temp/exports/verified.xlsx' }) };
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const [candidate, sibling] = mockEvalResults.conflictGraph.rankedSolutions;
+    render(<ResolutionMatrix evalResults={{ ...mockEvalResults, runId: 'run_saved_clic',
+      conflictGraph: { rankedSolutions: [{ ...candidate, physicalMathClean: true }, sibling] }
+    }} />);
+
+    expect(screen.queryByRole('button', { name: 'Resume delivery' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Live HPE CLIC'));
+    expect(await screen.findByRole('link', { name: 'Download OCA import workbook' })).toHaveAttribute('href', `${url}/import-workbook`);
+    fireEvent.change(screen.getByLabelText('Saved OCA UCID'), { target: { value: '5158914524-01' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Run CLIC validation' }));
+    const resume = await screen.findByRole('button', { name: 'Resume delivery' });
+    await waitFor(() => expect(resume).toBeEnabled());
+    fireEvent.click(resume);
+    expect(await screen.findByRole('link', { name: 'Download verified BOQ' })).toHaveAttribute('href', '/artifacts/temp/exports/verified.xlsx');
+    expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body)).toEqual({ runId: 'run_saved_clic', rankTier: 1, requireLiveClic: true });
+  }, 10000);
+
   it('allows expanding SKU parts list for a tier', () => {
     render(<ResolutionMatrix evalResults={mockEvalResults} selectedChassis="DL380_Gen12_SFF" />);
     

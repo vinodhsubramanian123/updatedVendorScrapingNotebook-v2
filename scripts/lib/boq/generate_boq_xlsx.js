@@ -5,11 +5,33 @@ const path = require('path');
 const { outputQuantities } = require('./configuration_context');
 const { solutionFingerprint, deliveryFingerprint, candidateReviewCurrent, blocksDependencyAcceptance, catalogEvidenceBoundary } = require('./solution_evidence');
 const { assertDeliveryAuthorization } = require('../contracts/workflow_contract');
-const { receiptMatches } = require('./portal_receipt');
+const { receiptMatches, verifyCurrentPortalReceipt } = require('./portal_receipt');
 const { projectCustomerDecision } = require('./decision_projection');
 
 function portalLabel(candidate) {
+  if (candidate?.clicReadbackScope) {
+    return verifyRankClicReceipt(candidate) ? `CLIC ACCEPTED — ${candidate.portalReceipt.capturedAt}` : 'PORTAL VALIDATION PENDING';
+  }
   return candidate && receiptMatches(candidate.portalReceipt, candidate) ? `CLIC ACCEPTED — ${candidate.portalReceipt.capturedAt}` : 'PORTAL VALIDATION PENDING';
+}
+
+function rankClicEvidence(candidate) {
+  const scope = candidate.clicReadbackScope;
+  const parts = candidate.skuPartsList || candidate.skuList || [];
+  const items = parts.map(part => ({
+    sku: part.sku || part['Product #'], quantity: outputQuantities(part, scope.serverCount).totalQty, quantityScope: 'global'
+  }));
+  return { ...scope, items, portalValidationStatus: 'CLIC_ACCEPTED', portalReceipt: candidate.portalReceipt };
+}
+
+function verifyRankClicReceipt(candidate) {
+  return verifyCurrentPortalReceipt(rankClicEvidence(candidate));
+}
+
+function appendClicSummary(rows, candidate, diagnostic) {
+  if (diagnostic || !candidate?.clicReadbackScope) return;
+  rows.push(['Verified OCA UCID', candidate.clicReadbackScope.configurationId]);
+  rows.push(['CLIC manifest SHA-256', candidate.portalReceipt.manifestSha256]);
 }
 
 function rankReviewBadge(evaluation, candidate) {
@@ -160,6 +182,7 @@ function _buildSummarySheet(evalResults, chassisId, rankedSolution, tier, header
     summaryData.push(['Diagnostic Mode', 'INTERNAL DIAGNOSTIC OVERRIDE - NOT FOR PRESENTATION']);
   }
   summaryData.push(['Validation', isDiagnostic ? 'DIAGNOSTIC (AUTHORIZATION BYPASSED)' : portalLabel(rankedSolution)]);
+  appendClicSummary(summaryData, rankedSolution, isDiagnostic);
   summaryData.push(['Pricing completeness', rankedSolution?.pricingComplete === false ? `INCOMPLETE — ${(rankedSolution.priceUnavailableSkus || rankedSolution.unresolvedPriceSkus)?.length || 0} SKU(s) unresolved` : 'Consult line pricing evidence']);
 
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
@@ -221,7 +244,7 @@ function _createSkusSheet(wb, skus, sheetName, emptyMessage, evalResults, header
     const totalQty = outputQuantities(s, serverCount).totalQty;
     const isPriceKnown = uPrice !== null && (uPrice > 0 || s.isConfirmedZeroPrice === true);
     data.push([
-      s.sku, totalQty, s.description || '', s.category || 'Standard',
+      s.sku || s['Product #'], totalQty, s.description || '', s.category || 'Standard',
       isPriceKnown ? uPrice : 'UNRESOLVED',
       isPriceKnown ? { t: 'n', f: `B${rowNum}*E${rowNum}`, v: totalQty * uPrice } : 'UNRESOLVED',
       _determinePricingRole(s, uPrice ?? 0) + diagSuffix
@@ -259,7 +282,11 @@ function generateProfessionalBOQ(evalResults, exportPath, chassisId, rankTier, o
   if (!isDiagnostic && rankedSolution.physicalMathClean === false) {
     throw new Error(`Cannot export BOQ: Strategy Rank ${tier} failed physical buildability verification.`);
   }
-  const allSkus = _resolveAllSkusWithFixes(rankedSolution, evalResults);
+  const liveScope = rankedSolution.clicReadbackScope;
+  if (liveScope && !verifyRankClicReceipt(rankedSolution)) throw new Error('Cannot export: the saved CLIC receipt no longer matches this BOM.');
+  const allSkus = liveScope ? rankedSolution.skuPartsList || rankedSolution.skuList : _resolveAllSkusWithFixes(rankedSolution, evalResults);
+  const quantityContext = liveScope
+    ? { ...evalResults, clusterSizing: { ...evalResults.clusterSizing, serverCount: liveScope.serverCount } } : evalResults;
 
   const baseSkus = allSkus.filter(s => !s.isFixInjected && s.category !== 'Strategy Add-on' && s.category !== 'Aspect Rule Fix' && s.category !== 'Mandatory Aspect Fix');
   const missingDeps = allSkus.filter(s => s.isFixInjected || s.category === 'Aspect Rule Fix' || s.category === 'Mandatory Aspect Fix');
@@ -277,10 +304,10 @@ function generateProfessionalBOQ(evalResults, exportPath, chassisId, rankTier, o
   const wsSummary = _buildSummarySheet(evalResults, chassisId, rankedSolution, tier, headerStyle, currencyStyle, options);
   XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
 
-  _createSkusSheet(wb, baseSkus, 'Base BOM', 'No base SKUs found in this tier.', evalResults, headerStyle, currencyStyle, options);
-  _createSkusSheet(wb, missingDeps, 'Missing Dependencies', 'No missing physical dependencies injected.', evalResults, headerStyle, currencyStyle, options);
-  _createSkusSheet(wb, strategyOptions, 'Strategy Add-ons', 'No strategy up-sell add-ons for this tier.', evalResults, headerStyle, currencyStyle, options);
-  _appendDecisionAndEvidenceSheet(wb, evalResults);
+  _createSkusSheet(wb, baseSkus, 'Base BOM', 'No base SKUs found in this tier.', quantityContext, headerStyle, currencyStyle, options);
+  _createSkusSheet(wb, missingDeps, 'Missing Dependencies', 'No missing physical dependencies injected.', quantityContext, headerStyle, currencyStyle, options);
+  _createSkusSheet(wb, strategyOptions, 'Strategy Add-ons', 'No strategy up-sell add-ons for this tier.', quantityContext, headerStyle, currencyStyle, options);
+  _appendDecisionAndEvidenceSheet(wb, evalResults, liveScope && rankClicEvidence(rankedSolution));
 
   if (exportPath) XLSX.writeFile(wb, exportPath);
   return exportPath || wb;
@@ -1077,9 +1104,9 @@ function _styleDecisionAndEvidenceSheet(ws, rows, styles) {
   }
 }
 
-function _appendDecisionAndEvidenceSheet(wb, evalResults) {
-  if (!_hasDecisionEvidenceContext(evalResults)) return;
-  const projection = projectCustomerDecision(evalResults);
+function _appendDecisionAndEvidenceSheet(wb, evalResults, clicEvidence) {
+  if (!clicEvidence && !_hasDecisionEvidenceContext(evalResults)) return;
+  const projection = projectCustomerDecision(evalResults, { rankPortalEvidence: clicEvidence });
   const rows = [
     ..._buildDecisionOutcomeAndEvidenceRows(projection),
     ..._buildDecisionCoverageAndChangesRows(projection),

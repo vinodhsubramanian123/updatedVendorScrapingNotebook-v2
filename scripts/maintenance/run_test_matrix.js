@@ -117,7 +117,7 @@ const DOMAIN_METADATA = {
     name: 'Presales Router & Skill Handlers',
     icon: '🧭',
     description: 'Query classification, skill boundaries, presales dispatch, OCR and tender modernization routing',
-    matcher: p => /query_router|route_query|presales_skill|skill_boundaries|presales_skills_chaos|presales_resume/i.test(p)
+    matcher: p => /query_router|route_query|presales_skill|skill_boundaries|presales_skills_chaos|presales_resume|saved_candidate_clic/i.test(p)
   },
   core: {
     id: 'core',

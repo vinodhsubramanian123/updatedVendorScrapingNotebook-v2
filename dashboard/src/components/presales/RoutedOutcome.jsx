@@ -7,6 +7,7 @@ import HardwareEnvelopeView from './HardwareEnvelopeView';
 import SolutionComparisonView from './SolutionComparisonView';
 import ClarificationPromptCard from './ClarificationPromptCard';
 import InlineOutcomeFeedback from './InlineOutcomeFeedback';
+import CandidateClicPanel from '../matrix/CandidateClicPanel';
 
 export const INTENT_FRIENDLY_NAMES = {
   RFP_SIZING_TO_BOM: 'Natural Language Sizing to Buildable BOM',
@@ -374,6 +375,15 @@ function CompoundWorkflowOutcome({ workflow }) {
   );
 }
 
+function RoutedCandidateClic({ result, runId }) {
+  const evaluation = result.evalResults || result.evaluation?.evalResults || result.evaluation || result;
+  const ranks = evaluation.conflictGraph?.rankedSolutions || evaluation.rankedSolutions || [];
+  if (!runId || !Array.isArray(ranks)) return null;
+  return ranks.filter(rank => rank.physicalMathClean === true).map(rank => (
+    <CandidateClicPanel key={`${runId}:${rank.rank}`} runId={runId} rank={rank.rank} title={`Live HPE CLIC for rank ${rank.rank}`} />
+  ));
+}
+
 export default function RoutedOutcome({ envelope, onExportExcel, onEvaluateCandidateBom, onFollowUp, busy = false, localOnly = false }) {
   if (!envelope) return null;
   const result = envelope.result || {};
@@ -411,6 +421,7 @@ export default function RoutedOutcome({ envelope, onExportExcel, onEvaluateCandi
       )}
 
       <CandidateReferenceSummary candidateRef={candidateRef} />
+      <RoutedCandidateClic result={result} runId={envelope.runId} />
       {(envelope.clarificationPrompt || (requiresClarification && result.code !== 'PRICE_DRIFT_SCOPE_REQUIRED')) && (
         <ClarificationPromptCard
           prompt={envelope.clarificationPrompt}
