@@ -24,7 +24,7 @@ const { captureCandidateClic } = require('../../scripts/lib/scraper/live_candida
 const { buildSavedClicCandidate } = require('../../scripts/lib/boq/saved_clic_candidate.js');
 
 const ucid = '5158914524-01';
-const portalUrl = 'https://oca.ext.hpe.com/configure';
+const portalUrl = 'https://oca.ext.hpe.com/oca/OCAInternalLogin';
 const base = { sku: 'P73282-B21', quantity: 1, category: 'Chassis Base', description: 'DL380 Gen12 CTO Server', unitPriceUsd: 4500 };
 const processor = { sku: 'P52560-B21', quantity: 2, category: 'Processor', description: 'Intel Xeon Gold', unitPriceUsd: 3200 };
 
@@ -55,7 +55,7 @@ function portalBom(candidate, mutate) {
   mutate?.(rows);
   const total = rows.reduce((sum, row) => sum + Number(row[7]), 0);
   const header = ['Hierarchy', 'Qty', 'Product #', 'Product Description', 'CLIC Status', 'Config Name', 'Unit Price (USD)', 'Ext. Price (USD)'];
-  return { url: portalUrl, ucid, selectors: { ...candidate.selectors }, capturedAt: new Date().toISOString(),
+  return { url: portalUrl, workspace: true, ucid, selectors: { ...candidate.selectors }, capturedAt: new Date().toISOString(),
     text: `Config Status\nOK\nUCID\n${ucid}\nSolution List Price\n⇄\nUSD ${total}.00`, tables: [{ rows: [header, ...rows] }] };
 }
 

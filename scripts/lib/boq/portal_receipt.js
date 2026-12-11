@@ -13,7 +13,7 @@ function parsePortalClicSummary(text = '') {
   const match = String(text).match(/Overall Status:\s*([^\r\n]+?)\s+Unbuildables\s*:?\s*(\d+)\s+Errors\s*:?\s*(\d+)\s+Warnings\s*:?\s*(\d+)\s+Process control\s*:?\s*(\d+)\b/i);
   if (!match) return null;
   const [, status, unbuildables, errors, warnings, processControl] = match;
-  const ruleIds = [...new Set([...String(text).matchAll(/\bRule\s+(?:ID|Number)\s*:?\s*(\d{6,12})\b/gi)].map(row => row[1]))];
+  const ruleIds = [...new Set([...String(text).matchAll(/\bRule(?:\s+(?:ID|Number)|\s*#)\s*:?\s*(\d{6,12})\b/gi)].map(row => row[1]))];
   return { status: status.trim().toUpperCase(), unbuildables: Number(unbuildables), errors: Number(errors),
     warnings: Number(warnings), processControl: Number(processControl), ruleIds };
 }
@@ -43,15 +43,16 @@ function _verifyReceiptTimestampsAndStatus(bom, check) {
   return times;
 }
 
-function _parseReceiptBomTable(bom) {
-  const tables = (bom.tables || []).filter(t => t.rows?.length > 1 && t.rows[0].includes('Hierarchy') && t.rows[0].includes('Unit Price (USD)'));
-  if (tables.length !== 1) return null;
-  const [table] = tables;
-  const h = table.rows[0];
-  const requiredHeaders = ['Qty', 'Product #', 'Product Description', 'Config Name', 'Unit Price (USD)', 'Ext. Price (USD)'];
-  if (!requiredHeaders.every(name => h.includes(name))) return null;
+function nativeFactoryCompanion(row, parent) {
+  const match = row.sku.match(/^(.+)#(0D1|B19)$/);
+  if (!match || !parent || match[1] !== parent.sku || row.quantity !== parent.quantity) return false;
+  if (row.configurationName !== parent.configurationName || row.depth !== parent.depth + 1 || row.unitPriceUsd !== 0 || row.extendedPriceUsd !== 0) return false;
+  return match[2] === 'B19' ? parent.depth === 1 : /^Factory Integrated$/i.test(row.description);
+}
 
-  const rows = table.rows.slice(1).filter(r => r[h.indexOf('Product #')]).map(r => ({
+function _mapReceiptTableRows(table, h) {
+  return table.rows.slice(1).filter(r => r[h.indexOf('Product #')]).map(r => ({
+    depth: Number(String(r[h.indexOf('Hierarchy')] || '').match(/^\s*\((\d+)\)\s*$/)?.[1]) || null,
     sku: normalizeSku(r[h.indexOf('Product #')]),
     quantity: Number(r[h.indexOf('Qty')]),
     description: r[h.indexOf('Product Description')],
@@ -59,8 +60,9 @@ function _parseReceiptBomTable(bom) {
     unitPriceUsd: parsePrice(r[h.indexOf('Unit Price (USD)')]),
     extendedPriceUsd: parsePrice(r[h.indexOf('Ext. Price (USD)')])
   }));
+}
 
-  if (!rows.length) return null;
+function _receiptRowsValid(rows) {
   const hasInvalidRow = rows.some(r =>
     !Number.isSafeInteger(r.quantity) ||
     r.quantity <= 0 ||
@@ -68,17 +70,29 @@ function _parseReceiptBomTable(bom) {
     !Number.isFinite(r.extendedPriceUsd) ||
     Math.abs(r.quantity * r.unitPriceUsd - r.extendedPriceUsd) > 0.01
   );
-  if (hasInvalidRow) return null;
+  if (hasInvalidRow) return false;
+  if (rows.some(row => !String(row.configurationName || '').trim())) return false;
+  return new Set(rows.map(row => row.configurationName)).size === 1;
+}
 
-  if (rows.some(row => !String(row.configurationName || '').trim()) || new Set(rows.map(row => row.configurationName)).size !== 1) {
-    return null;
-  }
+function _parseReceiptBomTable(bom, options = {}) {
+  const tables = (bom.tables || []).filter(t => t.rows?.length > 1 && t.rows[0].includes('Hierarchy') && t.rows[0].includes('Unit Price (USD)'));
+  if (tables.length !== 1) return null;
+  const [table] = tables;
+  const h = table.rows[0];
+  const requiredHeaders = ['Qty', 'Product #', 'Product Description', 'Config Name', 'Unit Price (USD)', 'Ext. Price (USD)'];
+  if (!requiredHeaders.every(name => h.includes(name))) return null;
+
+  const rows = _mapReceiptTableRows(table, h);
+  if (!rows.length || !_receiptRowsValid(rows)) return null;
 
   const totalUsd = rows.reduce((sum, row) => sum + row.extendedPriceUsd, 0);
   const displayedTotal = parsePrice((bom.text || '').match(/Solution List Price\s*[⇄\s]*USD\s*([\d,.]+)/)?.[1]);
   if (!Number.isFinite(displayedTotal) || Math.abs(totalUsd - displayedTotal) > 0.01) return null;
 
-  return { rows, totalUsd };
+  const digest = crypto.createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+  const physicalRows = options.foldFactoryCompanions === true ? rows.filter((row, index) => !nativeFactoryCompanion(row, rows[index - 1])) : rows;
+  return { rows: physicalRows, totalUsd, nativeRowsSha256: digest };
 }
 
 function _verifyReceiptScope(bom, check, rows) {
@@ -117,7 +131,7 @@ function readPortalReceipt(targetDir) {
     const times = _verifyReceiptTimestampsAndStatus(bom, check);
     if (!times) return null;
 
-    const parsedTable = _parseReceiptBomTable(bom);
+    const parsedTable = _parseReceiptBomTable(bom, { foldFactoryCompanions: bom.capturedScope?.foldFactoryCompanions === true });
     if (!parsedTable) return null;
     const { rows, totalUsd } = parsedTable;
 
@@ -138,6 +152,7 @@ function readPortalReceipt(targetDir) {
       totalUsd,
       bomPath,
       checkPath,
+      nativeRowsSha256: parsedTable.nativeRowsSha256,
       manifestSha256,
       bomSha256: crypto.createHash('sha256').update(bomBytes).digest('hex'),
       checkSha256: crypto.createHash('sha256').update(checkBytes).digest('hex')

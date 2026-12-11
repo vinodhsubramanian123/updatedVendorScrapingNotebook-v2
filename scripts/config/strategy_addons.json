@@ -52,12 +52,6 @@
         "description": "HPE Smart Storage Hybrid Capacitor Battery with 145mm Cable",
         "quantity": 1,
         "category": "Storage Performance"
-      },
-      {
-        "sku": "P49025-B21",
-        "description": "HPE 4GB Cache High-IOPS Controller Cache Expansion",
-        "quantity": 1,
-        "category": "Storage Performance"
       }
     ],
     "rank4": [

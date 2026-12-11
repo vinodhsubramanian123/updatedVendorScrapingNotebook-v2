@@ -29,7 +29,8 @@ function samplePortal(selectorTypes) {
   const summary = dialog?.innerText || '';
   return {
     url: location.href, text: header, tables, selectors, partial: /partial BOM/i.test(text),
-    ucid: header.match(/^UCID\s*:?\s*(\d{6,20}(?:-\d{1,6})?)\b/im)?.[1] || null,
+    workspace: visible(document.querySelector('#save_href')) && /^Config Status\b/im.test(header),
+    ucid: header.match(/^UCID\s*:?\s*(\d{6,20}(?:-\d{1,6})?)(?=\s|$)/im)?.[1] || null,
     check: summary ? {
       text: summary,
       ucid: summary.match(/^UCID\s*:\s*(\d{6,20}(?:-\d{1,6})?)\b/im)?.[1] || null,
@@ -44,6 +45,15 @@ function clickPortalControl(label, inCheck, ucid) {
   const shown = header.match(/^UCID\s*:?\s*([^\s]+)/im)?.[1];
   if (shown !== ucid) return 'UCID_MISMATCH';
   let scope = document;
+  if (label === 'clic check' && !inCheck) {
+    // The authenticated BOM toolbar uses a span and can coexist with the
+    // floating CLIC control, which operates outside the full BOM panel.
+    const control = document.querySelector('#extended_overview_bom #bom_clic');
+    if (control && visible(control) && control.getAttribute('aria-disabled') !== 'true' && control.innerText.trim().toLowerCase() === label) {
+      control.click();
+      return true;
+    }
+  }
   if (inCheck) {
     scope = [...document.querySelectorAll('[role=dialog], .clic-error-modal, .ui-dialog, .modal-dialog, #clic_results')]
       .find(el => visible(el) && /Overall Status\s*:/i.test(el.innerText || ''));
@@ -61,7 +71,7 @@ function isOcaUrl(value) {
   try {
     const { protocol, hostname } = new URL(value);
     return protocol === 'https:' && ['oca.ext.hpe.com', 'oca.hpe.com'].includes(hostname) &&
-      !/\/logout|OCAInternalLogin|login_error|session_expired/i.test(value);
+      !/\/logout|login_error|session_expired/i.test(value);
   } catch { return false; }
 }
 
@@ -75,7 +85,7 @@ async function runPortalScript(ws, script, args) {
 async function readLivePage(ws, selectorTypes, signal) {
   signal?.throwIfAborted();
   const page = await runPortalScript(ws, samplePortal, [selectorTypes]);
-  if (!page || !isOcaUrl(page.url)) throw clicError('ERR_CLIC_SESSION_DISCONNECTED', 'Open the saved configuration in authenticated HPE OCA.');
+  if (!page?.workspace || !isOcaUrl(page.url)) throw clicError('ERR_CLIC_SESSION_DISCONNECTED', 'Open the saved configuration in authenticated HPE OCA.');
   return { ...page, capturedAt: new Date().toISOString() };
 }
 

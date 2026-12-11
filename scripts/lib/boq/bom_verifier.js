@@ -73,7 +73,38 @@ function _extractAllOutputSkus(output) {
   return [...new Set(extractedSkus.map(cleanBaseSKU).filter(Boolean))];
 }
 
-function _checkU3SkusPresent(uniqueSkus, catalogData) {
+function _buildRankClicCandidateEvidence(candidate) {
+  const scope = candidate?.clicReadbackScope;
+  if (!scope || !candidate?.portalReceipt || candidate?.portalValidationStatus !== 'CLIC_ACCEPTED') return null;
+  const { outputQuantities } = require('./configuration_context.js');
+  const parts = candidate.skuPartsList || candidate.skuList || [];
+  const items = parts.map(part => ({
+    sku: part.sku || part['Product #'],
+    quantity: outputQuantities(part, scope.serverCount).totalQty,
+    quantityScope: 'global'
+  }));
+  return { ...scope, items, portalValidationStatus: 'CLIC_ACCEPTED', portalReceipt: candidate.portalReceipt };
+}
+
+function _resolveVerifiedPortalReceipt(output, context) {
+  const { verifyCurrentPortalReceipt } = require('./portal_receipt.js');
+  if (output?.portalReceipt && output?.portalValidationStatus === 'CLIC_ACCEPTED') {
+    const direct = verifyCurrentPortalReceipt(output, context);
+    if (direct) return direct;
+  }
+  if (context?.portalReceipt && context?.portalValidationStatus === 'CLIC_ACCEPTED') {
+    const ctxReceipt = verifyCurrentPortalReceipt(context, {});
+    if (ctxReceipt) return ctxReceipt;
+  }
+  const ranked = output?.rankedSolutions || output?.conflictGraph?.rankedSolutions;
+  if (Array.isArray(ranked) && ranked.length === 1) {
+    const candEvidence = _buildRankClicCandidateEvidence(ranked[0]);
+    if (candEvidence) return verifyCurrentPortalReceipt(candEvidence, {});
+  }
+  return null;
+}
+
+function _checkU3SkusPresent(uniqueSkus, catalogData, verifiedPortalSkus = null) {
   if (uniqueSkus.length === 0) {
     return makeCheck('U3', 'Referenced SKUs Present in Scoped Catalog', 'BLOCK', 'NOT_APPLICABLE', 'No hardware part numbers referenced in response.');
   }
@@ -92,16 +123,20 @@ function _checkU3SkusPresent(uniqueSkus, catalogData) {
   }
 
   const catalogIndex = buildCatalogSkuIndex(catalogData);
-  const unverifiedSkus = uniqueSkus.filter(s => !catalogIndex.has(s));
+  const catalogAbsent = uniqueSkus.filter(s => !catalogIndex.has(s));
+  const portalVerified = catalogAbsent.filter(s => verifiedPortalSkus?.has(s));
+  const unverifiedSkus = catalogAbsent.filter(s => !verifiedPortalSkus?.has(s));
   if (unverifiedSkus.length > 0) {
     return makeCheck('U3', 'Referenced SKUs Present in Scoped Catalog', 'BLOCK', 'FAILED',
       `SKU catalog check failed: ${unverifiedSkus.length} SKU(s) absent from scoped catalog [${unverifiedSkus.join(', ')}].`,
       { unverifiedSkus, totalReferenced: uniqueSkus.length });
   }
 
-  return makeCheck('U3', 'Referenced SKUs Present in Scoped Catalog', 'BLOCK', 'PASSED',
-    `All ${uniqueSkus.length} referenced SKU(s) verified present in scoped catalog; live orderability remains separate.`,
-    { verifiedCount: uniqueSkus.length });
+  const detail = portalVerified.length > 0
+    ? `All ${uniqueSkus.length} referenced SKU(s) verified (${portalVerified.length} live-OCA CLIC receipt verified: ${portalVerified.join(', ')}).`
+    : `All ${uniqueSkus.length} referenced SKU(s) verified present in scoped catalog; live orderability remains separate.`;
+  return makeCheck('U3', 'Referenced SKUs Present in Scoped Catalog', 'BLOCK', 'PASSED', detail,
+    { verifiedCount: uniqueSkus.length, portalVerifiedSkus: portalVerified });
 }
 
 function _checkU5HonestUncertainty(output) {
@@ -114,17 +149,51 @@ function _checkU5HonestUncertainty(output) {
     : makeCheck('U5', 'Honest Uncertainty', 'BLOCK', 'FAILED', 'Output has unresolved ambiguities that were not explicitly reported to the user.', { isAmbiguous });
 }
 
-function _checkU6ConditionalDiscovery(output, context, catalogData, chassis) {
+function _isRuntimePlanCoveredByReceipt(runtimePlan, verifiedReceipt, verifiedPortalSkus) {
+  if (!verifiedReceipt || verifiedReceipt.status !== 'CLIC_ACCEPTED') return false;
+  const configs = Array.isArray(runtimePlan?.configurations) ? runtimePlan.configurations : [];
+  if (configs.length === 0) return false;
+  const rankedConfigs = configs.filter(c => c.rank !== 'BASELINE');
+  const scopeConfigs = rankedConfigs.length > 0 ? rankedConfigs : configs;
+  const relevant = scopeConfigs.filter(c => c.probes.length || c.blockers.length);
+  if (relevant.length === 0) return true;
+  const receiptBase = cleanBaseSKU(verifiedReceipt.baseSku);
+  return relevant.every(cfg => {
+    if (cfg.blockers.length > 0) return false;
+    if (cfg.baseSkus.length !== 1 || cleanBaseSKU(cfg.baseSkus[0]) !== receiptBase) return false;
+    return cfg.probes.every(p => !p.sku || verifiedPortalSkus.has(cleanBaseSKU(p.sku)));
+  });
+}
+
+function _checkU6ConditionalDiscovery(output, context, catalogData, chassis, verifiedReceipt = null, verifiedPortalSkus = null) {
   const runtimePlan = require('./runtime_discovery_plan').buildRuntimeDiscoveryPlan(output || {}, {
     catalogData, targetDir: context.catalogDir || context.targetDir || output?.catalogDir,
     productId: context.chassisName || chassis
   });
   if (runtimePlan.configurations.some(config => config.probes.length || config.blockers.length)) {
+    if (_isRuntimePlanCoveredByReceipt(runtimePlan, verifiedReceipt, verifiedPortalSkus)) {
+      return makeCheck('U6', 'BOQ-scoped Conditional Discovery', 'BLOCK', 'PASSED',
+        `BOQ-scoped conditional probes verified in live CLIC-accepted OCA session (${verifiedReceipt.configurationName}).`,
+        { runtimeDiscoveryPlan: runtimePlan, ucid: verifiedReceipt.configurationId || null });
+    }
     return makeCheck('U6', 'BOQ-scoped Conditional Discovery', 'BLOCK', 'UNKNOWN',
       'Investigate absent/conditional SKUs in the exact live configuration; a catalog miss is not proof of incompatibility. Runtime plan is not vendor acceptance.',
       { runtimeDiscoveryPlan: runtimePlan });
   }
   return null;
+}
+
+function _checkU2Scope(output, chassis) {
+  const hasModelIdentified = Boolean(chassis && chassis !== 'UNKNOWN' && chassis !== 'Unknown' && chassis !== 'UNKNOWN_CHASSIS');
+  if (output?.priceDrifts || output?.code === 'PRICE_DRIFT_SCOPE_REQUIRED') {
+    return makeCheck('U2', 'Catalog Portfolio Scope', 'WARN', 'NOT_APPLICABLE', 'Dated catalog comparisons can cover more than one platform.');
+  }
+  if (output?.intent === 'SOLUTION_COMPARISON' || Array.isArray(output?.comparisonMatrix)) {
+    return makeCheck('U2', 'Multi-Platform Comparison Scope', 'WARN', 'PASSED', `Multi-platform solution comparison evaluated ${(output?.comparedPlatforms || output?.comparisonMatrix || []).length} platform(s).`, { comparedPlatforms: output?.comparedPlatforms || [] });
+  }
+  return hasModelIdentified
+    ? makeCheck('U2', 'Server Model Identified', 'WARN', 'PASSED', `Target product model identified: ${chassis}`, { chassis })
+    : makeCheck('U2', 'Server Model Identified', 'WARN', 'UNKNOWN', 'Target server model or chassis is unmapped or unknown; general platform defaults applied.', { chassis });
 }
 
 function validateUniversalCriteria(output, context = {}) {
@@ -138,20 +207,15 @@ function validateUniversalCriteria(output, context = {}) {
   );
 
   const chassis = output?.chassis || output?.targetChassis || output?.detectedChassis?.model || context?.chassisName || null;
-  const hasModelIdentified = Boolean(chassis && chassis !== 'UNKNOWN' && chassis !== 'Unknown' && chassis !== 'UNKNOWN_CHASSIS');
-  checks.push(
-    output?.priceDrifts || output?.code === 'PRICE_DRIFT_SCOPE_REQUIRED'
-      ? makeCheck('U2', 'Catalog Portfolio Scope', 'WARN', 'NOT_APPLICABLE', 'Dated catalog comparisons can cover more than one platform.')
-      : (output?.intent === 'SOLUTION_COMPARISON' || Array.isArray(output?.comparisonMatrix))
-      ? makeCheck('U2', 'Multi-Platform Comparison Scope', 'WARN', 'PASSED', `Multi-platform solution comparison evaluated ${(output?.comparedPlatforms || output?.comparisonMatrix || []).length} platform(s).`, { comparedPlatforms: output?.comparedPlatforms || [] })
-      : hasModelIdentified
-      ? makeCheck('U2', 'Server Model Identified', 'WARN', 'PASSED', `Target product model identified: ${chassis}`, { chassis })
-      : makeCheck('U2', 'Server Model Identified', 'WARN', 'UNKNOWN', 'Target server model or chassis is unmapped or unknown; general platform defaults applied.', { chassis })
-  );
+  checks.push(_checkU2Scope(output, chassis));
 
   const uniqueSkus = _extractAllOutputSkus(output);
   const catalogData = context.catalogData || output?.catalogData || output?.chassisInfo?.catalogData;
-  checks.push(_checkU3SkusPresent(uniqueSkus, catalogData));
+  const verifiedReceipt = _resolveVerifiedPortalReceipt(output, context);
+  const verifiedPortalSkus = verifiedReceipt
+    ? new Set((verifiedReceipt.rows || []).map(r => cleanBaseSKU(r.sku)).filter(Boolean))
+    : null;
+  checks.push(_checkU3SkusPresent(uniqueSkus, catalogData, verifiedPortalSkus));
 
   const hasProvenance = Boolean(
     output?.timestamp || output?.provenance || output?.traceId ||
@@ -165,7 +229,7 @@ function validateUniversalCriteria(output, context = {}) {
 
   checks.push(_checkU5HonestUncertainty(output));
 
-  const u6Check = _checkU6ConditionalDiscovery(output, context, catalogData, chassis);
+  const u6Check = _checkU6ConditionalDiscovery(output, context, catalogData, chassis, verifiedReceipt, verifiedPortalSkus);
   if (u6Check) checks.push(u6Check);
   return checks;
 }

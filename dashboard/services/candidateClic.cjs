@@ -69,15 +69,23 @@ function validateCheck(candidate, record, capture) {
     throw clicError('CLIC_CHECK_UNCONFIRMED', 'The CLIC result could not be tied to a fresh check of the requested UCID.');
   }
   if (summary.status !== 'OK' || summary.unbuildables || summary.errors || summary.warnings || summary.processControl ||
-      /Config Status\s*(?:Unbuildable|Warning)\b/i.test(capture.after.text || '')) {
+      /Config Status\s*(?:Unbuildable|Warning|Process Control)\b/i.test(capture.after.text || '')) {
     throw clicError('ERR_CLIC_VALIDATION_REJECTED', 'OCA reported CLIC issues or a warning. Delivery is still blocked.', 409, summary);
   }
   return verifyExactPortalReadback(candidate, record.ucid, capture.after);
 }
 
+function exactCaptureScope(candidate, record, capture) {
+  const before = verifyExactPortalReadback(candidate, record.ucid, capture.before);
+  const after = validateCheck(candidate, record, capture);
+  if (before.nativeRowsSha256 !== after.nativeRowsSha256) {
+    throw clicError('ERR_MANIFEST_READBACK_MISMATCH', 'Native BOM rows or option placement changed during the CLIC check.');
+  }
+  return after;
+}
+
 function writeCaptures(candidate, record, capture) {
-  verifyExactPortalReadback(candidate, record.ucid, capture.before);
-  const capturedScope = validateCheck(candidate, record, capture);
+  const capturedScope = exactCaptureScope(candidate, record, capture);
   const attempt = attemptPath(candidate, record);
   const dir = path.join(attempt, 'evidence');
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -105,8 +113,7 @@ function verifyBoundRecord(candidate, record) {
     before: JSON.parse(precheck), after: JSON.parse(fs.readFileSync(bomPath, 'utf8')),
     check: JSON.parse(fs.readFileSync(path.join(evidenceDir, 'clic_corrected_configuration.json'), 'utf8'))
   };
-  verifyExactPortalReadback(candidate, record.ucid, capture.before);
-  const scope = validateCheck(candidate, record, capture);
+  const scope = exactCaptureScope(candidate, record, capture);
   const output = { ...scope, items: candidate.rows.map(row => ({ ...row, quantityScope: 'global' })),
     portalValidationStatus: 'CLIC_ACCEPTED', portalReceipt: { bomPath, bomSha256: record.bomSha256,
       checkSha256: record.checkSha256, manifestSha256: candidate.manifestSha256 } };

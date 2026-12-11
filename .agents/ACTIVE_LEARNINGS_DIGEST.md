@@ -11,8 +11,19 @@
 - **Promotion Rule**: Only items with `>= 3` independent authoritative observations (`INV-225`) or verified portal/human receipts promote into `Catalog_Rules.json` and `master_knowledge_registry.json`, gated by `validate_skills_integrity.js` and `evaluate_solution_intelligence_quality.js`.
 
 ## Reflection Queue Status
-- **Pending Proposals**: 0 (0 ready for promotion)
+- **Pending Proposals**: 9 (4 ready for promotion)
 - **Pending Observability / Telemetry Gaps**: 0
 - **Promoted Instructions / Rules**: 0
 - **Product Quarantine Deltas (Pending / Active)**: 0 / 0
-- **Last Updated**: 2026-12-08T04:31:28.880Z
+- **Last Updated**: 2026-12-11T15:20:42.253Z
+
+## Pending Reflection Proposals (Top 10)
+- `LEARN-6A14E510BC` [DL380_Gen12] (10 obs, READY): P48820-B21
+- `LEARN-890340CE4D` [DL380_Gen12] (10 obs, READY): P74792-B21
+- `LEARN-F5ED4D6B28` [DL380_Gen12] (10 obs, READY): 873763-B21
+- `LEARN-046962B819` [DL380_Gen12] (10 obs, READY): UNBUILDABLE CONFIGURATION (Rule 81392308): Base chassis ordered without drives requires FIO Kit or an explicit Front Drive Cage Kit.
+- `LEARN-75B5E68F05` [DL380_Gen12] (1 obs): P75740-B21
+- `LEARN-8862D7591A` [DL380_Gen12] (1 obs): P48835-B21
+- `LEARN-0DEB99573A` [DL380_Gen12] (2 obs): CLIC Violation: Standalone BTO Memory SKU P69728-B21 is not allowed in a CTO Base Model. Must use Factory Integrated Option (FIO) SKU P69728-F21.
+- `LEARN-E9E57BC416` [DL385_Gen11] (2 obs): 873763-B21
+- `LEARN-7F3B2E77A4` [DL380_Gen12] (1 obs): P03178-B21

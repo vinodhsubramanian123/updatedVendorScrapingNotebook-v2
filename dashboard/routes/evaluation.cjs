@@ -879,20 +879,56 @@ function _getRenewableClicAuth(authCheck, evaluation, top, body) {
   return renewable ? { ok: true, authChassis: chassisKey } : authCheck;
 }
 
+function _resolveEvalCatalogContext(evaluation, top, fallbackChassis) {
+  let targetDir = top?.chassisDir || evaluation?.chassisDir || evaluation?.targetDir || null;
+  if (!targetDir && fallbackChassis) {
+    try { targetDir = resolveChassisDirectory(fallbackChassis); } catch (_) { targetDir = null; }
+  }
+  let catalogData = top?.catalogData || evaluation?.catalogData || evaluation?.chassisInfo?.catalogData || null;
+  if (!catalogData && targetDir && fs.existsSync(targetDir)) {
+    const prefix = path.basename(targetDir);
+    const catalogPath = path.join(targetDir, `${prefix}_Catalog.json`);
+    if (fs.existsSync(catalogPath)) {
+      try { catalogData = JSON.parse(fs.readFileSync(catalogPath, 'utf-8')); } catch (_) {}
+    }
+  }
+  return { targetDir, catalogData };
+}
+
+function _recomputePostClicGate(bound, evaluation, top, candidate, currentAuth, body) {
+  if (currentAuth.ok) {
+    return { ok: true, acceptanceGate: evaluation.acceptanceGate || top?.acceptanceGate, authChassis: currentAuth.authChassis };
+  }
+  const previous = evaluation.deliveryAuthorization || top?.deliveryAuthorization;
+  if (currentAuth.code !== 'DELIVERY_NOT_AUTHORIZED' || previous || body.deliveryAuthorization) {
+    return { ok: false, failure: currentAuth };
+  }
+  const { verifyPrePresentationAcceptance } = require('../../scripts/lib/boq/bom_verifier.js');
+  const { targetDir, catalogData } = _resolveEvalCatalogContext(evaluation, top, candidate.chassis);
+  const recomputedGate = verifyPrePresentationAcceptance(bound, 'BOQ_EVALUATION', { targetDir, catalogData });
+  if (!recomputedGate?.isValid) {
+    return { ok: false, failure: currentAuth };
+  }
+  const authChassis = evaluation.chassis || top?.chassisPrefix || (targetDir ? path.basename(targetDir) : '') || candidate.chassis;
+  return { ok: true, acceptanceGate: recomputedGate, authChassis };
+}
+
 function _bindClicDelivery(evaluation, top, storedCandidate, live, authCheck, body) {
   const currentAuth = _getRenewableClicAuth(authCheck, evaluation, top, body);
-  if (!currentAuth.ok) return currentAuth;
+  if (!currentAuth.ok && currentAuth.code === 'CANDIDATE_BLOCKED') return currentAuth;
   const { receipt, candidate } = live;
   const { issueDeliveryAuthorization } = require('../../scripts/lib/contracts/workflow_contract.js');
-  const acceptanceGate = evaluation.acceptanceGate || top?.acceptanceGate;
   const scope = { chassis: candidate.chassis, baseSku: candidate.baseSku, configurationName: candidate.configurationName,
     configurationId: receipt.configurationId, selectors: candidate.selectors, serverCount: candidate.serverCount };
   const boundRank = { ...storedCandidate, portalValidationStatus: receipt.status, portalReceipt: receipt, clicReadbackScope: scope };
   // The customer writer receives only the authorized rank. No sibling rank
   // inherits vendor acceptance from the selected candidate's receipt.
-  const bound = { ...evaluation, acceptanceGate, rankedSolutions: [boundRank],
+  const boundDraft = { ...evaluation, rankedSolutions: [boundRank],
     conflictGraph: { ...evaluation.conflictGraph, rankedSolutions: [boundRank], recommendedSolutions: [boundRank] } };
-  const authChassis = currentAuth.authChassis;
+  const resolved = _recomputePostClicGate(boundDraft, evaluation, top, candidate, currentAuth, body);
+  if (!resolved.ok) return resolved.failure;
+  const bound = { ...boundDraft, acceptanceGate: resolved.acceptanceGate };
+  const authChassis = resolved.authChassis;
   const storedAuth = issueDeliveryAuthorization({ manifestFingerprint: deliveryFingerprint(bound), chassisKey: authChassis,
     acceptanceDecision: { isApproved: true, profile: 'BOQ_EVALUATION' } });
   const portalEvidence = { ...scope, portalValidationStatus: receipt.status, portalReceipt: receipt,
@@ -1142,7 +1178,33 @@ function resolveRecomputeProduct(evalData, requestedDirectory) {
   return expected;
 }
 
-router.post('/recompute-matrix', (req, res) => {
+async function _runPostRecomputeEphemeralValidation(updatedData, safeChassisDir) {
+  const { validateSolutionWithEphemeralSource } = require('../../scripts/lib/sync/nlm_solution_source_validator.js');
+  const { verifyPrePresentationAcceptance } = require('../../scripts/lib/boq/bom_verifier.js');
+  const { issueDeliveryAuthorization } = require('../../scripts/lib/contracts/workflow_contract.js');
+  const targetEval = updatedData.evalResults || updatedData;
+  const chassisName = path.basename(safeChassisDir || '') || targetEval.chassis || updatedData.chassis;
+  if (!targetEval.ephemeralSourceValidation) {
+    try {
+      const ephResult = await validateSolutionWithEphemeralSource(targetEval, { targetDir: safeChassisDir, chassisName, isMock: false });
+      if (ephResult) {
+        const dc = { status: ephResult.doubleCheckVerdict || 'DOUBLE_CHECK_PASSED', verdict: ephResult.doubleCheckVerdict,
+          sourceId: ephResult.sourceId, citationsCount: (ephResult.citations || []).length, extractedDeltasCount: (ephResult.extractedDeltas || []).length };
+        updatedData = { ...updatedData, ephemeralSourceValidation: ephResult, solutionDoubleCheck: dc,
+          evalResults: { ...targetEval, ephemeralSourceValidation: ephResult, solutionDoubleCheck: dc } };
+      }
+    } catch (_) {}
+  }
+  const inner = updatedData.evalResults || updatedData;
+  const { catalogData } = _resolveEvalCatalogContext(inner, updatedData, chassisName);
+  const acceptance = verifyPrePresentationAcceptance(inner, 'BOQ_EVALUATION', { targetDir: safeChassisDir, catalogData });
+  const fp = deliveryFingerprint(inner);
+  const auth = acceptance.isValid ? issueDeliveryAuthorization({ manifestFingerprint: fp, chassisKey: chassisName, acceptanceDecision: { isApproved: true, profile: 'BOQ_EVALUATION' } }) : null;
+  const nextInner = { ...inner, acceptanceGate: acceptance, manifestFingerprint: fp, deliveryAuthorization: auth };
+  return { ...updatedData, acceptanceGate: acceptance, manifestFingerprint: fp, deliveryAuthorization: auth, evalResults: nextInner };
+}
+
+router.post('/recompute-matrix', asyncHandler(async (req, res) => {
   const { getRunSnapshot } = require('../services/taskManager.cjs');
   const { ragResult, chassisDir, runId } = req.body;
   const snapshot = getRunSnapshot();
@@ -1169,18 +1231,18 @@ router.post('/recompute-matrix', (req, res) => {
   if (!evalData || !ragResult) {
     return sendErrorResponse(res, 400, 'evalData and ragResult payloads are required', { source: 'EVALUATION_ROUTER' });
   }
-  try {
-    const { recomputeStrategyMatrixWithRag } = require('../../scripts/evaluators/eval_boq.js');
-    let safeChassisDir;
-    try { safeChassisDir = resolveRecomputeProduct(evalData, chassisDir); }
-    catch (err) { return sendErrorResponse(res, err.status || 403, err, { source: 'EVALUATION_ROUTER' }); }
-    const updatedData = _withSolutionIntelligence(recomputeStrategyMatrixWithRag(evalData, ragResult, safeChassisDir));
-    broadcastSSE({ type: 'EVAL_RESULT_UPDATED', data: updatedData, runId, inputDescriptor: stored.inputDescriptor });
-    res.json({ success: true, data: updatedData });
-  } catch (err) {
-    sendErrorResponse(res, 500, err, { source: 'EVALUATION_ROUTER' });
+  const { recomputeStrategyMatrixWithRag } = require('../../scripts/evaluators/eval_boq.js');
+  let safeChassisDir;
+  try { safeChassisDir = resolveRecomputeProduct(evalData, chassisDir); }
+  catch (err) { return sendErrorResponse(res, err.status || 403, err, { source: 'EVALUATION_ROUTER' }); }
+  let nextData = recomputeStrategyMatrixWithRag(evalData, ragResult, safeChassisDir);
+  if (ragResult.isCloudGrounded === true) {
+    nextData = await _runPostRecomputeEphemeralValidation(nextData, safeChassisDir);
   }
-});
+  const updatedData = _withSolutionIntelligence(nextData);
+  broadcastSSE({ type: 'EVAL_RESULT_UPDATED', data: updatedData, runId, inputDescriptor: stored.inputDescriptor });
+  res.json({ success: true, data: updatedData });
+}));
 
 // ── Telemetry ─────────────────────────────────────────────────────────────────
 router.get('/telemetry', (req, res) => {

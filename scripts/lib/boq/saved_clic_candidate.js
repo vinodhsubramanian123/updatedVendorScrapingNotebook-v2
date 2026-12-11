@@ -40,7 +40,8 @@ function candidateSelectors(evaluation, candidate, localId, owner) {
 }
 
 function assertSingleOwner(evaluation, candidate, items) {
-  const owners = new Set([candidate.configurationName, ...items.map(row => row.configurationName || row.configName)].filter(Boolean));
+  const owners = new Set([candidate.configurationName, evaluation.candidateReference?.configurationName,
+    ...items.map(row => row.configurationName || row.configName)].filter(Boolean));
   const ids = new Set([candidate.configurationId, ...items.map(row => row.configurationId)].filter(Boolean));
   if (owners.size > 1 || ids.size > 1 || evaluation.clusters?.length > 1 ||
       items.some(row => row.ownerId || row.parentId || row.subParentId || (row.quantityScope === 'global' && !row.configurationName && !row.configName))) {
@@ -86,10 +87,13 @@ function verifyExactPortalReadback(candidate, ucid, capture) {
     throw clicError('CLIC_UCID_MISMATCH', 'Open the requested saved UCID in OCA before continuing.');
   }
   if (capture.partial || /partial BOM/i.test(capture.text || '')) throw clicError('CLIC_READBACK_INCOMPLETE', 'Open the complete BOM view in OCA.');
-  const parsed = parsePortalBom(capture);
+  const native = parsePortalBom(capture);
+  const expected = serializeManifest(candidate.rows);
+  const foldFactoryCompanions = Boolean(native && serializeManifest(native.rows) !== expected);
+  const parsed = foldFactoryCompanions ? parsePortalBom(capture, { foldFactoryCompanions }) : native;
   if (!parsed) throw clicError('CLIC_READBACK_INCOMPLETE', 'OCA did not show a complete, price-reconciled BOM with one owner.');
   const got = serializeManifest(parsed.rows);
-  if (got !== serializeManifest(candidate.rows) || parsed.rows.some(row => row.configurationName !== candidate.configurationName)) {
+  if (got !== expected || parsed.rows.some(row => row.configurationName !== candidate.configurationName)) {
     throw clicError('ERR_MANIFEST_READBACK_MISMATCH', 'OCA part numbers, extended quantities or the configuration owner differ from the saved rank.', 409,
       { expected: sha256(serializeManifest(candidate.rows)), observed: sha256(got), expectedOwner: candidate.configurationName, observedOwner: parsed.rows[0].configurationName });
   }
@@ -99,7 +103,7 @@ function verifyExactPortalReadback(candidate, ucid, capture) {
     throw clicError('CLIC_SELECTOR_READBACK_MISMATCH', 'OCA did not show every saved selector with the expected value.');
   }
   return { chassis: candidate.chassis, baseSku: candidate.baseSku, configurationName: candidate.configurationName,
-    configurationId: ucid, selectors: seen };
+    configurationId: ucid, selectors: seen, nativeRowsSha256: parsed.nativeRowsSha256, foldFactoryCompanions };
 }
 
 module.exports = { buildSavedClicCandidate, verifyExactPortalReadback, parseUcid, clicError };
