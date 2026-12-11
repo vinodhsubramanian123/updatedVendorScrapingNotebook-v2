@@ -1191,10 +1191,10 @@ router.post('/query/route', async (req, res) => {
   }
 });
 
-function _resumeRoutedPresales(runId, input) {
+function _resumeRoutedPresales(runId, input, options) {
   const { resumePresalesQuery } = require('../services/presalesCheckpoint.cjs');
   return resumePresalesQuery(runId, input, resolveQueryContext, (query, context, checkpoint, complete) =>
-    _runRoutedPresalesAttempt(query, context, { checkpoint, complete }));
+    _runRoutedPresalesAttempt(query, context, { checkpoint, complete }), options);
 }
 
 router.post('/query/resume/:runId', async (req, res) => {
@@ -1210,7 +1210,7 @@ async function resumeInterruptedPresales() {
   const { pendingPresalesRuns } = require('../services/presalesCheckpoint.cjs');
   for (const runId of pendingPresalesRuns()) {
     if (isTaskRunning()) return;
-    try { await _resumeRoutedPresales(runId, {}); }
+    try { await _resumeRoutedPresales(runId, {}, { startup: true }); }
     catch (error) { console.warn(`Could not resume presales run ${runId}: ${error.message}`); }
   }
 }

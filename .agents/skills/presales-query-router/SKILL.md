@@ -132,7 +132,7 @@ node scripts/evaluators/route_query.js "Extract this scanned quote, reconcile it
 
 The workbook retains the tender's original cells, appends remarks and includes a reconciliation audit sheet. Scanned intake needs cloud OCR. A failed or blocked prerequisite stops the workflow and appears in its step list.
 
-The dashboard saves each completed routed step under the existing run ID. After a backend restart it resumes eligible work and restores completed steps. For a clarification, reply in the clarification card or attach the missing file and select **Resume saved run**. A changed attachment or catalog binding can require a new run. An interruption during a catalog sync or another action whose effects cannot be verified needs review before retrying.
+The dashboard saves each completed routed step under the existing run ID. After a backend restart it resumes eligible work and restores completed steps. If a saved attachment is missing or changed, the run waits for the original file. For a clarification, reply in the clarification card or attach the requested file and select **Resume saved run**. Use a new run to evaluate revised files or a changed catalog binding. An interruption during a catalog sync or another action whose effects cannot be verified needs review before retrying.
 
 ### Track 5: Catalog Intelligence & Price History
 - **Target**: Answering questions on SKU pricing trends, obsoleted parts, and recent scrape updates.

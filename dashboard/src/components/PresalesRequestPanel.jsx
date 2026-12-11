@@ -591,6 +591,7 @@ export default function PresalesRequestPanel({ product: initialProduct, catalogs
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <button type="button" className="btn-secondary" disabled={busy} onClick={() => void resume()}>Resume saved run</button>
           <span>{recovery.completedCount} completed {recovery.completedCount === 1 ? 'step' : 'steps'} saved</span>
+          {recovery.message && <span role="status">{recovery.message}</span>}
         </div>
       )}
       {recovery?.code === 'INTERRUPTED_STEP_NEEDS_REVIEW' && <p role="status" className="text-xs">Review the interrupted action before retrying this run.</p>}

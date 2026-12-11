@@ -92,7 +92,10 @@ describe('PresalesRequestPanel presales handoff & scope preservation', () => {
 
   it('submits clarification to the saved run after recovering the original tab state', async () => {
     const runId = 'query_pending_quote';
-    const presalesResume = { runId, status: 'WAITING_FOR_CLARIFICATION', resumable: true, completedCount: 1 };
+    const presalesResume = {
+      runId, status: 'WAITING_FOR_CLARIFICATION', resumable: true, completedCount: 1,
+      message: 'Reattach the original scan.png to continue this run.'
+    };
     window.sessionStorage.setItem('presales.ownedRunId', runId);
     api.requestJson.mockResolvedValueOnce({
       run: { runId, presalesResume, queryResult: { data: {
@@ -105,6 +108,7 @@ describe('PresalesRequestPanel presales handoff & scope preservation', () => {
 
     render(<PresalesRequestPanel localOnly />);
     expect(await screen.findByText('1 completed step saved')).toBeVisible();
+    expect(screen.getByText(presalesResume.message)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'DL360 Gen12' }));
     await waitFor(() => expect(api.postJson).toHaveBeenCalledWith(
       `/api/query/resume/${runId}`, { clarification: 'DL360 Gen12', context: {} }, expect.any(Object)

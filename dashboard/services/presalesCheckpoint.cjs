@@ -20,6 +20,7 @@ const SAVED_CONTEXT = [...RESUME_CONTEXT, 'items', 'baselineItems', 'proposedSol
   'enableCloudValidation', 'offline', 'offlineMode', 'autoUploadNLM', 'rows', 'remarksByRow', 'headerIndex'];
 const SAFE_REPLAY = new Set(['FREEFORM_QA', 'CATALOG_INTELLIGENCE', 'HARDWARE_ENVELOPE_ANALYTICS',
   'SOLUTION_COMPARISON', 'OCR_QUOTE_INGESTION', 'REMARKS_RECONCILIATION']);
+const ATTACHMENT_BLOCKERS = new Set(['PRESALES_ATTACHMENT_MISSING', 'PRESALES_ATTACHMENT_CHANGED']);
 
 function storeDir() {
   return process.env.DASHBOARD_PRESALES_CHECKPOINT_DIR || DEFAULT_DIR;
@@ -104,7 +105,8 @@ function summary(record) {
     runId: record.runId, status: record.status, resumable,
     completedCount: record.completed.length, totalSteps: record.plan?.length || null,
     nextOperation: record.activeStep?.operation || record.plan?.[record.completed.length]?.operation || null,
-    code: mayReplay(record) ? record.code || null : 'INTERRUPTED_STEP_NEEDS_REVIEW'
+    code: mayReplay(record) ? record.code || null : 'INTERRUPTED_STEP_NEEDS_REVIEW',
+    message: record.recoveryMessage || null
   };
 }
 
@@ -193,13 +195,22 @@ async function executeNewPresalesQuery(query, context, execute) {
   });
 }
 
+function attachmentLabel(file) {
+  return path.basename(file).replace(/^boq_\d+_/, '');
+}
+
 function verifyResumeInputs(record, patch, context) {
   const hashes = attachmentHashes(context);
   for (const field of ATTACHMENTS) {
     const old = record.inputs[field];
-    if (context[field] && !hashes[field]) throw failure('PRESALES_ATTACHMENT_MISSING', 'Reattach the saved file to continue this run.');
+    if (context[field] && !hashes[field]) {
+      throw failure('PRESALES_ATTACHMENT_MISSING', `Reattach the original ${attachmentLabel(context[field])} to continue this run.`);
+    }
     if (!record.context[field] || !old) continue;
-    if (hashes[field] !== old) throw failure('PRESALES_ATTACHMENT_CHANGED', 'A saved attachment changed. Start a new run for the updated input.');
+    if (hashes[field] !== old) {
+      const file = attachmentLabel(record.context[field]);
+      throw failure('PRESALES_ATTACHMENT_CHANGED', `Reattach the original ${file} to resume, or start a new run with the changed file.`);
+    }
   }
   for (const field of ['chassisName', 'chassisDir', 'targetSheet']) {
     if (patch[field] && record.context[field] !== patch[field] && record.completed.some(step => step.operation !== 'OCR_QUOTE_INGESTION')) {
@@ -209,7 +220,20 @@ function verifyResumeInputs(record, patch, context) {
   return hashes;
 }
 
-async function resumePresalesQuery(runId, input, resolveContext, execute) {
+function recoverInputHashes(record, patch, context, startup) {
+  try { return verifyResumeInputs(record, patch, context); }
+  catch (error) {
+    if (startup && ATTACHMENT_BLOCKERS.has(error.code)) {
+      record.status = 'WAITING_FOR_CLARIFICATION';
+      record.code = error.code;
+      record.recoveryMessage = error.message;
+      save(record);
+    }
+    throw error;
+  }
+}
+
+async function resumePresalesQuery(runId, input, resolveContext, execute, { startup = false } = {}) {
   return withRunLease(runId, async () => {
     const record = read(runId);
     if (!record) throw failure('PRESALES_CHECKPOINT_NOT_FOUND', 'No saved presales checkpoint exists for this run.', 404);
@@ -219,10 +243,12 @@ async function resumePresalesQuery(runId, input, resolveContext, execute) {
     let context;
     try { context = resolveContext({ ...record.context, ...patch, runId }); }
     catch (error) { throw failure('INVALID_PRESALES_CONTEXT', error.message, 400); }
-    record.inputs = verifyResumeInputs(record, patch, context);
+    record.inputs = recoverInputHashes(record, patch, context, startup);
     record.context = selectFields(context, SAVED_CONTEXT);
     if (clarification && !record.clarifications.includes(clarification)) record.clarifications.push(clarification);
     record.status = 'RUNNING';
+    record.code = null;
+    delete record.recoveryMessage;
     save(record);
     const clarifications = record.clarifications.map(answer => `Clarification: ${answer}`);
     const query = [record.query, ...clarifications].join('\n');

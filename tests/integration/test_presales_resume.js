@@ -128,13 +128,19 @@ function checkCompleted(t, outcome, expectedReused = 1) {
   t.after(() => fs.rmSync(artifact.exportPath, { force: true }));
 }
 
-async function waitForCompletedRun(url, id) {
+async function waitForRun(url, id, ready) {
+  let outcome;
   for (let attempt = 0; attempt < 80; attempt++) {
     const { body } = await request(url, `run/${id}`);
-    if (body.presalesResume?.status === 'COMPLETED' && body.queryResult?.data) return body;
+    if (ready(body)) return body;
+    outcome = body.presalesResume;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
-  assert.fail('Startup did not recover the interrupted presales run.');
+  assert.fail(`Startup did not reach the expected recovery state. Last state: ${JSON.stringify(outcome)}`);
+}
+
+function waitForCompletedRun(url, id) {
+  return waitForRun(url, id, body => body.presalesResume?.status === 'COMPLETED' && body.queryResult?.data);
 }
 
 test('automatically resumes a presales run from verified OCR in a fresh backend process', { timeout: 30000 }, async t => {
@@ -165,6 +171,32 @@ test('a restart after workbook publication reuses the verified artifact and all 
   checkCompleted(t, run.queryResult.data, 3);
   assert.equal(run.queryResult.data.compoundWorkflow.steps.at(-1).result.exportPath, existing);
   assert.equal(fs.statSync(existing).mtimeMs, before);
+  assert.equal(fs.readFileSync(setup.calls, 'utf8'), 'ocr\n');
+});
+
+test('startup durably waits for a missing file and resumes with the original bytes', { timeout: 30000 }, async t => {
+  const setup = fixtures(t);
+  const runId = `resume_after_reattachment_${randomUUID().slice(0, 8)}`;
+  const interrupted = await startDashboard(t, setup, { interrupt: 'after-ocr' });
+  await assert.rejects(request(interrupted.url, 'query/route', initialQuery(setup, runId, true)));
+  await interrupted.exited;
+  const reattached = path.join(path.dirname(setup.scan), 'reattached.png');
+  fs.renameSync(setup.scan, reattached);
+
+  const restarted = await startDashboard(t, setup, { recover: true });
+  const waiting = await waitForRun(restarted.url, runId, body => body.presalesResume?.status === 'WAITING_FOR_CLARIFICATION');
+  assert.equal(waiting.presalesResume.code, 'PRESALES_ATTACHMENT_MISSING');
+  assert.match(waiting.presalesResume.message, /Reattach the original scan\.png/);
+  assert.equal(waiting.presalesResume.completedCount, 1);
+  await restarted.stop();
+
+  const reopened = await startDashboard(t, setup, { recover: true });
+  const durable = await request(reopened.url, `run/${runId}`);
+  assert.deepEqual(durable.body.presalesResume, waiting.presalesResume);
+  const resumed = await request(reopened.url, `query/resume/${runId}`, { context: { filePath: reattached } });
+  assert.equal(resumed.status, 200);
+  checkCompleted(t, resumed.body);
+  assert.equal(resumed.body.presalesResume.message, null);
   assert.equal(fs.readFileSync(setup.calls, 'utf8'), 'ocr\n');
 });
 
